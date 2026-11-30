@@ -25,15 +25,16 @@ import {
     DocumentContractDetail, DocumentFabricationDetail, DocumentFinanceBooking, 
     DocumentLine, DocumentLineBooking, DocumentLineCommission, 
     DocumentLineComponent, DocumentLineComponentFabricationDetail, 
-    DocumentLineFabricationBookedComponent, DocumentLineFabricationComponent, 
-    DocumentLineFabricationDetail, DocumentLineFabricationDetailSerialNumber, 
+    DocumentLineCostDistribution, DocumentLineFabricationBookedComponent, 
+    DocumentLineFabricationComponent, DocumentLineFabricationDetail, 
+    DocumentLineFabricationDetailSerialNumber, DocumentLinePatchRequest, 
     DocumentLinePosDetail, DocumentLineRef, DocumentLineReturnDetail, 
-    DocumentPosDetail, DocumentPosPayment, DocumentPriceModifier, DocumentRef, 
-    DocumentShippingCost, DocumentTax, DocumentText, 
-    DocumentTransferToStateRequest, DocumentTransferToTypeRequest, 
-    DocumentType, DocumentTypeFollowUp, DocumentTypeLabel, DocumentTypeState, 
-    DummySerialNumberStockTransferApi, ECrmPriorityType, 
-    ECrmSpecialDocumentRefType, ECrmType, ELinebreakType, 
+    DocumentPatchRequest, DocumentPosDetail, DocumentPosPayment, 
+    DocumentPriceModifier, DocumentRef, DocumentShippingCost, DocumentTax, 
+    DocumentText, DocumentTransferToStateRequest, 
+    DocumentTransferToTypeRequest, DocumentType, DocumentTypeFollowUp, 
+    DocumentTypeLabel, DocumentTypeState, DummySerialNumberStockTransferApi, 
+    ECrmPriorityType, ECrmSpecialDocumentRefType, ECrmType, ELinebreakType, 
     EScriptingAuthenticationType, EShelfDocumentDeletionState, 
     ExternalDocumentShippingCost, ExternalDocumentWithTaxesLine, 
     ExternalDocumentWithTaxesRequest, FabricationComponentForProduction, 
@@ -576,16 +577,6 @@ export interface ArticleScriptingService {
      * 
      * @param {string} batchIdentifier - ID des Etikettendrucklaufs
      * @param {number} articleId - ID des zu druckenden Artikels
-     * @param {number} articleSerialNumberId - ID der zu druckenden Seriennummer
-     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
-     */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number, articleSerialNumberId: number, labelCount: number): void;
-
-    /**
-     * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
-     * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {number} articleId - ID des zu druckenden Artikels
      * @param {number} labelCount - Anzahl der zu druckenden Etiketten
      */
     addLabelToPrintBatch(batchIdentifier: string, articleId: number, labelCount: number): void;
@@ -599,12 +590,31 @@ export interface ArticleScriptingService {
     addLabelToPrintBatch(batchIdentifier: string, articleId: number): void;
 
     /**
+     * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+     * 
+     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
+     * @param {number} articleId - ID des zu druckenden Artikels
+     * @param {number} articleSerialNumberId - ID der zu druckenden Seriennummer
+     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
+     */
+    addLabelToPrintBatch(batchIdentifier: string, articleId: number, articleSerialNumberId: number, labelCount: number): void;
+
+    /**
      * Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
      * 
      * @param {Article} toCreate - Der zu persistierende Artikel
      * @return {Article} Der persistierte Artikel
      */
     create(toCreate: Article): Article;
+
+    /**
+     * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+     * 
+     * @param {Article} toCreate - Der zu persistierende Artikel
+     * @param {string} languageCode - 
+     * @return {Article} Der persistierte Artikel
+     */
+    create(toCreate: Article, languageCode: string): Article;
 
     /**
      * Persistiert einen Haupt-Artikel und die dazugehörigen Gebinde-Artikel.
@@ -617,15 +627,6 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
      * @return {Article} Der gespeicherte Haupt-Artikel
      */
     create(toCreate: Article, bundleSchemaId: number, useSameNumberForAllArticles: boolean): Article;
-
-    /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
-     * 
-     * @param {Article} toCreate - Der zu persistierende Artikel
-     * @param {string} languageCode - 
-     * @return {Article} Der persistierte Artikel
-     */
-    create(toCreate: Article, languageCode: string): Article;
 
     /**
      * Deaktiviert ein DTO
@@ -654,16 +655,16 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
      * Führt einen Etikettendrucklauf aus
      * 
      * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {string} reportGroupIdentifier - Name einer Etiketten-Report-Gruppe
      */
-    executeLabelPrintBatch(batchIdentifier: string, reportGroupIdentifier: string): void;
+    executeLabelPrintBatch(batchIdentifier: string): void;
 
     /**
      * Führt einen Etikettendrucklauf aus
      * 
      * @param {string} batchIdentifier - ID des Etikettendrucklaufs
+     * @param {string} reportGroupIdentifier - Name einer Etiketten-Report-Gruppe
      */
-    executeLabelPrintBatch(batchIdentifier: string): void;
+    executeLabelPrintBatch(batchIdentifier: string, reportGroupIdentifier: string): void;
 
     /**
      * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
@@ -729,6 +730,14 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
     newLabelPrintBatchIdentifier(): string;
 
     /**
+     * Liest einen Artikel mit Texten zur Sprache der eigenen Adresse
+     * 
+     * @param {number} id - ID vom zu lesenden Artikel
+     * @return {Article} Der gelesene Artikel
+     */
+    readById(id: number): Article;
+
+    /**
      * Liest einen Artikel mit Texten zur Sprache languageCode
      * 
      * @param {number} id - ID vom zu lesenden Artikel
@@ -736,14 +745,6 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
      * @return {Article} Der gelesene Artikel
      */
     readById(id: number, languageCode: string): Article;
-
-    /**
-     * Liest einen Artikel mit Texten zur Sprache der eigenen Adresse
-     * 
-     * @param {number} id - ID vom zu lesenden Artikel
-     * @return {Article} Der gelesene Artikel
-     */
-    readById(id: number): Article;
 
     /**
      * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
@@ -2024,19 +2025,19 @@ export interface DocumentScriptingService {
      * 
      * @param {number} documentId - ID of the document to dissolve
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The dissolved document
      */
-    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
 
     /**
      * Dissolves a document
      * 
      * @param {number} documentId - ID of the document to dissolve
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The dissolved document
      */
-    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
+    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
 
     /**
      * Dissolves a document
@@ -2059,19 +2060,19 @@ export interface DocumentScriptingService {
      * Starts editing a document (transition SAVED -> EDIT)
      * 
      * @param {number} documentId - ID of the document
-     * @return {Document} The document in EDIT mode
-     */
-    edit(documentId: number): Document;
-
-    /**
-     * Starts editing a document (transition SAVED -> EDIT)
-     * 
-     * @param {number} documentId - ID of the document
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The document in EDIT mode
      */
     edit(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+
+    /**
+     * Starts editing a document (transition SAVED -> EDIT)
+     * 
+     * @param {number} documentId - ID of the document
+     * @return {Document} The document in EDIT mode
+     */
+    edit(documentId: number): Document;
 
     /**
      * Creates an AdditionalParameter object
@@ -2088,6 +2089,20 @@ export interface DocumentScriptingService {
      * @return {Array<AdditionalParameter>} The created list
      */
     getAdditionalParameterList(): Array<AdditionalParameter>;
+
+    /**
+     * Creates a request object to patch a line of a document
+     * 
+     * @return {DocumentLinePatchRequest} The request object
+     */
+    getDocumentLinePatchRequest(): DocumentLinePatchRequest;
+
+    /**
+     * Creates a request object to patch a document
+     * 
+     * @return {DocumentPatchRequest} The request object
+     */
+    getDocumentPatchRequest(): DocumentPatchRequest;
 
     /**
      * Creates a request object to transfer a document into another state
@@ -2148,6 +2163,25 @@ export interface DocumentScriptingService {
     patchCustomFields(documentId: number, custom: JsonNode): Document;
 
     /**
+     * Partially updates a document. Only the fields given in the patch are changed, all other fields stay unchanged. Documents in EDIT mode accept all writable fields, other documents only the fields that may be changed after saving.
+     * 
+     * @param {number} documentId - ID of the document
+     * @param {DocumentPatchRequest} patchRequest - Fields of the document to change as JSON object and additional parameters
+     * @return {Document} The updated document
+     */
+    patchDocument(documentId: number, patchRequest: DocumentPatchRequest): Document;
+
+    /**
+     * Partially updates a line of a document. Only the line fields given in the patch are changed, all other fields stay unchanged. Documents in EDIT mode accept all writable line fields, other documents only the line fields that may be changed after saving.
+     * 
+     * @param {number} documentId - ID of the document
+     * @param {number} documentLineId - ID of the line of the document to change
+     * @param {DocumentLinePatchRequest} patchRequest - Fields of the line to change as JSON object and additional parameters
+     * @return {Document} The updated document
+     */
+    patchDocumentLine(documentId: number, documentLineId: number, patchRequest: DocumentLinePatchRequest): Document;
+
+    /**
      * Prints a document
      * 
      * @param {number} documentId - ID of the document to print
@@ -2161,6 +2195,14 @@ export interface DocumentScriptingService {
      * @return {Document} The document read
      */
     readById(documentId: number): Document;
+
+    /**
+     * Saves a document (transition EDIT -> SAVED)
+     * 
+     * @param {number} documentId - ID of the document to save
+     * @return {Document} The saved document
+     */
+    save(documentId: number): Document;
 
     /**
      * Saves a document (transition EDIT -> SAVED)
@@ -2182,14 +2224,6 @@ export interface DocumentScriptingService {
     save(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
 
     /**
-     * Saves a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document to save
-     * @return {Document} The saved document
-     */
-    save(documentId: number): Document;
-
-    /**
      * Completes an externally created document and freezes it. A document that is no longer in EDIT mode is only frozen.
      * 
      * @param {number} documentId - ID of the externally created document
@@ -2201,16 +2235,16 @@ export interface DocumentScriptingService {
      * Sends a document via mail
      * 
      * @param {number} documentId - ID of the document to send
-     * @param {string} reportGroupIdentifier - 
      */
-    sendViaMail(documentId: number, reportGroupIdentifier: string): void;
+    sendViaMail(documentId: number): void;
 
     /**
      * Sends a document via mail
      * 
      * @param {number} documentId - ID of the document to send
+     * @param {string} reportGroupIdentifier - 
      */
-    sendViaMail(documentId: number): void;
+    sendViaMail(documentId: number, reportGroupIdentifier: string): void;
 
     /**
      * Transfers a document into another state
@@ -2235,6 +2269,15 @@ export interface DocumentScriptingService {
      * @return {Document} The updated document
      */
     update(request: UpdateDocumentRequest): Document;
+
+    /**
+     * Sets the tags of a document. The given tags completely replace the current assignment: tags not given are removed, an empty list removes all tags. The document does not need to be in EDIT mode, its content and state stay unchanged. The change is logged in the document protocol.
+     * 
+     * @param {number} documentId - ID of the document
+     * @param {Array<number>} tagIds - IDs of all tags the document shall have afterwards; an empty list removes all tags
+     * @return {Document} The updated document
+     */
+    updateTags(documentId: number, tagIds: Array<number>): Document;
 }
 
 /**
@@ -3466,15 +3509,6 @@ export interface ShelfDocumentScriptingService {
     deleteAttribution(attributionId: number): void;
 
     /**
-     * Lädt eine Datei von einer URL herunter und erstellt ein neues DMS-Dokument
-     * 
-     * @param {string} url - Download-URL
-     * @param {string} documentTypeKey - Schlüssel der Dokumentenart
-     * @return {ShelfDocument} Das neu erstellte DMS-Dokument
-     */
-    downloadIntoDMS(url: string, documentTypeKey: string): ShelfDocument;
-
-    /**
      * Lädt eine Datei von einer URL mit Authentifizierung herunter und erstellt ein neues DMS-Dokument
      * 
      * @param {string} url - Download-URL
@@ -3484,6 +3518,15 @@ export interface ShelfDocumentScriptingService {
      * @return {ShelfDocument} Das neu erstellte DMS-Dokument
      */
     downloadIntoDMS(url: string, authenticationType: EScriptingAuthenticationType, authValue: string, documentTypeKey: string): ShelfDocument;
+
+    /**
+     * Lädt eine Datei von einer URL herunter und erstellt ein neues DMS-Dokument
+     * 
+     * @param {string} url - Download-URL
+     * @param {string} documentTypeKey - Schlüssel der Dokumentenart
+     * @return {ShelfDocument} Das neu erstellte DMS-Dokument
+     */
+    downloadIntoDMS(url: string, documentTypeKey: string): ShelfDocument;
 
     /**
      * Findet ein Dokumentenart über ihren Schlüssel
@@ -4637,6 +4680,13 @@ export interface dtoFactory {
     createDocumentLineComponentFabricationDetail(): DocumentLineComponentFabricationDetail;
 
     /**
+     * Erstellt einen neue Instanz von DocumentLineCostDistribution
+     * 
+     * @return {DocumentLineCostDistribution} Neue Instanz von DocumentLineCostDistribution
+     */
+    createDocumentLineCostDistribution(): DocumentLineCostDistribution;
+
+    /**
      * Erstellt einen neue Instanz von DocumentLineFabricationBookedComponent
      * 
      * @return {DocumentLineFabricationBookedComponent} Neue Instanz von DocumentLineFabricationBookedComponent
@@ -4665,6 +4715,13 @@ export interface dtoFactory {
     createDocumentLineFabricationDetailSerialNumber(): DocumentLineFabricationDetailSerialNumber;
 
     /**
+     * Erstellt einen neue Instanz von DocumentLinePatchRequest
+     * 
+     * @return {DocumentLinePatchRequest} Neue Instanz von DocumentLinePatchRequest
+     */
+    createDocumentLinePatchRequest(): DocumentLinePatchRequest;
+
+    /**
      * Erstellt einen neue Instanz von DocumentLinePosDetail
      * 
      * @return {DocumentLinePosDetail} Neue Instanz von DocumentLinePosDetail
@@ -4684,6 +4741,13 @@ export interface dtoFactory {
      * @return {DocumentLineReturnDetail} Neue Instanz von DocumentLineReturnDetail
      */
     createDocumentLineReturnDetail(): DocumentLineReturnDetail;
+
+    /**
+     * Erstellt einen neue Instanz von DocumentPatchRequest
+     * 
+     * @return {DocumentPatchRequest} Neue Instanz von DocumentPatchRequest
+     */
+    createDocumentPatchRequest(): DocumentPatchRequest;
 
     /**
      * Erstellt einen neue Instanz von DocumentPosDetail
