@@ -577,8 +577,10 @@ export interface ArticleScriptingService {
      * 
      * @param {string} batchIdentifier - ID des Etikettendrucklaufs
      * @param {number} articleId - ID des zu druckenden Artikels
+     * @param {number} articleSerialNumberId - ID der zu druckenden Seriennummer
+     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
      */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number): void;
+    addLabelToPrintBatch(batchIdentifier: string, articleId: number, articleSerialNumberId: number, labelCount: number): void;
 
     /**
      * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
@@ -594,10 +596,8 @@ export interface ArticleScriptingService {
      * 
      * @param {string} batchIdentifier - ID des Etikettendrucklaufs
      * @param {number} articleId - ID des zu druckenden Artikels
-     * @param {number} articleSerialNumberId - ID der zu druckenden Seriennummer
-     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
      */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number, articleSerialNumberId: number, labelCount: number): void;
+    addLabelToPrintBatch(batchIdentifier: string, articleId: number): void;
 
     /**
      * Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
@@ -747,6 +747,14 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
     readById(id: number): Article;
 
     /**
+     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
+     * 
+     * @param {string} articleNumber - Eine Artikelnummer
+     * @return {Article} Der gelesene Artikel
+     */
+    readByNumber(articleNumber: string): Article;
+
+    /**
      * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache {@code languageCode}
      * 
      * @param {string} articleNumber - Eine Artikelnummer
@@ -754,14 +762,6 @@ Die Texte werden zur Sprache der eigenen Adresse gespeichert.
      * @return {Article} Der gelesene Artikel
      */
     readByNumber(articleNumber: string, languageCode: string): Article;
-
-    /**
-     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
-     * 
-     * @param {string} articleNumber - Eine Artikelnummer
-     * @return {Article} Der gelesene Artikel
-     */
-    readByNumber(articleNumber: string): Article;
 
     /**
      * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
@@ -1942,16 +1942,6 @@ export interface DocumentScriptingService {
      * Cancels editing a document (transition EDIT -> SAVED)
      * 
      * @param {number} documentId - ID of the document
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
-     * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
-     */
-    cancel(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
-
-    /**
-     * Cancels editing a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document
      * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
      */
     cancel(documentId: number): Document;
@@ -1966,6 +1956,16 @@ export interface DocumentScriptingService {
     cancel(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
 
     /**
+     * Cancels editing a document (transition EDIT -> SAVED)
+     * 
+     * @param {number} documentId - ID of the document
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
+     * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
+     */
+    cancel(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+
+    /**
      * Changes the delivery approval of an order
      * 
      * @param {number} documentId - ID of the document
@@ -1978,12 +1978,10 @@ export interface DocumentScriptingService {
      * Copies a document into the given target document type
      * 
      * @param {number} documentId - ID of the document to copy
-     * @param {string} targetDocumentType - Target document type of the copy
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @param {RequestDocument} requestDocument - Additional details of the copy; the target document type is set in it
+     * @param {string} targetDocumentTypeLabel - Target document type of the copy
      * @return {Document} The copied document
      */
-    copy(documentId: number, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+    copy(documentId: number, targetDocumentTypeLabel: string): Document;
 
     /**
      * Copies a document into the given target document type
@@ -1999,10 +1997,12 @@ export interface DocumentScriptingService {
      * Copies a document into the given target document type
      * 
      * @param {number} documentId - ID of the document to copy
-     * @param {string} targetDocumentTypeLabel - Target document type of the copy
+     * @param {string} targetDocumentType - Target document type of the copy
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {RequestDocument} requestDocument - Additional details of the copy; the target document type is set in it
      * @return {Document} The copied document
      */
-    copy(documentId: number, targetDocumentTypeLabel: string): Document;
+    copy(documentId: number, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
 
     /**
      * Creates a new document
@@ -2051,6 +2051,14 @@ export interface DocumentScriptingService {
      * Starts editing a document (transition SAVED -> EDIT)
      * 
      * @param {number} documentId - ID of the document
+     * @return {Document} The document in EDIT mode
+     */
+    edit(documentId: number): Document;
+
+    /**
+     * Starts editing a document (transition SAVED -> EDIT)
+     * 
+     * @param {number} documentId - ID of the document
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The document in EDIT mode
@@ -2065,14 +2073,6 @@ export interface DocumentScriptingService {
      * @return {Document} The document in EDIT mode
      */
     edit(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
-
-    /**
-     * Starts editing a document (transition SAVED -> EDIT)
-     * 
-     * @param {number} documentId - ID of the document
-     * @return {Document} The document in EDIT mode
-     */
-    edit(documentId: number): Document;
 
     /**
      * Creates an AdditionalParameter object
@@ -2200,19 +2200,19 @@ export interface DocumentScriptingService {
      * Saves a document (transition EDIT -> SAVED)
      * 
      * @param {number} documentId - ID of the document to save
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @param {RequestDocument} requestDocument - Additional details of the document for the transition, e.g. the delivery approval
      * @return {Document} The saved document
      */
-    save(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+    save(documentId: number): Document;
 
     /**
      * Saves a document (transition EDIT -> SAVED)
      * 
      * @param {number} documentId - ID of the document to save
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {RequestDocument} requestDocument - Additional details of the document for the transition, e.g. the delivery approval
      * @return {Document} The saved document
      */
-    save(documentId: number): Document;
+    save(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
 
     /**
      * Saves a document (transition EDIT -> SAVED)
@@ -2235,16 +2235,16 @@ export interface DocumentScriptingService {
      * Sends a document via mail
      * 
      * @param {number} documentId - ID of the document to send
+     * @param {string} reportGroupIdentifier - 
      */
-    sendViaMail(documentId: number): void;
+    sendViaMail(documentId: number, reportGroupIdentifier: string): void;
 
     /**
      * Sends a document via mail
      * 
      * @param {number} documentId - ID of the document to send
-     * @param {string} reportGroupIdentifier - 
      */
-    sendViaMail(documentId: number, reportGroupIdentifier: string): void;
+    sendViaMail(documentId: number): void;
 
     /**
      * Transfers a document into another state
@@ -3448,18 +3448,18 @@ export interface ScriptingUtilities {
      * Erstellt eine neue BigDecimal-Instanz
      * 
      * @param {object} value - Der Quell-Wert
+     * @param {number} scale - Anzahl Nachkommastellen
      * @return {number} Ein BigDecimal-Wert
      */
-    newBigDecimal(value: object): number;
+    newBigDecimal(value: object, scale: number): number;
 
     /**
      * Erstellt eine neue BigDecimal-Instanz
      * 
      * @param {object} value - Der Quell-Wert
-     * @param {number} scale - Anzahl Nachkommastellen
      * @return {number} Ein BigDecimal-Wert
      */
-    newBigDecimal(value: object, scale: number): number;
+    newBigDecimal(value: object): number;
 
     /**
      * Erstellt eine API-Referenz
