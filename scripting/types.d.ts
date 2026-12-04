@@ -297,14 +297,14 @@ export interface AccountAddress {
     regionRef: ApiObjectReference;
 
     /**
-     * Title
-     */
-    titleRef: ApiCreatableReference;
-
-    /**
      * Post office box
      */
     postOfficeBox: string;
+
+    /**
+     * Title
+     */
+    titleRef: ApiCreatableReference;
 
     /**
      * Country code
@@ -500,14 +500,14 @@ export interface AccountBankdetail {
     version: number;
 
     /**
-     * city of the bank
-     */
-    bankCity: string;
-
-    /**
      * Tax performance location type for which this is the main bank account.
      */
     mainBankAccountType: TaxPerformanceLocationType;
+
+    /**
+     * city of the bank
+     */
+    bankCity: string;
 
     /**
      * origin type
@@ -1010,14 +1010,14 @@ export interface Article {
     printLabelSettings: ArticlePrintLabelSettings;
 
     /**
-     * Dangerous goods information.
-     */
-    dangerousGoodInformation: DangerousGoodInformation;
-
-    /**
      * Customs tariff number.
      */
     customsTariffNumber: string;
+
+    /**
+     * Dangerous goods information.
+     */
+    dangerousGoodInformation: DangerousGoodInformation;
 
     /**
      * Product custom data
@@ -1235,14 +1235,19 @@ export interface Article {
     costDistributionSchemaRef: ApiObjectReference;
 
     /**
+     * Freely pickable.
+     */
+    freelyPickable: boolean;
+
+    /**
      * description custom data
      */
     listingDescriptionCustom: EavArticleListingDescription;
 
     /**
-     * Freely pickable.
+     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
      */
-    freelyPickable: boolean;
+    lotOnlyRequiredWhenBookedToSalesStorage: boolean;
 
     /**
      * Is the tax liability reversed under §13b UStG?
@@ -1253,11 +1258,6 @@ export interface Article {
      * Note.
      */
     note: string;
-
-    /**
-     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
-     */
-    lotOnlyRequiredWhenBookedToSalesStorage: boolean;
 
     /**
      * Allowed types of picking.
@@ -1335,14 +1335,14 @@ export interface Article {
     shippingLabelPrinting: boolean;
 
     /**
-     * alternative name of this product
-     */
-    alternativeName: string;
-
-    /**
      * Quota article.
      */
     contingentArticleRef: ApiObjectReference;
+
+    /**
+     * alternative name of this product
+     */
+    alternativeName: string;
 
     /**
      * Is this article eligible for discount?
@@ -1405,14 +1405,14 @@ export interface Article {
     netSalesPrice: number;
 
     /**
-     * capacity unit
-     */
-    capacityUnit: UnitTypeReference;
-
-    /**
      * Kommissionierungshinweis
      */
     storageInfo: string;
+
+    /**
+     * capacity unit
+     */
+    capacityUnit: UnitTypeReference;
 
     /**
      * Base price unit.
@@ -1425,14 +1425,14 @@ export interface Article {
     listed: boolean;
 
     /**
-     * Is this article eligible for commission?
-     */
-    commissionable: boolean;
-
-    /**
      * Manual fabrication only.
      */
     onlyManualFabrication: boolean;
+
+    /**
+     * Is this article eligible for commission?
+     */
+    commissionable: boolean;
 
     /**
      * Minimum remaining shelf life outgoing (days): minimum remaining shelf life in days an article must still have when sold.
@@ -1609,14 +1609,14 @@ export interface ArticleCustomer {
     articleName: string;
 
     /**
-     * Should the deviating product identifier be used (e.g. when scanning)?
-     */
-    useDeviatingArticleIdentifier: boolean;
-
-    /**
      * Label printing settings.
      */
     customerPrintLabelSettings: ArticlePrintLabelSettings;
+
+    /**
+     * Should the deviating product identifier be used (e.g. when scanning)?
+     */
+    useDeviatingArticleIdentifier: boolean;
 
     /**
      * Customer prices.
@@ -1669,11 +1669,6 @@ export interface ArticleCustomer {
     defaultGrossPrice: number;
 
     /**
-     * Article number.
-     */
-    articleNumber: string;
-
-    /**
      * Deviating product number.
      */
     deviatingArticleNumber: string;
@@ -1682,6 +1677,11 @@ export interface ArticleCustomer {
      * Price determination type.
      */
     priceDetermination: ArticleCustomerPriceDetermination;
+
+    /**
+     * Article number.
+     */
+    articleNumber: string;
 
     /**
      * Deviating product identifier (e.g. barcode).
@@ -2045,11 +2045,6 @@ export interface ArticleStorage {
     replenishmentFrom: number;
 
     /**
-     * Ordered quantity.
-     */
-    orderedQuantity: number;
-
-    /**
      * Reorder level.
      */
     reorderPoint: number;
@@ -2058,6 +2053,11 @@ export interface ArticleStorage {
      * Current quantity in picking.
      */
     quantityInPicking: number;
+
+    /**
+     * Ordered quantity.
+     */
+    orderedQuantity: number;
 
     /**
      * Replenish to.
@@ -2223,14 +2223,14 @@ export interface ArticleSupplier {
     taxSchemaRef: ApiObjectReference;
 
     /**
-     * Referenced Article name
-     */
-    articleName: string;
-
-    /**
      * Packaging unit.
      */
     packagingUnit: number;
+
+    /**
+     * Referenced Article name
+     */
+    articleName: string;
 
     /**
      * Supplier prices.
@@ -2278,6 +2278,11 @@ export interface ArticleSupplier {
     defaultNetPrice: number;
 
     /**
+     * Should assemblies be ordered on a component basis?
+     */
+    orderOnComponentBase: boolean;
+
+    /**
      * Purchase unit.
      */
     purchaseUnit: number;
@@ -2286,11 +2291,6 @@ export interface ArticleSupplier {
      * Referenced Supplier-Account
      */
     accountId: number;
-
-    /**
-     * Should assemblies be ordered on a component basis?
-     */
-    orderOnComponentBase: boolean;
 
     /**
      * Deviating product identifier (e.g. barcode).
@@ -2394,14 +2394,14 @@ export interface Asset {
     billingAddressRef: ApiObjectReference;
 
     /**
-     * Additional address.
-     */
-    accountAddressRef: ApiObjectReference;
-
-    /**
      * Contract.
      */
     contractRef: ApiObjectReference;
+
+    /**
+     * Additional address.
+     */
+    accountAddressRef: ApiObjectReference;
 
     /**
      * Asset tags.
@@ -3237,14 +3237,14 @@ export interface CrmDeal {
     info: MetaInfo;
 
     /**
-     * To be done by the user (assigned user).
-     */
-    assignedUserRef: ApiObjectReference;
-
-    /**
      * Additional client participants.
      */
     additionalParticipantsOfCustomer: Array<CrmParticipant>;
+
+    /**
+     * To be done by the user (assigned user).
+     */
+    assignedUserRef: ApiObjectReference;
 
     /**
      * Chance (in percent).
@@ -3588,14 +3588,14 @@ export interface CrmProject {
     info: MetaInfo;
 
     /**
-     * Client project manager.
-     */
-    projectManagerOfCustomer: CrmParticipant;
-
-    /**
      * Additional client participants.
      */
     additionalParticipantsOfCustomer: Array<CrmParticipant>;
+
+    /**
+     * Client project manager.
+     */
+    projectManagerOfCustomer: CrmParticipant;
 
     /**
      * Parent CRM objects.
@@ -3850,6 +3850,11 @@ export interface CrmSubType {
 export interface CrmTask {
 
     /**
+     * Responsible participant (contact person).
+     */
+    mainResponsibleParticipantRef: ApiObjectReference;
+
+    /**
      * Reminders.
      */
     reminders: Array<CrmReminder>;
@@ -3858,11 +3863,6 @@ export interface CrmTask {
      * Customer offer.
      */
     customerOfferRef: DocumentRef;
-
-    /**
-     * Responsible participant (contact person).
-     */
-    mainResponsibleParticipantRef: ApiObjectReference;
 
     /**
      * Notes.
@@ -5101,14 +5101,14 @@ A negative value is the overpaid amount or change.
     accountId: number;
 
     /**
-     * Country code of the country of origin (ISO Alpha-3).
-     */
-    sourceCountryCode: string;
-
-    /**
      * Country code of the performance country (ISO Alpha-3).
      */
     performanceCountryCode: string;
+
+    /**
+     * Country code of the country of origin (ISO Alpha-3).
+     */
+    sourceCountryCode: string;
 
     /**
      * Agreed deposit date.
@@ -5178,14 +5178,14 @@ True when the receipt is paid.
     posReceiptPayed: boolean;
 
     /**
-     * Customer number at the supplier.
-     */
-    ourCustomerNumber: string;
-
-    /**
      * Maximum possible deliveries.
      */
     maxDeliveries: number;
+
+    /**
+     * Customer number at the supplier.
+     */
+    ourCustomerNumber: string;
 
     /**
      * Receipt: total payment amount.
@@ -5268,14 +5268,14 @@ True when the receipt is paid.
     collectiveInvoice: boolean;
 
     /**
-     * Total additional VAT on used parts (§ 10 Abs. 5 UStG).
-     */
-    totalPartsTax: number;
-
-    /**
      * Origin of the main supply type. AUTOMATIC determines it from the document lines, PREDECESSOR takes over the value set by the user in the predecessor of a credit note or cancellation, USER_DEFINED keeps the value set by the user.
      */
     mainSupplyTypeOrigin: DocumentSupplyTypeOrigin;
+
+    /**
+     * Total additional VAT on used parts (§ 10 Abs. 5 UStG).
+     */
+    totalPartsTax: number;
 
     /**
      * Currency (ISO code, Alpha-3).
@@ -5343,14 +5343,14 @@ True when the receipt is paid.
     orderedOn: ScriptingDate;
 
     /**
-     * Payment reference from an external system, e.g. the transaction id of the payment provider.
-     */
-    externalPaymentReference: string;
-
-    /**
      * Gross invoice amount according to the supplier, only compared with the calculated total (purchase only)
      */
     userDefinedTotalGrossPrice: number;
+
+    /**
+     * Payment reference from an external system, e.g. the transaction id of the payment provider.
+     */
+    externalPaymentReference: string;
 
     /**
      * MetaInformations for this Object
@@ -5498,14 +5498,14 @@ True when the receipt is paid.
     shippingCosts: Array<DocumentShippingCost>;
 
     /**
-     * Document state instance.
-     */
-    documentState: DocumentTypeState;
-
-    /**
      * VAT identification number.
      */
     taxIdentificationNumber: string;
+
+    /**
+     * Document state instance.
+     */
+    documentState: DocumentTypeState;
 
     /**
      * Change.
@@ -5513,16 +5513,16 @@ True when the receipt is paid.
     posReceiptChangeAmount: number;
 
     /**
+     * Reference to the delivery term.
+     */
+    deliveryTermRef: ApiObjectReference;
+
+    /**
      * Is the receipt balanced, i.e. paid with no change?
 True when the receipt is balanced.
 
      */
     posReceiptBalanced: boolean;
-
-    /**
-     * Reference to the delivery term.
-     */
-    deliveryTermRef: ApiObjectReference;
 
     /**
      * Total gross weight.
@@ -5555,14 +5555,14 @@ True when the receipt is balanced.
     taxIdVerificationState: TaxIdVerificationState;
 
     /**
-     * Ordered by the contact person.
-     */
-    orderedByPersonRef: ApiObjectReference;
-
-    /**
      * Report group, if it deviates from the default.
      */
     reportGroupRef: ApiObjectReference;
+
+    /**
+     * Ordered by the contact person.
+     */
+    orderedByPersonRef: ApiObjectReference;
 }
 
 export interface DocumentAdditionalInfo {
@@ -5878,14 +5878,14 @@ export interface DocumentContractDetail {
     taskTemplateRef: ApiObjectReference;
 
     /**
-     * Cron expression for calculating the next task creation. Lines without their own expression use the one of the header.
-     */
-    taskCreationPeriod: string;
-
-    /**
      * Cron expression for calculating the due date.
      */
     dueDateCalculation: string;
+
+    /**
+     * Cron expression for calculating the next task creation. Lines without their own expression use the one of the header.
+     */
+    taskCreationPeriod: string;
 
     /**
      * Term from.
@@ -5943,14 +5943,14 @@ export interface DocumentContractDetail {
     assetRefs: Array<ApiObjectReference>;
 
     /**
-     * Latest possible termination date for the provider.
-     */
-    lastProviderCancellationDate: ScriptingDate;
-
-    /**
      * Next due date.
      */
     nextDueDate: ScriptingDate;
+
+    /**
+     * Latest possible termination date for the provider.
+     */
+    lastProviderCancellationDate: ScriptingDate;
 
     /**
      * Latest possible termination date for the customer.
@@ -5981,14 +5981,14 @@ export interface DocumentFabricationDetail {
     targetStorageRef: ApiObjectReference;
 
     /**
-     * Note.
-     */
-    note: string;
-
-    /**
      * Material storage.
      */
     componentsStorageRef: ApiObjectReference;
+
+    /**
+     * Note.
+     */
+    note: string;
 
     /**
      * Quality assurance storage.
@@ -6161,14 +6161,14 @@ export interface DocumentLine {
     number: string;
 
     /**
-     * Reference to the customer order line.
-     */
-    customerOrderLineRef: DocumentLineRef;
-
-    /**
      * Total gross weight.
      */
     totalGrossWeight: number;
+
+    /**
+     * Reference to the customer order line.
+     */
+    customerOrderLineRef: DocumentLineRef;
 
     /**
      * Reference to the open item to settle (only for OPEN_ITEM_SETTLEMENT).
@@ -6406,14 +6406,14 @@ export interface DocumentLine {
     fabricationDetail: DocumentLineFabricationDetail;
 
     /**
-     * Price adjustments - proportionally from the document, in base currency.
-     */
-    baseTotalDocumentPriceModifier: number;
-
-    /**
      * picking hint
      */
     storageInfo: string;
+
+    /**
+     * Price adjustments - proportionally from the document, in base currency.
+     */
+    baseTotalDocumentPriceModifier: number;
 
     /**
      * Line texts.
@@ -6681,14 +6681,14 @@ export interface DocumentLine {
     custom: EavDocumentline;
 
     /**
-     * Note on the open item line - transferred into the open item comment on closing.
-     */
-    settledOpenItemComment: string;
-
-    /**
      * Article.
      */
     articleId: number;
+
+    /**
+     * Note on the open item line - transferred into the open item comment on closing.
+     */
+    settledOpenItemComment: string;
 
     /**
      * Internal price change information.
@@ -6885,14 +6885,14 @@ export interface DocumentLineComponent {
     fabricationDetail: DocumentLineComponentFabricationDetail;
 
     /**
-     * Delivered quantity.
-     */
-    quantityCommitted: number;
-
-    /**
      * Reference to the component article.
      */
     articleId: number;
+
+    /**
+     * Delivered quantity.
+     */
+    quantityCommitted: number;
 
     /**
      * Article description.
@@ -7102,14 +7102,14 @@ export interface DocumentLineFabricationComponent {
     sourceBundleArticleRef: ProductArticleRef;
 
     /**
-     * Quantity.
-     */
-    quantity: number;
-
-    /**
      * Deviating production costs.
      */
     deviatingUnitPrice: number;
+
+    /**
+     * Quantity.
+     */
+    quantity: number;
 
     /**
      * Description.
@@ -7165,6 +7165,11 @@ export interface DocumentLineFabricationDetail {
     quantityFinished: number;
 
     /**
+     * Quantity defective.
+     */
+    quantityDefective: number;
+
+    /**
      * Produced serial numbers.
      */
     serialNumbers: Array<DocumentLineFabricationDetailSerialNumber>;
@@ -7173,11 +7178,6 @@ export interface DocumentLineFabricationDetail {
      * Custom field.
      */
     custom: EavFabricationline;
-
-    /**
-     * Quantity defective.
-     */
-    quantityDefective: number;
 
     /**
      * Quantity produced.
@@ -7334,14 +7334,14 @@ export interface DocumentLinePosDetail {
     balanceBeforeWithdrawal: number;
 
     /**
-     * Line type.
-     */
-    posLineType: PosLineType;
-
-    /**
      * External payment identifier for the connection to the payment backend.
      */
     externalPaymentId: string;
+
+    /**
+     * Line type.
+     */
+    posLineType: PosLineType;
 
     /**
      * Unique identifier of the Object
@@ -7455,14 +7455,14 @@ export interface DocumentLineReturnDetail {
     customerShareOnReduction: number;
 
     /**
-     * Wait for the return before the goods replacement (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
-     */
-    waitForReturnBeforeExchange: boolean;
-
-    /**
      * Delivery term for the return (how the customer sends it back).
      */
     deliveryTermRef: ApiObjectReference;
+
+    /**
+     * Wait for the return before the goods replacement (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
+     */
+    waitForReturnBeforeExchange: boolean;
 
     /**
      * Reference to the return cause.
@@ -7695,14 +7695,14 @@ export interface DocumentPosPayment {
     balanceBeforeWithdrawal: number;
 
     /**
-     * Line type.
-     */
-    posLineType: PosLineType;
-
-    /**
      * External payment identifier for the connection to the payment backend.
      */
     externalPaymentId: string;
+
+    /**
+     * Line type.
+     */
+    posLineType: PosLineType;
 
     /**
      * Unique identifier of the Object
@@ -8304,14 +8304,14 @@ export const enum DropShippingPolicy {
 export interface DummySerialNumberStockTransferApi {
 
     /**
-     * Serial number.
-     */
-    serialNumberId: number;
-
-    /**
      * Target storage.
      */
     targetStorageId: number;
+
+    /**
+     * Serial number.
+     */
+    serialNumberId: number;
 
     /**
      * Note.
@@ -8800,14 +8800,14 @@ export const enum FabricationOfComponents {
 export interface FabricationProduceRequest {
 
     /**
-     * Quantity to produce.
-     */
-    quantity: number;
-
-    /**
      * Confirm the material automatically.
      */
     autoCommitComponents: boolean;
+
+    /**
+     * Quantity to produce.
+     */
+    quantity: number;
 
     /**
      * Material to use for the fabrication.
@@ -8861,14 +8861,14 @@ export interface FabricationRevertRequest {
     quantity: number;
 
     /**
-     * Identifier of the line to cancel.
-     */
-    documentLineId: number;
-
-    /**
      * Cancel the material automatically.
      */
     autoRevertComponents: boolean;
+
+    /**
+     * Identifier of the line to cancel.
+     */
+    documentLineId: number;
 
     /**
      * Serial numbers to cancel.
@@ -9093,14 +9093,14 @@ export interface OpenItem {
     paymentDiscountOrigin: PaymentDiscountOrigin;
 
     /**
-     * Number of dunning lines or dunnings for this open item.
-     */
-    dunningCount: number;
-
-    /**
      * balanced date of this open item (calculated)
      */
     balancedDate: ScriptingDate;
+
+    /**
+     * Number of dunning lines or dunnings for this open item.
+     */
+    dunningCount: number;
 
     /**
      * Total sum of the invoice amounts in base currency.
@@ -9223,14 +9223,14 @@ export interface OpenItem {
     paymentDueDate: ScriptingDate;
 
     /**
-     * Country code of the country of origin (ISO Alpha-3, settable externally when no document is present).
-     */
-    sourceCountryCode: string;
-
-    /**
      * Country code of the performance country (ISO Alpha-3, settable externally when no document is present).
      */
     performanceCountryCode: string;
+
+    /**
+     * Country code of the country of origin (ISO Alpha-3, settable externally when no document is present).
+     */
+    sourceCountryCode: string;
 
     /**
      * Value date, read-only.
@@ -9288,14 +9288,14 @@ export interface OpenItem {
     paymentDiscount2: number;
 
     /**
-     * Can this open item be reopened?
-     */
-    canBeReopened: boolean;
-
-    /**
      * How much discount can be given for speedy payment, rule 1
      */
     paymentDiscount1: number;
+
+    /**
+     * Can this open item be reopened?
+     */
+    canBeReopened: boolean;
 
     /**
      * Currently valid amount to be paid.
@@ -9363,14 +9363,14 @@ export interface OpenItem {
     balanceState: OpenItemBalanceState;
 
     /**
-     * Payment discount amount 1.
-     */
-    paymentDiscount1Amount: number;
-
-    /**
      * Total of the deductions (payment discount etc.) in base currency.
      */
     baseSumDiscount: number;
+
+    /**
+     * Payment discount amount 1.
+     */
+    paymentDiscount1Amount: number;
 
     /**
      * Payment template.
@@ -9576,14 +9576,14 @@ export interface OpenItemRecord {
     origin: OpenItemRecord$RecordOrigin;
 
     /**
-     * record discount amount
-     */
-    discountAmount: number;
-
-    /**
      * company account bankdetails
      */
     accountBankdetailsRef: ApiObjectReference;
+
+    /**
+     * record discount amount
+     */
+    discountAmount: number;
 
     /**
      * Dunning interest in base currency.
@@ -9711,14 +9711,14 @@ export interface OpenItemRecord {
     totalAmount: number;
 
     /**
-     * Open item base currency (ISO-A3).
-     */
-    baseCurrencyCode: string;
-
-    /**
      * Identifier of the record that cancelled this one.
      */
     revertedByRecordId: number;
+
+    /**
+     * Open item base currency (ISO-A3).
+     */
+    baseCurrencyCode: string;
 
     /**
      * qualifier of open item
@@ -9921,14 +9921,14 @@ export interface PaymentMethod {
     dunnable: boolean;
 
     /**
-     * translations
-     */
-    translations: Array<DocumentTypeTerm>;
-
-    /**
      * Close the debtor open item?
      */
     closeCustomerAccountType: boolean;
+
+    /**
+     * translations
+     */
+    translations: Array<DocumentTypeTerm>;
 
     /**
      * Additional days for the recurring direct debit.
@@ -10334,14 +10334,14 @@ export const enum PickingType {
 export interface Picklist {
 
     /**
-     * Template used to create the picklist.
-     */
-    usedTemplate: PicklistTemplate;
-
-    /**
      * Target storage for the replenishment.
      */
     targetStorageRef: ApiObjectReference;
+
+    /**
+     * Template used to create the picklist.
+     */
+    usedTemplate: PicklistTemplate;
 
     /**
      * Picklist number.
@@ -10500,14 +10500,14 @@ export interface PicklistLineBooking {
     storageBinId: number;
 
     /**
-     * Booking preset?
-     */
-    preset: boolean;
-
-    /**
      * Quantity to book (packed).
      */
     quantityPacked: number;
+
+    /**
+     * Booking preset?
+     */
+    preset: boolean;
 }
 
 export interface PicklistLineComponent {
@@ -10774,14 +10774,14 @@ export interface PicklistTemplate$OrderSelectionOptions {
     documentDateRange: PicklistTemplate$DateRange;
 
     /**
-     * Valid storage areas.
-     */
-    storageAreaRefs: Array<ApiObjectReference>;
-
-    /**
      * Identifier of the salesChannel considered in the selection.
      */
     salesChannelId: number;
+
+    /**
+     * Valid storage areas.
+     */
+    storageAreaRefs: Array<ApiObjectReference>;
 
     /**
      * Only fully deliverable orders.
@@ -10905,14 +10905,14 @@ export interface PicklistTemplate$PicklistProcessingOptions {
     deviatingQuantity: PickingDeviatingQuantity;
 
     /**
-     * Should services be picked?
-     */
-    allowPickingOfServiceArticles: boolean;
-
-    /**
      * Should the labels be printed automatically during the recording?
      */
     printLabelOnScan: boolean;
+
+    /**
+     * Should services be picked?
+     */
+    allowPickingOfServiceArticles: boolean;
 
     /**
      * Should the labels be printed automatically when the order is completed?
@@ -10965,14 +10965,14 @@ export interface PicklistTemplate$PicklistProcessingOptions {
     alwaysShowDeliveryMethod: boolean;
 
     /**
-     * Block exceeding the maximum parcel weight?
-     */
-    blockIfMaximumPackageWeightIsExceeded: boolean;
-
-    /**
      * Should the delivery documents be printed automatically after the picking is completed?
      */
     autoPrintDeliveryDocument: boolean;
+
+    /**
+     * Block exceeding the maximum parcel weight?
+     */
+    blockIfMaximumPackageWeightIsExceeded: boolean;
 
     /**
      * Show the shipping dialog on completion.
@@ -11133,14 +11133,14 @@ export interface PriceSelectionCriteria {
 export interface Product {
 
     /**
-     * Customs tariff number.
-     */
-    customsTariffNumber: string;
-
-    /**
      * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
      */
     lotOnlyRequiredWhenBookedToSalesStorage: boolean;
+
+    /**
+     * Customs tariff number.
+     */
+    customsTariffNumber: string;
 
     /**
      * Product container schema.
@@ -11289,14 +11289,14 @@ export interface ProductArticleRef {
 export interface ProductDiscount {
 
     /**
-     * Customer group.
-     */
-    customerGroupRef: ApiObjectReference;
-
-    /**
      * Main article this discount is valid for.
      */
     accessoryMainArticleRef: ApiObjectReference;
+
+    /**
+     * Customer group.
+     */
+    customerGroupRef: ApiObjectReference;
 
     /**
      * Supplier group.
@@ -11309,14 +11309,14 @@ export interface ProductDiscount {
     fromQuantity: number;
 
     /**
-     * Manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
      * Product this discount is valid for.
      */
     articleRef: ApiObjectReference;
+
+    /**
+     * Manufacturer.
+     */
+    manufacturerRef: ApiObjectReference;
 
     /**
      * Valid from.
@@ -11349,14 +11349,14 @@ export interface ProductDiscount {
     currencyRef: CurrencyReference;
 
     /**
-     * Price group.
-     */
-    priceGroupRef: ApiObjectReference;
-
-    /**
      * Discount value.
      */
     modifierValue: number;
+
+    /**
+     * Price group.
+     */
+    priceGroupRef: ApiObjectReference;
 
     /**
      * Determines whether this is a sales or a purchase discount.
@@ -11384,14 +11384,14 @@ export interface ProductDiscount {
     modifierValueType: ValueType;
 
     /**
-     * Account the discount is valid for.
-     */
-    accountRef: ApiObjectReference;
-
-    /**
      * Discount name.
      */
     modifierName: string;
+
+    /**
+     * Account the discount is valid for.
+     */
+    accountRef: ApiObjectReference;
 
     /**
      * Unique identifier of the Object
@@ -11508,14 +11508,14 @@ export interface ProductMainGroup {
 export interface ProductPrice {
 
     /**
-     * Customer group.
-     */
-    customerGroupRef: ApiObjectReference;
-
-    /**
      * Main article this price is valid for.
      */
     accessoryMainArticleRef: ApiObjectReference;
+
+    /**
+     * Customer group.
+     */
+    customerGroupRef: ApiObjectReference;
 
     /**
      * Purchase price for the calculation.
@@ -11578,14 +11578,14 @@ export interface ProductPrice {
     supplierGroupRef: ApiObjectReference;
 
     /**
-     * Manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
      * Product this price is valid for.
      */
     articleRef: ApiObjectReference;
+
+    /**
+     * Manufacturer.
+     */
+    manufacturerRef: ApiObjectReference;
 
     /**
      * Version Identifier for this Object (for PUT)
@@ -11608,6 +11608,11 @@ export interface ProductPrice {
     qualifier: ProductPriceQualifier;
 
     /**
+     * Price base.
+     */
+    priceBase: ArticlePriceBase;
+
+    /**
      * Special offer price.
      */
     specialOfferPrice: boolean;
@@ -11616,11 +11621,6 @@ export interface ProductPrice {
      * Valid until.
      */
     validUntil: ScriptingDate;
-
-    /**
-     * Price base.
-     */
-    priceBase: ArticlePriceBase;
 
     /**
      * Determines the surcharge type (fixed or percentage) in the purchase price calculation.
@@ -11733,6 +11733,11 @@ export interface RequestDocument {
     documentDate: ScriptingDate;
 
     /**
+     * Cash drawer identifier (for POS).
+     */
+    cashDrawerId: number;
+
+    /**
      * Performance date.
      */
     performanceDate: ScriptingDate;
@@ -11741,11 +11746,6 @@ export interface RequestDocument {
      * Deposit amount.
      */
     depositPaymentAmount: number;
-
-    /**
-     * Cash drawer identifier (for POS).
-     */
-    cashDrawerId: number;
 
     /**
      * For internal use: the Document delivery method.
@@ -11833,14 +11833,14 @@ export interface RequestDocument {
     contractDetail: DocumentContractDetail;
 
     /**
-     * For internal use: the Document payment term.
-     */
-    paymentTermId: number;
-
-    /**
      * Default supplier when transferring from an order to supplier orders.
      */
     supplierAccountId: number;
+
+    /**
+     * For internal use: the Document payment term.
+     */
+    paymentTermId: number;
 
     /**
      * Schema custom fields.
@@ -11951,14 +11951,14 @@ export interface RequestDocumentLine {
     refLineId: number;
 
     /**
-     * Commissions for this document line.
-     */
-    commissions: Array<RequestDocumentLineCommission>;
-
-    /**
      * The affected voucher: for VOUCHER_REDEMPTION the one to redeem, for VOUCHER_SALE on return, credit note or cancellation the returned one
      */
     voucherId: number;
+
+    /**
+     * Commissions for this document line.
+     */
+    commissions: Array<RequestDocumentLineCommission>;
 
     /**
      * Finance details.
@@ -12005,12 +12005,12 @@ export interface RequestDocumentLine {
      */
     supplierAccountId: number;
 
+    mainArticleLinePosition: number;
+
     /**
      * Quantity to process in this transaction.
      */
     quantity: number;
-
-    mainArticleLinePosition: number;
 
     /**
      * Shipping costs with conditions.
@@ -12028,14 +12028,14 @@ export interface RequestDocumentLine {
     fabricationDetail: RequestDocumentLineFabricationDetail;
 
     /**
-     * Note on the open item line - transferred into the open item comment on closing.
-     */
-    settledOpenItemComment: string;
-
-    /**
      * Article identifier of this line (optional).
      */
     articleId: number;
+
+    /**
+     * Note on the open item line - transferred into the open item comment on closing.
+     */
+    settledOpenItemComment: string;
 
     /**
      * Document line identifier in the current document.
@@ -12088,6 +12088,11 @@ export interface RequestDocumentLine {
     priceModifiers: Array<RequestDocumentPriceModifier>;
 
     /**
+     * For internal use: the external article number.
+     */
+    externalArticleNumber: string;
+
+    /**
      * Source document line identifier.
      */
     sourceLineId: number;
@@ -12098,19 +12103,14 @@ export interface RequestDocumentLine {
     bookings: Array<RequestDocumentLineBooking>;
 
     /**
-     * For internal use: the external article number.
+     * Trigger the label printing for this line.
      */
-    externalArticleNumber: string;
+    doLabelPrint: boolean;
 
     /**
      * Article price of this line (optional).
      */
     productPrice: number;
-
-    /**
-     * Trigger the label printing for this line.
-     */
-    doLabelPrint: boolean;
 }
 
 export interface RequestDocumentLineBooking {
@@ -12590,28 +12590,6 @@ export interface ScriptOutputRequest {
     arg(key: string, value: object): ScriptOutputRequest;
 
     /**
-     * setzt den Ausgabetyp auf User-Message
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputUserMessage(): ScriptOutputRequest;
-
-    /**
-     * setzt den Ausgabetyp auf File-Export
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputFileExport(): ScriptOutputRequest;
-
-    /**
-     * fügt ein DMS-Dokument (per ID) als Mail-Anhang hinzu
-     * 
-     * @param {number} shelfDocumentId - ID des DMS-Dokuments
-     * @return {ScriptOutputRequest} 
-     */
-    attachDocument(shelfDocumentId: number): ScriptOutputRequest;
-
-    /**
      * setzt den Ausgabetyp auf Mail
      * 
      * @return {ScriptOutputRequest} 
@@ -12624,6 +12602,20 @@ export interface ScriptOutputRequest {
      * @return {ScriptOutputRequest} 
      */
     outputPrint(): ScriptOutputRequest;
+
+    /**
+     * setzt den Ausgabetyp auf User-Message
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputUserMessage(): ScriptOutputRequest;
+
+    /**
+     * setzt den Ausgabetyp auf File-Export
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputFileExport(): ScriptOutputRequest;
 
     /**
      * setzt den Ausgabetyp auf reine DMS-Ablage
@@ -12643,31 +12635,20 @@ export interface ScriptOutputRequest {
     userRecipient(userId: number, emailAddress: string, alias: string): ScriptOutputRequest;
 
     /**
+     * fügt ein DMS-Dokument (per ID) als Mail-Anhang hinzu
+     * 
+     * @param {number} shelfDocumentId - ID des DMS-Dokuments
+     * @return {ScriptOutputRequest} 
+     */
+    attachDocument(shelfDocumentId: number): ScriptOutputRequest;
+
+    /**
      * setzt den user-id
      * 
      * @param {number} userId - 
      * @return {ScriptOutputRequest} 
      */
     setUserId(userId: number): ScriptOutputRequest;
-
-    /**
-     * adds an email address with alias and delivery type (TO, CC, BCC) to the output
-     * 
-     * @param {string} emailAddress - the email address
-     * @param {string} alias - the alias
-     * @param {OutputQueueRecipientEmbedded$DeliveryType} deliveryType - the delivery type: TO, CC or BCC
-     * @return {ScriptOutputRequest} 
-     */
-    mailRecipient(emailAddress: string, alias: string, deliveryType: OutputQueueRecipientEmbedded$DeliveryType): ScriptOutputRequest;
-
-    /**
-     * fügt emailadresse und alias einer ausgabe hinzu
-     * 
-     * @param {string} emailAddress - setzt die EmailAddress
-     * @param {string} alias - setzt den Alias
-     * @return {ScriptOutputRequest} 
-     */
-    mailRecipient(emailAddress: string, alias: string): ScriptOutputRequest;
 
     /**
      * setzt den export-filename
@@ -12692,6 +12673,25 @@ export interface ScriptOutputRequest {
      * @return {ScriptOutputRequest} 
      */
     groupIdentifier(groupIdentifier: string): ScriptOutputRequest;
+
+    /**
+     * fügt emailadresse und alias einer ausgabe hinzu
+     * 
+     * @param {string} emailAddress - setzt die EmailAddress
+     * @param {string} alias - setzt den Alias
+     * @return {ScriptOutputRequest} 
+     */
+    mailRecipient(emailAddress: string, alias: string): ScriptOutputRequest;
+
+    /**
+     * adds an email address with alias and delivery type (TO, CC, BCC) to the output
+     * 
+     * @param {string} emailAddress - the email address
+     * @param {string} alias - the alias
+     * @param {OutputQueueRecipientEmbedded$DeliveryType} deliveryType - the delivery type: TO, CC or BCC
+     * @return {ScriptOutputRequest} 
+     */
+    mailRecipient(emailAddress: string, alias: string, deliveryType: OutputQueueRecipientEmbedded$DeliveryType): ScriptOutputRequest;
 }
 
 /**
@@ -13075,6 +13075,14 @@ export interface ScriptingXmlWriter {
     writeAttribute(name: string, value: string): void;
 
     /**
+     * Schreibt den XML-Prolog (<?xml ...?>).
+     * 
+     * @param {string} encoding - Encoding, z.B. UTF-8
+     * @param {string} version - XML-Version, z.B. 1.0
+     */
+    writeProlog(encoding: string, version: string): void;
+
+    /**
      * Öffnet ein Element.
      * 
      * @param {string} name - Element-Name
@@ -13086,20 +13094,6 @@ export interface ScriptingXmlWriter {
      * 
      */
     closeElement(): void;
-
-    /**
-     * Schreibt den XML-Prolog (<?xml ...?>).
-     * 
-     * @param {string} encoding - Encoding, z.B. UTF-8
-     * @param {string} version - XML-Version, z.B. 1.0
-     */
-    writeProlog(encoding: string, version: string): void;
-
-    /**
-     * Beendet das XML-Dokument (schließt noch offene Elemente).
-     * 
-     */
-    closeAllOpenElements(): void;
 
     /**
      * Schreibt einen CDATA-Block.
@@ -13130,6 +13124,12 @@ export interface ScriptingXmlWriter {
     writeComment(comment: string): void;
 
     /**
+     * Beendet das XML-Dokument (schließt noch offene Elemente).
+     * 
+     */
+    closeAllOpenElements(): void;
+
+    /**
      * Schließt den Writer und die damit verbundene Datenquelle
      * 
      */
@@ -13142,18 +13142,18 @@ export interface ScriptingXmlWriter {
 export interface SecureHttpClient {
 
     /**
-     * Erstellt einen PUT-Request
-     * 
-     * @return {SecureHttpRequest} PUT-Request
-     */
-    createPutRequest(): SecureHttpRequest;
-
-    /**
      * Erstellt einen POST-Request
      * 
      * @return {SecureHttpRequest} POST-Request
      */
     createPostRequest(): SecureHttpRequest;
+
+    /**
+     * Erstellt einen PUT-Request
+     * 
+     * @return {SecureHttpRequest} PUT-Request
+     */
+    createPutRequest(): SecureHttpRequest;
 
     /**
      * Erstellt einen GET-Request
@@ -13332,14 +13332,14 @@ export interface SequencerConfiguration {
     key: string;
 
     /**
-     * Contains details about the sequencer configuration
-     */
-    configurationDetail: SequencerConfigurationDetail;
-
-    /**
      * Alternative configuration used to generate sequences instead of this configuration
      */
     alternativeConfiguration: ApiObjectReference;
+
+    /**
+     * Contains details about the sequencer configuration
+     */
+    configurationDetail: SequencerConfigurationDetail;
 
     /**
      * MetaInformations for this Object
@@ -13454,14 +13454,14 @@ export interface ShelfDocument {
     tags: Array<TagDto>;
 
     /**
-     * Multilingual labels.
-     */
-    translatableTexts: Array<ShelfTranslatableText>;
-
-    /**
      * Share information.
      */
     shares: Array<ShelfShare>;
+
+    /**
+     * Multilingual labels.
+     */
+    translatableTexts: Array<ShelfTranslatableText>;
 
     /**
      * Automatic deletion from.
@@ -13646,14 +13646,14 @@ export interface ShelfFile {
     subFiles: Array<SubFileInfo>;
 
     /**
-     * fileSize
-     */
-    fileSize: number;
-
-    /**
      * revision number of this file
      */
     revisionNumber: number;
+
+    /**
+     * fileSize
+     */
+    fileSize: number;
 
     /**
      * file-extension of this entry
@@ -13681,14 +13681,14 @@ export interface ShelfFile {
     version: number;
 
     /**
-     * current reference of this file in our storage 
-     */
-    storageHandle: string;
-
-    /**
      * meta data
      */
     metaDataEntries: Array<ShelfFileMetaData>;
+
+    /**
+     * current reference of this file in our storage 
+     */
+    storageHandle: string;
 
     /**
      * MetaInformations for this Object
@@ -13735,14 +13735,14 @@ export interface ShelfShare {
     publishState: ShelfSharePublishState;
 
     /**
-     * For how many minutes this resource path stays accessible (null means unlimited).
-     */
-    publicUrlDurationInMinutes: number;
-
-    /**
      * Custom fields.
      */
     custom: EavShelfshare;
+
+    /**
+     * For how many minutes this resource path stays accessible (null means unlimited).
+     */
+    publicUrlDurationInMinutes: number;
 
     /**
      * URL path segment that gives public access to this resource.
@@ -13959,14 +13959,14 @@ export interface StockMovementManualApi {
 export interface StockTransferApi {
 
     /**
-     * Serial number.
-     */
-    serialNumberId: number;
-
-    /**
      * Target storage.
      */
     targetStorageId: number;
+
+    /**
+     * Serial number.
+     */
+    serialNumberId: number;
 
     /**
      * Note.
@@ -14022,14 +14022,14 @@ export interface StockTransferResult {
     sourceOldStock: number;
 
     /**
-     * Source storage.
-     */
-    sourceStorage: ApiObjectReference;
-
-    /**
      * Transferred serial number.
      */
     serialNumber: ApiObjectReference;
+
+    /**
+     * Source storage.
+     */
+    sourceStorage: ApiObjectReference;
 
     /**
      * Target storage bin.
@@ -14297,14 +14297,14 @@ export interface TagDto {
     editColor: string;
 
     /**
-     * Color for displaying the tag.
-     */
-    color: string;
-
-    /**
      * Color in the search UI.
      */
     searchColor: string;
+
+    /**
+     * Color for displaying the tag.
+     */
+    color: string;
 
     /**
      * Tag label.
@@ -14537,19 +14537,14 @@ export interface TextTemplate {
     targetDocumentTypes: Array<ApiObjectReference>;
 
     /**
-     * Texts in the offered languages.
-     */
-    languageSpecificContents: Array<LocalizedTextTemplateContent>;
-
-    /**
      * Predecessor document types; together with the target document types they define the transitions this template applies to.
      */
     sourceDocumentTypes: Array<ApiObjectReference>;
 
     /**
-     * Is a separate DocumentLine created for the text template?
+     * Texts in the offered languages.
      */
-    separateLine: boolean;
+    languageSpecificContents: Array<LocalizedTextTemplateContent>;
 
     /**
      * Article these templates apply to.
@@ -14557,14 +14552,19 @@ export interface TextTemplate {
     articleId: number;
 
     /**
-     * When a UI hint is shown.
+     * Is a separate DocumentLine created for the text template?
      */
-    uiHintTypes: Array<TextTemplate$UiHintType>;
+    separateLine: boolean;
 
     /**
      * Is this text template active?
      */
     active: boolean;
+
+    /**
+     * When a UI hint is shown.
+     */
+    uiHintTypes: Array<TextTemplate$UiHintType>;
 
     /**
      * Text template label.
@@ -14741,14 +14741,14 @@ export interface User {
     version: number;
 
     /**
-     * first-name
-     */
-    firstName: string;
-
-    /**
      * is the email verified
      */
     emailVerified: boolean;
+
+    /**
+     * first-name
+     */
+    firstName: string;
 
     /**
      * email-address
