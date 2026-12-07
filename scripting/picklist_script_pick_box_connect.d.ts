@@ -1,4 +1,8 @@
 import {
+    Long
+} from "./base_types"
+
+import {
     PickTrolley, Picklist
 } from "./types"
 
@@ -9,69 +13,69 @@ import {
 export interface PicklistScriptingContext {
 
     /**
-     * Der verarbeitete Pickwagen/Konsolidierungsplatz
+     * Assignment of boxes (ID) to lines (ID)
      */
-    pickTrolley: PickTrolley;
+    "lineIdsWithBoxIds": Map<Long, Long> | null;
 
     /**
-     * Die verarbeitete Pickliste
+     * Parameters for use in the script
      */
-    picklist: Picklist;
+    "parameters": Map<string, object> | null;
 
     /**
-     * Zuordnung von Boxen (ID) zu Positionen (ID)
+     * The processed pick trolley/consolidation location
      */
-    lineIdsWithBoxIds: Map<number,number>;
+    readonly "pickTrolley": PickTrolley | null;
+
+    /**
+     * The processed picklist
+     */
+    readonly "picklist": Picklist | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Verarbeitet die Json-Daten
+ * Processes the JSON data
  * 
- * @param {PicklistScriptingContext} ctx - Skript-Kontext
+ * @param {PicklistScriptingContext} ctx - Script context
  */
 type PicklistScriptForExecutionProcess = (ctx: PicklistScriptingContext) => void | Promise<void>;
 
 export interface PicklistScriptingContext {
 
     /**
-     * Der verarbeitete Pickwagen/Konsolidierungsplatz
+     * Assignment of boxes (ID) to lines (ID)
      */
-    pickTrolley: PickTrolley;
+    "lineIdsWithBoxIds": Map<Long, Long> | null;
 
     /**
-     * Die verarbeitete Pickliste
+     * Parameters for use in the script
      */
-    picklist: Picklist;
+    "parameters": Map<string, object> | null;
 
     /**
-     * Zuordnung von Boxen (ID) zu Positionen (ID)
+     * The processed pick trolley/consolidation location
      */
-    lineIdsWithBoxIds: Map<number,number>;
+    readonly "pickTrolley": PickTrolley | null;
+
+    /**
+     * The processed picklist
+     */
+    readonly "picklist": Picklist | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Verteilung von Positionen einer Pickliste auf Pickboxen
+ * Distribution of picklist lines to pick boxes
  * 
  * @filename picklist_script_pick_box_connect
  * @example
@@ -86,9 +90,9 @@ export interface PicklistScriptingContext {
 export interface pickBoxConnector {
 
     /**
-     * Setter für Callback "process"
+     * Setter for callback "process"
      * 
      * @param {PicklistScriptForExecutionProcess} callback - Callback "process"
      */
-    setProcess(callback: PicklistScriptForExecutionProcess): void;
+    setProcess(callback: PicklistScriptForExecutionProcess): void | null;
 }

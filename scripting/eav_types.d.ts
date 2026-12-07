@@ -1,173 +1,173 @@
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavAccount {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavAccountaddress {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavAccountlisting {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavAccountperson {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavArticle {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavArticleListing {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavArticleListingDescription {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavArticleserialnumber {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavAsset {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavContact {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavCrmactivity {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavCrmdeal {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavCrmproject {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavCrmtask {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavCrmtaskform {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavDocument {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavDocumentline {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavDocumentlinecomponent {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavFabrication {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavFabricationline {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavFabricationlinecomponent {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavProductgroup {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavProductmaingroup {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavSalesagent {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavShelfdocument {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavShelfshare {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavTextenumeration {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavVariantattributelisting {
 }
 
 /**
- * Zusatzfelder
+ * Custom fields
  */
 export interface EavVariantvaluelisting {
 }

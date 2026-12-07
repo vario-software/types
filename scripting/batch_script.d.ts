@@ -9,85 +9,85 @@ import {
 export interface BatchScriptingContext {
 
     /**
-     * Fehlermeldungen, die im Laufe der Skriptverarbeitung aufgetreten sind
+     * Error messages that occurred during script processing
      */
-    errorMessages: Array<string>;
+    "errorMessages": Array<string>;
 
     /**
-     * Enthält Informationen, welche innerhalb von Skripten eines Import-Laufs verwendet werden können
+     * Import data that has been read
      */
-    importSession: BatchScriptingContext$BatchScriptImportSession;
+    readonly "importData": ImportDataMap | null;
 
     /**
-     * eingelesene Import-Daten
+     * Contains information that can be used within the scripts of an import run
      */
-    importData: ImportDataMap;
+    "importSession": BatchScriptingContext$BatchScriptImportSession;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Die in der Stapelverarbeitung auszuführende Aktion
+ * The action to execute in the batch process
  * 
- * @param {BatchScriptingContext} ctx - Import-Kontext
- * @return {boolean | Promise<boolean>} true, falls erfolgreich durchgeführt. Sonst false.
+ * @param {BatchScriptingContext} ctx - Import context
+ * @return {boolean | Promise<boolean>} true if executed successfully, otherwise false
  */
 type BatchScriptAction = (ctx: BatchScriptingContext) => boolean | Promise<boolean>;
 
 /**
- * Wird nach dem Import ausgeführt
+ * Executed after the import
  * 
- * @param {BatchScriptingContext} ctx - Import-Kontext
+ * @param {BatchScriptingContext} ctx - Import context
  */
 type BatchScriptAfterbatch = (ctx: BatchScriptingContext) => void | Promise<void>;
 
 /**
- * Definiert, ob die Aktion ausgeführt werden soll
+ * Defines whether the action should be executed
  * 
- * @param {BatchScriptingContext} ctx - Import-Kontext
- * @return {boolean | Promise<boolean>} true => Aktion ausführen, false => Eintrag ignorieren
+ * @param {BatchScriptingContext} ctx - Import context
+ * @return {boolean | Promise<boolean>} true => execute the action, false => ignore the entry
  */
 type BatchScriptGuard = (ctx: BatchScriptingContext) => boolean | Promise<boolean>;
 
 export interface BatchScriptingContext {
 
     /**
-     * Fehlermeldungen, die im Laufe der Skriptverarbeitung aufgetreten sind
+     * Error messages that occurred during script processing
      */
-    errorMessages: Array<string>;
+    "errorMessages": Array<string>;
 
     /**
-     * Enthält Informationen, welche innerhalb von Skripten eines Import-Laufs verwendet werden können
+     * Import data that has been read
      */
-    importSession: BatchScriptingContext$BatchScriptImportSession;
+    readonly "importData": ImportDataMap | null;
 
     /**
-     * eingelesene Import-Daten
+     * Contains information that can be used within the scripts of an import run
      */
-    importData: ImportDataMap;
+    "importSession": BatchScriptingContext$BatchScriptImportSession;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Aktionen innerhalb einer Stapelverarbeitung
+ * Actions within a batch process
  * 
  * @filename batch_script
  * @example
@@ -112,23 +112,23 @@ export interface BatchScriptingContext {
 export interface batchAction {
 
     /**
-     * Setter für Callback "action"
+     * Setter for callback "action"
      * 
      * @param {BatchScriptAction} callback - Callback "action"
      */
-    setAction(callback: BatchScriptAction): void;
+    setAction(callback: BatchScriptAction): void | null;
 
     /**
-     * Setter für Callback "guard"
+     * Setter for callback "guard"
      * 
      * @param {BatchScriptGuard} callback - Callback "guard"
      */
-    setGuard(callback: BatchScriptGuard): void;
+    setGuard(callback: BatchScriptGuard): void | null;
 
     /**
-     * Setter für Callback "afterBatch"
+     * Setter for callback "afterBatch"
      * 
      * @param {BatchScriptAfterbatch} callback - Callback "afterBatch"
      */
-    setAfterBatch(callback: BatchScriptAfterbatch): void;
+    setAfterBatch(callback: BatchScriptAfterbatch): void | null;
 }

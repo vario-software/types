@@ -9,74 +9,74 @@ import {
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Definiert, ob die Skript-Methode "trigger" ausgeführt werden soll
+ * Defines whether the script method "trigger" should be executed
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
- * @return {boolean | Promise<boolean>} Skript-Methode "trigger" ausführen?
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
+ * @return {boolean | Promise<boolean>} Execute script method "trigger"?
  */
 type WorkItemIntermediateEventGuard = (ctx: WorkflowScriptingContext) => boolean | Promise<boolean>;
 
 /**
- * Variablen für die C-Unit-Queries füllen. Wird vor "guard" ausgeführt
+ * Fills the variables for the C-Unit queries. Executed before "guard"
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  */
 type WorkItemIntermediateEventPrepare = (ctx: WorkflowScriptingContext) => void | Promise<void>;
 
 /**
- * Wird nach Empfang des konfigurierten Events ausgelöst
+ * Triggered after the configured event has been received
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  */
 type WorkItemIntermediateEventTrigger = (ctx: WorkflowScriptingContext) => void | Promise<void>;
 
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Ausführung von Aktionen nach einem Event oder abgelaufener Wartezeit
+ * Execution of actions after an event or an expired waiting time
  * 
  * @filename work_item_intermediate_event
  * @example
@@ -100,23 +100,23 @@ export interface WorkflowScriptingContext {
 export interface workItem {
 
     /**
-     * Setter für Callback "prepare"
+     * Setter for callback "prepare"
      * 
      * @param {WorkItemIntermediateEventPrepare} callback - Callback "prepare"
      */
-    setPrepare(callback: WorkItemIntermediateEventPrepare): void;
+    setPrepare(callback: WorkItemIntermediateEventPrepare): void | null;
 
     /**
-     * Setter für Callback "guard"
+     * Setter for callback "guard"
      * 
      * @param {WorkItemIntermediateEventGuard} callback - Callback "guard"
      */
-    setGuard(callback: WorkItemIntermediateEventGuard): void;
+    setGuard(callback: WorkItemIntermediateEventGuard): void | null;
 
     /**
-     * Setter für Callback "trigger"
+     * Setter for callback "trigger"
      * 
      * @param {WorkItemIntermediateEventTrigger} callback - Callback "trigger"
      */
-    setTrigger(callback: WorkItemIntermediateEventTrigger): void;
+    setTrigger(callback: WorkItemIntermediateEventTrigger): void | null;
 }

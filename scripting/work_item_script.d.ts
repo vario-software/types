@@ -9,74 +9,74 @@ import {
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Führt die gewünschten Aktionen des Workflow-Elements aus
+ * Executes the desired actions of the workflow element
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  */
 type WorkItemScriptAction = (ctx: WorkflowScriptingContext) => void | Promise<void>;
 
 /**
- * Definiert, ob die Skript-Methode "action" ausgeführt werden soll
+ * Defines whether the script method "action" should be executed
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
- * @return {boolean | Promise<boolean>} Skript-Methode "action" ausführen?
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
+ * @return {boolean | Promise<boolean>} Execute script method "action"?
  */
 type WorkItemScriptGuard = (ctx: WorkflowScriptingContext) => boolean | Promise<boolean>;
 
 /**
- * Variablen für die C-Unit-Queries füllen. Wird vor "guard" und "action" ausgeführt
+ * Fills the variables for the C-Unit queries. Executed before "guard" and "action"
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  */
 type WorkItemScriptPrepare = (ctx: WorkflowScriptingContext) => void | Promise<void>;
 
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Ausführung von Aktionen innerhalb eines Workflows
+ * Execution of actions within a workflow
  * 
  * @filename work_item_script
  * @example
@@ -100,23 +100,23 @@ export interface WorkflowScriptingContext {
 export interface workItem {
 
     /**
-     * Setter für Callback "prepare"
+     * Setter for callback "prepare"
      * 
      * @param {WorkItemScriptPrepare} callback - Callback "prepare"
      */
-    setPrepare(callback: WorkItemScriptPrepare): void;
+    setPrepare(callback: WorkItemScriptPrepare): void | null;
 
     /**
-     * Setter für Callback "guard"
+     * Setter for callback "guard"
      * 
      * @param {WorkItemScriptGuard} callback - Callback "guard"
      */
-    setGuard(callback: WorkItemScriptGuard): void;
+    setGuard(callback: WorkItemScriptGuard): void | null;
 
     /**
-     * Setter für Callback "action"
+     * Setter for callback "action"
      * 
      * @param {WorkItemScriptAction} callback - Callback "action"
      */
-    setAction(callback: WorkItemScriptAction): void;
+    setAction(callback: WorkItemScriptAction): void | null;
 }

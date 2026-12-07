@@ -5,17 +5,17 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|_Array<string>_|errorMessages|Fehlermeldungen, die im Laufe der Skriptverarbeitung aufgetreten sind|No|
-|[BatchScriptingContext$BatchScriptImportSession](types.md#batchscriptingcontextbatchscriptimportsession)|importSession|Enthält Informationen, welche innerhalb von Skripten eines Import-Laufs verwendet werden können|No|
-|[ImportDataMap](types.md#importdatamap)|importData|eingelesene Import-Daten|Yes|
+|_Array<string>_|errorMessages|Error messages that occurred during script processing|No|
+|[ImportDataMap](types.md#importdatamap)|importData|Import data that has been read|Yes|
+|[BatchScriptingContext$BatchScriptImportSession](types.md#batchscriptingcontextbatchscriptimportsession)|importSession|Contains information that can be used within the scripts of an import run|No|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## BatchScriptAction
 
-Die in der Stapelverarbeitung auszuführende Aktion
+The action to execute in the batch process
 
 _Return type:_ _boolean_
 
@@ -23,23 +23,23 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import-Kontext|Yes|
+|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import context|Yes|
 
 
 ## BatchScriptAfterbatch
 
-Wird nach dem Import ausgeführt
+Executed after the import
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import-Kontext|Yes|
+|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import context|Yes|
 
 
 ## BatchScriptGuard
 
-Definiert, ob die Aktion ausgeführt werden soll
+Defines whether the action should be executed
 
 _Return type:_ _boolean_
 
@@ -47,17 +47,17 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import-Kontext|Yes|
+|[BatchScriptingContext](#batchscriptingcontext)|ctx|Import context|Yes|
 
 ## Instance: batchAction
 ### Description
-Aktionen innerhalb einer Stapelverarbeitung
+Actions within a batch process
 
 ### Methods
 
 _**setAction**_
 
-Setter für Callback "action"
+Setter for callback "action"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -66,7 +66,7 @@ Setter für Callback "action"
 
 _**setGuard**_
 
-Setter für Callback "guard"
+Setter for callback "guard"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -75,7 +75,7 @@ Setter für Callback "guard"
 
 _**setAfterBatch**_
 
-Setter für Callback "afterBatch"
+Setter for callback "afterBatch"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

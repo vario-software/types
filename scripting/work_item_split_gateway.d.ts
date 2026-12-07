@@ -9,37 +9,37 @@ import {
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Variablen für die C-Unit-Queries füllen. Wird vor "split" ausgeführt
+ * Fills the variables for the C-Unit queries. Executed before "split"
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  */
 type WorkItemSplitGatewayPrepare = (ctx: WorkflowScriptingContext) => void | Promise<void>;
 
 /**
- * Ermittelt den Identifier zur Auswahl des nächsten Workflow-Elements
+ * Determines the identifier for selecting the next workflow element
  * 
- * @param {WorkflowScriptingContext} ctx - Workflow-Skript-Kontext
+ * @param {WorkflowScriptingContext} ctx - Workflow script context
  * @return {string | Promise<string>} Split-Gateway-Identifier
  */
 type WorkItemSplitGatewaySplit = (ctx: WorkflowScriptingContext) => string | Promise<string>;
@@ -47,29 +47,29 @@ type WorkItemSplitGatewaySplit = (ctx: WorkflowScriptingContext) => string | Pro
 export interface WorkflowScriptingContext {
 
     /**
-     * Details zur aktuellen Workflow-Instanz
+     * Available input data
      */
-    instanceDetails: WorkflowInstanceDetails;
+    "availableInput": Map<string, object> | null;
 
     /**
-     * Verfügbare Eingabedaten
+     * Details of the current workflow instance
      */
-    availableInput: Map<string,object>;
+    readonly "instanceDetails": WorkflowInstanceDetails | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Durchführung einer Entscheidung zum Fortsetzen eines Workflows
+ * Makes a decision on how to continue a workflow
  * 
  * @filename work_item_split_gateway
  * @example
@@ -89,16 +89,16 @@ export interface WorkflowScriptingContext {
 export interface workItem {
 
     /**
-     * Setter für Callback "prepare"
+     * Setter for callback "prepare"
      * 
      * @param {WorkItemSplitGatewayPrepare} callback - Callback "prepare"
      */
-    setPrepare(callback: WorkItemSplitGatewayPrepare): void;
+    setPrepare(callback: WorkItemSplitGatewayPrepare): void | null;
 
     /**
-     * Setter für Callback "split"
+     * Setter for callback "split"
      * 
      * @param {WorkItemSplitGatewaySplit} callback - Callback "split"
      */
-    setSplit(callback: WorkItemSplitGatewaySplit): void;
+    setSplit(callback: WorkItemSplitGatewaySplit): void | null;
 }

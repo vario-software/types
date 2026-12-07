@@ -1,5 +1,5 @@
 import {
-    NotificationDataprovider
+    TaskOutputFilterData
 } from "./types"
 
 import {
@@ -8,45 +8,51 @@ import {
 
 export interface TaskOutputFilterContext {
 
-    data: NotificationDataprovider;
+    /**
+     * Filter data.
+     */
+    "data": TaskOutputFilterData | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
- * Verarbeitet die Json-Daten
+ * Processes the JSON data
  * 
- * @param {TaskOutputFilterContext} ctx - Skript-Kontext
- * @return {object | Promise<object>} Das ggf. veränderte JSON-Objekt
+ * @param {TaskOutputFilterContext} ctx - Script context
+ * @return {object | Promise<object>} The possibly modified JSON object
  */
 type OutputFilterScriptShouldprocess = (ctx: TaskOutputFilterContext) => object | Promise<object>;
 
 export interface TaskOutputFilterContext {
 
-    data: NotificationDataprovider;
+    /**
+     * Filter data.
+     */
+    "data": TaskOutputFilterData | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
 /**
- * Entscheidung, ob eine Ausgabe ausgeführt werden soll
+ * Decides whether an output should be executed
  * 
  * @filename output_filter_script
  * @example
@@ -62,9 +68,9 @@ export interface TaskOutputFilterContext {
 export interface outputFilter {
 
     /**
-     * Setter für Callback "shouldProcess"
+     * Setter for callback "shouldProcess"
      * 
      * @param {OutputFilterScriptShouldprocess} callback - Callback "shouldProcess"
      */
-    setShouldProcess(callback: OutputFilterScriptShouldprocess): void;
+    setShouldProcess(callback: OutputFilterScriptShouldprocess): void | null;
 }

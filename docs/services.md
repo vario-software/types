@@ -2,1412 +2,1412 @@
 
 ## AccountListingScriptingService
 ### Description
-Service zur Verarbeitung von Account-Listings in Skripten
+Service for processing account listings in scripts
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [AccountListing](types.md#accountlisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AccountListing](types.md#accountlisting)|toCreate|Das zu persistierende DTO|Yes|
+|[AccountListing](types.md#accountlisting)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [AccountListing](types.md#accountlisting)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[AccountListing](types.md#accountlisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [AccountListing](types.md#accountlisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [AccountListing](types.md#accountlisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AccountListing](types.md#accountlisting)|toStore|Das zu persistierende DTO|Yes|
+|[AccountListing](types.md#accountlisting)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [AccountListing](types.md#accountlisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AccountListing](types.md#accountlisting)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[AccountListing](types.md#accountlisting)|toUpdate|The DTO to update|Yes|
 
 
 
 ## AccountScriptingService
 ### Description
-Service zur Verarbeitung von Accounts
+Service for processing accounts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Account](types.md#account)|toCreate|Das zu persistierende DTO|Yes|
+|[Account](types.md#account)|toCreate|The DTO to persist|Yes|
 
 
 _**createAddress**_
 
-Erstellt eine Adresse
+Creates an address
 
 _Return type:_ [AccountAddress](types.md#accountaddress)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountAddress](types.md#accountaddress)|address|Die zu erstellende Adresse|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountAddress](types.md#accountaddress)|address|The address to create|Yes|
 
 
 _**createBankdetail**_
 
-Erstellt ein Bankdetail
+Creates a bank detail
 
 _Return type:_ [AccountBankdetail](types.md#accountbankdetail)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
-|[AccountBankdetail](types.md#accountbankdetail)|bankdetail|anzulegendes Bankdetails|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[AccountBankdetail](types.md#accountbankdetail)|bankdetail|The bank detail to create|Yes|
 
 
 _**createNewDtoByTemplate**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|templateName|Name einer Vorlage|Yes|
+|_string_|templateName|Name of a template|Yes|
 
 
 _**createNewDtoByTemplateId**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|templateId|ID einer Vorlage|Yes|
+|[Long](types.md#long)|templateId|ID of a template|Yes|
 
 
 _**createPerson**_
 
-Erstellt einen Ansprechpartner
+Creates a contact person
 
 _Return type:_ [AccountPerson](types.md#accountperson)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountPerson](types.md#accountperson)|person|Der zu erstellende Ansprechpartner|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountPerson](types.md#accountperson)|person|The contact person to create|Yes|
 
 
 _**createRelation**_
 
-Erstellt eine Adressbeziehung
+Creates an address relation
 
 _Return type:_ [AccountRelation](types.md#accountrelation)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountRelation](types.md#accountrelation)|relation|Die zu erstellende Adressbeziehung|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountRelation](types.md#accountrelation)|relation|The address relation to create|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteAddress**_
 
-Löscht eine Adresse
+Deletes an address
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|addressId|ID einer Adresse|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|addressId|ID of an address|Yes|
 
 
 _**deleteBankdetail**_
 
-Löscht ein Bankdetail
+Deletes a bank detail
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|bankdetailId|ID des Bankdetails|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|bankdetailId|ID of the bank detail|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**deletePerson**_
 
-Löscht einen Ansprechpartner
+Deletes a contact person
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|personId|ID eines Ansprechpartners|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|personId|ID of a contact person|Yes|
 
 
 _**deleteRelation**_
 
-Löscht eine Adressbeziehung
+Deletes an address relation
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|relationId|ID einer Adressbeziehung|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|relationId|ID of an address relation|Yes|
 
 
 _**getAddress**_
 
-Liest eine Adresse
+Reads an address
 
 _Return type:_ [AccountAddress](types.md#accountaddress)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|addressId|ID einer Adresse|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|addressId|ID of an address|Yes|
 
 
 _**getAddresses**_
 
-Liefert die Adressen eines Accounts (sortiert)
+Returns the addresses of an account (sorted)
 
 _Return type:_ Array<[AccountAddress](types.md#accountaddress)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
 
 
 _**getBankdetail**_
 
-Liest ein Bankdetail
+Reads a bank detail
 
 _Return type:_ [AccountBankdetail](types.md#accountbankdetail)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|bankdetailId|ID eines Bankdetails|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|bankdetailId|ID of a bank detail|Yes|
 
 
 _**getBankdetails**_
 
-Liefert die Bankdetails eines Accounts
+Returns the bank details of an account
 
 _Return type:_ Array<[AccountBankdetail](types.md#accountbankdetail)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [Account](types.md#account)
 
 _**getPerson**_
 
-Liest einen Ansprechpartner
+Reads a contact person
 
 _Return type:_ [AccountPerson](types.md#accountperson)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|personId|ID eines Ansprechpartners|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|personId|ID of a contact person|Yes|
 
 
 _**getPersons**_
 
-Liefert die Ansprechpartner eines Accounts (sortiert)
+Returns the contact persons of an account (sorted)
 
 _Return type:_ Array<[AccountPerson](types.md#accountperson)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
 
 
 _**getRelation**_
 
-Liest eine Adressbeziehung
+Reads an address relation
 
 _Return type:_ [AccountRelation](types.md#accountrelation)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|_number_|relationId|ID einer Adressbeziehung|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[Long](types.md#long)|relationId|ID of an address relation|Yes|
 
 
 _**getRelations**_
 
-Liefert die Adressbeziehungen eines Accounts
+Returns the address relations of an account
 
 _Return type:_ Array<[AccountRelation](types.md#accountrelation)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[Account](types.md#account)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**sendNotification**_
 
-Schreibt eine Benachrichtigung auf Basis des Accounts
+Sends a notification based on the account
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId||No|
+|[Long](types.md#long)|accountId||No|
 |[ScriptOutputRequest](types.md#scriptoutputrequest)|outputRequest||No|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Account](types.md#account)|toStore|Das zu persistierende DTO|Yes|
+|[Account](types.md#account)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [Account](types.md#account)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Account](types.md#account)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[Account](types.md#account)|toUpdate|The DTO to update|Yes|
 
 
 _**updateAddress**_
 
-Aktualisiert eine Adresse
+Updates an address
 
 _Return type:_ [AccountAddress](types.md#accountaddress)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountAddress](types.md#accountaddress)|address|Die zu aktualisierende Adresse|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountAddress](types.md#accountaddress)|address|The address to update|Yes|
 
 
 _**updateBankdetail**_
 
-Aktualisiert ein Bankdetail
+Updates a bank detail
 
 _Return type:_ [AccountBankdetail](types.md#accountbankdetail)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountBankdetail](types.md#accountbankdetail)|bankdetail|zu aktualisierendes Bankdetail|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountBankdetail](types.md#accountbankdetail)|bankdetail|The bank detail to update|Yes|
 
 
 _**updatePerson**_
 
-Aktualisiert einen Ansprechpartner
+Updates a contact person
 
 _Return type:_ [AccountPerson](types.md#accountperson)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountPerson](types.md#accountperson)|person|Der zu aktualisierende Ansprechpartner|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountPerson](types.md#accountperson)|person|The contact person to update|Yes|
 
 
 _**updateRelation**_
 
-Aktualisiert eine Adressbeziehung
+Updates an address relation
 
 _Return type:_ [AccountRelation](types.md#accountrelation)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID eines Accounts|Yes|
-|[AccountRelation](types.md#accountrelation)|relation|Die zu aktualisierende Adressbeziehung|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
+|[AccountRelation](types.md#accountrelation)|relation|The address relation to update|Yes|
 
 
 
 ## ArticleCustomerScriptingService
 ### Description
-Service zur Verarbeitung von Artikel-Kundenbeziehungen im Skripten
+Service for processing article-customer relations in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleCustomer](types.md#articlecustomer)|toCreate|Das zu persistierende DTO|Yes|
+|[ArticleCustomer](types.md#articlecustomer)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ArticleCustomer](types.md#articlecustomer)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleCustomer](types.md#articlecustomer)|toStore|Das zu persistierende DTO|Yes|
+|[ArticleCustomer](types.md#articlecustomer)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ArticleCustomer](types.md#articlecustomer)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleCustomer](types.md#articlecustomer)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ArticleCustomer](types.md#articlecustomer)|toUpdate|The DTO to update|Yes|
 
 
 
 ## ArticleListingScriptingService
 ### Description
-Service zur Verarbeitung von Artikel-Listings im Skripten
+Service for processing article listings in scripts
 
 ### Methods
 
 _**create**_
 
-Erstellt ein Listing
+Creates a listing
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|[ArticleListing](types.md#articlelisting)|articleListing|Zu erstellendes Listing|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[ArticleListing](types.md#articlelisting)|articleListing|Listing to be created|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue ArticleListing-Instanz
+Creates a new ArticleListing instance
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 _**readAllByArticleId**_
 
-Liest alle Listings zu einem Artikel mit Texten zur Sprache languageCode
+Reads all listings of an article
 
 _Return type:_ Array<[ArticleListing](types.md#articlelisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
 
 
 _**readAllByArticleId**_
 
-Liest alle Listings zu einem Artikel
+Reads all listings of an article with texts in the language languageCode
 
 _Return type:_ Array<[ArticleListing](types.md#articlelisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ArticleListing](types.md#articlelisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**readById**_
 
-Liest ein Artikel-Listing mit Texten zur Sprache languageCode
+Reads an article listing with texts in the language languageCode
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|listingId|ID des zu lesenden Listings|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|[Long](types.md#long)|listingId|ID of the listing to be read|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**update**_
 
-Akutalisiert ein Listing
+Updates a listing
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|listingId|ID des Listings|Yes|
-|[ArticleListing](types.md#articlelisting)|articleListing|Zu aktualisierendes Listing|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|[Long](types.md#long)|listingId|ID of the listing|Yes|
+|[ArticleListing](types.md#articlelisting)|articleListing|Listing to be updated|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 
 ## ArticleScriptingService
 ### Description
-Service zur Verarbeitung von Artikeln im Skripten
+Service for processing articles in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**addLabelToPrintBatch**_
 
-Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+Adds information for printing labels of an article to a label print batch
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|batchIdentifier|ID des Etikettendrucklaufs|Yes|
-|_number_|articleId|ID des zu druckenden Artikels|Yes|
-|_number_|articleSerialNumberId|ID der zu druckenden Seriennummer|No|
-|_number_|labelCount|Anzahl der zu druckenden Etiketten|Yes|
+|_string_|batchIdentifier|ID of the label print batch|Yes|
+|[Long](types.md#long)|articleId|ID of the article to be printed|Yes|
 
 
 _**addLabelToPrintBatch**_
 
-Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+Adds information for printing labels of an article to a label print batch
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|batchIdentifier|ID des Etikettendrucklaufs|Yes|
-|_number_|articleId|ID des zu druckenden Artikels|Yes|
-|_number_|labelCount|Anzahl der zu druckenden Etiketten|Yes|
+|_string_|batchIdentifier|ID of the label print batch|Yes|
+|[Long](types.md#long)|articleId|ID of the article to be printed|Yes|
+|_number_|labelCount|Number of labels to be printed|Yes|
 
 
 _**addLabelToPrintBatch**_
 
-Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+Adds information for printing labels of an article to a label print batch
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|batchIdentifier|ID des Etikettendrucklaufs|Yes|
-|_number_|articleId|ID des zu druckenden Artikels|Yes|
+|_string_|batchIdentifier|ID of the label print batch|Yes|
+|[Long](types.md#long)|articleId|ID of the article to be printed|Yes|
+|[Long](types.md#long)|articleSerialNumberId|ID of the serial number to be printed|No|
+|_number_|labelCount|Number of labels to be printed|Yes|
 
 
 _**create**_
 
-Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
+Persists an article. The texts are saved in the language of the own address.
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toCreate|Der zu persistierende Artikel|Yes|
+|[Article](types.md#article)|toCreate|The article to be persisted|Yes|
 
 
 _**create**_
 
-Persistiert einen Haupt-Artikel und die dazugehörigen Gebinde-Artikel.
-Die Texte werden zur Sprache der eigenen Adresse gespeichert.
+Persists an article. The texts are saved in the language {@code languageCode}.
+
+_Return type:_ [Article](types.md#article)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Article](types.md#article)|toCreate|The article to be persisted|Yes|
+|_string_|languageCode|The language to use|Yes|
+
+
+_**create**_
+
+Persists a main article and the associated bundle articles.
+The texts are saved in the language of the own address.
 
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toCreate|Der zu persistierende Artikel|Yes|
-|_number_|bundleSchemaId|ID des Gebindeschemas, das als Vorlage verwendet werden soll|Yes|
-|_boolean_|useSameNumberForAllArticles|Gleiche Artikelnummer für alle Gebindeartikel verwenden?|No|
-
-
-_**create**_
-
-Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
-
-_Return type:_ [Article](types.md#article)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toCreate|Der zu persistierende Artikel|Yes|
-|_string_|languageCode||Yes|
+|[Article](types.md#article)|toCreate|The article to be persisted|Yes|
+|[Long](types.md#long)|bundleSchemaId|ID of the bundle schema to be used as a template|Yes|
+|_boolean_|useSameNumberForAllArticles|Use the same article number for all bundle articles?|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht einen Artikel
+Deletes an article
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des zu löschenden Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article to be deleted|Yes|
 
 
 _**deleteListingById**_
 
-Löscht ein Listing zu einem Artikel
+Deletes a listing of an article
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels, zu dem ein Listing gelöscht werden soll|Yes|
-|_number_|listingId|ID des Listings, welches gelöscht werden soll|Yes|
+|[Long](types.md#long)|articleId|ID of the article whose listing is to be deleted|Yes|
+|[Long](types.md#long)|listingId|ID of the listing to be deleted|Yes|
 
 
 _**executeLabelPrintBatch**_
 
-Führt einen Etikettendrucklauf aus
+Executes a label print batch
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|batchIdentifier|ID des Etikettendrucklaufs|Yes|
-|_string_|reportGroupIdentifier|Name einer Etiketten-Report-Gruppe|No|
+|_string_|batchIdentifier|ID of the label print batch|Yes|
 
 
 _**executeLabelPrintBatch**_
 
-Führt einen Etikettendrucklauf aus
+Executes a label print batch
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|batchIdentifier|ID des Etikettendrucklaufs|Yes|
+|_string_|batchIdentifier|ID of the label print batch|Yes|
+|_string_|reportGroupIdentifier|Name of a label report group|No|
 
 
 _**findByNumber**_
 
-Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
+Reads an article by its article number with texts in the language of the own address
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|articleNumber|Eine Artikelnummer|Yes|
+|_string_|articleNumber|An article number|Yes|
 
 
 _**findByNumber**_
 
-Liest einen Artikel über die Artikelnummer mit Texten zur Sprache {@code languageCode}
+Reads an article by its article number with texts in the language languageCode
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|articleNumber|Eine Artikelnummer|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|_string_|articleNumber|An article number|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**getArticlePurchaseDiscounts**_
 
-Liefert die Einkaufsrabatte zu einem Artikel
+Returns the purchase discounts of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID eines Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of an article|Yes|
 
 
 _**getArticlePurchasePrices**_
 
-Liefert die Einkaufspreise zu einem Artikel
+Returns the purchase prices of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID eines Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of an article|Yes|
 
 
 _**getArticleSalesDiscounts**_
 
-Liefert die Verkaufsrabatte zu einem Artikel
+Returns the sales discounts of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID eines Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of an article|Yes|
 
 
 _**getArticleSalesPrices**_
 
-Liefert die Verkaufspreise zu einem Artikel
+Returns the sales prices of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID eines Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of an article|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue Article-Instanz
+Creates a new Article instance
 
 _Return type:_ [Article](types.md#article)
 
 _**newLabelPrintBatchIdentifier**_
 
-Generiert die ID für einen neuen Etikettendrucklauf
+Generates the ID for a new label print batch
 
 _Return type:_ _string_
 
 _**readById**_
 
-Liest einen Artikel mit Texten zur Sprache languageCode
+Reads an article with texts in the language of the own address
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden Artikel|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|[Long](types.md#long)|id|ID of the article to be read|Yes|
 
 
 _**readById**_
 
-Liest einen Artikel mit Texten zur Sprache der eigenen Adresse
+Reads an article with texts in the language specified by languageCode
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden Artikel|Yes|
+|[Long](types.md#long)|id|ID of the article to be read|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**readByNumber**_
 
-Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
+Reads an article by its article number with texts in the language of the own address
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|articleNumber|Eine Artikelnummer|Yes|
+|_string_|articleNumber|An article number|Yes|
 
 
 _**readByNumber**_
 
-Liest einen Artikel über die Artikelnummer mit Texten zur Sprache {@code languageCode}
+Reads an article by its article number with texts in the language languageCode
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|articleNumber|Eine Artikelnummer|Yes|
-|_string_|languageCode|Zu verwendende Sprache|Yes|
+|_string_|articleNumber|An article number|Yes|
+|_string_|languageCode|Language to be used|Yes|
 
 
 _**store**_
 
-Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+Persists an article. The texts are saved in the language of the own address.
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toStore|Der zu persistierende Artikel|Yes|
-|_string_|languageCode||Yes|
+|[Article](types.md#article)|toStore|The article to be persisted|Yes|
 
 
 _**store**_
 
-Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
+Persists an article. The texts are saved in the language {@code languageCode}.
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toStore|Der zu persistierende Artikel|Yes|
+|[Article](types.md#article)|toStore|The article to be persisted|Yes|
+|_string_|languageCode|The language to use|Yes|
 
 
 _**update**_
 
-Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+Updates an article. The texts are saved in the language of the own address.
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toUpdate|Der zu persistierende Artikel|Yes|
+|[Article](types.md#article)|toUpdate|The article to be persisted|Yes|
 
 
 _**update**_
 
-Aktualisiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+Updates an article. The texts are saved in the language {@code languageCode}.
 
 _Return type:_ [Article](types.md#article)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Article](types.md#article)|toUpdate|Der zu persistierende Artikel|Yes|
-|_string_|languageCode||Yes|
+|[Article](types.md#article)|toUpdate|The article to be persisted|Yes|
+|_string_|languageCode|The language to use|Yes|
 
 
 
 ## ArticleStorageScriptingService
 ### Description
-Service zur Verarbeitung von Artikel-Lager-Beziehungen im Skripten
+Service for processing article-storage relations in scripts
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [ArticleStorage](types.md#articlestorage)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleStorage](types.md#articlestorage)|toCreate|Das zu persistierende DTO|Yes|
+|[ArticleStorage](types.md#articlestorage)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ArticleStorage](types.md#articlestorage)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ArticleStorage](types.md#articlestorage)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ArticleStorage](types.md#articlestorage)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [ArticleStorage](types.md#articlestorage)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleStorage](types.md#articlestorage)|toStore|Das zu persistierende DTO|Yes|
+|[ArticleStorage](types.md#articlestorage)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ArticleStorage](types.md#articlestorage)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleStorage](types.md#articlestorage)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ArticleStorage](types.md#articlestorage)|toUpdate|The DTO to update|Yes|
 
 
 
 ## ArticleSupplierScriptingService
 ### Description
-Service zur Verarbeitung von Artikel-Lieferantenbeziehungen im Skripten
+Service for processing article-supplier relations in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleSupplier](types.md#articlesupplier)|toCreate|Das zu persistierende DTO|Yes|
+|[ArticleSupplier](types.md#articlesupplier)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ArticleSupplier](types.md#articlesupplier)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleSupplier](types.md#articlesupplier)|toStore|Das zu persistierende DTO|Yes|
+|[ArticleSupplier](types.md#articlesupplier)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ArticleSupplier](types.md#articlesupplier)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ArticleSupplier](types.md#articlesupplier)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ArticleSupplier](types.md#articlesupplier)|toUpdate|The DTO to update|Yes|
 
 
 
 ## AssetScriptingService
 ### Description
-Service zur Verarbeitung von Assets in Skripten
+Service for processing assets in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Asset](types.md#asset)|toCreate|Das zu persistierende DTO|Yes|
+|[Asset](types.md#asset)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [Asset](types.md#asset)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[Asset](types.md#asset)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Asset](types.md#asset)|toStore|Das zu persistierende DTO|Yes|
+|[Asset](types.md#asset)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [Asset](types.md#asset)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Asset](types.md#asset)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[Asset](types.md#asset)|toUpdate|The DTO to update|Yes|
 
 
 
 ## AssetTypeScriptingService
 ### Description
-Service zur Verarbeitung von AssetsTypen in Skripten
+Service for processing asset types in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AssetType](types.md#assettype)|toCreate|Das zu persistierende DTO|Yes|
+|[AssetType](types.md#assettype)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [AssetType](types.md#assettype)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[AssetType](types.md#assettype)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AssetType](types.md#assettype)|toStore|Das zu persistierende DTO|Yes|
+|[AssetType](types.md#assettype)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [AssetType](types.md#assettype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AssetType](types.md#assettype)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[AssetType](types.md#assettype)|toUpdate|The DTO to update|Yes|
 
 
 
 ## BundleSchemaScriptingService
 ### Description
-Service zur Verarbeitung von Artikeln-Gebinde-Relationen in Skripten
+Service for processing article-bundle relations in scripts
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [BundleSchema](types.md#bundleschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BundleSchema](types.md#bundleschema)|toCreate|Das zu persistierende DTO|Yes|
+|[BundleSchema](types.md#bundleschema)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getArticleBundleConversionInfo**_
 
-Liefert die Informationen zur Auflösung und Zusammenführung eines Artikels in seine direkten Nachbargebinde
+Returns the information for splitting and merging an article into its directly adjacent bundles
 
 _Return type:_ [ArticleBundleConversionInfo](types.md#articlebundleconversioninfo)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|Eine Artikel-ID|Yes|
+|[Long](types.md#long)|articleId|An article ID|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [BundleSchema](types.md#bundleschema)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[BundleSchema](types.md#bundleschema)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [BundleSchema](types.md#bundleschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [BundleSchema](types.md#bundleschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BundleSchema](types.md#bundleschema)|toStore|Das zu persistierende DTO|Yes|
+|[BundleSchema](types.md#bundleschema)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [BundleSchema](types.md#bundleschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BundleSchema](types.md#bundleschema)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[BundleSchema](types.md#bundleschema)|toUpdate|The DTO to update|Yes|
 
 
 
@@ -1419,22 +1419,22 @@ Service for processing commission assignments
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [CommissionAssignment](types.md#commissionassignment)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CommissionAssignment](types.md#commissionassignment)|toCreate|Das zu persistierende DTO|Yes|
+|[CommissionAssignment](types.md#commissionassignment)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findAllByAccountId**_
@@ -1445,7 +1445,7 @@ _Return type:_ Array<[CommissionAssignment](types.md#commissionassignment)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID of an account|Yes|
+|[Long](types.md#long)|accountId|ID of an account|Yes|
 
 
 _**findAllBySalesAgentId**_
@@ -1456,966 +1456,966 @@ _Return type:_ Array<[CommissionAssignment](types.md#commissionassignment)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|salesAgentId|ID of a sales agent account|Yes|
+|[Long](types.md#long)|salesAgentId|ID of a sales agent account|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [CommissionAssignment](types.md#commissionassignment)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[CommissionAssignment](types.md#commissionassignment)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [CommissionAssignment](types.md#commissionassignment)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [CommissionAssignment](types.md#commissionassignment)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CommissionAssignment](types.md#commissionassignment)|toStore|Das zu persistierende DTO|Yes|
+|[CommissionAssignment](types.md#commissionassignment)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [CommissionAssignment](types.md#commissionassignment)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CommissionAssignment](types.md#commissionassignment)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[CommissionAssignment](types.md#commissionassignment)|toUpdate|The DTO to update|Yes|
 
 
 
 ## CrmActivityScriptingService
 ### Description
-Service zur Verarbeitung von CRM-Aktivitäten
+Service for processing CRM activities
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmActivity](types.md#crmactivity)|toCreate|Das zu persistierende DTO|Yes|
+|[CrmActivity](types.md#crmactivity)|toCreate|The DTO to persist|Yes|
 
 
 _**createCrmObjectRef**_
 
-Erstellte eine neue Instanz von CrmObjectRef
+Creates a new instance of CrmObjectRef
 
 _Return type:_ [CrmObjectRef](types.md#crmobjectref)
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findTypeById**_
 
-Findet eine Aktivitätsart über ihre ID
+Finds an activity type by its ID
 
 _Return type:_ [CrmActivityType](types.md#crmactivitytype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID einer Aktivitätsart|Yes|
+|[Long](types.md#long)|typeId|ID of an activity type|Yes|
 
 
 _**findTypeByLabel**_
 
-Findet eine Aktivitätsart über ihr Label
+Finds an activity type by its label
 
 _Return type:_ [CrmActivityType](types.md#crmactivitytype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|typeLabel|Label einer Aktivitätsart|Yes|
+|_string_|typeLabel|Label of an activity type|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[CrmActivity](types.md#crmactivity)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmActivity](types.md#crmactivity)|toStore|Das zu persistierende DTO|Yes|
+|[CrmActivity](types.md#crmactivity)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmActivity](types.md#crmactivity)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[CrmActivity](types.md#crmactivity)|toUpdate|The DTO to update|Yes|
 
 
 
 ## CrmDealScriptingService
 ### Description
-Service zur Verarbeitung von Deals
+Service for processing deals
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmDeal](types.md#crmdeal)|toCreate|Das zu persistierende DTO|Yes|
+|[CrmDeal](types.md#crmdeal)|toCreate|The DTO to persist|Yes|
 
 
 _**createCrmObjectRef**_
 
-Erstellte eine neue Instanz von CrmObjectRef
+Creates a new instance of CrmObjectRef
 
 _Return type:_ [CrmObjectRef](types.md#crmobjectref)
 
 _**createNewDtoByTemplate**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|templateName|Name einer Vorlage|Yes|
+|_string_|templateName|Name of a template|Yes|
 
 
 _**createNewDtoByTemplateId**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|templateId|ID einer Vorlage|Yes|
+|[Long](types.md#long)|templateId|ID of a template|Yes|
 
 
 _**dealWon**_
 
-Gewinnt einen Deal ab. Der Deal wird positiv abgeschlossen
+Marks a deal as won. The deal is closed with a positive outcome.
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|dealId|ID eines Deals|Yes|
-|_number_|positiveClosingReasonId|ID eines positiven Deal-Abschlussgrunds|Yes|
+|[Long](types.md#long)|dealId|ID of a deal|Yes|
+|[Long](types.md#long)|positiveClosingReasonId|ID of a positive deal closing reason|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findFinalState**_
 
-Findet den End-Status
+Finds the final state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findPriorityById**_
 
-Findet eine CRM-Priorität über die ID
+Finds a CRM priority by its ID
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priorityId|ID der gesuchten Priorität|Yes|
+|[Long](types.md#long)|priorityId|ID of the requested priority|Yes|
 
 
 _**findPriorityByLabel**_
 
-Findet eine CRM-Priorität über ihr Label
+Finds a CRM priority by its label
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|priorityLabel|Label der gesuchten Priorität|Yes|
+|_string_|priorityLabel|Label of the requested priority|Yes|
 
 
 _**findPriorityByType**_
 
-Findet eine CRM-Priorität über den Priorität-Typ
+Finds a CRM priority by its priority type
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Typ der gesuchten Priorität|Yes|
+|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Type of the requested priority|Yes|
 
 
 _**findStartState**_
 
-Findet den Start-Status
+Finds the start state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findStateById**_
 
-Findet einen CRM-Status über die ID
+Finds a CRM state by its ID
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|stateId|ID vom gesuchten Status|Yes|
+|[Long](types.md#long)|stateId|ID of the requested state|Yes|
 
 
 _**findStateByLabel**_
 
-Findet einen CRM-Status über sein Label
+Finds a CRM state by its label
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|stateLabel|Label vom gesuchten Status|Yes|
-|_number_|typeId|ID des CRM-Sub-Typs|Yes|
+|_string_|stateLabel|Label of the requested state|Yes|
+|[Long](types.md#long)|typeId|ID of the CRM subtype|Yes|
 
 
 _**findTopicById**_
 
-Findet ein Deal-Thema über seine ID
+Finds a deal topic by its ID
 
 _Return type:_ [CrmDealTopic](types.md#crmdealtopic)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|topicId|ID des gesuchten Deal-Themas|Yes|
+|[Long](types.md#long)|topicId|ID of the requested deal topic|Yes|
 
 
 _**findTopicByLabel**_
 
-Findet ein Deal-Thema über sein Label
+Finds a deal topic by its label
 
 _Return type:_ [CrmDealTopic](types.md#crmdealtopic)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label des gesuchten Deal-Themas|Yes|
+|_string_|label|Label of the requested deal topic|Yes|
 
 
 _**findTypeById**_
 
-Findet einen CRM-Typ über die ID
+Finds a CRM type by its ID
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID vom gesuchten Typ|Yes|
+|[Long](types.md#long)|typeId|ID of the requested type|Yes|
 
 
 _**findTypeByLabel**_
 
-Findet einen CRM-Typ über sein Label
+Finds a CRM type by its label
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|typeLabel|Label vom gesuchten Typ|Yes|
+|_string_|typeLabel|Label of the requested type|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[CrmDeal](types.md#crmdeal)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**sendNotification**_
 
-erzeugt eine Ausgabe mit dem Benachrichtgungs-Modul für Deals
+Creates an output using the notification module for deals
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|dealId|ID eines Deals|Yes|
-|[ScriptOutputRequest](types.md#scriptoutputrequest)|outputRequest|der Output Request|Yes|
-|[DealNotificationEventConfig](types.md#dealnotificationeventconfig)|eventConfig|Reason für die Notification|Yes|
+|[Long](types.md#long)|dealId|ID of a deal|Yes|
+|[ScriptOutputRequest](types.md#scriptoutputrequest)|outputRequest|The output request|Yes|
+|[DealNotificationEventConfig](types.md#dealnotificationeventconfig)|eventConfig|Reason for the notification|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmDeal](types.md#crmdeal)|toStore|Das zu persistierende DTO|Yes|
+|[CrmDeal](types.md#crmdeal)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmDeal](types.md#crmdeal)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[CrmDeal](types.md#crmdeal)|toUpdate|The DTO to update|Yes|
 
 
 
 ## CrmDocumentRefScriptingService
 ### Description
-Verwaltung von CRM-Belegreferenzen
+Management of CRM document references
 
 ### Methods
 
 _**addDocumentRef**_
 
-Erstellt eine CRM-Belegreferenz mit Referenztyp gleich NONE
+Creates a CRM document reference with reference type NONE
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|crmId|ID eines CRM-Objekts|Yes|
-|[ECrmType](types.md#ecrmtype)|crmType|Typ eines CRM-Objekts|Yes|
-|_number_|documentId|ID eines Belegs|Yes|
+|[Long](types.md#long)|crmId|ID of a CRM object|Yes|
+|[ECrmType](types.md#ecrmtype)|crmType|Type of a CRM object|Yes|
+|[Long](types.md#long)|documentId|ID of a document|Yes|
 
 
 _**addDocumentRef**_
 
-Erstellt eine CRM-Belegreferenz
+Creates a CRM document reference
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|crmId|ID eines CRM-Objekts|Yes|
-|[ECrmType](types.md#ecrmtype)|crmType|Typ eines CRM-Objekts|Yes|
-|_number_|documentId|ID eines Belegs|Yes|
-|[ECrmSpecialDocumentRefType](types.md#ecrmspecialdocumentreftype)|specialRefType|Referenztyp|Yes|
+|[Long](types.md#long)|crmId|ID of a CRM object|Yes|
+|[ECrmType](types.md#ecrmtype)|crmType|Type of a CRM object|Yes|
+|[Long](types.md#long)|documentId|ID of a document|Yes|
+|[ECrmSpecialDocumentRefType](types.md#ecrmspecialdocumentreftype)|specialRefType|Reference type|Yes|
 
 
 _**readAllByDocumentId**_
 
-Liefert CRM-Belegreferenzen zu einem Beleg
+Returns the CRM document references of a document
 
 _Return type:_ [CrmTypedDocumentRefList](types.md#crmtypeddocumentreflist)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID eines Belegs|Yes|
+|[Long](types.md#long)|documentId|ID of a document|Yes|
 
 
 
 ## CrmProjectScriptingService
 ### Description
-Service zur Verarbeitung von Projekten
+Service for processing projects
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmProject](types.md#crmproject)|toCreate|Das zu persistierende DTO|Yes|
+|[CrmProject](types.md#crmproject)|toCreate|The DTO to persist|Yes|
 
 
 _**createCrmObjectRef**_
 
-Erstellte eine neue Instanz von CrmObjectRef
+Creates a new instance of CrmObjectRef
 
 _Return type:_ [CrmObjectRef](types.md#crmobjectref)
 
 _**createNewDtoByTemplate**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|templateName|Name einer Vorlage|Yes|
+|_string_|templateName|Name of a template|Yes|
 
 
 _**createNewDtoByTemplateId**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|templateId|ID einer Vorlage|Yes|
+|[Long](types.md#long)|templateId|ID of a template|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findFinalState**_
 
-Findet den End-Status
+Finds the final state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findPriorityById**_
 
-Findet eine CRM-Priorität über die ID
+Finds a CRM priority by its ID
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priorityId|ID der gesuchten Priorität|Yes|
+|[Long](types.md#long)|priorityId|ID of the requested priority|Yes|
 
 
 _**findPriorityByLabel**_
 
-Findet eine CRM-Priorität über ihr Label
+Finds a CRM priority by its label
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|priorityLabel|Label der gesuchten Priorität|Yes|
+|_string_|priorityLabel|Label of the requested priority|Yes|
 
 
 _**findPriorityByType**_
 
-Findet eine CRM-Priorität über den Priorität-Typ
+Finds a CRM priority by its priority type
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Typ der gesuchten Priorität|Yes|
+|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Type of the requested priority|Yes|
 
 
 _**findStartState**_
 
-Findet den Start-Status
+Finds the start state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findStateById**_
 
-Findet einen CRM-Status über die ID
+Finds a CRM state by its ID
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|stateId|ID vom gesuchten Status|Yes|
+|[Long](types.md#long)|stateId|ID of the requested state|Yes|
 
 
 _**findStateByLabel**_
 
-Findet einen CRM-Status über sein Label
+Finds a CRM state by its label
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|stateLabel|Label vom gesuchten Status|Yes|
-|_number_|typeId|ID des CRM-Sub-Typs|Yes|
+|_string_|stateLabel|Label of the requested state|Yes|
+|[Long](types.md#long)|typeId|ID of the CRM subtype|Yes|
 
 
 _**findTypeById**_
 
-Findet einen CRM-Typ über die ID
+Finds a CRM type by its ID
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID vom gesuchten Typ|Yes|
+|[Long](types.md#long)|typeId|ID of the requested type|Yes|
 
 
 _**findTypeByLabel**_
 
-Findet einen CRM-Typ über sein Label
+Finds a CRM type by its label
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|typeLabel|Label vom gesuchten Typ|Yes|
+|_string_|typeLabel|Label of the requested type|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[CrmProject](types.md#crmproject)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmProject](types.md#crmproject)|toStore|Das zu persistierende DTO|Yes|
+|[CrmProject](types.md#crmproject)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmProject](types.md#crmproject)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[CrmProject](types.md#crmproject)|toUpdate|The DTO to update|Yes|
 
 
 
 ## CrmTaskScriptingService
 ### Description
-Service zur Verarbeitung von CRM-Aufgaben
+Service for processing CRM tasks
 
 ### Methods
 
 _**calculateServiceTime**_
 
-Berechnet die gesamte Dienstleistungsdauer in Sekunden in den gegebenen Belegen
+Calculates the total service time in seconds in the given documents
 
 _Return type:_ _number_
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|Array<[CrmTypedDocumentRef](types.md#crmtypeddocumentref)>|documentRefs|Zu beachtende Referenzen|Yes|
-|[ECrmSpecialDocumentRefType](types.md#ecrmspecialdocumentreftype)|documentRefType|Der zu beachtende Referenztyp|Yes|
+|Array<[CrmTypedDocumentRef](types.md#crmtypeddocumentref)>|documentRefs|References to consider|Yes|
+|[ECrmSpecialDocumentRefType](types.md#ecrmspecialdocumentreftype)|documentRefType|The reference type to consider|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmTask](types.md#crmtask)|toCreate|Das zu persistierende DTO|Yes|
+|[CrmTask](types.md#crmtask)|toCreate|The DTO to persist|Yes|
 
 
 _**createCrmObjectRef**_
 
-Erstellte eine neue Instanz von CrmObjectRef
+Creates a new instance of CrmObjectRef
 
 _Return type:_ [CrmObjectRef](types.md#crmobjectref)
 
 _**createNewDtoByTemplate**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|templateName|Name einer Vorlage|Yes|
+|_string_|templateName|Name of a template|Yes|
 
 
 _**createNewDtoByTemplateId**_
 
-Erstellt ein DTO über eine Vorlage
+Creates a DTO from a template
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|templateId|ID einer Vorlage|Yes|
+|[Long](types.md#long)|templateId|ID of a template|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findFinalState**_
 
-Findet den End-Status
+Finds the final state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findPriorityById**_
 
-Findet eine CRM-Priorität über die ID
+Finds a CRM priority by its ID
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priorityId|ID der gesuchten Priorität|Yes|
+|[Long](types.md#long)|priorityId|ID of the requested priority|Yes|
 
 
 _**findPriorityByLabel**_
 
-Findet eine CRM-Priorität über ihr Label
+Finds a CRM priority by its label
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|priorityLabel|Label der gesuchten Priorität|Yes|
+|_string_|priorityLabel|Label of the requested priority|Yes|
 
 
 _**findPriorityByType**_
 
-Findet eine CRM-Priorität über den Priorität-Typ
+Finds a CRM priority by its priority type
 
 _Return type:_ [CrmPriority](types.md#crmpriority)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Typ der gesuchten Priorität|Yes|
+|[ECrmPriorityType](types.md#ecrmprioritytype)|priorityType|Type of the requested priority|Yes|
 
 
 _**findReadyToBillState**_
 
-Sucht den "Bereit zur Abrechnung"-Status
+Finds the "ready to bill" state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Task-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM task type|Yes|
 
 
 _**findStartState**_
 
-Findet den Start-Status
+Finds the start state
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID eines CRM-Typs|Yes|
+|[Long](types.md#long)|typeId|ID of a CRM type|Yes|
 
 
 _**findStateById**_
 
-Findet einen CRM-Status über die ID
+Finds a CRM state by its ID
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|stateId|ID vom gesuchten Status|Yes|
+|[Long](types.md#long)|stateId|ID of the requested state|Yes|
 
 
 _**findStateByLabel**_
 
-Findet einen CRM-Status über sein Label
+Finds a CRM state by its label
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|stateLabel|Label vom gesuchten Status|Yes|
-|_number_|typeId|ID des CRM-Sub-Typs|Yes|
+|_string_|stateLabel|Label of the requested state|Yes|
+|[Long](types.md#long)|typeId|ID of the CRM subtype|Yes|
 
 
 _**findTypeById**_
 
-Findet einen CRM-Typ über die ID
+Finds a CRM type by its ID
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|typeId|ID vom gesuchten Typ|Yes|
+|[Long](types.md#long)|typeId|ID of the requested type|Yes|
 
 
 _**findTypeByLabel**_
 
-Findet einen CRM-Typ über sein Label
+Finds a CRM type by its label
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|typeLabel|Label vom gesuchten Typ|Yes|
+|_string_|typeLabel|Label of the requested type|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[CrmTask](types.md#crmtask)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmTask](types.md#crmtask)|toStore|Das zu persistierende DTO|Yes|
+|[CrmTask](types.md#crmtask)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[CrmTask](types.md#crmtask)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[CrmTask](types.md#crmtask)|toUpdate|The DTO to update|Yes|
 
 
 
 ## DeliveryMethodScriptingService
 ### Description
-Verwaltung von Versandarten
+Management of delivery methods
 
 ### Methods
 
 _**findByLabel**_
 
-Findet eine Versandart über ein Label
+Finds a delivery method by a label
 
 _Return type:_ [DeliveryMethod](types.md#deliverymethod)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Versandart|Yes|
+|_string_|label|Label of a delivery method|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[DeliveryMethod](types.md#deliverymethod)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [DeliveryMethod](types.md#deliverymethod)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 
 ## DeliveryTermScriptingService
 ### Description
-Verwaltung von Lieferbedingungen
+Management of delivery terms
 
 ### Methods
 
 _**findByLabel**_
 
-Findet eine Lieferbedingung über ein Label
+Finds a delivery term by a label
 
 _Return type:_ [DeliveryTerm](types.md#deliveryterm)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Lieferbedingung|Yes|
+|_string_|label|Label of a delivery term|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[DeliveryTerm](types.md#deliveryterm)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [DeliveryTerm](types.md#deliveryterm)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 
@@ -2427,11 +2427,11 @@ Service to process documents
 
 _**addDocumentProtocol**_
 
-Creates a manual entry in the document protocol
+Creates a manual entry in the document log
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document the entry is created for|Yes|
+|[Long](types.md#long)|documentId|ID of the document for which the entry is to be created|Yes|
 |_string_|protocolMessage|Text of the entry|Yes|
 
 
@@ -2443,32 +2443,32 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
+
+
+_**cancel**_
+
+Cancels editing a document (transition EDIT -> SAVED)
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document|Yes|
+|Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
+
+
+_**cancel**_
+
+Cancels editing a document (transition EDIT -> SAVED)
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 |[RequestDocument](types.md#requestdocument)|requestDocument|Additional details of the document for the transition|Yes|
-
-
-_**cancel**_
-
-Cancels editing a document (transition EDIT -> SAVED)
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-
-
-_**cancel**_
-
-Cancels editing a document (transition EDIT -> SAVED)
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-|Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 
 
 _**changeDeliveryStatus**_
@@ -2479,8 +2479,8 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-|_boolean_|approved|Shall the document be approved for delivery?|No|
+|[Long](types.md#long)|documentId|The identifier of the document|Yes|
+|_boolean_|approved|Whether the document should be approved for delivery|Yes|
 
 
 _**copy**_
@@ -2491,7 +2491,19 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to copy|Yes|
+|[Long](types.md#long)|documentId|ID of the document to copy|Yes|
+|_string_|targetDocumentTypeLabel|Target document type of the copy|Yes|
+
+
+_**copy**_
+
+Copies a document into the given target document type
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document to copy|Yes|
 |_string_|targetDocumentType|Target document type of the copy|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 
@@ -2504,22 +2516,10 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to copy|Yes|
+|[Long](types.md#long)|documentId|ID of the document to copy|Yes|
 |_string_|targetDocumentType|Target document type of the copy|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 |[RequestDocument](types.md#requestdocument)|requestDocument|Additional details of the copy; the target document type is set in it|Yes|
-
-
-_**copy**_
-
-Copies a document into the given target document type
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to copy|Yes|
-|_string_|targetDocumentTypeLabel|Target document type of the copy|Yes|
 
 
 _**create**_
@@ -2552,7 +2552,18 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to dissolve|Yes|
+|[Long](types.md#long)|documentId|ID of the document to dissolve|Yes|
+
+
+_**dissolve**_
+
+Dissolves a document
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document to dissolve|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 
 
@@ -2564,20 +2575,20 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to dissolve|Yes|
+|[Long](types.md#long)|documentId|ID of the document to dissolve|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 |[RequestDocument](types.md#requestdocument)|requestDocument|Additional details of the document for the transition|Yes|
 
 
-_**dissolve**_
+_**edit**_
 
-Dissolves a document
+Starts editing a document (transition SAVED -> EDIT)
 
 _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to dissolve|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 
 
 _**edit**_
@@ -2588,7 +2599,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 
 
@@ -2600,18 +2611,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-
-
-_**edit**_
-
-Starts editing a document (transition SAVED -> EDIT)
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 |[RequestDocument](types.md#requestdocument)|requestDocument|Additional details of the document for the transition|Yes|
 
@@ -2630,7 +2630,7 @@ _Return type:_ [AdditionalParameter](types.md#additionalparameter)
 
 _**getAdditionalParameterList**_
 
-Creates a list to collect AdditionalParameter objects
+Creates a list for collecting AdditionalParameter objects
 
 _Return type:_ Array<[AdditionalParameter](types.md#additionalparameter)>
 
@@ -2648,43 +2648,43 @@ _Return type:_ [DocumentPatchRequest](types.md#documentpatchrequest)
 
 _**getDocumentTransferToStateRequest**_
 
-Creates a request object to transfer a document into another state
+Creates a request object for moving a document to another state
 
 _Return type:_ [DocumentTransferToStateRequest](types.md#documenttransfertostaterequest)
 
 _**getDocumentTransferToTypeRequest**_
 
-Creates a request object to transfer (or copy) a document into another document
+Creates a request object for transferring (or copying) a document into another document
 
 _Return type:_ [DocumentTransferToTypeRequest](types.md#documenttransfertotyperequest)
 
 _**getNewDocumentLine**_
 
-Creates a new document line object to insert it into a document
+Creates a new document line object to be inserted into a document
 
 _Return type:_ [DocumentLine](types.md#documentline)
 
 _**getNewDocumentLineBooking**_
 
-Creates a new document line booking object to insert it into a document
+Creates a new document line booking object to be inserted into a document
 
 _Return type:_ [DocumentLineBooking](types.md#documentlinebooking)
 
 _**getNewDocumentPriceModifier**_
 
-Creates a new discount/surcharge object to insert it into a document or a line
+Creates a new document discount/surcharge object to be inserted into a document or a document line
 
 _Return type:_ [DocumentPriceModifier](types.md#documentpricemodifier)
 
 _**getNewDocumentRequest**_
 
-Creates a request object to create a new document
+Creates a request object for creating a new document
 
 _Return type:_ [CreateNewDocumentRequest](types.md#createnewdocumentrequest)
 
 _**getUpdateDocumentRequest**_
 
-Creates a request object to update a document
+Creates a request object for updating a document
 
 _Return type:_ [UpdateDocumentRequest](types.md#updatedocumentrequest)
 
@@ -2696,7 +2696,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 |[JsonNode](types.md#jsonnode)|custom|Custom fields to change as JSON object|Yes|
 
 
@@ -2708,7 +2708,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
 |[DocumentPatchRequest](types.md#documentpatchrequest)|patchRequest|Fields of the document to change as JSON object and additional parameters|Yes|
 
 
@@ -2720,8 +2720,8 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-|_number_|documentLineId|ID of the line of the document to change|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentLineId|ID of the line of the document to change|Yes|
 |[DocumentLinePatchRequest](types.md#documentlinepatchrequest)|patchRequest|Fields of the line to change as JSON object and additional parameters|Yes|
 
 
@@ -2731,7 +2731,7 @@ Prints a document
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to print|Yes|
+|[Long](types.md#long)|documentId|ID of the document to print|Yes|
 
 
 _**readById**_
@@ -2742,7 +2742,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
+|[Long](types.md#long)|documentId|ID of a document|Yes|
 
 
 _**save**_
@@ -2753,32 +2753,32 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to save|Yes|
+|[Long](types.md#long)|documentId|ID of the document to save|Yes|
+
+
+_**save**_
+
+Saves a document (transition EDIT -> SAVED)
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document to save|Yes|
+|Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
+
+
+_**save**_
+
+Saves a document (transition EDIT -> SAVED)
+
+_Return type:_ [Document](types.md#document)
+
+| Datatype | Name | Description | Required |
+| :------- | :--: | :---------- | :------- |
+|[Long](types.md#long)|documentId|ID of the document to save|Yes|
 |Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
 |[RequestDocument](types.md#requestdocument)|requestDocument|Additional details of the document for the transition, e.g. the delivery approval|Yes|
-
-
-_**save**_
-
-Saves a document (transition EDIT -> SAVED)
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to save|Yes|
-|Array<[AdditionalParameter](types.md#additionalparameter)>|additionalParameters|Additional parameters|Yes|
-
-
-_**save**_
-
-Saves a document (transition EDIT -> SAVED)
-
-_Return type:_ [Document](types.md#document)
-
-| Datatype | Name | Description | Required |
-| :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to save|Yes|
 
 
 _**saveAndFreeze**_
@@ -2789,37 +2789,37 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the externally created document|Yes|
+|[Long](types.md#long)|documentId|ID of the externally created document|Yes|
 
 
 _**sendViaMail**_
 
-Sends a document via mail
+Sends a document via email
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to send|Yes|
+|[Long](types.md#long)|documentId|ID of the document to send|Yes|
 
 
 _**sendViaMail**_
 
-Sends a document via mail
+Sends a document via email
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document to send|Yes|
+|[Long](types.md#long)|documentId|ID of the document to send|Yes|
 |_string_|reportGroupIdentifier||No|
 
 
 _**transferToState**_
 
-Transfers a document into another state
+Transfers a document to another state
 
 _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[DocumentTransferToStateRequest](types.md#documenttransfertostaterequest)|request|Request for the transition to the target state|Yes|
+|[DocumentTransferToStateRequest](types.md#documenttransfertostaterequest)|request|Request for the transition to the desired target state|Yes|
 
 
 _**transferToType**_
@@ -2830,7 +2830,7 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[DocumentTransferToTypeRequest](types.md#documenttransfertotyperequest)|request|Request to transfer a document|Yes|
+|[DocumentTransferToTypeRequest](types.md#documenttransfertotyperequest)|request|Request for transferring a document|Yes|
 
 
 _**update**_
@@ -2852,33 +2852,33 @@ _Return type:_ [Document](types.md#document)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|documentId|ID of the document|Yes|
-|_Array<number>_|tagIds|IDs of all tags the document shall have afterwards; an empty list removes all tags|Yes|
+|[Long](types.md#long)|documentId|ID of the document|Yes|
+|Array<[Long](types.md#long)>|tagIds|IDs of all tags the document shall have afterwards; an empty list removes all tags|Yes|
 
 
 
 ## DunningScriptingService
 ### Description
-Service zur Verarbeitung von Mahnungen
+Service for processing dunning letters
 
 ### Methods
 
 _**print**_
 
-Druckt eine Mahnung
+Prints a dunning letter
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|dunningId|ID der zu druckenden Mahnung|Yes|
+|[Long](types.md#long)|dunningId|ID of the dunning letter to be printed|Yes|
 
 
 _**sendViaMail**_
 
-Versendet eine Mahnung per Mail
+Sends a dunning letter via email
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|dunningId|ID der zu versendenden Mahnung|Yes|
+|[Long](types.md#long)|dunningId|ID of the dunning letter to be sent|Yes|
 
 
 
@@ -2897,56 +2897,56 @@ _Return type:_ _string_
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
 |_string_|moduleKey|Key of the output module to print|Yes|
-|_number_|masterId|Id of the master object to print|Yes|
+|[Long](types.md#long)|masterId|Id of the master object to print|Yes|
 |[ScriptOutputRequest](types.md#scriptoutputrequest)|request|The output request|Yes|
 
 
 
 ## FreeSequencerScriptingService
 ### Description
-Anfragen von neuen Zählerkreis-Nummern
+Requests new numbers from number ranges
 
 ### Methods
 
 _**getNextNumber**_
 
-Fordert die nächste Nummer des Zählerkreises an und Zählt hoch
+Requests the next number of the number range and increments it
 
 _Return type:_ _string_
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|freeSequencerKey|ID eines Freien Zählerkreises|Yes|
+|_string_|freeSequencerKey|ID of a free number range|Yes|
 
 
 
 ## HttpClientScriptingService
 ### Description
-HTTP-Client im Scripting
+HTTP client in scripting
 
 ### Methods
 
 _**createHttpClient**_
 
-Erstellt eine neue Instanz vom HTTP-Client ohne Authentifizierung
+Creates a new HTTP client instance without authentication
 
 _Return type:_ [SecureHttpClient](types.md#securehttpclient)
 
 _**createHttpClientWithBasicAuth**_
 
-Erstellt eine neue Instanz vom HTTP-Client mit Basic Auth
+Creates a new HTTP client instance with basic auth
 
 _Return type:_ [SecureHttpClient](types.md#securehttpclient)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|username|Benutzername|Yes|
-|_string_|password|Passwort|Yes|
+|_string_|username|User name|Yes|
+|_string_|password|Password|Yes|
 
 
 _**createHttpClientWithBearerAuth**_
 
-Erstellt eine neue Instanz vom HTTP-Client mit einem Bearer Token
+Creates a new HTTP client instance with a bearer token
 
 _Return type:_ [SecureHttpClient](types.md#securehttpclient)
 
@@ -2958,1057 +2958,1057 @@ _Return type:_ [SecureHttpClient](types.md#securehttpclient)
 
 ## LoggingScriptingService
 ### Description
-Logging im Scripting
+Logging in scripting
 
 ### Methods
 
 _**debug**_
 
-Protokolliert im Level DEBUG
+Logs at level DEBUG
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|toLog|Zu protokollierende Nachricht|No|
+|_object_|toLog|Message to log|No|
 
 
 _**error**_
 
-Protokolliert im Level ERROR
+Logs at level ERROR
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|toLog|Zu protokollierende Nachricht|No|
+|_object_|toLog|Message to log|No|
 
 
 _**info**_
 
-Protokolliert im Level INFO
+Logs at level INFO
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|toLog|Zu protokollierende Nachricht/Daten|Yes|
+|_object_|toLog|Message/data to log|Yes|
 
 
 _**trace**_
 
-Protokolliert im Level TRACE
+Logs at level TRACE
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|toLog|Zu protokollierende Nachricht/Daten|Yes|
+|_object_|toLog|Message/data to log|Yes|
 
 
 _**warn**_
 
-Protokolliert im Level WARN
+Logs at level WARN
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|toLog|Zu protokollierende Nachricht|No|
+|_object_|toLog|Message to log|No|
 
 
 
 ## OpenItemScriptingService
 ### Description
-Service zur Verarbeitung von Offenen Posten
+Service for processing open items
 
 ### Methods
 
 _**applyPaymentDataFromAccount**_
 
-Übernimmt Zahlungsbedingung und Zahlart aus dem Kunden- bzw. Lieferantenstamm des Accounts in den Offenen Posten und berechnet die Fälligkeiten neu
+Applies the payment term and payment method from the customer or supplier master data of the account to the open item and recalculates the due dates
 
 _Return type:_ [OpenItem](types.md#openitem)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|openItemId|ID eines Offenen Postens|Yes|
+|[Long](types.md#long)|openItemId|ID of an open item|Yes|
 
 
 
 ## PaymentMethodScriptingService
 ### Description
-Verwaltung von Zahlungsarten
+Management of payment methods
 
 ### Methods
 
 _**findByLabel**_
 
-Findet eine Zahlungsart über ein Label
+Finds a payment method by its label
 
 _Return type:_ [PaymentMethod](types.md#paymentmethod)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Zahlungsart|Yes|
+|_string_|label|Label of a payment method|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[PaymentMethod](types.md#paymentmethod)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [PaymentMethod](types.md#paymentmethod)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 
 ## PaymentTermScriptingService
 ### Description
-Verwaltung von Zahlungsbedingungen
+Management of payment terms
 
 ### Methods
 
 _**createPaymentTermRef**_
 
-Lädt ein PaymentTerm über seine ID und liefer ein PaymentTermRef zurück
+Returns a PaymentTermRef for a PaymentTerm
 
 _Return type:_ [PaymentTermRef](types.md#paymenttermref)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID eines PaymentTerm|Yes|
+|[PaymentTerm](types.md#paymentterm)|paymentTerm|A PaymentTerm|Yes|
 
 
 _**createPaymentTermRef**_
 
-Liefert ein PaymentTermRef zu einem PaymentTerm
+Loads a PaymentTerm by its ID and returns a PaymentTermRef
 
 _Return type:_ [PaymentTermRef](types.md#paymenttermref)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[PaymentTerm](types.md#paymentterm)|paymentTerm|Ein PaymentTerm|Yes|
+|[Long](types.md#long)|id|ID of a PaymentTerm|Yes|
 
 
 _**findByLabel**_
 
-Findet eine Zahlungsbedingung über ein Label
+Finds a payment term by its label
 
 _Return type:_ [PaymentTerm](types.md#paymentterm)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Zahlungsbedingung|Yes|
+|_string_|label|Label of a payment term|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[PaymentTerm](types.md#paymentterm)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [PaymentTerm](types.md#paymentterm)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 
 ## ProductGroupScriptingService
 ### Description
-Service zur Verarbeitung von Warengruppen im Skripten
+Service for processing product groups in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductGroup](types.md#productgroup)|toCreate|Das zu persistierende DTO|Yes|
+|[ProductGroup](types.md#productgroup)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ProductGroup](types.md#productgroup)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**readByLabel**_
 
-Liest eine Warengruppe über ihr Label
+Reads a product group by its label
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Warengruppe|Yes|
+|_string_|label|Label of a product group|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductGroup](types.md#productgroup)|toStore|Das zu persistierende DTO|Yes|
+|[ProductGroup](types.md#productgroup)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ProductGroup](types.md#productgroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductGroup](types.md#productgroup)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ProductGroup](types.md#productgroup)|toUpdate|The DTO to update|Yes|
 
 
 
 ## ProductMainGroupScriptingService
 ### Description
-Service zur Verarbeitung von Hauptwarengruppen im Skripten
+Service for processing main product groups in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductMainGroup](types.md#productmaingroup)|toCreate|Das zu persistierende DTO|Yes|
+|[ProductMainGroup](types.md#productmaingroup)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ProductMainGroup](types.md#productmaingroup)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**readByLabel**_
 
-Liest eine Hauptwarengruppe über ihr Label
+Reads a main product group by its label
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|label|Label einer Hauptwarengruppe|Yes|
+|_string_|label|Label of a main product group|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductMainGroup](types.md#productmaingroup)|toStore|Das zu persistierende DTO|Yes|
+|[ProductMainGroup](types.md#productmaingroup)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ProductMainGroup](types.md#productmaingroup)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductMainGroup](types.md#productmaingroup)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ProductMainGroup](types.md#productmaingroup)|toUpdate|The DTO to update|Yes|
 
 
 
 ## ProductPriceScriptingService
 ### Description
-Service zur Verarbeitung von Produktpreisen in Skripten
+Service for processing product prices in scripts
 
 ### Methods
 
 _**createPurchaseDiscount**_
 
-Legt eine neue Einkaufspreisregel an
+Creates a new purchase price rule
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductDiscount](types.md#productdiscount)|productDiscount|Die anzulegende Einkaufspreisregel|Yes|
+|[ProductDiscount](types.md#productdiscount)|productDiscount|The purchase price rule to be created|Yes|
 
 
 _**createPurchasePrice**_
 
-Legt einen neuen Einkaufspreis an
+Creates a new purchase price
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductPrice](types.md#productprice)|productPrice|Der anzulegende Einkaufspreis|Yes|
+|[ProductPrice](types.md#productprice)|productPrice|The purchase price to be created|Yes|
 
 
 _**createSalesDiscount**_
 
-Legt eine neue Verkaufspreisregel
+Creates a new sales price rule
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductDiscount](types.md#productdiscount)|productDiscount|Die anzulegende Verkaufspreisregel|Yes|
+|[ProductDiscount](types.md#productdiscount)|productDiscount|The sales price rule to be created|Yes|
 
 
 _**createSalesPrice**_
 
-Legt einen neuen Verkaufspreis an
+Creates a new sales price
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductPrice](types.md#productprice)|productPrice|Der anzulegende Verkaufspreis|Yes|
+|[ProductPrice](types.md#productprice)|productPrice|The sales price to be created|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to be deleted|Yes|
 
 
 _**deletePriceOrDiscountById**_
 
-Löscht einen Preis oder eine Preisregel
+Deletes a price or a price rule
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priceOrDiscountId|ID eines Preises oder einer Preisregel|Yes|
+|[Long](types.md#long)|priceOrDiscountId|ID of a price or a price rule|Yes|
 
 
 _**getNewDiscountDto**_
 
-Erstellt eine neue Preisregel-DTO-Instanz
+Creates a new price rule DTO instance
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 _**getNewPriceDto**_
 
-Erstellt eine neue Preis-DTO-Instanz
+Creates a new price DTO instance
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 _**getPurchaseDiscounts**_
 
-Liefert alle Einkaufspreisregeln zu einem Artikel und Account
+Returns all purchase price rules of an article and account
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getPurchaseDiscountsForCurrency**_
 
-Liefert alle Einkaufspreisregeln zu einem Artikel und Account und Währung
+Returns all purchase price rules of an article, account and currency
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getPurchaseDiscountsToAccount**_
 
-Liefert alle Einkaufspreisregeln zu einem Account
+Returns all purchase price rules of an account
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getPurchaseDiscountsToArticle**_
 
-Liefert alle Einkaufspreisregeln zu einem Artikel
+Returns all purchase price rules of an article
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
 
 
 _**getPurchasePrices**_
 
-Liefert alle Einkaufspreise zu einem Artikel und Account
+Returns all purchase prices of an article and account
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getPurchasePricesForCurrency**_
 
-Liefert alle Einkaufspreise zu einem Artikel und Account und Währung
+Returns all purchase prices of an article, account and currency
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getPurchasePricesToAccount**_
 
-Liefert alle Einkaufspreise zu einem Account
+Returns all purchase prices of an account
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getPurchasePricesToArticle**_
 
-Liefert alle Einkaufspreise zu einem Artikel
+Returns all purchase prices of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
 
 
 _**getSalesDiscounts**_
 
-Liefert alle Verkaufspreisregeln zu einem Artikel und Account
+Returns all sales price rules of an article and account
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|No|
-|_number_|accountId|ID des Accounts|No|
+|[Long](types.md#long)|articleId|ID of the article|No|
+|[Long](types.md#long)|accountId|ID of the account|No|
 
 
 _**getSalesDiscountsForCurrency**_
 
-Liefert alle Verkaufspreisregeln zu einem Artikel und Account und Währung
+Returns all sales price rules of an article, account and currency
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getSalesDiscountsToAccount**_
 
-Liefert alle Verkaufspreisregeln zu einem Account
+Returns all sales price rules of an account
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getSalesDiscountsToAccountForCurrency**_
 
-Liefert alle Verkaufspreisregeln zu einem Account und Währung
+Returns all sales price rules of an account and currency
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getSalesDiscountsToArticle**_
 
-Liefert alle Account-unabhängigen Verkaufspreisregeln zu einem Artikel
+Returns all account-independent sales price rules of an article
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
 
 
 _**getSalesDiscountsToArticleForCurrency**_
 
-Liefert alle Account-unabhängigen Verkaufspreisregeln zu einem Artikel und Währung
+Returns all account-independent sales price rules of an article and currency
 
 _Return type:_ Array<[ProductDiscount](types.md#productdiscount)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getSalesPrices**_
 
-Liefert alle Verkaufspreise zu einem Artikel und Account
+Returns all sales prices of an article and account
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|No|
-|_number_|accountId|ID des Accounts|No|
+|[Long](types.md#long)|articleId|ID of the article|No|
+|[Long](types.md#long)|accountId|ID of the account|No|
 
 
 _**getSalesPricesForCurrency**_
 
-Liefert alle Verkaufspreise zu einem Artikel und Account und Währung
+Returns all sales prices of an article, account and currency
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getSalesPricesToAccount**_
 
-Liefert alle Verkaufspreise zu einem Account
+Returns all sales prices of an account
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
 
 
 _**getSalesPricesToAccountForCurrency**_
 
-Liefert alle Verkaufspreise zu einem Account und Währung
+Returns all sales prices of an account and currency
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|accountId|ID des Accounts|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|accountId|ID of the account|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**getSalesPricesToArticle**_
 
-Liefert alle Account-unabhängigen Verkaufspreise zu einem Artikel
+Returns all account-independent sales prices of an article
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
 
 
 _**getSalesPricesToArticleForCurrency**_
 
-Liefert alle Account-unabhängigen Verkaufspreise zu einem Artikel und Währung
+Returns all account-independent sales prices of an article and currency
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|currencyId|ID der Währung|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|currencyId|ID of the currency|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ProductPrice](types.md#productprice)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|The list of price ids to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden Preis|Yes|
+|[Long](types.md#long)|id|ID of the price to be read|Yes|
 
 
 _**readDiscountById**_
 
-Liest eine Preisregel
+Reads a price rule
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priceId|ID einer Preisregel|Yes|
+|[Long](types.md#long)|priceId|ID of a price rule|Yes|
 
 
 _**readPriceById**_
 
-Liest einen Preis
+Reads a price
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|priceId|ID eines Preises|Yes|
+|[Long](types.md#long)|priceId|ID of a price|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductPrice](types.md#productprice)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ProductPrice](types.md#productprice)|toUpdate|The entity to be updated|Yes|
 
 
 _**updatePurchaseDiscount**_
 
-Aktualisiert eine Einkaufspreisregel
+Updates a purchase price rule
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductDiscount](types.md#productdiscount)|productDiscount|Die zu aktualisierende Einkaufspreisregel|Yes|
+|[ProductDiscount](types.md#productdiscount)|productDiscount|The purchase price rule to be updated|Yes|
 
 
 _**updatePurchasePrice**_
 
-Aktualisiert einen Einkaufspreis
+Updates a purchase price
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductPrice](types.md#productprice)|productPrice|Der zu aktualisierende Einkaufspreis|Yes|
+|[ProductPrice](types.md#productprice)|productPrice|The purchase price to be updated|Yes|
 
 
 _**updateSalesDiscount**_
 
-Aktualisiert eine Verkaufspreisregel
+Updates a sales price rule
 
 _Return type:_ [ProductDiscount](types.md#productdiscount)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductDiscount](types.md#productdiscount)|productDiscount|Die zu aktualisierende Verkaufspreisregel|Yes|
+|[ProductDiscount](types.md#productdiscount)|productDiscount|The sales price rule to be updated|Yes|
 
 
 _**updateSalesPrice**_
 
-Aktualisiert einen Verkaufspreis
+Updates a sales price
 
 _Return type:_ [ProductPrice](types.md#productprice)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ProductPrice](types.md#productprice)|productPrice|Der zu aktualisierende Verkaufspreis|Yes|
+|[ProductPrice](types.md#productprice)|productPrice|The sales price to be updated|Yes|
 
 
 
 ## ProductScriptingService
 ### Description
-Service zur Verarbeitung von Produkten in Skripten
+Service for processing products in scripts
 
 ### Methods
 
 _**readByArticleId**_
 
-Liest ein Produkt anhand einer Artikel-ID
+Reads a product by an article ID
 
 _Return type:_ [Product](types.md#product)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID eines zum Produkt gehörenden Artikels|Yes|
+|[Long](types.md#long)|articleId|ID of an article belonging to the product|Yes|
 
 
 _**readById**_
 
-Liest ein Produkt anhand seiner ID
+Reads a product by its ID
 
 _Return type:_ [Product](types.md#product)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID des zu lesenden Produkts|Yes|
+|[Long](types.md#long)|id|ID of the product to be read|Yes|
 
 
 _**update**_
 
-Aktualisiert ein Produkt
+Updates a product
 
 _Return type:_ [Product](types.md#product)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Product](types.md#product)|toUpdate|Das zu aktualisierende Produkt|Yes|
+|[Product](types.md#product)|toUpdate|The product to be updated|Yes|
 
 
 
 ## ScenarioScriptingService
 ### Description
-Service zur Verarbeitung von ScenarioActualValue
+Service for processing ScenarioActualValue
 
 ### Methods
 
 _**createScenarioActualValue**_
 
-Erstellt ein ScenarioActualValue
+Creates a ScenarioActualValue
 
 _Return type:_ [ScenarioActualValue](types.md#scenarioactualvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScenarioActualValue](types.md#scenarioactualvalue)|toCreate|Das zu erstellende Actual-Value|Yes|
+|[ScenarioActualValue](types.md#scenarioactualvalue)|toCreate|The actual value to be created|Yes|
 
 
 _**findScenarioActualValueById**_
 
-Findet ein ScenarioActualValue über die ID
+Finds a ScenarioActualValue by its ID
 
 _Return type:_ [ScenarioActualValue](types.md#scenarioactualvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|actualValueId|ID von einem Actual-Value|Yes|
+|[Long](types.md#long)|actualValueId|ID of an actual value|Yes|
 
 
 _**findScenarioActualValuesBySelection**_
 
-Liest eine Liste von ScenarioActualValue gemäß der Selektion
+Reads a list of ScenarioActualValue according to the selection
 
 _Return type:_ Array<[ScenarioActualValue](types.md#scenarioactualvalue)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|referenceId|Eine Referenz-ID|Yes|
-|_string_|scenarioDimKey|Optional: Schlüssel einer Scenario-Dimension|No|
-|_string_|scenarioIdentifier|Optional: Identifier eines Scenarios|No|
+|[Long](types.md#long)|referenceId|A reference ID|Yes|
+|_string_|scenarioDimKey|Key of a scenario dimension (optional)|No|
+|_string_|scenarioIdentifier|Identifier of a scenario (optional)|No|
 
 
 _**findScenarioById**_
 
-Findet ein Scenario über die ID
+Finds a scenario by its ID
 
 _Return type:_ [Scenario](types.md#scenario)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|scenarioId|ID eines Scenarios|Yes|
+|[Long](types.md#long)|scenarioId|ID of a scenario|Yes|
 
 
 _**findScenarioByIdentifer**_
 
-Findet ein Scenario über den Identifier
+Finds a scenario by its identifier
 
 _Return type:_ [Scenario](types.md#scenario)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|scenarioIdentifier|Identifier eines Scenarios|Yes|
+|_string_|scenarioIdentifier|Identifier of a scenario|Yes|
 
 
 _**findScenarioByLabel**_
 
-Findet ein Scenario über das Label
+Finds a scenario by its label
 
 _Return type:_ [Scenario](types.md#scenario)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|scenarioLabel|Label eines Scenarios|Yes|
+|_string_|scenarioLabel|Label of a scenario|Yes|
 
 
 _**findScenarioDimensionById**_
 
-Findet eine Scenario-Dimension über die ID
+Finds a scenario dimension by its ID
 
 _Return type:_ [ScenarioDimension](types.md#scenariodimension)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Scenario](types.md#scenario)|scenario|Ein Scenario, in dem gesucht werden soll|Yes|
-|_number_|scenarioDimensionId|ID einer Scenario-Dimension|Yes|
+|[Scenario](types.md#scenario)|scenario|A scenario to search in|Yes|
+|[Long](types.md#long)|scenarioDimensionId|ID of a scenario dimension|Yes|
 
 
 _**findScenarioDimensionByKey**_
 
-Findet eine Scenario-Dimension über den Key
+Finds a scenario dimension by its key
 
 _Return type:_ [ScenarioDimension](types.md#scenariodimension)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[Scenario](types.md#scenario)|scenario|Ein Scenario, in dem gesucht werden soll|Yes|
-|_string_|scenarioDimensionKey|Key einer Scenario-Dimension|Yes|
+|[Scenario](types.md#scenario)|scenario|A scenario to search in|Yes|
+|_string_|scenarioDimensionKey|Key of a scenario dimension|Yes|
 
 
 _**findScenarioDimensionValueById**_
 
-Findet einen Scenario-Dimension-Wert über die ID
+Finds a scenario dimension value by its ID
 
 _Return type:_ [ScenarioDimensionValue](types.md#scenariodimensionvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScenarioDimension](types.md#scenariodimension)|scenarioDimension|Eine Scenario-Dimension, in der gesucht werden soll|Yes|
-|_number_|scenarioDimensionValueId|ID eines Scenario-Dimension-Werts|Yes|
+|[ScenarioDimension](types.md#scenariodimension)|scenarioDimension|A scenario dimension to search in|Yes|
+|[Long](types.md#long)|scenarioDimensionValueId|ID of a scenario dimension value|Yes|
 
 
 _**findScenarioDimensionValueByLabel**_
 
-Findet einen Scenario-Dimension-Wert über das Label
+Finds a scenario dimension value by its label
 
 _Return type:_ [ScenarioDimensionValue](types.md#scenariodimensionvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScenarioDimension](types.md#scenariodimension)|scenarioDimension|Eine Scenario-Dimension, in der gesucht werden soll|Yes|
-|_string_|scenarioDimensionValueLabel|Label eines Scenario-Dimension-Werts|Yes|
+|[ScenarioDimension](types.md#scenariodimension)|scenarioDimension|A scenario dimension to search in|Yes|
+|_string_|scenarioDimensionValueLabel|Label of a scenario dimension value|Yes|
 
 
 _**getNewActualValueDTO**_
 
-Erstellt ein neues ScenarioActualValue-DTO
+Creates a new ScenarioActualValue DTO
 
 _Return type:_ [ScenarioActualValue](types.md#scenarioactualvalue)
 
 _**updateScenarioActualValue**_
 
-Aktualisiert ein ScenarioActualValue
+Updates a ScenarioActualValue
 
 _Return type:_ [ScenarioActualValue](types.md#scenarioactualvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScenarioActualValue](types.md#scenarioactualvalue)|toUpdate|Das zu aktualisierende Actual-Value|Yes|
+|[ScenarioActualValue](types.md#scenarioactualvalue)|toUpdate|The actual value to be updated|Yes|
 
 
 
 ## ScriptOutputHelperService
 ### Description
-Ausgabe-Support Methoden
+Output support methods
 
 ### Methods
 
 _**createOutputRequest**_
 
-Erzeugt einen neuen Output-Request
+Creates a new output request
 
 _Return type:_ [ScriptOutputRequest](types.md#scriptoutputrequest)
 
 
 ## ScriptingIOFactory
 ### Description
-Factory zum Erzeugen von Writern und OutputStreams
+Factory for creating writers and output streams
 
 ### Methods
 
 _**createPlainWriter**_
 
-Erzeugt einen Writer für einfache Texte ohne besondere Formatierungs- oder Syntax-Unterstützung mit Standard-Zeilenumbruch (Windows).
+Creates a writer for plain text without special formatting or syntax support, using the default line break (Windows)
 
 _Return type:_ [PlainScriptingWriter](types.md#plainscriptingwriter)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Ziel-Stream, in den geschrieben wird|Yes|
+|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Target stream to write to|Yes|
 
 
 _**createPlainWriter**_
 
-Wie createPlainWriter(ScriptingOutputStream), aber mit einstellbarer Zeichenfolge für Zeilenumbrüche
+Like createPlainWriter(ScriptingOutputStream), but with a configurable character sequence for line breaks
 
 _Return type:_ [PlainScriptingWriter](types.md#plainscriptingwriter)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Ziel-Stream, in den geschrieben wird|Yes|
-|[ELinebreakType](types.md#elinebreaktype)|linebreakType|Zeichenfolge für einen Zeilenumbruch|Yes|
+|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Target stream to write to|Yes|
+|[ELinebreakType](types.md#elinebreaktype)|linebreakType|Character sequence for a line break|Yes|
 
 
 _**createStringCollector**_
 
-Erzeugt einen StringCollector, der geschriebene Daten als String sammelt.
+Creates a StringCollector that collects written data as a string
 
 _Return type:_ [StringCollectorOutputStream](types.md#stringcollectoroutputstream)
 
 _**createXmlWriter**_
 
-Erzeugt einen XmlWriter, der in den übergebenen Stream schreibt.
+Creates an XmlWriter that writes to the given stream
 
 _Return type:_ [ScriptingXmlWriter](types.md#scriptingxmlwriter)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Ziel-Stream, in den geschrieben wird|Yes|
-|_string_|encoding|Encoding (z.B. UTF-8)|Yes|
-|_boolean_|prettyPrint|besser leserlich formatieren?|No|
+|[ScriptingOutputStream](types.md#scriptingoutputstream)|destination|Target stream to write to|Yes|
+|_string_|encoding|Encoding (e.g. UTF-8)|Yes|
+|_boolean_|prettyPrint|Whether to format the output for better readability|Yes|
 
 
 
@@ -4019,2059 +4019,2071 @@ Services
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[TextEnumerationScriptingService](#textenumerationscriptingservice)|textEnumerationService|Service zur Verarbeitung von Text-Enumerationen|Yes|
-|[BundleSchemaScriptingService](#bundleschemascriptingservice)|bundleSchemaService|Service zur Verarbeitung von Artikeln-Gebinde-Relationen in Skripten|Yes|
-|[VariantAttributeScriptingService](#variantattributescriptingservice)|variantAttributeService|Service zur Verarbeitung von Variantenattributen in Skripten|Yes|
-|[CrmTaskScriptingService](#crmtaskscriptingservice)|crmTaskService|Service zur Verarbeitung von CRM-Aufgaben|Yes|
-|[ShelfDocumentScriptingService](#shelfdocumentscriptingservice)|shelfDocumentService|Service zur Verarbeitung von Shelf-Documents|Yes|
-|[AccountScriptingService](#accountscriptingservice)|accountService|Service zur Verarbeitung von Accounts|Yes|
-|[LoggingScriptingService](#loggingscriptingservice)|logger|Logging im Scripting|Yes|
-|[DeliveryMethodScriptingService](#deliverymethodscriptingservice)|deliveryMethodService|Verwaltung von Versandarten|Yes|
-|[CrmDealScriptingService](#crmdealscriptingservice)|crmDealService|Service zur Verarbeitung von Deals|Yes|
-|[ProductScriptingService](#productscriptingservice)|productService|Service zur Verarbeitung von Produkten in Skripten|Yes|
-|[ProductGroupScriptingService](#productgroupscriptingservice)|productGroupService|Service zur Verarbeitung von Warengruppen im Skripten|Yes|
-|[TextTemplateScriptingService](#texttemplatescriptingservice)|textTemplateService|Service zur Verarbeitung von TextTemplates in Skripten|Yes|
-|[ScriptOutputHelperService](#scriptoutputhelperservice)|outputHelper|Ausgabe-Support Methoden|Yes|
-|[ProductMainGroupScriptingService](#productmaingroupscriptingservice)|productMainGroupService|Service zur Verarbeitung von Hauptwarengruppen im Skripten|Yes|
-|[AccountListingScriptingService](#accountlistingscriptingservice)|accountListingService|Service zur Verarbeitung von Account-Listings in Skripten|Yes|
-|[dtoFactory](#dtofactory)|dtoFactory|Erstellt DTOs zur Verwendung im Skript|Yes|
-|[ScriptingIOFactory](#scriptingiofactory)|ioFactory|Factory zum Erzeugen von Writern und OutputStreams|Yes|
-|[ProductPriceScriptingService](#productpricescriptingservice)|priceService|Service zur Verarbeitung von Produktpreisen in Skripten|Yes|
-|[ScriptingUtilities](#scriptingutilities)|utils|Hilfsmethoden zur Verwendung im Scripting|Yes|
-|[VariantSchemaScriptingService](#variantschemascriptingservice)|variantSchemaService|Service zur Verarbeitung von Variantenschemas in Skripten|Yes|
-|[ArticleCustomerScriptingService](#articlecustomerscriptingservice)|articleCustomerService|Service zur Verarbeitung von Artikel-Kundenbeziehungen im Skripten|Yes|
-|[ArticleScriptingService](#articlescriptingservice)|articleService|Service zur Verarbeitung von Artikeln im Skripten|Yes|
-|[DocumentScriptingService](#documentscriptingservice)|documentService|Service to process documents|Yes|
-|[FreePrintingScriptingService](#freeprintingscriptingservice)|freePrintingService|Triggers free printing for supported output modules|Yes|
-|[ArticleListingScriptingService](#articlelistingscriptingservice)|articleListingService|Service zur Verarbeitung von Artikel-Listings im Skripten|Yes|
-|[VariantValueListingScriptingService](#variantvaluelistingscriptingservice)|variantValueListingService|Service zur Verarbeitung von Variantenattributwert-Listings in Skripten|Yes|
+|[AccountListingScriptingService](#accountlistingscriptingservice)|accountListingService|Service for processing account listings in scripts|Yes|
+|[AccountScriptingService](#accountscriptingservice)|accountService|Service for processing accounts|Yes|
+|[ArticleCustomerScriptingService](#articlecustomerscriptingservice)|articleCustomerService|Service for processing article-customer relations in scripts|Yes|
+|[ArticleListingScriptingService](#articlelistingscriptingservice)|articleListingService|Service for processing article listings in scripts|Yes|
+|[ArticleScriptingService](#articlescriptingservice)|articleService|Service for processing articles in scripts|Yes|
+|[ArticleStorageScriptingService](#articlestoragescriptingservice)|articleStorageService|Service for processing article-storage relations in scripts|Yes|
+|[ArticleSupplierScriptingService](#articlesupplierscriptingservice)|articleSupplierService|Service for processing article-supplier relations in scripts|Yes|
+|[AssetScriptingService](#assetscriptingservice)|assetService|Service for processing assets in scripts|Yes|
+|[AssetTypeScriptingService](#assettypescriptingservice)|assetTypeService|Service for processing asset types in scripts|Yes|
+|[BundleSchemaScriptingService](#bundleschemascriptingservice)|bundleSchemaService|Service for processing article-bundle relations in scripts|Yes|
 |[CommissionAssignmentScriptingService](#commissionassignmentscriptingservice)|commissionAssignmentService|Service for processing commission assignments|Yes|
-|[ArticleStorageScriptingService](#articlestoragescriptingservice)|articleStorageService|Service zur Verarbeitung von Artikel-Lager-Beziehungen im Skripten|Yes|
-|[FreeSequencerScriptingService](#freesequencerscriptingservice)|freeSequencerService|Anfragen von neuen Zählerkreis-Nummern|Yes|
-|[PaymentMethodScriptingService](#paymentmethodscriptingservice)|paymentMethodService|Verwaltung von Zahlungsarten|Yes|
-|[AssetTypeScriptingService](#assettypescriptingservice)|assetTypeService|Service zur Verarbeitung von AssetsTypen in Skripten|Yes|
-|[StockScriptingService](#stockscriptingservice)|stockService|Service zur Bestandsabfrage und Lagerbuchung in Skripten|Yes|
-|[VariantValueScriptingService](#variantvaluescriptingservice)|variantValueService|Service zur Verarbeitung von Variantenwerten in Skripten|Yes|
-|[AssetScriptingService](#assetscriptingservice)|assetService|Service zur Verarbeitung von Assets in Skripten|Yes|
-|[ScenarioScriptingService](#scenarioscriptingservice)|scenarioService|Service zur Verarbeitung von ScenarioActualValue|Yes|
-|[VqlScriptingService](#vqlscriptingservice)|vqlService|Service zur Verarbeitung von Accounts|Yes|
-|[UserAndGroupScriptingService](#userandgroupscriptingservice)|userAndGroupService|Lesen von Benutzern und Benutzergruppen|Yes|
-|[CrmActivityScriptingService](#crmactivityscriptingservice)|crmActivityService|Service zur Verarbeitung von CRM-Aktivitäten|Yes|
-|[VariantAttributeListingScriptingService](#variantattributelistingscriptingservice)|variantAttributeListingService|Service zur Verarbeitung von Variantenattribut-Listings in Skripten|Yes|
-|[TagScriptingService](#tagscriptingservice)|tagService|Service zur Verwendung von Tags|Yes|
-|[DeliveryTermScriptingService](#deliverytermscriptingservice)|deliveryTermService|Verwaltung von Lieferbedingungen|Yes|
-|[OpenItemScriptingService](#openitemscriptingservice)|openItemService|Service zur Verarbeitung von Offenen Posten|Yes|
-|[CrmDocumentRefScriptingService](#crmdocumentrefscriptingservice)|crmDocumentRefService|Verwaltung von CRM-Belegreferenzen|Yes|
-|[PaymentTermScriptingService](#paymenttermscriptingservice)|paymentTermService|Verwaltung von Zahlungsbedingungen|Yes|
-|[ArticleSupplierScriptingService](#articlesupplierscriptingservice)|articleSupplierService|Service zur Verarbeitung von Artikel-Lieferantenbeziehungen im Skripten|Yes|
-|[HttpClientScriptingService](#httpclientscriptingservice)|httpClientService|HTTP-Client im Scripting|Yes|
-|[CrmProjectScriptingService](#crmprojectscriptingservice)|crmProjectService|Service zur Verarbeitung von Projekten|Yes|
-|[DunningScriptingService](#dunningscriptingservice)|dunningService|Service zur Verarbeitung von Mahnungen|Yes|
+|[CrmActivityScriptingService](#crmactivityscriptingservice)|crmActivityService|Service for processing CRM activities|Yes|
+|[CrmDealScriptingService](#crmdealscriptingservice)|crmDealService|Service for processing deals|Yes|
+|[CrmDocumentRefScriptingService](#crmdocumentrefscriptingservice)|crmDocumentRefService|Management of CRM document references|Yes|
+|[CrmProjectScriptingService](#crmprojectscriptingservice)|crmProjectService|Service for processing projects|Yes|
+|[CrmTaskScriptingService](#crmtaskscriptingservice)|crmTaskService|Service for processing CRM tasks|Yes|
+|[DeliveryMethodScriptingService](#deliverymethodscriptingservice)|deliveryMethodService|Management of delivery methods|Yes|
+|[DeliveryTermScriptingService](#deliverytermscriptingservice)|deliveryTermService|Management of delivery terms|Yes|
+|[DocumentScriptingService](#documentscriptingservice)|documentService|Service to process documents|Yes|
+|[dtoFactory](#dtofactory)|dtoFactory|Creates DTOs for use in the script|Yes|
+|[DunningScriptingService](#dunningscriptingservice)|dunningService|Service for processing dunning letters|Yes|
+|[FreePrintingScriptingService](#freeprintingscriptingservice)|freePrintingService|Triggers free printing for supported output modules|Yes|
+|[FreeSequencerScriptingService](#freesequencerscriptingservice)|freeSequencerService|Requests new numbers from number ranges|Yes|
+|[HttpClientScriptingService](#httpclientscriptingservice)|httpClientService|HTTP client in scripting|Yes|
+|[ScriptingIOFactory](#scriptingiofactory)|ioFactory|Factory for creating writers and output streams|Yes|
+|[LoggingScriptingService](#loggingscriptingservice)|logger|Logging in scripting|Yes|
+|[OpenItemScriptingService](#openitemscriptingservice)|openItemService|Service for processing open items|Yes|
+|[ScriptOutputHelperService](#scriptoutputhelperservice)|outputHelper|Output support methods|Yes|
+|[PaymentMethodScriptingService](#paymentmethodscriptingservice)|paymentMethodService|Management of payment methods|Yes|
+|[PaymentTermScriptingService](#paymenttermscriptingservice)|paymentTermService|Management of payment terms|Yes|
+|[ProductPriceScriptingService](#productpricescriptingservice)|priceService|Service for processing product prices in scripts|Yes|
+|[ProductGroupScriptingService](#productgroupscriptingservice)|productGroupService|Service for processing product groups in scripts|Yes|
+|[ProductMainGroupScriptingService](#productmaingroupscriptingservice)|productMainGroupService|Service for processing main product groups in scripts|Yes|
+|[ProductScriptingService](#productscriptingservice)|productService|Service for processing products in scripts|Yes|
+|[ScenarioScriptingService](#scenarioscriptingservice)|scenarioService|Service for processing ScenarioActualValue|Yes|
+|[ShelfDocumentScriptingService](#shelfdocumentscriptingservice)|shelfDocumentService|Service for processing shelf documents|Yes|
+|[StockScriptingService](#stockscriptingservice)|stockService|Service for stock queries and storage bookings in scripts|Yes|
+|[TagScriptingService](#tagscriptingservice)|tagService|Service for using tags|Yes|
+|[TextEnumerationScriptingService](#textenumerationscriptingservice)|textEnumerationService|Service for processing text enumerations|Yes|
+|[TextTemplateScriptingService](#texttemplatescriptingservice)|textTemplateService|Service for processing TextTemplates in scripts|Yes|
+|[UserAndGroupScriptingService](#userandgroupscriptingservice)|userAndGroupService|Reading users and user groups|Yes|
+|[ScriptingUtilities](#scriptingutilities)|utils|Helper methods for use in scripting|Yes|
+|[VariantAttributeListingScriptingService](#variantattributelistingscriptingservice)|variantAttributeListingService|Service for processing variant attribute listings in scripts|Yes|
+|[VariantAttributeScriptingService](#variantattributescriptingservice)|variantAttributeService|Service for processing variant attributes in scripts|Yes|
+|[VariantSchemaScriptingService](#variantschemascriptingservice)|variantSchemaService|Service for processing variant schemas in scripts|Yes|
+|[VariantValueListingScriptingService](#variantvaluelistingscriptingservice)|variantValueListingService|Service for processing variant attribute value listings in scripts|Yes|
+|[VariantValueScriptingService](#variantvaluescriptingservice)|variantValueService|Service for processing variant values in scripts|Yes|
+|[VqlScriptingService](#vqlscriptingservice)|vqlService|Service to execute vql queries|Yes|
 
 
 
 ## ScriptingUtilities
 ### Description
-Hilfsmethoden zur Verwendung im Scripting
+Helper methods for use in scripting
 
 ### Methods
 
 _**concatLists**_
 
-Verkettet zwei Listen
+Concatenates two lists
 
 _Return type:_ _Array<object>_
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<object>_|firstList|Erste Liste|No|
-|_Array<object>_|secondList|Zweite Liste|No|
+|_Array<object>_|firstList|First list|No|
+|_Array<object>_|secondList|Second list|No|
 
 
 _**dateNow**_
 
-Aktuelles Datum
+Current date
 
 _Return type:_ [ScriptingDate](types.md#scriptingdate)
 
 _**dateTimeNow**_
 
-Aktueller Datum-Zeit-Wert
+Current date-time value
 
 _Return type:_ [ScriptingDateTime](types.md#scriptingdatetime)
 
 _**newBigDecimal**_
 
-Erstellt eine neue BigDecimal-Instanz
+Creates a new BigDecimal instance
 
 _Return type:_ _number_
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|value|Der Quell-Wert|Yes|
-|_number_|scale|Anzahl Nachkommastellen|No|
+|_object_|value|The source value|Yes|
 
 
 _**newBigDecimal**_
 
-Erstellt eine neue BigDecimal-Instanz
+Creates a new BigDecimal instance
 
 _Return type:_ _number_
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|value|Der Quell-Wert|Yes|
+|_object_|value|The source value|Yes|
+|_number_|scale|Number of decimal places|Yes|
 
 
 _**toApiReference**_
 
-Erstellt eine API-Referenz
+Creates an API reference
 
 _Return type:_ [ApiObjectReference](types.md#apiobjectreference)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_object_|source|Das Quell-Objekt|No|
+|_object_|source|The source object|No|
 
 
 
 ## ShelfDocumentScriptingService
 ### Description
-Service zur Verarbeitung von Shelf-Documents
+Service for processing shelf documents
 
 ### Methods
 
 _**create**_
 
-Legt ein Dokument an. Der Inhalt muss noch separat hochgeladen werden.
+Creates a document. The content must be uploaded separately.
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|fileName|Dateiname|Yes|
-|_string_|documentTypeKey|Schlüssel des Dokumenttypen|Yes|
+|_string_|fileName|File name|Yes|
+|_string_|documentTypeKey|Key of the document type|Yes|
 
 
 _**createAttribution**_
 
-Erstellt eine neue Verknüpfung zwischen einem DMS-Dokument und einem Geschäftsobjekt
+Creates a new attribution between a DMS document and a business object
 
 _Return type:_ [ShelfDocumentAttribution](types.md#shelfdocumentattribution)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ShelfDocumentAttribution](types.md#shelfdocumentattribution)|attribution|Die zu erstellende Verknüpfung|Yes|
+|[ShelfDocumentAttribution](types.md#shelfdocumentattribution)|attribution|The attribution to create|Yes|
 
 
 _**createDmsOutputStream**_
 
-Erzeugt einen OutputStream, der geschriebene Daten als Datei ins DMS lädt.
+Creates an OutputStream that uploads the written data as a file to the DMS
 
 _Return type:_ [DmsOutputStream](types.md#dmsoutputstream)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|shelfDocumentId|ID des Dokuments|Yes|
-|_string_|fileName|Dateiname|Yes|
+|[Long](types.md#long)|shelfDocumentId|ID of the document|Yes|
+|_string_|fileName|File name|Yes|
 
 
 _**deleteAttribution**_
 
-Löscht eine DMS-Verknüpfung
+Deletes a DMS attribution
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|attributionId|ID der Verknüpfung|Yes|
+|[Long](types.md#long)|attributionId|ID of the attribution|Yes|
 
 
 _**downloadIntoDMS**_
 
-Lädt eine Datei von einer URL mit Authentifizierung herunter und erstellt ein neues DMS-Dokument
+Downloads a file from a URL and creates a new DMS document
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|url|Download-URL|Yes|
-|[EScriptingAuthenticationType](types.md#escriptingauthenticationtype)|authenticationType|Art der Authentifizierung (BASIC_AUTH, BEARER_TOKEN)|Yes|
-|_string_|authValue|Authentifizierungswert — Platzhalter (z.B. {{secret:myApi:token}}) oder Klartext. Bei BASIC_AUTH im Format 'username:password'|Yes|
-|_string_|documentTypeKey|Schlüssel der Dokumentenart|Yes|
+|_string_|url|Download URL|Yes|
+|_string_|documentTypeKey|Key of the document type|Yes|
 
 
 _**downloadIntoDMS**_
 
-Lädt eine Datei von einer URL herunter und erstellt ein neues DMS-Dokument
+Downloads a file from a URL with authentication and creates a new DMS document
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|url|Download-URL|Yes|
-|_string_|documentTypeKey|Schlüssel der Dokumentenart|Yes|
+|_string_|url|Download URL|Yes|
+|[EScriptingAuthenticationType](types.md#escriptingauthenticationtype)|authenticationType|Authentication type (BASIC_AUTH, BEARER_TOKEN)|Yes|
+|_string_|authValue|Authentication value — placeholder (e.g. {{secret:myApi:token}}) or plain text. For BASIC_AUTH in the format 'username:password'.|Yes|
+|_string_|documentTypeKey|Key of the document type|Yes|
 
 
 _**findShelfDocumentTypeByKey**_
 
-Findet ein Dokumentenart über ihren Schlüssel
+Finds a document type by its key
 
 _Return type:_ [ShelfDocumentType](types.md#shelfdocumenttype)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|key|Der Schlüssel einer Dokumentenart|Yes|
+|_string_|key|The key of a document type|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[ShelfDocument](types.md#shelfdocument)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**setDeletionState**_
 
-Setzt den Lösch-Status eines Dokuments
+Sets the deletion state of a document
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|shelfDocumentId|ID des Dokuments|Yes|
-|[EShelfDocumentDeletionState](types.md#eshelfdocumentdeletionstate)|newState|neuer Löschstatus|Yes|
+|[Long](types.md#long)|shelfDocumentId|ID of the document|Yes|
+|[EShelfDocumentDeletionState](types.md#eshelfdocumentdeletionstate)|newState|New deletion state|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ShelfDocument](types.md#shelfdocument)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[ShelfDocument](types.md#shelfdocument)|toUpdate|The DTO to update|Yes|
 
 
 _**updateAttribution**_
 
-Aktualisiert eine bestehende DMS-Verknüpfung
+Updates an existing DMS attribution
 
 _Return type:_ [ShelfDocumentAttribution](types.md#shelfdocumentattribution)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[ShelfDocumentAttribution](types.md#shelfdocumentattribution)|attribution|Die zu aktualisierende Verknüpfung|Yes|
+|[ShelfDocumentAttribution](types.md#shelfdocumentattribution)|attribution|The attribution to update|Yes|
 
 
 
 ## StockScriptingService
 ### Description
-Service zur Bestandsabfrage und Lagerbuchung in Skripten
+Service for stock queries and storage bookings in scripts
 
 ### Methods
 
 _**bookBulkStockTransfer**_
 
-Führt eine Stapel-Lagerumbuchung durch
+Executes a bulk stock transfer
 
 _Return type:_ [BulkTransferResult](types.md#bulktransferresult)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[BulkTransferRequestApi](types.md#bulktransferrequestapi)|bulkStockTransfer|Anweisungen für die Lagerumbuchungen|Yes|
+|[BulkTransferRequestApi](types.md#bulktransferrequestapi)|bulkStockTransfer|Instructions for the stock transfers|Yes|
 
 
 _**bookManualStockMovement**_
 
-Bucht eine manuelle Lagerbewegung
+Books a manual stock movement
 
 _Return type:_ [Stock](types.md#stock)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[StockMovementManualApi](types.md#stockmovementmanualapi)|stockMovementManual|Infos zur Durchführung der manuellen Lagerbuchung|Yes|
+|[StockMovementManualApi](types.md#stockmovementmanualapi)|stockMovementManual|Information for executing the manual storage booking|Yes|
 
 
 _**bookStockTransfer**_
 
-Bucht eine Umlagerung
+Books a stock transfer
 
 _Return type:_ [StockTransferResult](types.md#stocktransferresult)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[StockTransferApi](types.md#stocktransferapi)|stockTransfer|Details zur Umlagerung|Yes|
+|[StockTransferApi](types.md#stocktransferapi)|stockTransfer|Details of the stock transfer|Yes|
 
 
 _**findAllByArticleAndStorageBin**_
 
-Liefert alle Bestände zu einem Artikel auf einem Lagerplatz
+Returns all stocks of an article in a storage bin
 
 _Return type:_ Array<[Stock](types.md#stock)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|storageBinId|ID des Lagerplatzes|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|storageBinId|ID of the storage bin|Yes|
 
 
 _**findByArticleAndStorage**_
 
-Liefert alle Bestände zu einem Artikel in einem Lager
+Returns all stocks of an article in a storage
 
 _Return type:_ Array<[Stock](types.md#stock)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleId|ID des Artikels|Yes|
-|_number_|storageId|ID des Lagers|Yes|
+|[Long](types.md#long)|articleId|ID of the article|Yes|
+|[Long](types.md#long)|storageId|ID of the storage|Yes|
 
 
 _**findByArticleSerialNumberAndStorage**_
 
-Liefert alle Bestände zu einer Artikel-Seriennummer in einem Lager
+Returns all stocks of an article serial number in a storage
 
 _Return type:_ Array<[Stock](types.md#stock)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleSerialNumberId|ID der Artikel-Seriennummer|Yes|
-|_number_|storageId|ID des Lagers|Yes|
+|[Long](types.md#long)|articleSerialNumberId|ID of the article serial number|Yes|
+|[Long](types.md#long)|storageId|ID of the storage|Yes|
 
 
 _**findByArticleSerialNumberAndStorageBin**_
 
-Liefert den Bestand zu einer Artikel-Seriennummer auf einem Lagerplatz
+Returns the stock of an article serial number in a storage bin
 
 _Return type:_ [Stock](types.md#stock)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|articleSerialNumberId|ID der Artikel-Seriennummer|Yes|
-|_number_|storageBinId|ID des Lagerplatzes|Yes|
+|[Long](types.md#long)|articleSerialNumberId|ID of the article serial number|Yes|
+|[Long](types.md#long)|storageBinId|ID of the storage bin|Yes|
 
 
 
 ## TagScriptingService
 ### Description
-Service zur Verwendung von Tags
+Service for using tags
 
 ### Methods
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[TagDto](types.md#tagdto)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [TagDto](types.md#tagdto)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 
 ## TextEnumerationScriptingService
 ### Description
-Service zur Verarbeitung von Text-Enumerationen
+Service for processing text enumerations
 
 ### Methods
 
 _**activate**_
 
-Aktiviert eine Text-Enumeration
+Activates a text enumeration
 
 _Return type:_ [TextEnumGet](types.md#textenumget)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu aktivierenden Text-Enumeration|Yes|
+|[Long](types.md#long)|id|ID of the text enumeration to activate|Yes|
 
 
 _**create**_
 
-Erstellt eine Text-Enumeration
+Creates a text enumeration
 
 _Return type:_ [TextEnumGet](types.md#textenumget)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TextEnumCreate](types.md#textenumcreate)|toCreate|Die zu erstellende Text-Enumeration|Yes|
+|[TextEnumCreate](types.md#textenumcreate)|toCreate|The text enumeration to create|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert eine Text-Enumeration
+Deactivates a text enumeration
 
 _Return type:_ [TextEnumGet](types.md#textenumget)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu deaktivierenden Text-Enumeration|Yes|
+|[Long](types.md#long)|id|ID of the text enumeration to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Text-Enumeration
+Deletes a text enumeration
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Text-Enumeration|Yes|
+|[Long](types.md#long)|id|ID of the text enumeration to delete|Yes|
 
 
 _**getNewCreateDto**_
 
-Erstellt eine neue DTO-Instanz zum Anlegen einer Text-Enumeration
+Creates a new DTO instance for creating a text enumeration
 
 _Return type:_ [TextEnumCreate](types.md#textenumcreate)
 
 _**readAllById**_
 
-Liest eine Liste von Text-Enumerationen über ihre IDs
+Reads a list of text enumerations by their IDs
 
 _Return type:_ Array<[TextEnumGet](types.md#textenumget)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|IDs der Text-Enumerationen|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the text enumerations|Yes|
 
 
 _**readById**_
 
-Liest eine Text-Enumeration über ihre ID
+Reads a text enumeration by its ID
 
 _Return type:_ [TextEnumGet](types.md#textenumget)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der Text-Enumeration|Yes|
+|[Long](types.md#long)|id|ID of the text enumeration|Yes|
 
 
 _**update**_
 
-Aktualisiert eine Text-Enumeration
+Updates a text enumeration
 
 _Return type:_ [TextEnumGet](types.md#textenumget)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TextEnumGet](types.md#textenumget)|toUpdate|Die zu aktualisierende Text-Enumeration|Yes|
+|[TextEnumGet](types.md#textenumget)|toUpdate|The text enumeration to update|Yes|
 
 
 
 ## TextTemplateScriptingService
 ### Description
-Service zur Verarbeitung von TextTemplates in Skripten
+Service for processing TextTemplates in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TextTemplate](types.md#texttemplate)|toCreate|Das zu persistierende DTO|Yes|
+|[TextTemplate](types.md#texttemplate)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[TextTemplate](types.md#texttemplate)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TextTemplate](types.md#texttemplate)|toStore|Das zu persistierende DTO|Yes|
+|[TextTemplate](types.md#texttemplate)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [TextTemplate](types.md#texttemplate)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TextTemplate](types.md#texttemplate)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[TextTemplate](types.md#texttemplate)|toUpdate|The DTO to update|Yes|
 
 
 
 ## UserAndGroupScriptingService
 ### Description
-Lesen von Benutzern und Benutzergruppen
+Reading users and user groups
 
 ### Methods
 
 _**findGroupById**_
 
-Findet eine Benutzergruppe über ihre ID
+Finds a user group by its ID
 
 _Return type:_ [Group](types.md#group)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|groupId|ID einer Benutzergruppe|Yes|
+|[Long](types.md#long)|groupId|ID of a user group|Yes|
 
 
 _**findGroupByLabel**_
 
-Findet eine Benutzergruppe über ihr Label
+Finds a user group by its label
 
 _Return type:_ [Group](types.md#group)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|groupLabel|Label einer Benutzergruppe|Yes|
+|_string_|groupLabel|Label of a user group|Yes|
 
 
 _**findUserById**_
 
-Findet einen Benutzer über seine ID
+Finds a user by its ID
 
 _Return type:_ [User](types.md#user)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|userId|ID eines Benutzers|Yes|
+|[Long](types.md#long)|userId|ID of a user|Yes|
 
 
 _**findUserByName**_
 
-Findet einen Benutzer über seinen Benutzernamen
+Finds a user by its user name
 
 _Return type:_ [User](types.md#user)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|userName|Benutzername|Yes|
+|_string_|userName|User name|Yes|
 
 
 _**getCurrentUser**_
 
-Liefert den aktuellen Benutzer
+Returns the current user
 
 _Return type:_ [User](types.md#user)
 
 
 ## VariantAttributeListingScriptingService
 ### Description
-Service zur Verarbeitung von Variantenattribut-Listings in Skripten
+Service for processing variant attribute listings in scripts
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [VariantAttributeListing](types.md#variantattributelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttributeListing](types.md#variantattributelisting)|toCreate|Das zu persistierende DTO|Yes|
+|[VariantAttributeListing](types.md#variantattributelisting)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [VariantAttributeListing](types.md#variantattributelisting)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[VariantAttributeListing](types.md#variantattributelisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [VariantAttributeListing](types.md#variantattributelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [VariantAttributeListing](types.md#variantattributelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttributeListing](types.md#variantattributelisting)|toStore|Das zu persistierende DTO|Yes|
+|[VariantAttributeListing](types.md#variantattributelisting)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [VariantAttributeListing](types.md#variantattributelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttributeListing](types.md#variantattributelisting)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[VariantAttributeListing](types.md#variantattributelisting)|toUpdate|The DTO to update|Yes|
 
 
 
 ## VariantAttributeScriptingService
 ### Description
-Service zur Verarbeitung von Variantenattributen in Skripten
+Service for processing variant attributes in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttribute](types.md#variantattribute)|toCreate|Das zu persistierende DTO|Yes|
+|[VariantAttribute](types.md#variantattribute)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[VariantAttribute](types.md#variantattribute)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttribute](types.md#variantattribute)|toStore|Das zu persistierende DTO|Yes|
+|[VariantAttribute](types.md#variantattribute)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [VariantAttribute](types.md#variantattribute)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantAttribute](types.md#variantattribute)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[VariantAttribute](types.md#variantattribute)|toUpdate|The DTO to update|Yes|
 
 
 
 ## VariantSchemaScriptingService
 ### Description
-Service zur Verarbeitung von Variantenschemas in Skripten
+Service for processing variant schemas in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantSchema](types.md#variantschema)|toCreate|Das zu persistierende DTO|Yes|
+|[VariantSchema](types.md#variantschema)|toCreate|The DTO to persist|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[VariantSchema](types.md#variantschema)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantSchema](types.md#variantschema)|toStore|Das zu persistierende DTO|Yes|
+|[VariantSchema](types.md#variantschema)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [VariantSchema](types.md#variantschema)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantSchema](types.md#variantschema)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[VariantSchema](types.md#variantschema)|toUpdate|The DTO to update|Yes|
 
 
 
 ## VariantValueListingScriptingService
 ### Description
-Service zur Verarbeitung von Variantenattributwert-Listings in Skripten
+Service for processing variant attribute value listings in scripts
 
 ### Methods
 
 _**create**_
 
-Persistiert ein DTO
+Persists a DTO
 
 _Return type:_ [VariantValueListing](types.md#variantvaluelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantValueListing](types.md#variantvaluelisting)|toCreate|Das zu persistierende DTO|Yes|
+|[VariantValueListing](types.md#variantvaluelisting)|toCreate|The DTO to persist|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**getNewDto**_
 
-Erstellt eine neue DTO-Instanz
+Creates a new DTO instance
 
 _Return type:_ [VariantValueListing](types.md#variantvaluelisting)
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[VariantValueListing](types.md#variantvaluelisting)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [VariantValueListing](types.md#variantvaluelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**store**_
 
-Persistiert eine DTO
+Persists a DTO
 
 _Return type:_ [VariantValueListing](types.md#variantvaluelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantValueListing](types.md#variantvaluelisting)|toStore|Das zu persistierende DTO|Yes|
+|[VariantValueListing](types.md#variantvaluelisting)|toStore|The DTO to persist|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [VariantValueListing](types.md#variantvaluelisting)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantValueListing](types.md#variantvaluelisting)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[VariantValueListing](types.md#variantvaluelisting)|toUpdate|The DTO to update|Yes|
 
 
 
 ## VariantValueScriptingService
 ### Description
-Service zur Verarbeitung von Variantenwerten in Skripten
+Service for processing variant values in scripts
 
 ### Methods
 
 _**activate**_
 
-Aktiviert ein DTO
+Activates a DTO
 
 _Return type:_ [VariantValue](types.md#variantvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToActivate|ID vom zu aktivierenden DTO|Yes|
+|[Long](types.md#long)|idToActivate|ID of the DTO to activate|Yes|
 
 
 _**createValue**_
 
-Erstellt einen Variantenwert für ein Attribut
+Creates a variant value for an attribute
 
 _Return type:_ [VariantValue](types.md#variantvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|attributeId|ID des Attributs|Yes|
-|[VariantValue](types.md#variantvalue)|value|Der zu erstellende Variantenwert|Yes|
+|[Long](types.md#long)|attributeId|ID of the attribute|Yes|
+|[VariantValue](types.md#variantvalue)|value|The variant value to create|Yes|
 
 
 _**createValues**_
 
-Erstellt mehrere Variantenwerte für ein Attribut
+Creates multiple variant values for an attribute
 
 _Return type:_ Array<[VariantValue](types.md#variantvalue)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|attributeId|ID des Attributs|Yes|
-|Array<[VariantValue](types.md#variantvalue)>|values|Die zu erstellenden Variantenwerte|Yes|
+|[Long](types.md#long)|attributeId|ID of the attribute|Yes|
+|Array<[VariantValue](types.md#variantvalue)>|values|The variant values to create|Yes|
 
 
 _**deactivate**_
 
-Deaktiviert ein DTO
+Deactivates a DTO
 
 _Return type:_ [VariantValue](types.md#variantvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|idToDeactivate|ID vom zu deaktivierenden DTO|Yes|
+|[Long](types.md#long)|idToDeactivate|ID of the DTO to deactivate|Yes|
 
 
 _**deleteById**_
 
-Löscht eine Entity
+Deletes an entity
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID der zu löschenden Entity|Yes|
+|[Long](types.md#long)|id|ID of the entity to delete|Yes|
 
 
 _**findAllByAttributeId**_
 
-Liefert alle Variantenwerte eines Attributs
+Returns all variant values of an attribute
 
 _Return type:_ Array<[VariantValue](types.md#variantvalue)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|attributeId|ID des Attributs|Yes|
+|[Long](types.md#long)|attributeId|ID of the attribute|Yes|
 
 
 _**readAllById**_
 
-Liest eine Liste von DTOs
+Reads a list of DTOs
 
 _Return type:_ Array<[VariantValue](types.md#variantvalue)>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_Array<number>_|ids|Die Liste der gelesenen DTOs|Yes|
+|Array<[Long](types.md#long)>|ids|IDs of the DTOs to read|Yes|
 
 
 _**readById**_
 
-Liest ein DTO
+Reads a DTO
 
 _Return type:_ [VariantValue](types.md#variantvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_number_|id|ID vom zu lesenden DTO|Yes|
+|[Long](types.md#long)|id|ID of the DTO to read|Yes|
 
 
 _**update**_
 
-Aktualisiert ein persistiertes DTO
+Updates a persisted DTO
 
 _Return type:_ [VariantValue](types.md#variantvalue)
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[VariantValue](types.md#variantvalue)|toUpdate|Die zu aktualisierende Entity|Yes|
+|[VariantValue](types.md#variantvalue)|toUpdate|The DTO to update|Yes|
 
 
 
 ## VqlScriptingService
 ### Description
-Service zur Verarbeitung von Accounts
+Service to execute vql queries
 
 ### Methods
 
 _**query**_
 
-Führt eine VQL mit Parametern aus
+Executes a VQL query with parameters
 
 _Return type:_ Array<_Map<string,object>_>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|vql|Die auszuführende VQL|Yes|
-|_number_|limit|Maximale Anzahl der Ergebnisdatensätze|Yes|
-|Map<string,_Array<object>_>|variablesWithValues|Variablen mit Werten für die Ausführung der VQL|Yes|
+|_string_|vql|The VQL query to execute|Yes|
+|_number_|limit|Maximum number of result records|Yes|
 
 
 _**query**_
 
-Führt eine VQL mit Parametern aus
+Executes a VQL query with parameters
 
 _Return type:_ Array<_Map<string,object>_>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|vql|Die auszuführende VQL|Yes|
-|_number_|limit|Maximale Anzahl der Ergebnisdatensätze|Yes|
+|_string_|vql|The VQL query to execute|Yes|
+|_number_|limit|Maximum number of result records|Yes|
+|Map<string,_Array<object>_>|variablesWithValues|Variables with values for executing the VQL query|Yes|
 
 
 _**queryAll**_
 
-Führt eine VQL mit Parametern aus
+Executes a VQL query with parameters
 
 _Return type:_ Array<_Map<string,object>_>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|vql|Die auszuführende VQL|Yes|
-|Map<string,_Array<object>_>|variablesWithValues|Variablen mit Werten für die Ausführung der VQL|Yes|
+|_string_|vql|The VQL query to execute|Yes|
 
 
 _**queryAll**_
 
-Führt eine VQL mit Parametern aus
+Executes a VQL query with parameters
 
 _Return type:_ Array<_Map<string,object>_>
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|_string_|vql|Die auszuführende VQL|Yes|
+|_string_|vql|The VQL query to execute|Yes|
+|Map<string,_Array<object>_>|variablesWithValues|Variables with values for executing the VQL query|Yes|
 
 
 
 ## dtoFactory
 ### Description
-Erstellt DTOs zur Verwendung im Skript
+Creates DTOs for use in the script
 
 ### Methods
 
 _**createAccount**_
 
-Erstellt einen neue Instanz von Account
+Creates a new instance of Account
 
 _Return type:_ [Account](types.md#account)
 
 _**createAccountAddress**_
 
-Erstellt einen neue Instanz von AccountAddress
+Creates a new instance of AccountAddress
 
 _Return type:_ [AccountAddress](types.md#accountaddress)
 
 _**createAccountBankdetail**_
 
-Erstellt einen neue Instanz von AccountBankdetail
+Creates a new instance of AccountBankdetail
 
 _Return type:_ [AccountBankdetail](types.md#accountbankdetail)
 
 _**createAccountLoanValue**_
 
-Erstellt einen neue Instanz von AccountLoanValue
+Creates a new instance of AccountLoanValue
 
 _Return type:_ [AccountLoanValue](types.md#accountloanvalue)
 
 _**createAccountManufacturer**_
 
-Erstellt einen neue Instanz von AccountManufacturer
+Creates a new instance of AccountManufacturer
 
 _Return type:_ [AccountManufacturer](types.md#accountmanufacturer)
 
 _**createAccountManufacturerDescription**_
 
-Erstellt einen neue Instanz von AccountManufacturerDescription
+Creates a new instance of AccountManufacturerDescription
 
 _Return type:_ [AccountManufacturerDescription](types.md#accountmanufacturerdescription)
 
 _**createAccountPerson**_
 
-Erstellt einen neue Instanz von AccountPerson
+Creates a new instance of AccountPerson
 
 _Return type:_ [AccountPerson](types.md#accountperson)
 
 _**createAccountRelation**_
 
-Erstellt einen neue Instanz von AccountRelation
+Creates a new instance of AccountRelation
 
 _Return type:_ [AccountRelation](types.md#accountrelation)
 
 _**createAdditionalParameter**_
 
-Erstellt einen neue Instanz von AdditionalParameter
+Creates a new instance of AdditionalParameter
 
 _Return type:_ [AdditionalParameter](types.md#additionalparameter)
 
 _**createApiCreatableReference**_
 
-Erstellt einen neue Instanz von ApiCreatableReference
+Creates a new instance of ApiCreatableReference
 
 _Return type:_ [ApiCreatableReference](types.md#apicreatablereference)
 
 _**createApiObjectReference**_
 
-Erstellt einen neue Instanz von ApiObjectReference
+Creates a new instance of ApiObjectReference
 
 _Return type:_ [ApiObjectReference](types.md#apiobjectreference)
 
 _**createArticle**_
 
-Erstellt einen neue Instanz von Article
+Creates a new instance of Article
 
 _Return type:_ [Article](types.md#article)
 
 _**createArticleAssetInformation**_
 
-Erstellt einen neue Instanz von ArticleAssetInformation
+Creates a new instance of ArticleAssetInformation
 
 _Return type:_ [ArticleAssetInformation](types.md#articleassetinformation)
 
 _**createArticleAvailabilityDetermination**_
 
-Erstellt einen neue Instanz von ArticleAvailabilityDetermination
+Creates a new instance of ArticleAvailabilityDetermination
 
 _Return type:_ [ArticleAvailabilityDetermination](types.md#articleavailabilitydetermination)
 
 _**createArticleIdentifier**_
 
-Erstellt einen neue Instanz von ArticleIdentifier
+Creates a new instance of ArticleIdentifier
 
 _Return type:_ [ArticleIdentifier](types.md#articleidentifier)
 
 _**createArticleListing**_
 
-Erstellt einen neue Instanz von ArticleListing
+Creates a new instance of ArticleListing
 
 _Return type:_ [ArticleListing](types.md#articlelisting)
 
 _**createArticleListing$WithDefaults_List_ArticleIdentifier**_
 
-Erstellt einen neue Instanz von ArticleListing$WithDefaults_List_ArticleIdentifier
+Creates a new instance of ArticleListing$WithDefaults_List_ArticleIdentifier
 
 _Return type:_ [ArticleListing$WithDefaults_List_ArticleIdentifier](types.md#articlelistingwithdefaults_list_articleidentifier)
 
 _**createArticleListing$WithDefaults_String**_
 
-Erstellt einen neue Instanz von ArticleListing$WithDefaults_String
+Creates a new instance of ArticleListing$WithDefaults_String
 
 _Return type:_ [ArticleListing$WithDefaults_String](types.md#articlelistingwithdefaults_string)
 
 _**createArticlePrintLabelSettings**_
 
-Erstellt einen neue Instanz von ArticlePrintLabelSettings
+Creates a new instance of ArticlePrintLabelSettings
 
 _Return type:_ [ArticlePrintLabelSettings](types.md#articleprintlabelsettings)
 
 _**createArticleSerialNumber**_
 
-Erstellt einen neue Instanz von ArticleSerialNumber
+Creates a new instance of ArticleSerialNumber
 
 _Return type:_ [ArticleSerialNumber](types.md#articleserialnumber)
 
 _**createAssemblyComponentReturnLine**_
 
-Erstellt einen neue Instanz von AssemblyComponentReturnLine
+Creates a new instance of AssemblyComponentReturnLine
 
 _Return type:_ [AssemblyComponentReturnLine](types.md#assemblycomponentreturnline)
 
 _**createAssetType**_
 
-Erstellt einen neue Instanz von AssetType
+Creates a new instance of AssetType
 
 _Return type:_ [AssetType](types.md#assettype)
 
 _**createBulkTransferRequestApi**_
 
-Erstellt einen neue Instanz von BulkTransferRequestApi
+Creates a new instance of BulkTransferRequestApi
 
 _Return type:_ [BulkTransferRequestApi](types.md#bulktransferrequestapi)
 
 _**createBulkTransferResult**_
 
-Erstellt einen neue Instanz von BulkTransferResult
+Creates a new instance of BulkTransferResult
 
 _Return type:_ [BulkTransferResult](types.md#bulktransferresult)
 
 _**createBundleUnitTypeRatio**_
 
-Erstellt einen neue Instanz von BundleUnitTypeRatio
+Creates a new instance of BundleUnitTypeRatio
 
 _Return type:_ [BundleUnitTypeRatio](types.md#bundleunittyperatio)
 
 _**createContact**_
 
-Erstellt einen neue Instanz von Contact
+Creates a new instance of Contact
 
 _Return type:_ [Contact](types.md#contact)
 
 _**createCountryReference**_
 
-Erstellt einen neue Instanz von CountryReference
+Creates a new instance of CountryReference
 
 _Return type:_ [CountryReference](types.md#countryreference)
 
 _**createCreateNewDocumentRequest**_
 
-Erstellt einen neue Instanz von CreateNewDocumentRequest
+Creates a new instance of CreateNewDocumentRequest
 
 _Return type:_ [CreateNewDocumentRequest](types.md#createnewdocumentrequest)
 
 _**createCrmActivity**_
 
-Erstellt einen neue Instanz von CrmActivity
+Creates a new instance of CrmActivity
 
 _Return type:_ [CrmActivity](types.md#crmactivity)
 
 _**createCrmActivityOffHours**_
 
-Erstellt einen neue Instanz von CrmActivityOffHours
+Creates a new instance of CrmActivityOffHours
 
 _Return type:_ [CrmActivityOffHours](types.md#crmactivityoffhours)
 
 _**createCrmActivityType**_
 
-Erstellt einen neue Instanz von CrmActivityType
+Creates a new instance of CrmActivityType
 
 _Return type:_ [CrmActivityType](types.md#crmactivitytype)
 
 _**createCrmChecklistItem**_
 
-Erstellt einen neue Instanz von CrmChecklistItem
+Creates a new instance of CrmChecklistItem
 
 _Return type:_ [CrmChecklistItem](types.md#crmchecklistitem)
 
 _**createCrmDeal**_
 
-Erstellt einen neue Instanz von CrmDeal
+Creates a new instance of CrmDeal
 
 _Return type:_ [CrmDeal](types.md#crmdeal)
 
 _**createCrmObjectRef**_
 
-Erstellt einen neue Instanz von CrmObjectRef
+Creates a new instance of CrmObjectRef
 
 _Return type:_ [CrmObjectRef](types.md#crmobjectref)
 
 _**createCrmParticipant**_
 
-Erstellt einen neue Instanz von CrmParticipant
+Creates a new instance of CrmParticipant
 
 _Return type:_ [CrmParticipant](types.md#crmparticipant)
 
 _**createCrmProject**_
 
-Erstellt einen neue Instanz von CrmProject
+Creates a new instance of CrmProject
 
 _Return type:_ [CrmProject](types.md#crmproject)
 
 _**createCrmReference**_
 
-Erstellt einen neue Instanz von CrmReference
+Creates a new instance of CrmReference
 
 _Return type:_ [CrmReference](types.md#crmreference)
 
 _**createCrmReminder**_
 
-Erstellt einen neue Instanz von CrmReminder
+Creates a new instance of CrmReminder
 
 _Return type:_ [CrmReminder](types.md#crmreminder)
 
 _**createCrmState**_
 
-Erstellt einen neue Instanz von CrmState
+Creates a new instance of CrmState
 
 _Return type:_ [CrmState](types.md#crmstate)
 
 _**createCrmSubType**_
 
-Erstellt einen neue Instanz von CrmSubType
+Creates a new instance of CrmSubType
 
 _Return type:_ [CrmSubType](types.md#crmsubtype)
 
 _**createCrmTask**_
 
-Erstellt einen neue Instanz von CrmTask
+Creates a new instance of CrmTask
 
 _Return type:_ [CrmTask](types.md#crmtask)
 
 _**createCrmTaskForm**_
 
-Erstellt einen neue Instanz von CrmTaskForm
+Creates a new instance of CrmTaskForm
 
 _Return type:_ [CrmTaskForm](types.md#crmtaskform)
 
 _**createCrmTaskLine**_
 
-Erstellt einen neue Instanz von CrmTaskLine
+Creates a new instance of CrmTaskLine
 
 _Return type:_ [CrmTaskLine](types.md#crmtaskline)
 
 _**createCrmTaskParticipant**_
 
-Erstellt einen neue Instanz von CrmTaskParticipant
+Creates a new instance of CrmTaskParticipant
 
 _Return type:_ [CrmTaskParticipant](types.md#crmtaskparticipant)
 
 _**createCrmTaskPriceModifier**_
 
-Erstellt einen neue Instanz von CrmTaskPriceModifier
+Creates a new instance of CrmTaskPriceModifier
 
 _Return type:_ [CrmTaskPriceModifier](types.md#crmtaskpricemodifier)
 
 _**createCurrencyReference**_
 
-Erstellt einen neue Instanz von CurrencyReference
+Creates a new instance of CurrencyReference
 
 _Return type:_ [CurrencyReference](types.md#currencyreference)
 
 _**createCustomFieldWithDefaults**_
 
-Erstellt einen neue Instanz von ArticleListing$CustomFieldWithDefaults
+Creates a new instance of ArticleListing$CustomFieldWithDefaults
 
 _Return type:_ [ArticleListing$CustomFieldWithDefaults](types.md#articlelistingcustomfieldwithdefaults)
 
 _**createCustomer**_
 
-Erstellt einen neue Instanz von Customer
+Creates a new instance of Customer
 
 _Return type:_ [Customer](types.md#customer)
 
 _**createDangerousGoodInformation**_
 
-Erstellt einen neue Instanz von DangerousGoodInformation
+Creates a new instance of DangerousGoodInformation
 
 _Return type:_ [DangerousGoodInformation](types.md#dangerousgoodinformation)
 
 _**createDateRange**_
 
-Erstellt einen neue Instanz von PicklistTemplate$DateRange
+Creates a new instance of PicklistTemplate$DateRange
 
 _Return type:_ [PicklistTemplate$DateRange](types.md#picklisttemplatedaterange)
 
 _**createDocument**_
 
-Erstellt einen neue Instanz von Document
+Creates a new instance of Document
 
 _Return type:_ [Document](types.md#document)
 
 _**createDocumentAdditionalInfo**_
 
-Erstellt einen neue Instanz von DocumentAdditionalInfo
+Creates a new instance of DocumentAdditionalInfo
 
 _Return type:_ [DocumentAdditionalInfo](types.md#documentadditionalinfo)
 
 _**createDocumentAddress**_
 
-Erstellt einen neue Instanz von DocumentAddress
+Creates a new instance of DocumentAddress
 
 _Return type:_ [DocumentAddress](types.md#documentaddress)
 
 _**createDocumentContractDetail**_
 
-Erstellt einen neue Instanz von DocumentContractDetail
+Creates a new instance of DocumentContractDetail
 
 _Return type:_ [DocumentContractDetail](types.md#documentcontractdetail)
 
 _**createDocumentFabricationDetail**_
 
-Erstellt einen neue Instanz von DocumentFabricationDetail
+Creates a new instance of DocumentFabricationDetail
 
 _Return type:_ [DocumentFabricationDetail](types.md#documentfabricationdetail)
 
 _**createDocumentFinanceBooking**_
 
-Erstellt einen neue Instanz von DocumentFinanceBooking
+Creates a new instance of DocumentFinanceBooking
 
 _Return type:_ [DocumentFinanceBooking](types.md#documentfinancebooking)
 
 _**createDocumentLine**_
 
-Erstellt einen neue Instanz von DocumentLine
+Creates a new instance of DocumentLine
 
 _Return type:_ [DocumentLine](types.md#documentline)
 
 _**createDocumentLineBooking**_
 
-Erstellt einen neue Instanz von DocumentLineBooking
+Creates a new instance of DocumentLineBooking
 
 _Return type:_ [DocumentLineBooking](types.md#documentlinebooking)
 
 _**createDocumentLineCommission**_
 
-Erstellt einen neue Instanz von DocumentLineCommission
+Creates a new instance of DocumentLineCommission
 
 _Return type:_ [DocumentLineCommission](types.md#documentlinecommission)
 
 _**createDocumentLineComponent**_
 
-Erstellt einen neue Instanz von DocumentLineComponent
+Creates a new instance of DocumentLineComponent
 
 _Return type:_ [DocumentLineComponent](types.md#documentlinecomponent)
 
 _**createDocumentLineComponentFabricationDetail**_
 
-Erstellt einen neue Instanz von DocumentLineComponentFabricationDetail
+Creates a new instance of DocumentLineComponentFabricationDetail
 
 _Return type:_ [DocumentLineComponentFabricationDetail](types.md#documentlinecomponentfabricationdetail)
 
 _**createDocumentLineCostDistribution**_
 
-Erstellt einen neue Instanz von DocumentLineCostDistribution
+Creates a new instance of DocumentLineCostDistribution
 
 _Return type:_ [DocumentLineCostDistribution](types.md#documentlinecostdistribution)
 
 _**createDocumentLineFabricationBookedComponent**_
 
-Erstellt einen neue Instanz von DocumentLineFabricationBookedComponent
+Creates a new instance of DocumentLineFabricationBookedComponent
 
 _Return type:_ [DocumentLineFabricationBookedComponent](types.md#documentlinefabricationbookedcomponent)
 
 _**createDocumentLineFabricationComponent**_
 
-Erstellt einen neue Instanz von DocumentLineFabricationComponent
+Creates a new instance of DocumentLineFabricationComponent
 
 _Return type:_ [DocumentLineFabricationComponent](types.md#documentlinefabricationcomponent)
 
 _**createDocumentLineFabricationDetail**_
 
-Erstellt einen neue Instanz von DocumentLineFabricationDetail
+Creates a new instance of DocumentLineFabricationDetail
 
 _Return type:_ [DocumentLineFabricationDetail](types.md#documentlinefabricationdetail)
 
 _**createDocumentLineFabricationDetailSerialNumber**_
 
-Erstellt einen neue Instanz von DocumentLineFabricationDetailSerialNumber
+Creates a new instance of DocumentLineFabricationDetailSerialNumber
 
 _Return type:_ [DocumentLineFabricationDetailSerialNumber](types.md#documentlinefabricationdetailserialnumber)
 
 _**createDocumentLinePatchRequest**_
 
-Erstellt einen neue Instanz von DocumentLinePatchRequest
+Creates a new instance of DocumentLinePatchRequest
 
 _Return type:_ [DocumentLinePatchRequest](types.md#documentlinepatchrequest)
 
 _**createDocumentLinePosDetail**_
 
-Erstellt einen neue Instanz von DocumentLinePosDetail
+Creates a new instance of DocumentLinePosDetail
 
 _Return type:_ [DocumentLinePosDetail](types.md#documentlineposdetail)
 
 _**createDocumentLineRef**_
 
-Erstellt einen neue Instanz von DocumentLineRef
+Creates a new instance of DocumentLineRef
 
 _Return type:_ [DocumentLineRef](types.md#documentlineref)
 
 _**createDocumentLineReturnDetail**_
 
-Erstellt einen neue Instanz von DocumentLineReturnDetail
+Creates a new instance of DocumentLineReturnDetail
 
 _Return type:_ [DocumentLineReturnDetail](types.md#documentlinereturndetail)
 
 _**createDocumentPatchRequest**_
 
-Erstellt einen neue Instanz von DocumentPatchRequest
+Creates a new instance of DocumentPatchRequest
 
 _Return type:_ [DocumentPatchRequest](types.md#documentpatchrequest)
 
 _**createDocumentPosDetail**_
 
-Erstellt einen neue Instanz von DocumentPosDetail
+Creates a new instance of DocumentPosDetail
 
 _Return type:_ [DocumentPosDetail](types.md#documentposdetail)
 
 _**createDocumentPosPayment**_
 
-Erstellt einen neue Instanz von DocumentPosPayment
+Creates a new instance of DocumentPosPayment
 
 _Return type:_ [DocumentPosPayment](types.md#documentpospayment)
 
 _**createDocumentPriceModifier**_
 
-Erstellt einen neue Instanz von DocumentPriceModifier
+Creates a new instance of DocumentPriceModifier
 
 _Return type:_ [DocumentPriceModifier](types.md#documentpricemodifier)
 
 _**createDocumentRef**_
 
-Erstellt einen neue Instanz von DocumentRef
+Creates a new instance of DocumentRef
 
 _Return type:_ [DocumentRef](types.md#documentref)
 
 _**createDocumentShippingCost**_
 
-Erstellt einen neue Instanz von DocumentShippingCost
+Creates a new instance of DocumentShippingCost
 
 _Return type:_ [DocumentShippingCost](types.md#documentshippingcost)
 
 _**createDocumentTax**_
 
-Erstellt einen neue Instanz von DocumentTax
+Creates a new instance of DocumentTax
 
 _Return type:_ [DocumentTax](types.md#documenttax)
 
 _**createDocumentText**_
 
-Erstellt einen neue Instanz von DocumentText
+Creates a new instance of DocumentText
 
 _Return type:_ [DocumentText](types.md#documenttext)
 
 _**createDocumentTransferToStateRequest**_
 
-Erstellt einen neue Instanz von DocumentTransferToStateRequest
+Creates a new instance of DocumentTransferToStateRequest
 
 _Return type:_ [DocumentTransferToStateRequest](types.md#documenttransfertostaterequest)
 
 _**createDocumentTransferToTypeRequest**_
 
-Erstellt einen neue Instanz von DocumentTransferToTypeRequest
+Creates a new instance of DocumentTransferToTypeRequest
 
 _Return type:_ [DocumentTransferToTypeRequest](types.md#documenttransfertotyperequest)
 
 _**createDocumentType**_
 
-Erstellt einen neue Instanz von DocumentType
+Creates a new instance of DocumentType
 
 _Return type:_ [DocumentType](types.md#documenttype)
 
 _**createDocumentTypeFollowUp**_
 
-Erstellt einen neue Instanz von DocumentTypeFollowUp
+Creates a new instance of DocumentTypeFollowUp
 
 _Return type:_ [DocumentTypeFollowUp](types.md#documenttypefollowup)
 
 _**createDocumentTypeLabel**_
 
-Erstellt einen neue Instanz von DocumentTypeLabel
+Creates a new instance of DocumentTypeLabel
 
 _Return type:_ [DocumentTypeLabel](types.md#documenttypelabel)
 
 _**createDocumentTypeState**_
 
-Erstellt einen neue Instanz von DocumentTypeState
+Creates a new instance of DocumentTypeState
 
 _Return type:_ [DocumentTypeState](types.md#documenttypestate)
 
 _**createDummySerialNumberStockTransferApi**_
 
-Erstellt einen neue Instanz von DummySerialNumberStockTransferApi
+Creates a new instance of DummySerialNumberStockTransferApi
 
 _Return type:_ [DummySerialNumberStockTransferApi](types.md#dummyserialnumberstocktransferapi)
 
 _**createExternalDocumentShippingCost**_
 
-Erstellt einen neue Instanz von ExternalDocumentShippingCost
+Creates a new instance of ExternalDocumentShippingCost
 
 _Return type:_ [ExternalDocumentShippingCost](types.md#externaldocumentshippingcost)
 
 _**createExternalDocumentWithTaxesLine**_
 
-Erstellt einen neue Instanz von ExternalDocumentWithTaxesLine
+Creates a new instance of ExternalDocumentWithTaxesLine
 
 _Return type:_ [ExternalDocumentWithTaxesLine](types.md#externaldocumentwithtaxesline)
 
 _**createExternalDocumentWithTaxesRequest**_
 
-Erstellt einen neue Instanz von ExternalDocumentWithTaxesRequest
+Creates a new instance of ExternalDocumentWithTaxesRequest
 
 _Return type:_ [ExternalDocumentWithTaxesRequest](types.md#externaldocumentwithtaxesrequest)
 
 _**createFabricationComponentForProduction**_
 
-Erstellt einen neue Instanz von FabricationComponentForProduction
+Creates a new instance of FabricationComponentForProduction
 
 _Return type:_ [FabricationComponentForProduction](types.md#fabricationcomponentforproduction)
 
 _**createFabricationDefectiveRequest**_
 
-Erstellt einen neue Instanz von FabricationDefectiveRequest
+Creates a new instance of FabricationDefectiveRequest
 
 _Return type:_ [FabricationDefectiveRequest](types.md#fabricationdefectiverequest)
 
 _**createFabricationProduceRequest**_
 
-Erstellt einen neue Instanz von FabricationProduceRequest
+Creates a new instance of FabricationProduceRequest
 
 _Return type:_ [FabricationProduceRequest](types.md#fabricationproducerequest)
 
 _**createFabricationRemainingComponent**_
 
-Erstellt einen neue Instanz von FabricationRemainingComponent
+Creates a new instance of FabricationRemainingComponent
 
 _Return type:_ [FabricationRemainingComponent](types.md#fabricationremainingcomponent)
 
 _**createFabricationRevertRequest**_
 
-Erstellt einen neue Instanz von FabricationRevertRequest
+Creates a new instance of FabricationRevertRequest
 
 _Return type:_ [FabricationRevertRequest](types.md#fabricationrevertrequest)
 
 _**createFabricationSerialNumber**_
 
-Erstellt einen neue Instanz von FabricationSerialNumber
+Creates a new instance of FabricationSerialNumber
 
 _Return type:_ [FabricationSerialNumber](types.md#fabricationserialnumber)
 
 _**createGroup**_
 
-Erstellt einen neue Instanz von Group
+Creates a new instance of Group
 
 _Return type:_ [Group](types.md#group)
 
 _**createIncomingGoodsTarget**_
 
-Erstellt einen neue Instanz von DocumentAdditionalInfo$IncomingGoodsTarget
+Creates a new instance of DocumentAdditionalInfo$IncomingGoodsTarget
 
 _Return type:_ [DocumentAdditionalInfo$IncomingGoodsTarget](types.md#documentadditionalinfoincominggoodstarget)
 
 _**createIncomingGoodsTargetOfLine**_
 
-Erstellt einen neue Instanz von DocumentAdditionalInfo$IncomingGoodsTargetOfLine
+Creates a new instance of DocumentAdditionalInfo$IncomingGoodsTargetOfLine
 
 _Return type:_ [DocumentAdditionalInfo$IncomingGoodsTargetOfLine](types.md#documentadditionalinfoincominggoodstargetofline)
 
 _**createLocalizedTextTemplateContent**_
 
-Erstellt einen neue Instanz von LocalizedTextTemplateContent
+Creates a new instance of LocalizedTextTemplateContent
 
 _Return type:_ [LocalizedTextTemplateContent](types.md#localizedtexttemplatecontent)
 
 _**createMetric**_
 
-Erstellt einen neue Instanz von Article$Metric
+Creates a new instance of Article$Metric
 
 _Return type:_ [Article$Metric](types.md#articlemetric)
 
 _**createOrderSelectionOptions**_
 
-Erstellt einen neue Instanz von PicklistTemplate$OrderSelectionOptions
+Creates a new instance of PicklistTemplate$OrderSelectionOptions
 
 _Return type:_ [PicklistTemplate$OrderSelectionOptions](types.md#picklisttemplateorderselectionoptions)
 
 _**createPaymentTermRef**_
 
-Erstellt einen neue Instanz von PaymentTermRef
+Creates a new instance of PaymentTermRef
 
 _Return type:_ [PaymentTermRef](types.md#paymenttermref)
 
 _**createPickTrolley**_
 
-Erstellt einen neue Instanz von PickTrolley
+Creates a new instance of PickTrolley
 
 _Return type:_ [PickTrolley](types.md#picktrolley)
 
 _**createPickTrolleyBox**_
 
-Erstellt einen neue Instanz von PickTrolleyBox
+Creates a new instance of PickTrolleyBox
 
 _Return type:_ [PickTrolleyBox](types.md#picktrolleybox)
 
 _**createPicklist**_
 
-Erstellt einen neue Instanz von Picklist
+Creates a new instance of Picklist
 
 _Return type:_ [Picklist](types.md#picklist)
 
 _**createPicklistCreationOptions**_
 
-Erstellt einen neue Instanz von PicklistTemplate$PicklistCreationOptions
+Creates a new instance of PicklistTemplate$PicklistCreationOptions
 
 _Return type:_ [PicklistTemplate$PicklistCreationOptions](types.md#picklisttemplatepicklistcreationoptions)
 
 _**createPicklistLine**_
 
-Erstellt einen neue Instanz von PicklistLine
+Creates a new instance of PicklistLine
 
 _Return type:_ [PicklistLine](types.md#picklistline)
 
 _**createPicklistLineBooking**_
 
-Erstellt einen neue Instanz von PicklistLineBooking
+Creates a new instance of PicklistLineBooking
 
 _Return type:_ [PicklistLineBooking](types.md#picklistlinebooking)
 
 _**createPicklistLineComponent**_
 
-Erstellt einen neue Instanz von PicklistLineComponent
+Creates a new instance of PicklistLineComponent
 
 _Return type:_ [PicklistLineComponent](types.md#picklistlinecomponent)
 
 _**createPicklistProcessingOptions**_
 
-Erstellt einen neue Instanz von PicklistTemplate$PicklistProcessingOptions
+Creates a new instance of PicklistTemplate$PicklistProcessingOptions
 
 _Return type:_ [PicklistTemplate$PicklistProcessingOptions](types.md#picklisttemplatepicklistprocessingoptions)
 
 _**createPicklistScript**_
 
-Erstellt einen neue Instanz von PicklistTemplate$PicklistScript
+Creates a new instance of PicklistTemplate$PicklistScript
 
 _Return type:_ [PicklistTemplate$PicklistScript](types.md#picklisttemplatepicklistscript)
 
 _**createPicklistTemplate**_
 
-Erstellt einen neue Instanz von PicklistTemplate
+Creates a new instance of PicklistTemplate
 
 _Return type:_ [PicklistTemplate](types.md#picklisttemplate)
 
 _**createPriceSelectionCriteria**_
 
-Erstellt einen neue Instanz von PriceSelectionCriteria
+Creates a new instance of PriceSelectionCriteria
 
 _Return type:_ [PriceSelectionCriteria](types.md#priceselectioncriteria)
 
 _**createPrintedTranslatedField**_
 
-Erstellt einen neue Instanz von DocumentAdditionalInfo$PrintedTranslatedField
+Creates a new instance of DocumentAdditionalInfo$PrintedTranslatedField
 
 _Return type:_ [DocumentAdditionalInfo$PrintedTranslatedField](types.md#documentadditionalinfoprintedtranslatedfield)
 
 _**createProductArticleRef**_
 
-Erstellt einen neue Instanz von ProductArticleRef
+Creates a new instance of ProductArticleRef
 
 _Return type:_ [ProductArticleRef](types.md#productarticleref)
 
 _**createRecommendedRetailPrice**_
 
-Erstellt einen neue Instanz von RecommendedRetailPrice
+Creates a new instance of RecommendedRetailPrice
 
 _Return type:_ [RecommendedRetailPrice](types.md#recommendedretailprice)
 
 _**createRequestDocument**_
 
-Erstellt einen neue Instanz von RequestDocument
+Creates a new instance of RequestDocument
 
 _Return type:_ [RequestDocument](types.md#requestdocument)
 
 _**createRequestDocumentLine**_
 
-Erstellt einen neue Instanz von RequestDocumentLine
+Creates a new instance of RequestDocumentLine
 
 _Return type:_ [RequestDocumentLine](types.md#requestdocumentline)
 
 _**createRequestDocumentLineBooking**_
 
-Erstellt einen neue Instanz von RequestDocumentLineBooking
+Creates a new instance of RequestDocumentLineBooking
 
 _Return type:_ [RequestDocumentLineBooking](types.md#requestdocumentlinebooking)
 
 _**createRequestDocumentLineCommission**_
 
-Erstellt einen neue Instanz von RequestDocumentLineCommission
+Creates a new instance of RequestDocumentLineCommission
 
 _Return type:_ [RequestDocumentLineCommission](types.md#requestdocumentlinecommission)
 
 _**createRequestDocumentLineFabricationDetail**_
 
-Erstellt einen neue Instanz von RequestDocumentLineFabricationDetail
+Creates a new instance of RequestDocumentLineFabricationDetail
 
 _Return type:_ [RequestDocumentLineFabricationDetail](types.md#requestdocumentlinefabricationdetail)
 
 _**createRequestDocumentLineShippingCostDetail**_
 
-Erstellt einen neue Instanz von RequestDocumentLineShippingCostDetail
+Creates a new instance of RequestDocumentLineShippingCostDetail
 
 _Return type:_ [RequestDocumentLineShippingCostDetail](types.md#requestdocumentlineshippingcostdetail)
 
 _**createRequestDocumentPriceModifier**_
 
-Erstellt einen neue Instanz von RequestDocumentPriceModifier
+Creates a new instance of RequestDocumentPriceModifier
 
 _Return type:_ [RequestDocumentPriceModifier](types.md#requestdocumentpricemodifier)
 
 _**createRequestDocumentText**_
 
-Erstellt einen neue Instanz von RequestDocumentText
+Creates a new instance of RequestDocumentText
 
 _Return type:_ [RequestDocumentText](types.md#requestdocumenttext)
 
 _**createRevenueCalculation**_
 
-Erstellt einen neue Instanz von RevenueCalculation
+Creates a new instance of RevenueCalculation
 
 _Return type:_ [RevenueCalculation](types.md#revenuecalculation)
 
 _**createSalesAgent**_
 
-Erstellt einen neue Instanz von SalesAgent
+Creates a new instance of SalesAgent
 
 _Return type:_ [SalesAgent](types.md#salesagent)
 
 _**createScenarioActualValue**_
 
-Erstellt einen neue Instanz von ScenarioActualValue
+Creates a new instance of ScenarioActualValue
 
 _Return type:_ [ScenarioActualValue](types.md#scenarioactualvalue)
 
 _**createScenarioDimension**_
 
-Erstellt einen neue Instanz von ScenarioDimension
+Creates a new instance of ScenarioDimension
 
 _Return type:_ [ScenarioDimension](types.md#scenariodimension)
 
 _**createScenarioDimensionValue**_
 
-Erstellt einen neue Instanz von ScenarioDimensionValue
+Creates a new instance of ScenarioDimensionValue
 
 _Return type:_ [ScenarioDimensionValue](types.md#scenariodimensionvalue)
 
+_**createScriptingReferenceable**_
+
+Creates a new instance of ScriptingReferenceable
+
+_Return type:_ [ScriptingReferenceable](types.md#scriptingreferenceable)
+
 _**createSequencerConfiguration**_
 
-Erstellt einen neue Instanz von SequencerConfiguration
+Creates a new instance of SequencerConfiguration
 
 _Return type:_ [SequencerConfiguration](types.md#sequencerconfiguration)
 
 _**createSequencerConfigurationDetail**_
 
-Erstellt einen neue Instanz von SequencerConfigurationDetail
+Creates a new instance of SequencerConfigurationDetail
 
 _Return type:_ [SequencerConfigurationDetail](types.md#sequencerconfigurationdetail)
 
 _**createSerialNumberWithQuantityApi**_
 
-Erstellt einen neue Instanz von SerialNumberWithQuantityApi
+Creates a new instance of SerialNumberWithQuantityApi
 
 _Return type:_ [SerialNumberWithQuantityApi](types.md#serialnumberwithquantityapi)
 
 _**createShelfDocument**_
 
-Erstellt einen neue Instanz von ShelfDocument
+Creates a new instance of ShelfDocument
 
 _Return type:_ [ShelfDocument](types.md#shelfdocument)
 
 _**createShelfDocumentAttribution**_
 
-Erstellt einen neue Instanz von ShelfDocumentAttribution
+Creates a new instance of ShelfDocumentAttribution
 
 _Return type:_ [ShelfDocumentAttribution](types.md#shelfdocumentattribution)
 
 _**createShelfDocumentType**_
 
-Erstellt einen neue Instanz von ShelfDocumentType
+Creates a new instance of ShelfDocumentType
 
 _Return type:_ [ShelfDocumentType](types.md#shelfdocumenttype)
 
 _**createShelfFile**_
 
-Erstellt einen neue Instanz von ShelfFile
+Creates a new instance of ShelfFile
 
 _Return type:_ [ShelfFile](types.md#shelffile)
 
 _**createShelfFileMetaData**_
 
-Erstellt einen neue Instanz von ShelfFileMetaData
+Creates a new instance of ShelfFileMetaData
 
 _Return type:_ [ShelfFileMetaData](types.md#shelffilemetadata)
 
 _**createShelfShare**_
 
-Erstellt einen neue Instanz von ShelfShare
+Creates a new instance of ShelfShare
 
 _Return type:_ [ShelfShare](types.md#shelfshare)
 
 _**createShelfTranslatableText**_
 
-Erstellt einen neue Instanz von ShelfTranslatableText
+Creates a new instance of ShelfTranslatableText
 
 _Return type:_ [ShelfTranslatableText](types.md#shelftranslatabletext)
 
 _**createStock**_
 
-Erstellt einen neue Instanz von Stock
+Creates a new instance of Stock
 
 _Return type:_ [Stock](types.md#stock)
 
 _**createStockMovementManualApi**_
 
-Erstellt einen neue Instanz von StockMovementManualApi
+Creates a new instance of StockMovementManualApi
 
 _Return type:_ [StockMovementManualApi](types.md#stockmovementmanualapi)
 
 _**createStockTransferApi**_
 
-Erstellt einen neue Instanz von StockTransferApi
+Creates a new instance of StockTransferApi
 
 _Return type:_ [StockTransferApi](types.md#stocktransferapi)
 
 _**createStockTransferResult**_
 
-Erstellt einen neue Instanz von StockTransferResult
+Creates a new instance of StockTransferResult
 
 _Return type:_ [StockTransferResult](types.md#stocktransferresult)
 
 _**createStorageBinRef**_
 
-Erstellt einen neue Instanz von StorageBinRef
+Creates a new instance of StorageBinRef
 
 _Return type:_ [StorageBinRef](types.md#storagebinref)
 
 _**createSubFileInfo**_
 
-Erstellt einen neue Instanz von SubFileInfo
+Creates a new instance of SubFileInfo
 
 _Return type:_ [SubFileInfo](types.md#subfileinfo)
 
 _**createSupplier**_
 
-Erstellt einen neue Instanz von Supplier
+Creates a new instance of Supplier
 
 _Return type:_ [Supplier](types.md#supplier)
 
 _**createTagDto**_
 
-Erstellt einen neue Instanz von TagDto
+Creates a new instance of TagDto
 
 _Return type:_ [TagDto](types.md#tagdto)
 
+_**createTaskOutputFilterData**_
+
+Creates a new instance of TaskOutputFilterData
+
+_Return type:_ [TaskOutputFilterData](types.md#taskoutputfilterdata)
+
 _**createTaxIdForeignCountry**_
 
-Erstellt einen neue Instanz von TaxIdForeignCountry
+Creates a new instance of TaxIdForeignCountry
 
 _Return type:_ [TaxIdForeignCountry](types.md#taxidforeigncountry)
 
 _**createTssSignature**_
 
-Erstellt einen neue Instanz von TssSignature
+Creates a new instance of TssSignature
 
 _Return type:_ [TssSignature](types.md#tsssignature)
 
 _**createUnitTypeReference**_
 
-Erstellt einen neue Instanz von UnitTypeReference
+Creates a new instance of UnitTypeReference
 
 _Return type:_ [UnitTypeReference](types.md#unittypereference)
 
 _**createUpdateDocumentRequest**_
 
-Erstellt einen neue Instanz von UpdateDocumentRequest
+Creates a new instance of UpdateDocumentRequest
 
 _Return type:_ [UpdateDocumentRequest](types.md#updatedocumentrequest)
 
 _**createUser**_
 
-Erstellt einen neue Instanz von User
+Creates a new instance of User
 
 _Return type:_ [User](types.md#user)
 
 _**createVariantDescription**_
 
-Erstellt einen neue Instanz von VariantDescription
+Creates a new instance of VariantDescription
 
 _Return type:_ [VariantDescription](types.md#variantdescription)
 
 _**createVariantValueReference**_
 
-Erstellt einen neue Instanz von VariantValueReference
+Creates a new instance of VariantValueReference
 
 _Return type:_ [VariantValueReference](types.md#variantvaluereference)
 

@@ -5,27 +5,27 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details zur aktuellen Workflow-Instanz|Yes|
-|_Map<string,object>_|availableInput|Verfügbare Eingabedaten|No|
+|_Map<string,object>_|availableInput|Available input data|No|
+|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details of the current workflow instance|Yes|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## WorkItemSplitGatewayPrepare
 
-Variablen für die C-Unit-Queries füllen. Wird vor "split" ausgeführt
+Fills the variables for the C-Unit queries. Executed before "split"
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 
 ## WorkItemSplitGatewaySplit
 
-Ermittelt den Identifier zur Auswahl des nächsten Workflow-Elements
+Determines the identifier for selecting the next workflow element
 
 _Return type:_ _string_
 
@@ -33,17 +33,17 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 ## Instance: workItem
 ### Description
-Durchführung einer Entscheidung zum Fortsetzen eines Workflows
+Makes a decision on how to continue a workflow
 
 ### Methods
 
 _**setPrepare**_
 
-Setter für Callback "prepare"
+Setter for callback "prepare"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -52,7 +52,7 @@ Setter für Callback "prepare"
 
 _**setSplit**_
 
-Setter für Callback "split"
+Setter for callback "split"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

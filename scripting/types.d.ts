@@ -1,4 +1,8 @@
 import {
+    Long, VTime
+} from "./base_types"
+
+import {
     EavAccount, EavAccountaddress, EavAccountlisting, EavAccountperson, 
     EavArticle, EavArticleListing, EavArticleListingDescription, 
     EavArticleserialnumber, EavAsset, EavContact, EavCrmactivity, EavCrmdeal, 
@@ -19,530 +23,544 @@ export const enum AccessoryInsertTerm {
 export interface Account {
 
     /**
-     * Note.
+     * Account time zone (or time zone offset).
      */
-    note: string;
-
-    /**
-     * Is the tax liability reversed under §13b UStG?
-     */
-    taxLiabilityReversed: boolean;
-
-    /**
-     * All addresses except the default address.
-     */
-    addresses: Array<AccountAddress>;
-
-    /**
-     * Total receivables currency (ISO Alpha-3).
-     */
-    receivablesSumCurrencyCode: string;
-
-    /**
-     * Display name.
-     */
-    displayName: string;
-
-    /**
-     * Is the account anonymized?
-     */
-    anonymized: boolean;
-
-    /**
-     * Competent local court.
-     */
-    localCourt: string;
-
-    /**
-     * Remark.
-     */
-    remark: string;
-
-    /**
-     * Commercial register identifier.
-     */
-    companyRegister: string;
-
-    /**
-     * Tax numbers.
-     */
-    taxIds: Array<TaxIdForeignCountry>;
-
-    /**
-     * Manufacturer of this account
-     */
-    manufacturer: AccountManufacturer;
+    "accountZoneId": AccountZoneId | null;
 
     /**
      * Accounting group, used as criterion of the ledger assignment.
      */
-    accountingGroupRef: ApiObjectReference;
-
-    /**
-     * Address number.
-     */
-    number: string;
-
-    /**
-     * Business relation type.
-     */
-    businessRelationType: BusinessRelationType;
-
-    /**
-     * first contact type for this account
-     */
-    initialContactTypeRef: ApiCreatableReference;
-
-    /**
-     * Account time zone (or time zone offset).
-     */
-    accountZoneId: AccountZoneId;
-
-    /**
-     * Supplier of this account
-     */
-    supplier: Supplier;
-
-    /**
-     * Sales Agent of this account
-     */
-    salesAgent: SalesAgent;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Dunning block.
-     */
-    dunningBlock: boolean;
-
-    /**
-     * Total payables currency (ISO Alpha-3).
-     */
-    payablesSumCurrencyCode: string;
-
-    /**
-     * Credit limit currency (ISO Alpha-3).
-     */
-    loanCurrencyCode: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * list of types, this account is used for (e.g. CUSTOMER, SUPPLIER, 
-     */
-    types: Array<AccountType>;
-
-    /**
-     * Default address of account
-     */
-    defaultAddress: AccountAddress;
-
-    /**
-     * Total payables.
-     */
-    payablesSum: number;
-
-    /**
-     * Total receivables.
-     */
-    receivablesSum: number;
-
-    /**
-     * Cost center.
-     */
-    costCenter: string;
-
-    /**
-     * companyLegal for this account
-     */
-    companyLegalRef: ApiCreatableReference;
-
-    /**
-     * Custom account data
-     */
-    custom: EavAccount;
-
-    /**
-     * Tax number.
-     */
-    taxNumber: string;
+    get "accountingGroupRef"(): ApiObjectReference | null;
+    set "accountingGroupRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Is account active?
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
-     * Responsible user.
+     * Default address of account
      */
-    responsibleUserRef: ApiObjectReference;
+    "defaultAddress": AccountAddress;
 
     /**
-     * Account language.
+     * All addresses except the default address.
      */
-    languageCode: string;
-
-    /**
-     * Initial contact at.
-     */
-    initialContactAt: ScriptingDate;
-
-    /**
-     * calculation mode of this document
-     */
-    calculationMode: CalculationMode;
-
-    /**
-     * Has this Account a possible duplicate
-     */
-    hasActiveDuplicates: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * List of tags
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * Contact person.
-     */
-    persons: Array<AccountPerson>;
+    "addresses": Array<AccountAddress> | null;
 
     /**
      * Reference to the target document category after the picking.
      */
-    afterPickingTargetDocumentTypeRef: ApiObjectReference;
+    get "afterPickingTargetDocumentTypeRef"(): ApiObjectReference | null;
+    set "afterPickingTargetDocumentTypeRef"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * Default contact person.
+     * Is the account anonymized?
      */
-    defaultPerson: AccountPerson;
+    readonly "anonymized": boolean | null;
 
     /**
-     * Account relations.
+     * Business relation type.
      */
-    relations: Array<AccountRelation>;
+    "businessRelationType": BusinessRelationType;
+
+    /**
+     * calculation mode of this document
+     */
+    "calculationMode": CalculationMode | null;
+
+    /**
+     * companyLegal for this account
+     */
+    get "companyLegalRef"(): ApiCreatableReference | null;
+    set "companyLegalRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Commercial register identifier.
+     */
+    "companyRegister": string | null;
+
+    /**
+     * Cost center.
+     */
+    "costCenter": string | null;
 
     /**
      * currency code  IsoAlpha3
      */
-    currencyCode: string;
+    "currencyCode": string | null;
 
     /**
-     * Currently calculated values for the account credit limit.
+     * Custom account data
      */
-    loanValue: AccountLoanValue;
-
-    /**
-     * Report group, if it deviates from the default.
-     */
-    reportGroupRef: ApiObjectReference;
+    "custom": EavAccount | null;
 
     /**
      * Customer of this account
      */
-    customer: Customer;
+    "customer": Customer | null;
+
+    /**
+     * Display name.
+     */
+    readonly "displayName": string | null;
+
+    /**
+     * Dunning block.
+     */
+    "dunningBlock": boolean;
+
+    /**
+     * Has this Account a possible duplicate
+     */
+    "hasActiveDuplicates": boolean;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Initial contact at.
+     */
+    "initialContactAt": ScriptingDate | null;
+
+    /**
+     * first contact type for this account
+     */
+    get "initialContactTypeRef"(): ApiCreatableReference | null;
+    set "initialContactTypeRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Account language.
+     */
+    "languageCode": string | null;
+
+    /**
+     * Credit limit currency (ISO Alpha-3).
+     */
+    readonly "loanCurrencyCode": string | null;
+
+    /**
+     * Currently calculated values for the account credit limit.
+     */
+    readonly "loanValue": AccountLoanValue | null;
+
+    /**
+     * Competent local court.
+     */
+    "localCourt": string | null;
+
+    /**
+     * Manufacturer of this account
+     */
+    "manufacturer": AccountManufacturer | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Address number.
+     */
+    "number": string | null;
+
+    /**
+     * Total payables.
+     */
+    readonly "payablesSum": number | null;
+
+    /**
+     * Total payables currency (ISO Alpha-3).
+     */
+    readonly "payablesSumCurrencyCode": string | null;
+
+    /**
+     * Default contact person.
+     */
+    "defaultPerson": AccountPerson | null;
+
+    /**
+     * Contact person.
+     */
+    "persons": Array<AccountPerson> | null;
+
+    /**
+     * Total receivables.
+     */
+    readonly "receivablesSum": number | null;
+
+    /**
+     * Total receivables currency (ISO Alpha-3).
+     */
+    readonly "receivablesSumCurrencyCode": string | null;
+
+    /**
+     * Account relations.
+     */
+    "relations": Array<AccountRelation> | null;
+
+    /**
+     * Remark.
+     */
+    "remark": string | null;
+
+    /**
+     * Report group, if it deviates from the default.
+     */
+    get "reportGroupRef"(): ApiObjectReference | null;
+    set "reportGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Responsible user.
+     */
+    get "responsibleUserRef"(): ApiObjectReference | null;
+    set "responsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Sales Agent of this account
+     */
+    "salesAgent": SalesAgent | null;
+
+    /**
+     * Supplier of this account
+     */
+    "supplier": Supplier | null;
+
+    /**
+     * List of tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Tax numbers.
+     */
+    "taxIds": Array<TaxIdForeignCountry> | null;
+
+    /**
+     * Is the tax liability reversed under §13b UStG?
+     */
+    "taxLiabilityReversed": boolean;
+
+    /**
+     * Tax number.
+     */
+    "taxNumber": string | null;
+
+    /**
+     * list of types, this account is used for (e.g. CUSTOMER, SUPPLIER, 
+     */
+    "types": Array<AccountType> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AccountAddress {
 
     /**
-     * salutation for this address
-     */
-    salutationRef: ApiObjectReference;
-
-    /**
-     * City
-     */
-    city: string;
-
-    /**
-     * Deviating delivery method.
-     */
-    deviatingDeliveryMethodRef: ApiObjectReference;
-
-    /**
-     * latitude
-     */
-    latitude: number;
-
-    /**
-     * EN16931 profile.
-     */
-    en16931Profile: EN16931Profile;
-
-    /**
-     * Special remark.
-     */
-    remark: string;
-
-    /**
-     * Parcel provider
-     */
-    parcelProvider: string;
-
-    /**
-     * Region
-     */
-    regionRef: ApiObjectReference;
-
-    /**
-     * Post office box
-     */
-    postOfficeBox: string;
-
-    /**
-     * Title
-     */
-    titleRef: ApiCreatableReference;
-
-    /**
-     * Country code
-     */
-    countryCode: string;
-
-    /**
-     * Street
-     */
-    street: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * EORI number.
-     */
-    eoriNumber: string;
-
-    /**
-     * Longitude
-     */
-    longitude: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * the kind of usages for this address
-     */
-    types: Array<ApiCreatableReference>;
-
-    /**
-     * GLN/ILN as location identifier for this address
-     */
-    globalLocationNumber: string;
-
-    /**
-     * Leitweg-ID
-     */
-    buyerReference: string;
-
-    /**
-     * Deviating payment method.
-     */
-    deviatingPaymentMethodRef: ApiObjectReference;
-
-    /**
-     * Custom data.
-     */
-    custom: EavAccountaddress;
-
-    /**
-     * Postcode
-     */
-    postcode: string;
-
-    /**
-     * Associated manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
-     * Default for the account type.
-     */
-    defaultForType: boolean;
-
-    /**
-     * Address language.
-     */
-    languageCode: string;
-
-    /**
-     * calculation mode of this address
-     */
-    calculationMode: CalculationMode;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
      * Additional address line1
      */
-    additionalAddressLine1: string;
-
-    /**
-     * Tax identification number (VAT ID).
-     */
-    taxIdentificationNumber: string;
-
-    /**
-     * Parcel station
-     */
-    parcelStation: string;
+    "additionalAddressLine1": string | null;
 
     /**
      * Additional address line2
      */
-    additionalAddressLine2: string;
+    "additionalAddressLine2": string | null;
 
     /**
-     * Street address number
+     * Leitweg-ID
      */
-    streetAddressNumber: string;
+    "buyerReference": string | null;
 
     /**
-     * Parcel station customer number
+     * calculation mode of this address
      */
-    parcelStationCustomerNumber: string;
+    "calculationMode": CalculationMode | null;
 
     /**
-     * Default contacts
+     * City
      */
-    defaultContacts: Map<ContactTypeType,Contact>;
-
-    /**
-     * Name3
-     */
-    name3: string;
-
-    /**
-     * Homepage URL
-     */
-    homepageUrl: string;
-
-    /**
-     * Deviating delivery terms.
-     */
-    deviatingDeliveryTermRef: ApiObjectReference;
-
-    /**
-     * State of the last validation of the tax id number/ UST-ID-Nr.?
-     */
-    taxIdVerificationState: TaxIdVerificationState;
-
-    /**
-     * Name2
-     */
-    name2: string;
-
-    /**
-     * Name1
-     */
-    name1: string;
-
-    /**
-     * Deviating payment terms.
-     */
-    deviatingPaymentTermRef: ApiObjectReference;
+    "city": string | null;
 
     /**
      * Contacts
      */
-    contacts: Array<Contact>;
+    "contacts": Array<Contact> | null;
+
+    /**
+     * Country code
+     */
+    "countryCode": string | null;
+
+    /**
+     * Custom data.
+     */
+    "custom": EavAccountaddress | null;
 
     /**
      * is this the default address of the account
      */
-    defaultAddress: boolean;
+    readonly "defaultAddress": boolean;
+
+    /**
+     * Default contacts
+     */
+    readonly "defaultContacts": Map<ContactTypeType, Contact> | null;
+
+    /**
+     * Default for the account type.
+     */
+    "defaultForType": boolean;
+
+    /**
+     * Deviating delivery method.
+     */
+    get "deviatingDeliveryMethodRef"(): ApiObjectReference | null;
+    set "deviatingDeliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Deviating delivery terms.
+     */
+    get "deviatingDeliveryTermRef"(): ApiObjectReference | null;
+    set "deviatingDeliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Deviating payment method.
+     */
+    get "deviatingPaymentMethodRef"(): ApiObjectReference | null;
+    set "deviatingPaymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Deviating payment terms.
+     */
+    get "deviatingPaymentTermRef"(): ApiObjectReference | null;
+    set "deviatingPaymentTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * EN16931 profile.
+     */
+    "en16931Profile": EN16931Profile | null;
+
+    /**
+     * EORI number.
+     */
+    "eoriNumber": string | null;
+
+    /**
+     * GLN/ILN as location identifier for this address
+     */
+    "globalLocationNumber": string | null;
+
+    /**
+     * Homepage URL
+     */
+    "homepageUrl": string | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Address language.
+     */
+    "languageCode": string | null;
+
+    /**
+     * latitude
+     */
+    "latitude": number | null;
+
+    /**
+     * Longitude
+     */
+    "longitude": number | null;
+
+    /**
+     * Associated manufacturer.
+     */
+    get "manufacturerRef"(): ApiObjectReference | null;
+    set "manufacturerRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Name1
+     */
+    "name1": string;
+
+    /**
+     * Name2
+     */
+    "name2": string | null;
+
+    /**
+     * Name3
+     */
+    "name3": string | null;
+
+    /**
+     * Parcel provider
+     */
+    "parcelProvider": string | null;
+
+    /**
+     * Parcel station
+     */
+    "parcelStation": string | null;
+
+    /**
+     * Parcel station customer number
+     */
+    "parcelStationCustomerNumber": string | null;
+
+    /**
+     * Post office box
+     */
+    "postOfficeBox": string | null;
+
+    /**
+     * Postcode
+     */
+    "postcode": string | null;
+
+    /**
+     * Region
+     */
+    get "regionRef"(): ApiObjectReference | null;
+    set "regionRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Special remark.
+     */
+    "remark": string | null;
+
+    /**
+     * salutation for this address
+     */
+    get "salutationRef"(): ApiObjectReference | null;
+    set "salutationRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Street
+     */
+    "street": string | null;
+
+    /**
+     * Street address number
+     */
+    "streetAddressNumber": string | null;
+
+    /**
+     * State of the last validation of the tax id number/ UST-ID-Nr.?
+     */
+    readonly "taxIdVerificationState": TaxIdVerificationState | null;
+
+    /**
+     * Tax identification number (VAT ID).
+     */
+    "taxIdentificationNumber": string | null;
+
+    /**
+     * Title
+     */
+    get "titleRef"(): ApiCreatableReference | null;
+    set "titleRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * the kind of usages for this address
+     */
+    "types": Array<ApiCreatableReference> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AccountBankdetail {
 
     /**
-     * Is active?
-     */
-    active: boolean;
-
-    /**
-     * post-code of the bank
-     */
-    bankPostCode: string;
-
-    /**
-     * name of the bank
-     */
-    bankName: string;
-
-    /**
      * account from, if differs from account-address
      */
-    accountFrom: string;
+    "accountFrom": string | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Is active?
      */
-    version: number;
-
-    /**
-     * Tax performance location type for which this is the main bank account.
-     */
-    mainBankAccountType: TaxPerformanceLocationType;
+    readonly "active": boolean | null;
 
     /**
      * city of the bank
      */
-    bankCity: string;
+    "bankCity": string | null;
 
     /**
-     * origin type
+     * name of the bank
      */
-    originType: AccountBankdetail$OriginType;
+    "bankName": string | null;
 
     /**
-     * Is default bank?
+     * post-code of the bank
      */
-    defaultBank: boolean;
-
-    /**
-     * IBAN
-     */
-    iban: string;
-
-    /**
-     * origin info
-     */
-    originInfo: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "bankPostCode": string | null;
 
     /**
      * BIC
      */
-    bic: string;
+    "bic": string | null;
+
+    /**
+     * Is default bank?
+     */
+    "defaultBank": boolean;
+
+    /**
+     * IBAN
+     */
+    "iban": string | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Tax performance location type for which this is the main bank account.
+     */
+    "mainBankAccountType": TaxPerformanceLocationType | null;
+
+    /**
+     * origin info
+     */
+    "originInfo": string | null;
+
+    /**
+     * origin type
+     */
+    "originType": AccountBankdetail$OriginType;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum AccountBankdetail$OriginType {
@@ -558,97 +576,99 @@ export const enum AccountBillingType {
 export interface AccountListing {
 
     /**
-     * Is the customer listed?
+     * Address.
      */
-    customerListed: boolean;
-
-    /**
-     * Is the manufacturer listed?
-     */
-    manufacturerListed: boolean;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference;
+    set "accountRef"(value: (ApiObjectReference | Long));
 
     /**
      * Custom field.
      */
-    custom: EavAccountlisting;
+    "custom": EavAccountlisting | null;
 
     /**
-     * Address.
+     * Is the customer listed?
      */
-    accountRef: ApiObjectReference;
+    "customerListed": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Is the manufacturer listed?
+     */
+    "manufacturerListed": boolean;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference;
+    set "salesChannelRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AccountLoanValue {
 
     /**
-     * Amount not taken into account.
-     */
-    unconsideredAmount: number;
-
-    /**
      * Account.
      */
-    accountId: number;
-
-    /**
-     * Amount from orders.
-     */
-    nonInvoicedDocumentLoan: number;
-
-    /**
-     * Amount from payables (negative).
-     */
-    payablesSum: number;
-
-    /**
-     * Credit limit.
-     */
-    maximalLoan: number;
-
-    /**
-     * Credit amount exceeded.
-     */
-    exceededLoan: number;
+    "accountId": Long;
 
     /**
      * Current document amount.
      */
-    currentDocumentLoan: number;
+    "currentDocumentLoan": number | null;
 
     /**
      * Current loan.
      */
-    currentLoan: number;
+    "currentLoan": number | null;
+
+    /**
+     * Credit amount exceeded.
+     */
+    "exceededLoan": number | null;
+
+    /**
+     * Credit limit.
+     */
+    "maximalLoan": number | null;
+
+    /**
+     * Amount from orders.
+     */
+    "nonInvoicedDocumentLoan": number | null;
+
+    /**
+     * Amount from payables (negative).
+     */
+    "payablesSum": number | null;
 
     /**
      * Amount from receivables.
      */
-    receivableLoan: number;
+    "receivableLoan": number | null;
 
     /**
      * Remaining amount until the credit limit is reached.
      */
-    remainingLoan: number;
+    "remainingLoan": number | null;
+
+    /**
+     * Amount not taken into account.
+     */
+    "unconsideredAmount": number | null;
 }
 
 export interface AccountManufacturer {
@@ -656,70 +676,70 @@ export interface AccountManufacturer {
     /**
      * active true/false
      */
-    active: boolean;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    readonly "active": boolean | null;
 
     /**
      * Is the recommended retail price mandatory?
      */
-    forcedRecommendedRetailPrice: boolean;
+    "forcedRecommendedRetailPrice": boolean;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Unique identifier of the Object
      */
-    version: number;
-
-    /**
-     * Descriptions.
-     */
-    labels: Array<AccountManufacturerDescription>;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Descriptions.
+     */
+    "labels": Array<AccountManufacturerDescription> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AccountManufacturerDescription {
 
     /**
-     * Manufacturer URL.
-     */
-    manufacturerUrl: string;
-
-    /**
      * Description.
      */
-    description: string;
-
-    /**
-     * Label.
-     */
-    label: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Description language.
-     */
-    languageCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Description language.
+     */
+    "languageCode": string;
+
+    /**
+     * Manufacturer URL.
+     */
+    "manufacturerUrl": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum AccountOrderStackProcessingType {
@@ -738,167 +758,174 @@ export const enum AccountOrderStackProcessingType {
 export interface AccountPerson {
 
     /**
-     * salutation for this person
-     */
-    salutationRef: ApiObjectReference;
-
-    /**
-     * Lastname
-     */
-    lastName: string;
-
-    /**
-     * Gender
-     */
-    gender: PersonGenderType;
-
-    /**
-     * Special remark.
-     */
-    remark: string;
-
-    /**
-     * Locale
-     */
-    locale: string;
-
-    /**
-     * Title
-     */
-    titleRef: ApiCreatableReference;
-
-    /**
-     * First contact type for this account person
-     */
-    initialContactTypeRef: ApiCreatableReference;
-
-    /**
-     * jobType
-     */
-    jobTypeRef: ApiCreatableReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Custom data.
-     */
-    custom: EavAccountperson;
-
-    /**
-     * Job area
-     */
-    jobArea: string;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * Date of birth
-     */
-    dateOfBirth: ScriptingDate;
-
-    /**
-     * Label.
-     */
-    label: string;
-
-    /**
-     * Initial contact at.
-     */
-    initialContactAt: ScriptingDate;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Default contact person.
-     */
-    defaultPerson: boolean;
-
-    /**
-     * List of tags
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * Default contacts
-     */
-    defaultContacts: Map<ContactTypeType,Contact>;
-
-    /**
-     * First name
-     */
-    firstName: string;
-
-    /**
-     * Assigned user (for the own account).
-     */
-    userRef: ApiObjectReference;
-
-    /**
-     * Sort order.
-     */
-    sortOrder: number;
+    readonly "active": boolean | null;
 
     /**
      * Comment.
      */
-    comment: string;
-
-    /**
-     * Middle name
-     */
-    middleName: string;
+    "comment": string | null;
 
     /**
      * List of contacts
      */
-    contacts: Array<Contact>;
+    "contacts": Array<Contact> | null;
+
+    /**
+     * Custom data.
+     */
+    "custom": EavAccountperson | null;
+
+    /**
+     * Date of birth
+     */
+    "dateOfBirth": ScriptingDate | null;
+
+    /**
+     * Default contacts
+     */
+    readonly "defaultContacts": Map<ContactTypeType, Contact> | null;
+
+    /**
+     * Default contact person.
+     */
+    readonly "defaultPerson": boolean;
+
+    /**
+     * First name
+     */
+    "firstName": string | null;
+
+    /**
+     * Gender
+     */
+    "gender": PersonGenderType | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Initial contact at.
+     */
+    "initialContactAt": ScriptingDate | null;
+
+    /**
+     * First contact type for this account person
+     */
+    get "initialContactTypeRef"(): ApiCreatableReference | null;
+    set "initialContactTypeRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Job area
+     */
+    "jobArea": string | null;
+
+    /**
+     * jobType
+     */
+    get "jobTypeRef"(): ApiCreatableReference | null;
+    set "jobTypeRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Label.
+     */
+    "label": string | null;
+
+    /**
+     * Lastname
+     */
+    "lastName": string;
+
+    /**
+     * Locale
+     */
+    "locale": string | null;
+
+    /**
+     * Middle name
+     */
+    "middleName": string | null;
+
+    /**
+     * Special remark.
+     */
+    "remark": string | null;
+
+    /**
+     * salutation for this person
+     */
+    get "salutationRef"(): ApiObjectReference | null;
+    set "salutationRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": Long | null;
+
+    /**
+     * List of tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Title
+     */
+    get "titleRef"(): ApiCreatableReference | null;
+    set "titleRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Assigned user (for the own account).
+     */
+    get "userRef"(): ApiObjectReference | null;
+    set "userRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AccountRelation {
 
     /**
-     * Relation type
-     */
-    relationTypeRef: ApiCreatableReference;
-
-    /**
-     * Related account
-     */
-    relatedAccountRef: ApiObjectReference;
-
-    /**
      * Comment.
      */
-    comment: string;
+    "comment": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Related account
+     */
+    get "relatedAccountRef"(): ApiObjectReference;
+    set "relatedAccountRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Relation type
+     */
+    get "relationTypeRef"(): ApiCreatableReference;
+    set "relationTypeRef"(value: (ApiCreatableReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum AccountType {
@@ -946,14 +973,14 @@ export const enum AccountZoneId {
 export interface AdditionalParameter {
 
     /**
-     * value for this parameter
-     */
-    value: object;
-
-    /**
      * key for this parameter
      */
-    key: string;
+    "key": string;
+
+    /**
+     * value for this parameter
+     */
+    "value": object | null;
 }
 
 export interface ApiCreatableReference {
@@ -961,17 +988,17 @@ export interface ApiCreatableReference {
     /**
      * a short description
      */
-    description: string;
+    readonly "description": string | null;
 
     /**
      * Identifier
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * a label
      */
-    label: string;
+    "label": string | null;
 }
 
 export interface ApiObjectReference {
@@ -979,579 +1006,594 @@ export interface ApiObjectReference {
     /**
      * Active.
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
      * a short description
      */
-    description: string;
+    readonly "description": string | null;
 
     /**
      * Identifier
      */
-    id: number;
+    "id": Long;
 
     /**
      * a label
      */
-    label: string;
+    readonly "label": string | null;
 }
 
 export interface Article {
 
     /**
-     * Component fabrication.
-     */
-    fabricationOfComponents: FabricationOfComponents;
-
-    /**
-     * Label printing settings.
-     */
-    printLabelSettings: ArticlePrintLabelSettings;
-
-    /**
-     * Customs tariff number.
-     */
-    customsTariffNumber: string;
-
-    /**
-     * Dangerous goods information.
-     */
-    dangerousGoodInformation: DangerousGoodInformation;
-
-    /**
-     * Product custom data
-     */
-    listingCustom: EavArticleListing;
-
-    /**
-     * is this product purchasable
-     */
-    purchasable: boolean;
-
-    /**
-     * base capacity unit
-     */
-    baseCapacityUnit: UnitTypeReference;
-
-    /**
-     * Serial number labeling type.
-     */
-    serialNumberLabelingType: ArticleSerialNumberLabelingType;
-
-    /**
-     * is this product sellable without any quantity at the stock
-     */
-    sellableWithoutStock: boolean;
-
-    /**
-     * Average purchase price (initial value).
-     */
-    initialAvgPurchasePrice: number;
-
-    /**
-     * gross Volume in cubic meters
-     */
-    grossVolumeInCubicMeters: number;
-
-    /**
-     * Is the article still deliverable?
-     */
-    deliverable: boolean;
-
-    /**
-     * unit-type of this product
-     */
-    productUnit: UnitTypeReference;
-
-    /**
-     * Is the recommended retail price mandatory?
-     */
-    forcedRecommendedRetailPrice: boolean;
-
-    /**
-     * Warranty in months.
-     */
-    warrantyInMonths: number;
-
-    /**
-     * unique product number
-     */
-    number: string;
-
-    /**
-     * weight and size w.o. packaging
-     */
-    netMetric: Article$Metric;
-
-    /**
-     * Options for calculating the availability.
-     */
-    availabilityDetermination: ArticleAvailabilityDetermination;
-
-    /**
-     * is this product mergeable to another package-variant
-     */
-    mergeable: boolean;
-
-    /**
-     * Is this article eligible for the payment discount?
-     */
-    cashDiscountable: boolean;
-
-    /**
-     * Should the average purchase price be calculated?
-     */
-    determineAvgPurchasePrice: boolean;
-
-    /**
-     * Dissolution into container articles on incoming goods.
-     */
-    onGoodsArrivalConvertIntoBundleArticleRef: ApiObjectReference;
-
-    /**
-     * Discount group.
-     */
-    discountGroupRef: ApiObjectReference;
-
-    /**
-     * Drop shipping policy.
-     */
-    dropShippingPolicy: DropShippingPolicy;
-
-    /**
-     * Information about the connection between the asset and the Article.
-     */
-    articleAssetInformation: ArticleAssetInformation;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * serial-type of this article
-     */
-    serialType: ArticleSerialType;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * reference to TaxSchema
-     */
-    taxSchemaRef: ApiObjectReference;
-
-    /**
-     * reference to DeliveryMethod
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Fabrication.
-     */
-    fabrication: boolean;
-
-    /**
-     * Target trading margin.
-     */
-    targetTradingMargin: number;
-
-    /**
      * active
      */
-    active: boolean;
-
-    /**
-     * Responsible user.
-     */
-    responsibleUserRef: ApiObjectReference;
-
-    /**
-     * Listing identifier.
-     */
-    listingId: number;
-
-    /**
-     * Restriction to a country.
-     */
-    languageCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Product tags.
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * is this product solvable to another package-variant
-     */
-    solvable: boolean;
-
-    /**
-     * Is this returnable?
-     */
-    returnable: boolean;
-
-    /**
-     * weight and size inc. packaging
-     */
-    grossMetric: Article$Metric;
-
-    /**
-     * Sales unit.
-     */
-    salesUnit: number;
-
-    /**
-     * name of this product
-     */
-    name: string;
-
-    /**
-     * Last listingState update.
-     */
-    listingStateChangeTime: ScriptingDateTime;
-
-    /**
-     * Country code
-     */
-    countryOfOriginRef: CountryReference;
-
-    /**
-     * Work unit in minutes.
-     */
-    workUnitInMinutes: number;
-
-    /**
-     * Schema to distribute the costs of this article onto other purchase lines.
-     */
-    costDistributionSchemaRef: ApiObjectReference;
-
-    /**
-     * Freely pickable.
-     */
-    freelyPickable: boolean;
-
-    /**
-     * description custom data
-     */
-    listingDescriptionCustom: EavArticleListingDescription;
-
-    /**
-     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
-     */
-    lotOnlyRequiredWhenBookedToSalesStorage: boolean;
-
-    /**
-     * Is the tax liability reversed under §13b UStG?
-     */
-    taxLiabilityReversed: boolean;
-
-    /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Allowed types of picking.
-     */
-    pickingType: ArticlePickingType;
-
-    /**
-     * Only for quota articles: should the billing print a note that no quota is available?
-     */
-    printWarningIfNoContingentAvailable: boolean;
-
-    /**
-     * description of this product
-     */
-    description: string;
-
-    /**
-     * Price look-up code (PLU).
-     */
-    priceLookUpCode: string;
-
-    /**
-     * Special remark.
-     */
-    remark: string;
-
-    /**
-     * is this product sellable
-     */
-    sellable: boolean;
-
-    /**
-     * reference to Product Group
-     */
-    productGroupRef: ApiObjectReference;
-
-    /**
-     * capacity
-     */
-    capacity: number;
-
-    /**
-     * Minimum remaining shelf life incoming (days): minimum remaining shelf life in days an article must still have when booked into a sales storage.
-     */
-    minimumRemainingDaysBeforeExpiryDateOnGoodsReceipt: number;
-
-    /**
-     * gross sales prices
-     */
-    grossSalesPrice: number;
-
-    /**
-     * Predefined production costs.
-     */
-    defaultFabricationCost: number;
-
-    /**
-     * Last purchase price (initial value).
-     */
-    initialLastPurchasePrice: number;
-
-    /**
-     * Eligible for inclusion in order proposals.
-     */
-    permissibleForOrderProposal: boolean;
-
-    /**
-     * reference to Product
-     */
-    productRef: ApiObjectReference;
-
-    /**
-     * Shipping label printing.
-     */
-    shippingLabelPrinting: boolean;
-
-    /**
-     * Quota article.
-     */
-    contingentArticleRef: ApiObjectReference;
+    readonly "active": boolean | null;
 
     /**
      * alternative name of this product
      */
-    alternativeName: string;
+    "alternativeName": string | null;
 
     /**
-     * Is this article eligible for discount?
+     * Information about the connection between the asset and the Article.
      */
-    discountable: boolean;
+    "articleAssetInformation": ArticleAssetInformation | null;
 
     /**
-     * base capacity
+     * Options for calculating the availability.
      */
-    baseCapacity: number;
-
-    /**
-     * type of this article
-     */
-    productType: ProductType;
-
-    /**
-     * Article number.
-     */
-    manufacturerArticleNumber: string;
-
-    /**
-     * Is this the product's base article?
-     */
-    baseArticle: boolean;
-
-    /**
-     * The article is dangerous goods.
-     */
-    dangerousGoods: boolean;
-
-    /**
-     * all (external) product numbers (SKU, EAN, ...)
-     */
-    identifiers: Array<ArticleIdentifier>;
-
-    /**
-     * Product custom data
-     */
-    custom: EavArticle;
-
-    /**
-     * Expiry date type.
-     */
-    expiryDateType: ArticleSerialExpiryDateType;
-
-    /**
-     * Demand determination based on reservations only.
-     */
-    needsAssessmentOnlyOnReservationBasis: boolean;
-
-    /**
-     * Manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
-     * net sales prices
-     */
-    netSalesPrice: number;
-
-    /**
-     * Kommissionierungshinweis
-     */
-    storageInfo: string;
-
-    /**
-     * capacity unit
-     */
-    capacityUnit: UnitTypeReference;
-
-    /**
-     * Base price unit.
-     */
-    basePriceUnit: number;
-
-    /**
-     * Should the article be listed?
-     */
-    listed: boolean;
-
-    /**
-     * Manual fabrication only.
-     */
-    onlyManualFabrication: boolean;
-
-    /**
-     * Is this article eligible for commission?
-     */
-    commissionable: boolean;
-
-    /**
-     * Minimum remaining shelf life outgoing (days): minimum remaining shelf life in days an article must still have when sold.
-     */
-    minimumRemainingDaysBeforeExpiryDateForGoodsIssued: number;
-
-    /**
-     * Price base.
-     */
-    priceBase: ArticlePriceBase;
+    "availabilityDetermination": ArticleAvailabilityDetermination | null;
 
     /**
      * Is the article deliverable on its own?
      */
-    availableAlone: boolean;
+    "availableAlone": boolean | null;
+
+    /**
+     * Is this the product's base article?
+     */
+    "baseArticle": boolean | null;
+
+    /**
+     * base capacity
+     */
+    "baseCapacity": number | null;
+
+    /**
+     * base capacity unit
+     */
+    get "baseCapacityUnit"(): UnitTypeReference | null;
+    set "baseCapacityUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Base price unit.
+     */
+    "basePriceUnit": number | null;
+
+    /**
+     * capacity
+     */
+    "capacity": number | null;
+
+    /**
+     * capacity unit
+     */
+    get "capacityUnit"(): UnitTypeReference | null;
+    set "capacityUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Is this article eligible for the payment discount?
+     */
+    "cashDiscountable": boolean | null;
+
+    /**
+     * Is this article eligible for commission?
+     */
+    "commissionable": boolean | null;
+
+    /**
+     * Quota article.
+     */
+    get "contingentArticleRef"(): ApiObjectReference | null;
+    set "contingentArticleRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Schema to distribute the costs of this article onto other purchase lines.
+     */
+    get "costDistributionSchemaRef"(): ApiObjectReference | null;
+    set "costDistributionSchemaRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Country code
+     */
+    "countryOfOriginRef": CountryReference | null;
+
+    /**
+     * Product custom data
+     */
+    "custom": EavArticle | null;
+
+    /**
+     * Customs tariff number.
+     */
+    readonly "customsTariffNumber": string | null;
+
+    /**
+     * Dangerous goods information.
+     */
+    "dangerousGoodInformation": DangerousGoodInformation | null;
+
+    /**
+     * The article is dangerous goods.
+     */
+    "dangerousGoods": boolean | null;
+
+    /**
+     * Predefined production costs.
+     */
+    "defaultFabricationCost": number | null;
+
+    /**
+     * Is the article still deliverable?
+     */
+    "deliverable": boolean;
+
+    /**
+     * reference to DeliveryMethod
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * description of this product
+     */
+    "description": string | null;
+
+    /**
+     * Should the average purchase price be calculated?
+     */
+    "determineAvgPurchasePrice": boolean | null;
+
+    /**
+     * Discount group.
+     */
+    get "discountGroupRef"(): ApiObjectReference | null;
+    set "discountGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Is this article eligible for discount?
+     */
+    "discountable": boolean | null;
+
+    /**
+     * Drop shipping policy.
+     */
+    "dropShippingPolicy": DropShippingPolicy;
+
+    /**
+     * Expiry date type.
+     */
+    "expiryDateType": ArticleSerialExpiryDateType | null;
+
+    /**
+     * Fabrication.
+     */
+    "fabrication": boolean | null;
+
+    /**
+     * Component fabrication.
+     */
+    "fabricationOfComponents": FabricationOfComponents | null;
+
+    /**
+     * Is the recommended retail price mandatory?
+     */
+    "forcedRecommendedRetailPrice": boolean | null;
+
+    /**
+     * Freely pickable.
+     */
+    "freelyPickable": boolean | null;
+
+    /**
+     * weight and size inc. packaging
+     */
+    "grossMetric": Article$Metric | null;
+
+    /**
+     * gross sales prices
+     */
+    "grossSalesPrice": number | null;
+
+    /**
+     * gross Volume in cubic meters
+     */
+    "grossVolumeInCubicMeters": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * all (external) product numbers (SKU, EAN, ...)
+     */
+    "identifiers": Array<ArticleIdentifier> | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Average purchase price (initial value).
+     */
+    "initialAvgPurchasePrice": number | null;
+
+    /**
+     * Last purchase price (initial value).
+     */
+    "initialLastPurchasePrice": number | null;
+
+    /**
+     * Restriction to a country.
+     */
+    "languageCode": string | null;
+
+    /**
+     * Should the article be listed?
+     */
+    "listed": boolean | null;
+
+    /**
+     * Product custom data
+     */
+    "listingCustom": EavArticleListing | null;
+
+    /**
+     * description custom data
+     */
+    "listingDescriptionCustom": EavArticleListingDescription | null;
+
+    /**
+     * Listing identifier.
+     */
+    "listingId": Long | null;
 
     /**
      * Current listing state.
      */
-    listingState: ListingState;
+    readonly "listingState": ListingState | null;
+
+    /**
+     * Last listingState update.
+     */
+    readonly "listingStateChangeTime": ScriptingDateTime | null;
+
+    /**
+     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
+     */
+    "lotOnlyRequiredWhenBookedToSalesStorage": boolean;
+
+    /**
+     * Article number.
+     */
+    "manufacturerArticleNumber": string | null;
+
+    /**
+     * Manufacturer.
+     */
+    get "manufacturerRef"(): ApiObjectReference | null;
+    set "manufacturerRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * is this product mergeable to another package-variant
+     */
+    "mergeable": boolean | null;
+
+    /**
+     * Minimum remaining shelf life outgoing (days): minimum remaining shelf life in days an article must still have when sold.
+     */
+    "minimumRemainingDaysBeforeExpiryDateForGoodsIssued": number | null;
+
+    /**
+     * Minimum remaining shelf life incoming (days): minimum remaining shelf life in days an article must still have when booked into a sales storage.
+     */
+    "minimumRemainingDaysBeforeExpiryDateOnGoodsReceipt": number | null;
+
+    /**
+     * name of this product
+     */
+    "name": string | null;
+
+    /**
+     * Demand determination based on reservations only.
+     */
+    "needsAssessmentOnlyOnReservationBasis": boolean;
+
+    /**
+     * weight and size w.o. packaging
+     */
+    "netMetric": Article$Metric | null;
+
+    /**
+     * net sales prices
+     */
+    "netSalesPrice": number | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * unique product number
+     */
+    "number": string | null;
+
+    /**
+     * Dissolution into container articles on incoming goods.
+     */
+    get "onGoodsArrivalConvertIntoBundleArticleRef"(): ApiObjectReference | null;
+    set "onGoodsArrivalConvertIntoBundleArticleRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Manual fabrication only.
+     */
+    "onlyManualFabrication": boolean | null;
+
+    /**
+     * Eligible for inclusion in order proposals.
+     */
+    "permissibleForOrderProposal": boolean | null;
+
+    /**
+     * Allowed types of picking.
+     */
+    "pickingType": ArticlePickingType | null;
+
+    /**
+     * Price base.
+     */
+    "priceBase": ArticlePriceBase | null;
+
+    /**
+     * Price look-up code (PLU).
+     */
+    "priceLookUpCode": string | null;
+
+    /**
+     * Label printing settings.
+     */
+    "printLabelSettings": ArticlePrintLabelSettings | null;
+
+    /**
+     * Only for quota articles: should the billing print a note that no quota is available?
+     */
+    "printWarningIfNoContingentAvailable": boolean | null;
+
+    /**
+     * reference to Product Group
+     */
+    get "productGroupRef"(): ApiObjectReference;
+    set "productGroupRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * reference to Product
+     */
+    get "productRef"(): ApiObjectReference | null;
+    set "productRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * type of this article
+     */
+    "productType": ProductType | null;
+
+    /**
+     * unit-type of this product
+     */
+    get "productUnit"(): UnitTypeReference | null;
+    set "productUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * is this product purchasable
+     */
+    "purchasable": boolean | null;
+
+    /**
+     * Special remark.
+     */
+    "remark": string | null;
+
+    /**
+     * Responsible user.
+     */
+    get "responsibleUserRef"(): ApiObjectReference | null;
+    set "responsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Is this returnable?
+     */
+    "returnable": boolean;
+
+    /**
+     * Sales unit.
+     */
+    "salesUnit": number | null;
+
+    /**
+     * is this product sellable
+     */
+    "sellable": boolean | null;
+
+    /**
+     * is this product sellable without any quantity at the stock
+     */
+    "sellableWithoutStock": boolean | null;
+
+    /**
+     * Serial number labeling type.
+     */
+    "serialNumberLabelingType": ArticleSerialNumberLabelingType | null;
+
+    /**
+     * serial-type of this article
+     */
+    "serialType": ArticleSerialType | null;
+
+    /**
+     * Shipping label printing.
+     */
+    "shippingLabelPrinting": boolean | null;
+
+    /**
+     * is this product solvable to another package-variant
+     */
+    "solvable": boolean | null;
+
+    /**
+     * Kommissionierungshinweis
+     */
+    "storageInfo": string | null;
+
+    /**
+     * Product tags.
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Target trading margin.
+     */
+    "targetTradingMargin": number | null;
+
+    /**
+     * Is the tax liability reversed under §13b UStG?
+     */
+    "taxLiabilityReversed": boolean | null;
+
+    /**
+     * reference to TaxSchema
+     */
+    get "taxSchemaRef"(): ApiObjectReference | null;
+    set "taxSchemaRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Warranty in months.
+     */
+    "warrantyInMonths": number | null;
+
+    /**
+     * Work unit in minutes.
+     */
+    "workUnitInMinutes": number | null;
 }
 
 export interface Article$Metric {
 
     /**
-     * size
-     */
-    sizeX: number;
-
-    /**
      * size unit
      */
-    sizeUnit: UnitTypeReference;
+    get "sizeUnit"(): UnitTypeReference | null;
+    set "sizeUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * size
+     */
+    "sizeX": number | null;
+
+    /**
+     * size
+     */
+    "sizeY": number | null;
+
+    /**
+     * size
+     */
+    "sizeZ": number | null;
 
     /**
      * weight
      */
-    weight: number;
-
-    /**
-     * size
-     */
-    sizeY: number;
-
-    /**
-     * size
-     */
-    sizeZ: number;
+    "weight": number | null;
 
     /**
      * weight unit
      */
-    weightUnit: UnitTypeReference;
+    get "weightUnit"(): UnitTypeReference | null;
+    set "weightUnit"(value: (UnitTypeReference | Long) | null);
 }
 
 export interface ArticleAssetInformation {
 
     /**
-     * Create assets automatically on stock receipt.
+     * Create the asset for this document category.
      */
-    createAssetOnStorageEntry: boolean;
+    "createAssetOnDocumentCategory": AssetCreateOnDocumentCategory | null;
 
     /**
      * Create the asset automatically on sale.
      */
-    createAssetOnSale: boolean;
+    "createAssetOnSale": boolean;
 
     /**
-     * Create the asset for this document category.
+     * Create assets automatically on stock receipt.
      */
-    createAssetOnDocumentCategory: AssetCreateOnDocumentCategory;
+    "createAssetOnStorageEntry": boolean;
 
     /**
      * Asset type to create.
      */
-    createWithAssetType: AssetType;
+    "createWithAssetType": AssetType | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ArticleAvailabilityDetermination {
 
     /**
-     * How ordered quantities are handled.
+     * How quantities in picking are handled.
      */
-    ordered: ArticleAvailabilityDetermination$Operation;
-
-    /**
-     * How reserved quantities are handled.
-     */
-    reserved: ArticleAvailabilityDetermination$Operation;
+    "inPicking": ArticleAvailabilityDetermination$Operation | null;
 
     /**
      * How the stock is handled.
      */
-    inStock: ArticleAvailabilityDetermination$Operation;
+    "inStock": ArticleAvailabilityDetermination$Operation | null;
 
     /**
-     * How quantities in picking are handled.
+     * How ordered quantities are handled.
      */
-    inPicking: ArticleAvailabilityDetermination$Operation;
+    "ordered": ArticleAvailabilityDetermination$Operation | null;
 
     /**
      * How reorder levels are handled.
      */
-    reporting: ArticleAvailabilityDetermination$Operation;
+    "reporting": ArticleAvailabilityDetermination$Operation | null;
+
+    /**
+     * How reserved quantities are handled.
+     */
+    "reserved": ArticleAvailabilityDetermination$Operation | null;
 }
 
 export const enum ArticleAvailabilityDetermination$Operation {
@@ -1563,37 +1605,38 @@ export const enum ArticleAvailabilityDetermination$Operation {
 export interface ArticleBundleConversionInfo {
 
     /**
-     * Possible targets for the dissolution.
-     */
-    dissolveRatios: Array<ArticleConversionRatio>;
-
-    /**
      * Article the information here belongs to.
      */
-    articleRef: ProductArticleRef;
+    "articleRef": ProductArticleRef | null;
+
+    /**
+     * Possible targets for the dissolution.
+     */
+    "dissolveRatios": Array<ArticleConversionRatio> | null;
 
     /**
      * Possible targets for the merging.
      */
-    mergeRatios: Array<ArticleConversionRatio>;
+    "mergeRatios": Array<ArticleConversionRatio> | null;
 }
 
 export interface ArticleConversionRatio {
 
     /**
-     * Source unit.
-     */
-    sourceUnitTypeRef: UnitTypeReference;
-
-    /**
      * Article.
      */
-    articleRef: ProductArticleRef;
+    "articleRef": ProductArticleRef | null;
 
     /**
      * Factor.
      */
-    factor: number;
+    "factor": number | null;
+
+    /**
+     * Source unit.
+     */
+    get "sourceUnitTypeRef"(): UnitTypeReference | null;
+    set "sourceUnitTypeRef"(value: (UnitTypeReference | Long) | null);
 }
 
 export interface ArticleCustomer {
@@ -1601,117 +1644,117 @@ export interface ArticleCustomer {
     /**
      * Account display name.
      */
-    accountDisplayName: string;
-
-    /**
-     * Referenced Article name
-     */
-    articleName: string;
-
-    /**
-     * Label printing settings.
-     */
-    customerPrintLabelSettings: ArticlePrintLabelSettings;
-
-    /**
-     * Should the deviating product identifier be used (e.g. when scanning)?
-     */
-    useDeviatingArticleIdentifier: boolean;
-
-    /**
-     * Customer prices.
-     */
-    productPrices: Array<ProductPrice>;
-
-    /**
-     * Referenced Article
-     */
-    articleId: number;
-
-    /**
-     * Should the deviating product description be used (e.g. in documents)?
-     */
-    useDeviatingArticleDescription: boolean;
-
-    /**
-     * Is this active?
-     */
-    active: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Deviating product description.
-     */
-    deviatingArticleDescription: string;
-
-    /**
-     * Default net price.
-     */
-    defaultNetPrice: number;
+    readonly "accountDisplayName": string | null;
 
     /**
      * Referenced Customer-Account
      */
-    accountId: number;
+    "accountId": Long;
 
     /**
-     * Deviating product name.
+     * Is this active?
      */
-    deviatingArticleName: string;
+    "active": boolean | null;
 
     /**
-     * Default gross price.
+     * Referenced Article
      */
-    defaultGrossPrice: number;
+    "articleId": Long;
 
     /**
-     * Deviating product number.
+     * Referenced Article name
      */
-    deviatingArticleNumber: string;
-
-    /**
-     * Price determination type.
-     */
-    priceDetermination: ArticleCustomerPriceDetermination;
+    "articleName": string | null;
 
     /**
      * Article number.
      */
-    articleNumber: string;
+    readonly "articleNumber": string | null;
+
+    /**
+     * Label printing settings.
+     */
+    "customerPrintLabelSettings": ArticlePrintLabelSettings | null;
+
+    /**
+     * Default gross price.
+     */
+    "defaultGrossPrice": number | null;
+
+    /**
+     * Default net price.
+     */
+    "defaultNetPrice": number | null;
+
+    /**
+     * Deviating product description.
+     */
+    "deviatingArticleDescription": string | null;
 
     /**
      * Deviating product identifier (e.g. barcode).
      */
-    deviatingArticleIdentifier: string;
+    "deviatingArticleIdentifier": string | null;
 
     /**
-     * Should the deviating product number be used (e.g. in documents)?
+     * Deviating product name.
      */
-    useDeviatingArticleNumber: boolean;
+    "deviatingArticleName": string | null;
+
+    /**
+     * Deviating product number.
+     */
+    "deviatingArticleNumber": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Should the deviating product name be used (e.g. in documents)?
-     */
-    useDeviatingArticleName: boolean;
-
-    /**
-     * Is the product blocked for the customer?
-     */
-    lockedForCustomer: boolean;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Is the product blocked for the customer?
+     */
+    "lockedForCustomer": boolean | null;
+
+    /**
+     * Price determination type.
+     */
+    "priceDetermination": ArticleCustomerPriceDetermination | null;
+
+    /**
+     * Customer prices.
+     */
+    readonly "productPrices": Array<ProductPrice> | null;
+
+    /**
+     * Should the deviating product description be used (e.g. in documents)?
+     */
+    "useDeviatingArticleDescription": boolean | null;
+
+    /**
+     * Should the deviating product identifier be used (e.g. when scanning)?
+     */
+    "useDeviatingArticleIdentifier": boolean | null;
+
+    /**
+     * Should the deviating product name be used (e.g. in documents)?
+     */
+    "useDeviatingArticleName": boolean | null;
+
+    /**
+     * Should the deviating product number be used (e.g. in documents)?
+     */
+    "useDeviatingArticleNumber": boolean | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ArticleCustomerPriceDetermination {
@@ -1725,130 +1768,131 @@ export interface ArticleIdentifier {
     /**
      * Is this the default article identifier?
      */
-    defaultArticleIdentifier: boolean;
-
-    /**
-     * identifier type
-     */
-    name: string;
+    "defaultArticleIdentifier": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * identifier
-     */
-    value: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * identifier type
+     */
+    "name": string;
+
+    /**
+     * identifier
+     */
+    "value": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ArticleListing {
 
     /**
-     * all (external) article numbers (SKU, EAN, ...)
+     * alternative name of this article
      */
-    identifiers: ArticleListing$WithDefaults_List_ArticleIdentifier;
-
-    /**
-     * is this product sellable without any quantity at the stock
-     */
-    sellableWithoutStock: boolean;
-
-    /**
-     * custom data
-     */
-    custom: EavArticleListing;
-
-    /**
-     * description custom data
-     */
-    descriptionCustom: ArticleListing$CustomFieldWithDefaults;
-
-    /**
-     * description of this article
-     */
-    description: ArticleListing$WithDefaults_String;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Lowest gross price of the last 30 days (determined by the system).
-     */
-    proposedLowestPriceGross: number;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Lowest gross price of the last 30 days (user-defined input).
-     */
-    customLowestPriceGross: number;
-
-    /**
-     * Should the article be listed?
-     */
-    listed: boolean;
-
-    /**
-     * name of this article
-     */
-    name: ArticleListing$WithDefaults_String;
+    "alternativeName": ArticleListing$WithDefaults_String | null;
 
     /**
      * Categories this listing is assigned to.
      */
-    categoryRefs: Array<ApiObjectReference>;
+    "categoryRefs": Array<ApiObjectReference> | null;
 
     /**
-     * Last listingState update.
+     * custom data
      */
-    listingStateChangeTime: ScriptingDateTime;
+    "custom": EavArticleListing | null;
 
     /**
-     * Unique identifier of the Object
+     * Lowest gross price of the last 30 days (user-defined input).
      */
-    id: number;
-
-    /**
-     * alternative name of this article
-     */
-    alternativeName: ArticleListing$WithDefaults_String;
-
-    /**
-     * Lowest net price of the last 30 days (determined by the system).
-     */
-    proposedLowestPriceNet: number;
+    "customLowestPriceGross": number | null;
 
     /**
      * Lowest net price of the last 30 days (user-defined input).
      */
-    customLowestPriceNet: number;
+    "customLowestPriceNet": number | null;
 
     /**
-     * Current listing state.
+     * description of this article
      */
-    listingState: ListingState;
+    "description": ArticleListing$WithDefaults_String | null;
+
+    /**
+     * description custom data
+     */
+    "descriptionCustom": ArticleListing$CustomFieldWithDefaults | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * all (external) article numbers (SKU, EAN, ...)
+     */
+    "identifiers": ArticleListing$WithDefaults_List_ArticleIdentifier | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Should the article be listed?
+     */
+    "listed": boolean;
+
+    /**
+     * Current listing state.
+     */
+    readonly "listingState": ListingState | null;
+
+    /**
+     * Last listingState update.
+     */
+    readonly "listingStateChangeTime": ScriptingDateTime | null;
+
+    /**
+     * name of this article
+     */
+    "name": ArticleListing$WithDefaults_String | null;
+
+    /**
+     * Lowest gross price of the last 30 days (determined by the system).
+     */
+    readonly "proposedLowestPriceGross": number | null;
+
+    /**
+     * Lowest net price of the last 30 days (determined by the system).
+     */
+    readonly "proposedLowestPriceNet": number | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference;
+    set "salesChannelRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * is this product sellable without any quantity at the stock
+     */
+    "sellableWithoutStock": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ArticleListing$CustomFieldWithDefaults {
@@ -1856,12 +1900,12 @@ export interface ArticleListing$CustomFieldWithDefaults {
     /**
      * Default sales channel value.
      */
-    defaultValue: EavArticleListingDescription;
+    readonly "defaultValue": EavArticleListingDescription | null;
 
     /**
      * Sales channel value.
      */
-    value: EavArticleListingDescription;
+    "value": EavArticleListingDescription | null;
 }
 
 export interface ArticleListing$WithDefaults_List_ArticleIdentifier {
@@ -1869,12 +1913,12 @@ export interface ArticleListing$WithDefaults_List_ArticleIdentifier {
     /**
      * Default sales channel value.
      */
-    defaultValue: Array<ArticleIdentifier>;
+    readonly "defaultValue": Array<ArticleIdentifier> | null;
 
     /**
      * Sales channel value.
      */
-    value: Array<ArticleIdentifier>;
+    "value": Array<ArticleIdentifier> | null;
 }
 
 export interface ArticleListing$WithDefaults_String {
@@ -1882,12 +1926,12 @@ export interface ArticleListing$WithDefaults_String {
     /**
      * Default sales channel value.
      */
-    defaultValue: string;
+    readonly "defaultValue": string | null;
 
     /**
      * Sales channel value.
      */
-    value: string;
+    "value": string | null;
 }
 
 export const enum ArticlePickingType {
@@ -1914,44 +1958,45 @@ export const enum ArticlePrintLabelCalculationMode {
 export interface ArticlePrintLabelSettings {
 
     /**
-     * Outgoing goods: print quantity.
+     * Unique identifier of the Object
      */
-    outgoingPrintQuantity: number;
-
-    /**
-     * Outgoing goods: print quantity determination.
-     */
-    outgoingCalculationMode: ArticlePrintLabelCalculationMode;
+    "id": Long | null;
 
     /**
      * Incoming goods: print quantity determination.
      */
-    incomingCalculationMode: ArticlePrintLabelCalculationMode;
+    "incomingCalculationMode": ArticlePrintLabelCalculationMode | null;
 
     /**
      * Incoming goods: print quantity.
      */
-    incomingPrintQuantity: number;
-
-    /**
-     * Label report.
-     */
-    report: ApiObjectReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "incomingPrintQuantity": number | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Outgoing goods: print quantity determination.
+     */
+    "outgoingCalculationMode": ArticlePrintLabelCalculationMode | null;
+
+    /**
+     * Outgoing goods: print quantity.
+     */
+    "outgoingPrintQuantity": number | null;
+
+    /**
+     * Label report.
+     */
+    get "report"(): ApiObjectReference | null;
+    set "report"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ArticleSerialExpiryDateType {
@@ -1963,59 +2008,60 @@ export const enum ArticleSerialExpiryDateType {
 export interface ArticleSerialNumber {
 
     /**
-     * Expiry date.
+     * Article.
      */
-    expiryDate: ScriptingDate;
-
-    /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Ignore expiry date on stock booking
-     */
-    ignoreExpiryDateOnStockBooking: boolean;
-
-    /**
-     * Serial number 2.
-     */
-    serialNumber2: string;
-
-    /**
-     * Serial number 1.
-     */
-    serialNumber1: string;
+    get "articleRef"(): ApiObjectReference;
+    set "articleRef"(value: (ApiObjectReference | Long));
 
     /**
      * Serial number custom field.
      */
-    custom: EavArticleserialnumber;
+    "custom": EavArticleserialnumber | null;
 
     /**
-     * Article.
+     * Expiry date.
      */
-    articleRef: ApiObjectReference;
-
-    /**
-     * Unique Device Identifier (UDI)
-     */
-    udi: string;
+    "expiryDate": ScriptingDate | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Ignore expiry date on stock booking
      */
-    version: number;
+    readonly "ignoreExpiryDateOnStockBooking": boolean | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Serial number 1.
+     */
+    "serialNumber1": string;
+
+    /**
+     * Serial number 2.
+     */
+    "serialNumber2": string | null;
+
+    /**
+     * Unique Device Identifier (UDI)
+     */
+    "udi": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ArticleSerialNumberLabelingType {
@@ -2035,413 +2081,425 @@ export const enum ArticleSerialType {
 export interface ArticleStorage {
 
     /**
-     * Stock in the storage.
-     */
-    quantityInStock: number;
-
-    /**
-     * Replenish from.
-     */
-    replenishmentFrom: number;
-
-    /**
-     * Reorder level.
-     */
-    reorderPoint: number;
-
-    /**
-     * Current quantity in picking.
-     */
-    quantityInPicking: number;
-
-    /**
-     * Ordered quantity.
-     */
-    orderedQuantity: number;
-
-    /**
-     * Replenish to.
-     */
-    replenishmentOn: number;
-
-    /**
-     * Current "virtual" stock (if larger containers were dissolved into this one).
-     */
-    virtualStockAmount: number;
-
-    /**
-     * Reserved quantity.
-     */
-    reservedQuantity: number;
-
-    /**
-     * Current "virtual" available quantity (if larger containers were dissolved into this one).
-     */
-    virtualStockAvailable: number;
-
-    /**
      * Product whose storage information is returned here.
      */
-    articleId: number;
-
-    /**
-     * Storage location.
-     */
-    storageLocation: string;
-
-    /**
-     * Available quantity in the storage according to the configured availability determination.
-     */
-    stockAvailable: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Picking remark.
-     */
-    storageInfo: string;
-
-    /**
-     * Does this storage use storage bins?
-     */
-    withStorageBins: boolean;
-
-    /**
-     * Storage whose information is returned here.
-     */
-    storageRef: ApiObjectReference;
-
-    /**
-     * Predefined storage bins.
-     */
-    presetStorageBinRefs: Array<StorageBinRef>;
-
-    /**
-     * Target stock.
-     */
-    targetStock: number;
-
-    /**
-     * Current quantity in fabrication.
-     */
-    quantityInFabrication: number;
-
-    /**
-     * Minimum stock.
-     */
-    minimumStock: number;
+    "articleId": Long;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Minimum stock.
+     */
+    "minimumStock": number | null;
+
+    /**
+     * Ordered quantity.
+     */
+    readonly "orderedQuantity": number | null;
+
+    /**
+     * Predefined storage bins.
+     */
+    "presetStorageBinRefs": Array<StorageBinRef> | null;
+
+    /**
+     * Current quantity in fabrication.
+     */
+    readonly "quantityInFabrication": number | null;
+
+    /**
+     * Current quantity in picking.
+     */
+    readonly "quantityInPicking": number | null;
+
+    /**
+     * Stock in the storage.
+     */
+    readonly "quantityInStock": number | null;
+
+    /**
+     * Reorder level.
+     */
+    "reorderPoint": number | null;
+
+    /**
+     * Replenish from.
+     */
+    "replenishmentFrom": number | null;
+
+    /**
+     * Replenish to.
+     */
+    "replenishmentOn": number | null;
+
+    /**
+     * Reserved quantity.
+     */
+    readonly "reservedQuantity": number | null;
+
+    /**
+     * Available quantity in the storage according to the configured availability determination.
+     */
+    readonly "stockAvailable": number | null;
+
+    /**
+     * Picking remark.
+     */
+    "storageInfo": string | null;
+
+    /**
+     * Storage location.
+     */
+    "storageLocation": string | null;
+
+    /**
+     * Storage whose information is returned here.
+     */
+    get "storageRef"(): ApiObjectReference;
+    set "storageRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Target stock.
+     */
+    "targetStock": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Current "virtual" stock (if larger containers were dissolved into this one).
+     */
+    readonly "virtualStockAmount": number | null;
+
+    /**
+     * Current "virtual" available quantity (if larger containers were dissolved into this one).
+     */
+    readonly "virtualStockAvailable": number | null;
+
+    /**
+     * Does this storage use storage bins?
+     */
+    readonly "withStorageBins": boolean;
 }
 
 export interface ArticleSupplier {
 
     /**
-     * Should the deviating product description be used (e.g. in documents)?
-     */
-    useSupplierArticleDescription: boolean;
-
-    /**
      * Account display name.
      */
-    accountDisplayName: string;
-
-    /**
-     * Supplier reorder level.
-     */
-    supplierReportingStock: number;
-
-    /**
-     * Should the deviating product identifier be used (e.g. when scanning)?
-     */
-    useSupplierArticleIdentifier: boolean;
-
-    /**
-     * Delivery time in (working) days.
-     */
-    deliveryTime: number;
-
-    /**
-     * Should the deviating product number be used (e.g. in documents)?
-     */
-    useSupplierArticleNumber: boolean;
-
-    /**
-     * Minimum order quantity.
-     */
-    minimumOrderQuantity: number;
-
-    /**
-     * Unit type.
-     */
-    productUnit: UnitTypeReference;
-
-    /**
-     * Should the deviating product name be used (e.g. in documents)?
-     */
-    useSupplierArticleName: boolean;
-
-    /**
-     * Default gross price.
-     */
-    defaultGrossPrice: number;
-
-    /**
-     * Article number.
-     */
-    articleNumber: string;
-
-    /**
-     * Discount group.
-     */
-    discountGroupRef: ApiObjectReference;
-
-    /**
-     * Order unit type.
-     */
-    orderUnit: UnitTypeReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Tax schema used for purchases from this supplier instead of the article's tax schema
-     */
-    taxSchemaRef: ApiObjectReference;
-
-    /**
-     * Packaging unit.
-     */
-    packagingUnit: number;
-
-    /**
-     * Referenced Article name
-     */
-    articleName: string;
-
-    /**
-     * Supplier prices.
-     */
-    productPrices: Array<ProductPrice>;
-
-    /**
-     * Referenced Article
-     */
-    articleId: number;
-
-    /**
-     * Is this active?
-     */
-    active: boolean;
-
-    /**
-     * Main supplier.
-     */
-    mainSupplier: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Indicates whether drop shipping is allowed.
-     */
-    dropShippingAllowed: boolean;
-
-    /**
-     * Deviating product name.
-     */
-    supplierArticleName: string;
-
-    /**
-     * Deviating product description.
-     */
-    supplierArticleDescription: string;
-
-    /**
-     * Default net price.
-     */
-    defaultNetPrice: number;
-
-    /**
-     * Should assemblies be ordered on a component basis?
-     */
-    orderOnComponentBase: boolean;
-
-    /**
-     * Purchase unit.
-     */
-    purchaseUnit: number;
+    readonly "accountDisplayName": string | null;
 
     /**
      * Referenced Supplier-Account
      */
-    accountId: number;
+    "accountId": Long;
+
+    /**
+     * Is this active?
+     */
+    "active": boolean;
+
+    /**
+     * Referenced Article
+     */
+    "articleId": Long;
+
+    /**
+     * Referenced Article name
+     */
+    "articleName": string | null;
+
+    /**
+     * Article number.
+     */
+    readonly "articleNumber": string | null;
+
+    /**
+     * Default gross price.
+     */
+    "defaultGrossPrice": number | null;
+
+    /**
+     * Default net price.
+     */
+    "defaultNetPrice": number | null;
+
+    /**
+     * Delivery time in (working) days.
+     */
+    "deliveryTime": number | null;
+
+    /**
+     * Discount group.
+     */
+    get "discountGroupRef"(): ApiObjectReference | null;
+    set "discountGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Indicates whether drop shipping is allowed.
+     */
+    "dropShippingAllowed": boolean | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Main supplier.
+     */
+    "mainSupplier": boolean;
+
+    /**
+     * Minimum order quantity.
+     */
+    "minimumOrderQuantity": number | null;
+
+    /**
+     * Should assemblies be ordered on a component basis?
+     */
+    "orderOnComponentBase": boolean;
+
+    /**
+     * Order unit type.
+     */
+    get "orderUnit"(): UnitTypeReference | null;
+    set "orderUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Packaging unit.
+     */
+    "packagingUnit": number | null;
+
+    /**
+     * Supplier prices.
+     */
+    readonly "productPrices": Array<ProductPrice> | null;
+
+    /**
+     * Unit type.
+     */
+    get "productUnit"(): UnitTypeReference | null;
+    set "productUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Purchase unit.
+     */
+    "purchaseUnit": number | null;
+
+    /**
+     * Deviating product description.
+     */
+    "supplierArticleDescription": string | null;
 
     /**
      * Deviating product identifier (e.g. barcode).
      */
-    supplierArticleIdentifier: string;
+    "supplierArticleIdentifier": string | null;
+
+    /**
+     * Deviating product name.
+     */
+    "supplierArticleName": string | null;
 
     /**
      * Deviating product number.
      */
-    supplierArticleNumber: string;
+    "supplierArticleNumber": string | null;
 
     /**
      * Label printing settings.
      */
-    supplierPrintLabelSettings: ArticlePrintLabelSettings;
+    "supplierPrintLabelSettings": ArticlePrintLabelSettings | null;
+
+    /**
+     * Supplier reorder level.
+     */
+    "supplierReportingStock": number | null;
+
+    /**
+     * Tax schema used for purchases from this supplier instead of the article's tax schema
+     */
+    get "taxSchemaRef"(): ApiObjectReference | null;
+    set "taxSchemaRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Should the deviating product description be used (e.g. in documents)?
+     */
+    "useSupplierArticleDescription": boolean;
+
+    /**
+     * Should the deviating product identifier be used (e.g. when scanning)?
+     */
+    "useSupplierArticleIdentifier": boolean;
+
+    /**
+     * Should the deviating product name be used (e.g. in documents)?
+     */
+    "useSupplierArticleName": boolean;
+
+    /**
+     * Should the deviating product number be used (e.g. in documents)?
+     */
+    "useSupplierArticleNumber": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface AssemblyComponentReturnLine {
 
     /**
-     * Returned quantity.
-     */
-    quantity: number;
-
-    /**
-     * Assembly source line identifier.
-     */
-    sourceLineId: number;
-
-    /**
      * Bookings for the component.
      */
-    bookings: Array<RequestDocumentLineBooking>;
+    "bookings": Array<RequestDocumentLineBooking> | null;
 
     /**
-     * Component identifier in the assembly source line.
+     * Returned quantity.
      */
-    sourceComponentId: number;
+    "quantity": number;
 
     /**
      * Return cause identifier.
      */
-    returnCauseId: number;
+    "returnCauseId": Long | null;
+
+    /**
+     * Component identifier in the assembly source line.
+     */
+    "sourceComponentId": Long;
+
+    /**
+     * Assembly source line identifier.
+     */
+    "sourceLineId": Long;
 }
 
 export interface Asset {
 
     /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Serial number.
-     */
-    serialNumber: ArticleSerialNumber;
-
-    /**
-     * Freely enterable serial number or best-before date.
-     */
-    freeSerialNumber: string;
-
-    /**
-     * Asset custom fields.
-     */
-    custom: EavAsset;
-
-    /**
-     * Article.
-     */
-    articleRef: ApiObjectReference;
-
-    /**
-     * active
-     */
-    active: boolean;
-
-    /**
-     * Warranty end.
-     */
-    warrantyEndDate: ScriptingDate;
-
-    /**
-     * Associated assets.
-     */
-    childAssetRefs: Array<ApiObjectReference>;
-
-    /**
-     * Asset label.
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Billing address.
-     */
-    billingAddressRef: ApiObjectReference;
-
-    /**
-     * Contract.
-     */
-    contractRef: ApiObjectReference;
-
-    /**
      * Additional address.
      */
-    accountAddressRef: ApiObjectReference;
-
-    /**
-     * Asset tags.
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * Asset number.
-     */
-    number: string;
-
-    /**
-     * Warranty start.
-     */
-    warrantyStartDate: ScriptingDate;
+    get "accountAddressRef"(): ApiObjectReference | null;
+    set "accountAddressRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Asset holder.
      */
-    accountRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * active
+     */
+    readonly "active": boolean | null;
+
+    /**
+     * Article.
+     */
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Billing address.
+     */
+    get "billingAddressRef"(): ApiObjectReference | null;
+    set "billingAddressRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Associated assets.
+     */
+    readonly "childAssetRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Contract.
+     */
+    get "contractRef"(): ApiObjectReference | null;
+    set "contractRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Asset custom fields.
+     */
+    "custom": EavAsset | null;
+
+    /**
+     * Freely enterable serial number or best-before date.
+     */
+    "freeSerialNumber": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Parent asset.
-     */
-    parentAssetRef: ApiObjectReference;
-
-    /**
-     * Asset type.
-     */
-    typeRef: ApiObjectReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Asset label.
+     */
+    "label": string | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Asset number.
+     */
+    "number": string | null;
+
+    /**
+     * Parent asset.
+     */
+    get "parentAssetRef"(): ApiObjectReference | null;
+    set "parentAssetRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Serial number.
+     */
+    "serialNumber": ArticleSerialNumber | null;
+
+    /**
+     * Asset tags.
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Asset type.
+     */
+    get "typeRef"(): ApiObjectReference;
+    set "typeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Warranty end.
+     */
+    "warrantyEndDate": ScriptingDate | null;
+
+    /**
+     * Warranty start.
+     */
+    "warrantyStartDate": ScriptingDate | null;
 }
 
 export const enum AssetCreateOnDocumentCategory {
@@ -2454,32 +2512,32 @@ export interface AssetType {
     /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * Label.
-     */
-    label: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    readonly "active": boolean | null;
 
     /**
      * Forms (additional field groups) that can be filled in tasks for assets of this type
      */
-    formRefs: Array<ApiObjectReference>;
+    "formRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum BankPaymentType {
@@ -2493,6 +2551,9 @@ export const enum BankPaymentType {
     OTHER = 'OTHER'
 }
 
+/**
+ * Information for use within an import run
+ */
 export interface BatchScriptingContext$BatchScriptImportSession {
 }
 
@@ -2506,12 +2567,12 @@ export interface BulkTransferRequestApi {
     /**
      * Should a report be created after the transfer?
      */
-    createReportAfterTransfer: boolean;
+    "createReportAfterTransfer": boolean | null;
 
     /**
      * Contains the instructions for the transfers.
      */
-    stockTransfers: Array<StockTransferApi>;
+    "stockTransfers": Array<StockTransferApi> | null;
 }
 
 export interface BulkTransferResult {
@@ -2519,55 +2580,56 @@ export interface BulkTransferResult {
     /**
      * Booking date.
      */
-    date: ScriptingDate;
+    "date": ScriptingDate | null;
 
     /**
      * When the report was requested in the request, the identifier from the DMS is returned here.
      */
-    reportId: number;
+    "reportId": Long | null;
 
     /**
      * Storage bin stocks changed by the stock booking.
      */
-    stocks: Array<StockTransferResult>;
+    "stocks": Array<StockTransferResult> | null;
 }
 
 export interface BundleSchema {
 
     /**
-     * Product this schema belongs to.
+     * Schema base unit.
      */
-    productId: number;
-
-    /**
-     * Name.
-     */
-    label: string;
+    get "baseTypeRef"(): UnitTypeReference;
+    set "baseTypeRef"(value: (UnitTypeReference | Long));
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Schema base unit.
-     */
-    baseTypeRef: UnitTypeReference;
-
-    /**
-     * Conversions for the associated product articles.
-     */
-    ratios: Array<BundleUnitTypeRatio>;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Name.
+     */
+    "label": string;
+
+    /**
+     * Product this schema belongs to.
+     */
+    readonly "productId": Long | null;
+
+    /**
+     * Conversions for the associated product articles.
+     */
+    "ratios": Array<BundleUnitTypeRatio> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface BundleUnitTypeRatio {
@@ -2575,32 +2637,34 @@ export interface BundleUnitTypeRatio {
     /**
      * Unit type.
      */
-    baseUnitTypeRef: UnitTypeReference;
-
-    /**
-     * Relation unit type.
-     */
-    relationUnitTypeRef: UnitTypeReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    get "baseUnitTypeRef"(): UnitTypeReference;
+    set "baseUnitTypeRef"(value: (UnitTypeReference | Long));
 
     /**
      * Factor.
      */
-    factor: number;
+    "factor": number;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Unique identifier of the Object
      */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Relation unit type.
+     */
+    get "relationUnitTypeRef"(): UnitTypeReference;
+    set "relationUnitTypeRef"(value: (UnitTypeReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum BusinessRelationType {
@@ -2649,79 +2713,83 @@ export const enum CashJournalWithdrawalMode {
 export interface CommissionAssignment {
 
     /**
+     * Account.
+     */
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
      * Article.
      */
-    articleRef: ApiObjectReference;
-
-    /**
-     * Description
-     */
-    description: string;
-
-    /**
-     * Valid From
-     */
-    validFrom: ScriptingDate;
-
-    /**
-     * Product Group
-     */
-    productGroupRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Commission Value
-     */
-    commissionValue: number;
-
-    /**
-     * the currency-code IsoAlpha3
-     */
-    valueCurrencyCode: string;
-
-    /**
-     * Commission Value type
-     */
-    commissionValueType: ValueType;
-
-    /**
-     * Qualifier
-     */
-    qualifier: CommissionQualifier;
-
-    /**
-     * Valid Until
-     */
-    validUntil: ScriptingDate;
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * User comment
      */
-    comment: string;
+    "comment": string | null;
 
     /**
-     * Account.
+     * Commission Value
      */
-    accountRef: ApiObjectReference;
+    "commissionValue": number | null;
+
+    /**
+     * Commission Value type
+     */
+    "commissionValueType": ValueType | null;
+
+    /**
+     * Description
+     */
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Sales Agent
-     */
-    salesAgentAccountRef: ApiObjectReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Product Group
+     */
+    get "productGroupRef"(): ApiObjectReference | null;
+    set "productGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Qualifier
+     */
+    "qualifier": CommissionQualifier | null;
+
+    /**
+     * Sales Agent
+     */
+    get "salesAgentAccountRef"(): ApiObjectReference | null;
+    set "salesAgentAccountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Valid From
+     */
+    "validFrom": ScriptingDate | null;
+
+    /**
+     * Valid Until
+     */
+    "validUntil": ScriptingDate | null;
+
+    /**
+     * the currency-code IsoAlpha3
+     */
+    "valueCurrencyCode": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CommissionQualifier {
@@ -2743,49 +2811,49 @@ export const enum CommonUserType {
 export interface Contact {
 
     /**
-     * Is default contact?
-     */
-    defaultContact: boolean;
-
-    /**
      * Custom field.
      */
-    custom: EavContact;
+    "custom": EavContact | null;
 
     /**
-     * Type identifier
+     * Is default contact?
      */
-    ctId: number;
-
-    /**
-     * Contact label
-     */
-    ctLabel: string;
+    "defaultContact": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Contact type
-     */
-    ctType: ContactTypeType;
-
-    /**
-     * A Value
-     */
-    value: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Contact label
+     */
+    "ctLabel": string | null;
+
+    /**
+     * Contact type
+     */
+    "ctType": ContactTypeType | null;
+
+    /**
+     * Type identifier
+     */
+    "ctId": Long | null;
+
+    /**
+     * A Value
+     */
+    "value": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ContactTypeType {
@@ -2802,184 +2870,188 @@ export const enum ContactTypeType {
 export const enum CostDistributionMethod {
     VALUE = 'VALUE',
     WEIGHT = 'WEIGHT',
+    VOLUME = 'VOLUME',
     QUANTITY = 'QUANTITY'
 }
 
 export interface CountryReference {
 
     /**
+     * Country identifier.
+     */
+    "id": Long | null;
+
+    /**
      * Country ISO Alpha-2 code.
      */
-    isoAlpha2: string;
+    "isoAlpha2": string | null;
 
     /**
      * Country ISO Alpha-3 code.
      */
-    isoAlpha3: string;
-
-    /**
-     * Country identifier.
-     */
-    id: number;
+    "isoAlpha3": string | null;
 
     /**
      * Country label.
      */
-    label: string;
+    readonly "label": string | null;
 }
 
 /**
- * Details zur Erstellung eines neuen Belegs
+ * Details for creating a new document
  */
 export interface CreateNewDocumentRequest {
 
     /**
-     * Standard-Belegart der Kategorie verwenden
+     * Use the default document type of the category
      */
-    defaultDocumentTypeByCategory: EDocumentCategory;
+    "defaultDocumentTypeByCategory": EDocumentCategory | null;
 
     /**
-     * Belegart
+     * Details of the document
      */
-    documentTypeLabel: string;
+    "document": RequestDocument | null;
 
     /**
-     * Beleg als extern erstellt kennzeichnen (extern erstellter Beleg)
+     * Document type
      */
-    externallyCreated: boolean;
+    "documentTypeLabel": string | null;
 
     /**
-     * Details zum Beleg
+     * Marks the document as externally created (externally created document)
      */
-    document: RequestDocument;
+    "externallyCreated": boolean;
 
     /**
-     * Zusätzliche Parameter
+     * Additional parameters
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 }
 
 export interface CrmActivity {
 
     /**
-     * Notes.
-     */
-    notes: string;
-
-    /**
-     * Activity duration in seconds.
-     */
-    durationInSeconds: number;
-
-    /**
-     * Activity type.
-     */
-    type: CrmActivityType;
-
-    /**
-     * Activity billing type.
-     */
-    billingType: CrmActivityBillingType;
-
-    /**
-     * Actual duration.
-     */
-    durationToBillInSeconds: number;
-
-    /**
-     * Planned start time.
-     */
-    plannedStartDateTime: ScriptingDateTime;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Billing document line.
-     */
-    billingDocumentLineRef: ApiObjectReference;
-
-    /**
-     * Is the activity an email?
-     */
-    email: boolean;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Was the activity billed internally?
-     */
-    internalBilled: boolean;
-
-    /**
-     * Planned duration.
-     */
-    plannedDurationInSeconds: number;
-
-    /**
-     * CRM activity custom fields.
-     */
-    custom: EavCrmactivity;
-
-    /**
-     * Discount for the billing.
-     */
-    billingDiscount: number;
-
-    /**
-     * Is the activity published?
-     */
-    published: boolean;
-
-    /**
      * Contact person.
      */
-    accountPersonRef: ApiObjectReference;
-
-    /**
-     * Is this billable?
-     */
-    billable: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Which user this activity belongs to; when NULL it is a system activity.
-     */
-    userRef: ApiObjectReference;
-
-    /**
-     * Actual start time.
-     */
-    startDateTime: ScriptingDateTime;
-
-    /**
-     * Is this a system activity?
-     */
-    system: boolean;
-
-    /**
-     * Activity content.
-     */
-    comment: string;
+    get "accountPersonRef"(): ApiObjectReference | null;
+    set "accountPersonRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Which address this activity belongs to.
      */
-    accountRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Is this billable?
+     */
+    readonly "billable": boolean | null;
+
+    /**
+     * Discount for the billing.
+     */
+    "billingDiscount": number | null;
+
+    /**
+     * Billing document line.
+     */
+    readonly "billingDocumentLineRef": ApiObjectReference | null;
+
+    /**
+     * Activity billing type.
+     */
+    "billingType": CrmActivityBillingType | null;
+
+    /**
+     * Activity content.
+     */
+    "comment": string | null;
 
     /**
      * Which CRM object this activity belongs to.
      */
-    crmParent: CrmObjectRef;
+    "crmParent": CrmObjectRef | null;
+
+    /**
+     * CRM activity custom fields.
+     */
+    "custom": EavCrmactivity | null;
+
+    /**
+     * Activity duration in seconds.
+     */
+    "durationInSeconds": number | null;
+
+    /**
+     * Actual duration.
+     */
+    "durationToBillInSeconds": number | null;
+
+    /**
+     * Is the activity an email?
+     */
+    readonly "email": boolean;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Was the activity billed internally?
+     */
+    readonly "internalBilled": boolean | null;
+
+    /**
+     * Notes.
+     */
+    "notes": string | null;
+
+    /**
+     * Planned duration.
+     */
+    "plannedDurationInSeconds": number | null;
+
+    /**
+     * Planned start time.
+     */
+    "plannedStartDateTime": ScriptingDateTime | null;
+
+    /**
+     * Is the activity published?
+     */
+    "published": boolean;
+
+    /**
+     * Actual start time.
+     */
+    "startDateTime": ScriptingDateTime | null;
+
+    /**
+     * Is this a system activity?
+     */
+    readonly "system": boolean | null;
+
+    /**
+     * Activity type.
+     */
+    "type": CrmActivityType;
+
+    /**
+     * Which user this activity belongs to; when NULL it is a system activity.
+     */
+    get "userRef"(): ApiObjectReference | null;
+    set "userRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmActivityBillingType {
@@ -2995,341 +3067,355 @@ export interface CrmActivityOffHours {
     /**
      * Day of the week the off-hours apply to.
      */
-    dayOfWeek: DayOfWeek;
+    "dayOfWeek": DayOfWeek | null;
 
     /**
      * Start time of the off-hours.
      */
-    from: string;
+    "from": VTime | null;
 
     /**
      * End time of the off-hours.
      */
-    to: string;
+    "to": VTime | null;
 }
 
 export interface CrmActivityType {
 
     /**
-     * Is a surcharge applied on Sundays?
-     */
-    surchargeOnSunday: boolean;
-
-    /**
-     * Text for the activity type that is entered in the editor.
-     */
-    descriptionTemplate: string;
-
-    /**
-     * Possible types where this activity type can be used.
-     */
-    possibleUsingTypes: Array<PossibleUsingType>;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * Description.
-     */
-    description: string;
-
-    /**
-     * Is a surcharge applied on public holidays?
-     */
-    surchargeOnHoliday: boolean;
-
-    /**
-     * Label.
-     */
-    label: string;
-
-    /**
-     * Is this for "archive email"?
-     */
-    emailArchiving: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Is this billable?
      */
-    billable: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Is this the default for comments?
-     */
-    defaultForComments: boolean;
-
-    /**
-     * Is this for "edit email"?
-     */
-    emailProcessing: boolean;
-
-    /**
-     * Off-hours per day of the week in which a surcharge applies. At most one entry per day.
-     */
-    offHours: Array<CrmActivityOffHours>;
-
-    /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
-     * Is the billing split when the activity overlaps with surcharge periods?
-     */
-    splitBillingOnOverlap: boolean;
-
-    /**
-     * Is a surcharge applied on Saturdays?
-     */
-    surchargeOnSaturday: boolean;
-
-    /**
-     * Default billing type.
-     */
-    defaultBillingType: CrmActivityBillingType;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "billable": boolean | null;
 
     /**
      * May the activity be published?
      */
-    canBePublished: boolean;
+    "canBePublished": boolean | null;
+
+    /**
+     * Default billing type.
+     */
+    "defaultBillingType": CrmActivityBillingType | null;
+
+    /**
+     * Is this the default for comments?
+     */
+    "defaultForComments": boolean | null;
+
+    /**
+     * Description.
+     */
+    "description": string | null;
+
+    /**
+     * Text for the activity type that is entered in the editor.
+     */
+    "descriptionTemplate": string | null;
+
+    /**
+     * Is this for "archive email"?
+     */
+    "emailArchiving": boolean | null;
+
+    /**
+     * Is this for "edit email"?
+     */
+    "emailProcessing": boolean | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Off-hours per day of the week in which a surcharge applies. At most one entry per day.
+     */
+    "offHours": Array<CrmActivityOffHours> | null;
+
+    /**
+     * Possible types where this activity type can be used.
+     */
+    "possibleUsingTypes": Array<PossibleUsingType> | null;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Is the billing split when the activity overlaps with surcharge periods?
+     */
+    "splitBillingOnOverlap": boolean | null;
+
+    /**
+     * Is a surcharge applied on public holidays?
+     */
+    "surchargeOnHoliday": boolean | null;
+
+    /**
+     * Is a surcharge applied on Saturdays?
+     */
+    "surchargeOnSaturday": boolean | null;
+
+    /**
+     * Is a surcharge applied on Sundays?
+     */
+    "surchargeOnSunday": boolean | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmChecklistItem {
 
     /**
-     * Checklist item text.
-     */
-    memo: string;
-
-    /**
      * Is the item "checked"?
      */
-    checked: boolean;
+    "checked": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Checklist item text.
+     */
+    "memo": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmDeal {
 
     /**
-     * Planned investment amount.
+     * Address the task belongs to.
      */
-    plannedInvestmentSum: number;
-
-    /**
-     * Closing reason.
-     */
-    closingReasonRef: ApiObjectReference;
-
-    /**
-     * Notes.
-     */
-    notes: string;
-
-    /**
-     * Planned performance date.
-     */
-    plannedPerformanceDate: ScriptingDate;
-
-    /**
-     * Free or detailed closing reason.
-     */
-    detailedClosingReason: string;
-
-    /**
-     * Note or description.
-     */
-    description: string;
-
-    /**
-     * Observers.
-     */
-    observerRefs: Array<ApiObjectReference>;
-
-    /**
-     * Main responsible customer contact person.
-     */
-    responsibleCustomerPersonRef: ApiObjectReference;
-
-    /**
-     * Task priority.
-     */
-    priorityRef: ApiObjectReference;
-
-    /**
-     * Task number.
-     */
-    number: string;
-
-    /**
-     * Responsible user.
-     */
-    mainResponsibleUserRef: ApiObjectReference;
-
-    /**
-     * Task status.
-     */
-    stateRef: ApiObjectReference;
-
-    /**
-     * Topic.
-     */
-    topicRef: ApiObjectReference;
-
-    /**
-     * Planned closing date.
-     */
-    plannedClosingDate: ScriptingDate;
-
-    /**
-     * Sales documents.
-     */
-    salesDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * Contract.
-     */
-    contractRefs: Array<DocumentRef>;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Task type.
-     */
-    typeRef: ApiObjectReference;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Additional client participants.
-     */
-    additionalParticipantsOfCustomer: Array<CrmParticipant>;
-
-    /**
-     * To be done by the user (assigned user).
-     */
-    assignedUserRef: ApiObjectReference;
-
-    /**
-     * Chance (in percent).
-     */
-    chance: number;
-
-    /**
-     * Parent CRM objects.
-     */
-    parentRefs: Array<CrmObjectRef>;
-
-    /**
-     * Health status.
-     */
-    healthRef: ApiObjectReference;
-
-    /**
-     * Assigned by.
-     */
-    assignedByUserRef: ApiObjectReference;
-
-    /**
-     * Task title.
-     */
-    label: string;
-
-    /**
-     * Is this in workflow processing?
-     */
-    processedByWorkflow: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * CRM deal custom fields.
-     */
-    customField: EavCrmdeal;
-
-    /**
-     * Child CRM objects.
-     */
-    childRefs: Array<CrmObjectRef>;
-
-    /**
-     * Tags
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * To be done by the user group (assigned user group).
-     */
-    assignedGroupRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Additional contractor participants.
      */
-    additionalParticipantsOfContractor: Array<CrmParticipant>;
+    "additionalParticipantsOfContractor": Array<CrmParticipant> | null;
+
+    /**
+     * Additional client participants.
+     */
+    "additionalParticipantsOfCustomer": Array<CrmParticipant> | null;
+
+    /**
+     * Assigned by.
+     */
+    get "assignedByUserRef"(): ApiObjectReference | null;
+    set "assignedByUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * To be done by the user group (assigned user group).
+     */
+    get "assignedGroupRef"(): ApiObjectReference | null;
+    set "assignedGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * To be done by the user (assigned user).
+     */
+    get "assignedUserRef"(): ApiObjectReference | null;
+    set "assignedUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Chance (in percent).
+     */
+    "chance": number | null;
+
+    /**
+     * Child CRM objects.
+     */
+    "childRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Closing reason.
+     */
+    get "closingReasonRef"(): ApiObjectReference | null;
+    set "closingReasonRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Closing type.
      */
-    closingType: CrmDealClosingType;
+    "closingType": CrmDealClosingType | null;
+
+    /**
+     * Contract.
+     */
+    "contractRefs": Array<DocumentRef> | null;
+
+    /**
+     * CRM deal custom fields.
+     */
+    "customField": EavCrmdeal | null;
+
+    /**
+     * Note or description.
+     */
+    "description": string | null;
+
+    /**
+     * Free or detailed closing reason.
+     */
+    "detailedClosingReason": string | null;
+
+    /**
+     * Health status.
+     */
+    get "healthRef"(): ApiObjectReference | null;
+    set "healthRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Task title.
+     */
+    "label": string | null;
 
     /**
      * Responsible user.
      */
-    mainResponsibleGroupRef: ApiObjectReference;
+    get "mainResponsibleGroupRef"(): ApiObjectReference | null;
+    set "mainResponsibleGroupRef"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * Address the task belongs to.
+     * Responsible user.
      */
-    accountRef: ApiObjectReference;
+    get "mainResponsibleUserRef"(): ApiObjectReference | null;
+    set "mainResponsibleUserRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Next planned contact.
      */
-    nextPlannedContactDate: ScriptingDateTime;
+    "nextPlannedContactDate": ScriptingDateTime | null;
+
+    /**
+     * Notes.
+     */
+    "notes": string | null;
+
+    /**
+     * Task number.
+     */
+    readonly "number": string | null;
+
+    /**
+     * Observers.
+     */
+    "observerRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Parent CRM objects.
+     */
+    "parentRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Planned closing date.
+     */
+    "plannedClosingDate": ScriptingDate | null;
+
+    /**
+     * Planned investment amount.
+     */
+    "plannedInvestmentSum": number | null;
+
+    /**
+     * Planned performance date.
+     */
+    "plannedPerformanceDate": ScriptingDate | null;
+
+    /**
+     * Task priority.
+     */
+    get "priorityRef"(): ApiObjectReference;
+    set "priorityRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Is this in workflow processing?
+     */
+    readonly "processedByWorkflow": boolean | null;
+
+    /**
+     * Main responsible customer contact person.
+     */
+    get "responsibleCustomerPersonRef"(): ApiObjectReference | null;
+    set "responsibleCustomerPersonRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Sales agent information.
      */
-    salesAgentAccountRef: ApiObjectReference;
+    get "salesAgentAccountRef"(): ApiObjectReference | null;
+    set "salesAgentAccountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Sales documents.
+     */
+    "salesDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * Task status.
+     */
+    get "stateRef"(): ApiObjectReference | null;
+    set "stateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Topic.
+     */
+    get "topicRef"(): ApiObjectReference;
+    set "topicRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Task type.
+     */
+    get "typeRef"(): ApiObjectReference;
+    set "typeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmDealClosingType {
@@ -3340,143 +3426,145 @@ export const enum CrmDealClosingType {
 export interface CrmDealTopic {
 
     /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
      * Active.
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Description.
      */
-    description: string;
-
-    /**
-     * Label.
-     */
-    label: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmObjectRef {
 
     /**
-     * Number.
-     */
-    number: string;
-
-    /**
      * Description.
      */
-    description: string;
-
-    /**
-     * Sub-Type
-     */
-    subType: CrmSubType;
+    "description": string | null;
 
     /**
      * Unique identifier.
      */
-    id: number;
-
-    /**
-     * Status.
-     */
-    state: CrmState;
+    "id": Long;
 
     /**
      * Label.
      */
-    label: string;
+    "label": string | null;
+
+    /**
+     * Number.
+     */
+    "number": string | null;
+
+    /**
+     * Status.
+     */
+    "state": CrmState | null;
+
+    /**
+     * Sub-Type
+     */
+    "subType": CrmSubType | null;
 
     /**
      * CRM type.
      */
-    type: CrmType;
+    "type": CrmType;
 }
 
 export interface CrmParticipant {
 
     /**
+     * Contact person.
+     */
+    get "accountPersonRef"(): ApiObjectReference;
+    set "accountPersonRef"(value: (ApiObjectReference | Long));
+
+    /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Contact person.
-     */
-    accountPersonRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmPriority {
 
     /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
      * Priority type.
      */
-    crmPriorityType: CrmPriorityType;
-
-    /**
-     * Label.
-     */
-    label: string;
+    "crmPriorityType": CrmPriorityType;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * portalEnum for this priority
-     */
-    portalEnumRef: ApiCreatableReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * portalEnum for this priority
+     */
+    get "portalEnumRef"(): ApiCreatableReference | null;
+    set "portalEnumRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmPriorityType {
@@ -3488,179 +3576,184 @@ export const enum CrmPriorityType {
 export interface CrmProject {
 
     /**
-     * Notes.
+     * Address the task belongs to.
      */
-    notes: string;
-
-    /**
-     * Recorded times in seconds.
-     */
-    recordedTimes: number;
-
-    /**
-     * Actual project period (to).
-     */
-    actualProjectPeriodTo: ScriptingDate;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Actual project period (from).
      */
-    actualProjectPeriodFrom: ScriptingDate;
+    "actualProjectPeriodFrom": ScriptingDate | null;
 
     /**
-     * Note or description.
+     * Actual project period (to).
      */
-    description: string;
-
-    /**
-     * Observers.
-     */
-    observerRefs: Array<ApiObjectReference>;
-
-    /**
-     * Task priority.
-     */
-    priorityRef: ApiObjectReference;
-
-    /**
-     * Phase
-     */
-    phaseRef: ApiObjectReference;
-
-    /**
-     * Contractor project manager.
-     */
-    projectManagerOfContractor: CrmParticipant;
-
-    /**
-     * Task number.
-     */
-    number: string;
-
-    /**
-     * Task status.
-     */
-    stateRef: ApiObjectReference;
-
-    /**
-     * Billed times in seconds.
-     */
-    billedTimes: number;
-
-    /**
-     * Planned project period (from).
-     */
-    plannedProjectPeriodFrom: ScriptingDate;
-
-    /**
-     * Purchase documents.
-     */
-    purchaseDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * Sales documents.
-     */
-    salesDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * Contract.
-     */
-    contractRefs: Array<DocumentRef>;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Contract conclusion date.
-     */
-    contractConclusionDate: ScriptingDate;
-
-    /**
-     * Task type.
-     */
-    typeRef: ApiObjectReference;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Additional client participants.
-     */
-    additionalParticipantsOfCustomer: Array<CrmParticipant>;
-
-    /**
-     * Client project manager.
-     */
-    projectManagerOfCustomer: CrmParticipant;
-
-    /**
-     * Parent CRM objects.
-     */
-    parentRefs: Array<CrmObjectRef>;
-
-    /**
-     * Total commissioned time in seconds.
-     */
-    effortCommissioned: number;
-
-    /**
-     * Total effort estimation in seconds.
-     */
-    effortEstimation: number;
-
-    /**
-     * Checklist: memo and checked.
-     */
-    checklist: Array<CrmChecklistItem>;
-
-    /**
-     * Task title.
-     */
-    label: string;
-
-    /**
-     * Is this in workflow processing?
-     */
-    processedByWorkflow: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * CRM project custom fields.
-     */
-    customField: EavCrmproject;
-
-    /**
-     * Child CRM objects.
-     */
-    childRefs: Array<CrmObjectRef>;
-
-    /**
-     * Tags
-     */
-    tags: Array<TagDto>;
+    "actualProjectPeriodTo": ScriptingDate | null;
 
     /**
      * Additional contractor participants.
      */
-    additionalParticipantsOfContractor: Array<CrmParticipant>;
+    "additionalParticipantsOfContractor": Array<CrmParticipant> | null;
 
     /**
-     * Address the task belongs to.
+     * Additional client participants.
      */
-    accountRef: ApiObjectReference;
+    "additionalParticipantsOfCustomer": Array<CrmParticipant> | null;
+
+    /**
+     * Billed times in seconds.
+     */
+    readonly "billedTimes": number | null;
+
+    /**
+     * Checklist: memo and checked.
+     */
+    "checklist": Array<CrmChecklistItem> | null;
+
+    /**
+     * Child CRM objects.
+     */
+    "childRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Contract conclusion date.
+     */
+    "contractConclusionDate": ScriptingDate | null;
+
+    /**
+     * Contract.
+     */
+    "contractRefs": Array<DocumentRef> | null;
+
+    /**
+     * CRM project custom fields.
+     */
+    "customField": EavCrmproject | null;
+
+    /**
+     * Note or description.
+     */
+    "description": string | null;
+
+    /**
+     * Total commissioned time in seconds.
+     */
+    "effortCommissioned": number | null;
+
+    /**
+     * Total effort estimation in seconds.
+     */
+    "effortEstimation": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Task title.
+     */
+    "label": string | null;
+
+    /**
+     * Notes.
+     */
+    "notes": string | null;
+
+    /**
+     * Task number.
+     */
+    readonly "number": string | null;
+
+    /**
+     * Observers.
+     */
+    "observerRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Parent CRM objects.
+     */
+    "parentRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Phase
+     */
+    get "phaseRef"(): ApiObjectReference | null;
+    set "phaseRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Planned project period (from).
+     */
+    "plannedProjectPeriodFrom": ScriptingDate | null;
 
     /**
      * Planned project period (to).
      */
-    plannedProjectPeriodTo: ScriptingDate;
+    "plannedProjectPeriodTo": ScriptingDate | null;
+
+    /**
+     * Task priority.
+     */
+    get "priorityRef"(): ApiObjectReference;
+    set "priorityRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Is this in workflow processing?
+     */
+    readonly "processedByWorkflow": boolean | null;
+
+    /**
+     * Contractor project manager.
+     */
+    "projectManagerOfContractor": CrmParticipant | null;
+
+    /**
+     * Client project manager.
+     */
+    "projectManagerOfCustomer": CrmParticipant | null;
+
+    /**
+     * Purchase documents.
+     */
+    "purchaseDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * Recorded times in seconds.
+     */
+    readonly "recordedTimes": number | null;
+
+    /**
+     * Sales documents.
+     */
+    "salesDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * Task status.
+     */
+    get "stateRef"(): ApiObjectReference | null;
+    set "stateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Task type.
+     */
+    get "typeRef"(): ApiObjectReference;
+    set "typeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmReference {
@@ -3668,12 +3761,13 @@ export interface CrmReference {
     /**
      * Reference.
      */
-    reference: ApiObjectReference;
+    get "reference"(): ApiObjectReference;
+    set "reference"(value: (ApiObjectReference | Long));
 
     /**
      * Reference type.
      */
-    referenceType: CrmReferenceType;
+    "referenceType": CrmReferenceType;
 }
 
 export const enum CrmReferenceType {
@@ -3686,458 +3780,473 @@ export const enum CrmReferenceType {
 export interface CrmReminder {
 
     /**
-     * CRM object identifier.
-     */
-    crmId: number;
-
-    /**
-     * Note on the reminder.
-     */
-    note: string;
-
-    /**
-     * Who is to be reminded?
-     */
-    userRef: ApiObjectReference;
-
-    /**
      * Is this a critical reminder?
      */
-    critical: boolean;
+    "critical": boolean | null;
+
+    /**
+     * CRM object identifier.
+     */
+    "crmId": Long;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Reminder time.
-     */
-    remindAt: ScriptingDateTime;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Note on the reminder.
+     */
+    "note": string | null;
+
+    /**
+     * Reminder time.
+     */
+    "remindAt": ScriptingDateTime;
+
+    /**
+     * Who is to be reminded?
+     */
+    get "userRef"(): ApiObjectReference;
+    set "userRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmState {
 
     /**
-     * Type this state belongs to.
-     */
-    crmSubTypes: Array<CrmSubType>;
-
-    /**
      * active
      */
-    active: boolean;
+    readonly "active": boolean | null;
+
+    /**
+     * Type this state belongs to.
+     */
+    "crmSubTypes": Array<CrmSubType> | null;
 
     /**
      * Description.
      */
-    description: string;
-
-    /**
-     * A comment is required on a positive closing.
-     */
-    needsCommentOnPositiveFinish: boolean;
-
-    /**
-     * Label.
-     */
-    label: string;
-
-    /**
-     * portalEnum for this state
-     */
-    portalEnumRef: ApiCreatableReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "description": string | null;
 
     /**
      * Is this an end state?
      */
-    finishState: boolean;
-
-    /**
-     * Sort order.
-     */
-    sortOrder: number;
+    "finishState": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Is this a "ready for billing" state?
-     */
-    readyToBill: boolean;
-
-    /**
-     * Is this a start state?
-     */
-    startState: boolean;
-
-    /**
-     * A comment is required on a negative closing.
-     */
-    needsCommentOnNegativeFinish: boolean;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * A comment is required on a negative closing.
+     */
+    "needsCommentOnNegativeFinish": boolean;
+
+    /**
+     * A comment is required on a positive closing.
+     */
+    "needsCommentOnPositiveFinish": boolean;
+
+    /**
+     * portalEnum for this state
+     */
+    get "portalEnumRef"(): ApiCreatableReference | null;
+    set "portalEnumRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Is this a "ready for billing" state?
+     */
+    "readyToBill": boolean;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Is this a start state?
+     */
+    "startState": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface CrmSubType {
 
     /**
-     * may tasks of this sub-type book material?
-     */
-    withMaterialBooking: boolean;
-
-    /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
      * Active.
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Description.
      */
-    description: string;
-
-    /**
-     * Label.
-     */
-    label: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "description": string | null;
 
     /**
      * Forms (additional field groups) that can be filled in tasks of this type; only allowed for task types
      */
-    formRefs: Array<ApiObjectReference>;
+    "formRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * may tasks of this sub-type book material?
+     */
+    "withMaterialBooking": boolean;
 }
 
 export interface CrmTask {
 
     /**
-     * Responsible participant (contact person).
-     */
-    mainResponsibleParticipantRef: ApiObjectReference;
-
-    /**
-     * Reminders.
-     */
-    reminders: Array<CrmReminder>;
-
-    /**
-     * Customer offer.
-     */
-    customerOfferRef: DocumentRef;
-
-    /**
-     * Notes.
-     */
-    notes: string;
-
-    /**
-     * References.
-     */
-    references: Array<CrmReference>;
-
-    /**
-     * target Storage for material pickup
-     */
-    materialTargetStorageRef: ApiObjectReference;
-
-    /**
-     * Observers.
-     */
-    observerRefs: Array<ApiObjectReference>;
-
-    /**
-     * Main responsible customer contact person.
-     */
-    responsibleCustomerPersonRef: ApiObjectReference;
-
-    /**
-     * Task priority.
-     */
-    priorityRef: ApiObjectReference;
-
-    /**
-     * Task number.
-     */
-    number: string;
-
-    /**
-     * Responsible user.
-     */
-    mainResponsibleUserRef: ApiObjectReference;
-
-    /**
-     * Customer order.
-     */
-    customerOrderRef: DocumentRef;
-
-    /**
-     * Recorded times in seconds (internal).
-     */
-    internalRecordedTimes: number;
-
-    /**
-     * Optional appointment (date and time) for the task
-     */
-    appointmentDateTime: ScriptingDateTime;
-
-    /**
-     * Purchase documents.
-     */
-    purchaseDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * Contract.
-     */
-    contractRefs: Array<DocumentRef>;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Additional client participants.
-     */
-    additionalParticipantsOfCustomer: Array<CrmTaskParticipant>;
-
-    /**
-     * Assigned by.
-     */
-    assignedByUserRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * CRM task custom fields.
-     */
-    customField: EavCrmtask;
-
-    /**
-     * Child CRM objects.
-     */
-    childRefs: Array<CrmObjectRef>;
-
-    /**
-     * Tags
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * Duplicated by these tasks.
-     */
-    duplicatedByTaskRefs: Array<ApiObjectReference>;
-
-    /**
-     * To be done by the user group (assigned user group).
-     */
-    assignedGroupRef: ApiObjectReference;
-
-    /**
-     * To be done.
-     */
-    dueDateTime: ScriptingDateTime;
-
-    /**
-     * Assets the task refers to
-     */
-    assetRefs: Array<ApiObjectReference>;
-
-    /**
-     * Responsible user.
-     */
-    mainResponsibleGroupRef: ApiObjectReference;
-
-    /**
      * Address the task belongs to.
      */
-    accountRef: ApiObjectReference;
-
-    /**
-     * Blocked by these tasks.
-     */
-    blockedByTaskRefs: Array<ApiObjectReference>;
-
-    /**
-     * To be done by the participant (contact person).
-     */
-    assignedParticipantRef: ApiObjectReference;
-
-    /**
-     * Billed times in seconds (external).
-     */
-    externalBilledTimes: number;
-
-    /**
-     * Kanban sort order.
-     */
-    kanbanSortOrder: number;
-
-    /**
-     * Related to these tasks.
-     */
-    relatedToTaskRefs: Array<ApiObjectReference>;
-
-    /**
-     * Note or description.
-     */
-    description: string;
-
-    /**
-     * task lines
-     */
-    taskLines: Array<CrmTaskLine>;
-
-    /**
-     * Task status.
-     */
-    stateRef: ApiObjectReference;
-
-    /**
-     * Billing type.
-     */
-    billingType: CrmTaskBillingType;
-
-    /**
-     * Billings.
-     */
-    billingDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * Sales documents.
-     */
-    salesDocumentRefs: Array<DocumentRef>;
-
-    /**
-     * To be done from.
-     */
-    toBeDoneStartingFrom: ScriptingDateTime;
-
-    /**
-     * Task type.
-     */
-    typeRef: ApiObjectReference;
-
-    /**
-     * To be done by the user (assigned user).
-     */
-    assignedUserRef: ApiObjectReference;
-
-    /**
-     * Parent CRM objects.
-     */
-    parentRefs: Array<CrmObjectRef>;
-
-    /**
-     * Commissioned time in seconds.
-     */
-    effortCommissioned: number;
-
-    /**
-     * Recorded times in seconds (external).
-     */
-    externalRecordedTimes: number;
-
-    /**
-     * Effort estimation in seconds.
-     */
-    effortEstimation: number;
-
-    /**
-     * Billing rule.
-     */
-    billingRule: CrmTaskBillingRule;
-
-    /**
-     * Checklist: memo and checked.
-     */
-    checklist: Array<CrmChecklistItem>;
-
-    /**
-     * Task title.
-     */
-    label: string;
-
-    /**
-     * Is this in workflow processing?
-     */
-    processedByWorkflow: boolean;
-
-    /**
-     * Billed times in seconds (internal).
-     */
-    internalBilledTimes: number;
-
-    /**
-     * Blocks these tasks.
-     */
-    blocksTaskRefs: Array<ApiObjectReference>;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Additional contractor participants.
      */
-    additionalParticipantsOfContractor: Array<CrmTaskParticipant>;
+    "additionalParticipantsOfContractor": Array<CrmTaskParticipant> | null;
 
     /**
-     * Should the task be published?
+     * Additional client participants.
      */
-    publish: boolean;
+    "additionalParticipantsOfCustomer": Array<CrmTaskParticipant> | null;
 
     /**
-     * Progress in percent.
+     * Optional appointment (date and time) for the task
      */
-    progress: number;
+    "appointmentDateTime": ScriptingDateTime | null;
+
+    /**
+     * Assets the task refers to
+     */
+    "assetRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Assigned by.
+     */
+    get "assignedByUserRef"(): ApiObjectReference | null;
+    set "assignedByUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * To be done by the user group (assigned user group).
+     */
+    get "assignedGroupRef"(): ApiObjectReference | null;
+    set "assignedGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * To be done by the participant (contact person).
+     */
+    get "assignedParticipantRef"(): ApiObjectReference | null;
+    set "assignedParticipantRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * To be done by the user (assigned user).
+     */
+    get "assignedUserRef"(): ApiObjectReference | null;
+    set "assignedUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Billings.
+     */
+    "billingDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * Billing rule.
+     */
+    "billingRule": CrmTaskBillingRule;
+
+    /**
+     * Billing type.
+     */
+    "billingType": CrmTaskBillingType;
+
+    /**
+     * Blocked by these tasks.
+     */
+    "blockedByTaskRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Blocks these tasks.
+     */
+    "blocksTaskRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Checklist: memo and checked.
+     */
+    "checklist": Array<CrmChecklistItem> | null;
+
+    /**
+     * Child CRM objects.
+     */
+    "childRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Contract.
+     */
+    "contractRefs": Array<DocumentRef> | null;
+
+    /**
+     * CRM task custom fields.
+     */
+    "customField": EavCrmtask | null;
+
+    /**
+     * Customer offer.
+     */
+    "customerOfferRef": DocumentRef | null;
+
+    /**
+     * Customer order.
+     */
+    "customerOrderRef": DocumentRef | null;
+
+    /**
+     * Note or description.
+     */
+    "description": string | null;
+
+    /**
+     * To be done.
+     */
+    "dueDateTime": ScriptingDateTime | null;
+
+    /**
+     * Duplicated by these tasks.
+     */
+    "duplicatedByTaskRefs": Array<ApiObjectReference> | null;
 
     /**
      * Duplicated tasks.
      */
-    duplicatesTaskRefs: Array<ApiObjectReference>;
+    "duplicatesTaskRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Commissioned time in seconds.
+     */
+    "effortCommissioned": number | null;
+
+    /**
+     * Effort estimation in seconds.
+     */
+    "effortEstimation": number | null;
+
+    /**
+     * Billed times in seconds (external).
+     */
+    readonly "externalBilledTimes": number | null;
+
+    /**
+     * Recorded times in seconds (external).
+     */
+    readonly "externalRecordedTimes": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Billed times in seconds (internal).
+     */
+    readonly "internalBilledTimes": number | null;
+
+    /**
+     * Recorded times in seconds (internal).
+     */
+    readonly "internalRecordedTimes": number | null;
+
+    /**
+     * Kanban sort order.
+     */
+    "kanbanSortOrder": number | null;
+
+    /**
+     * Task title.
+     */
+    "label": string;
+
+    /**
+     * Responsible user.
+     */
+    get "mainResponsibleGroupRef"(): ApiObjectReference | null;
+    set "mainResponsibleGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Responsible participant (contact person).
+     */
+    get "mainResponsibleParticipantRef"(): ApiObjectReference | null;
+    set "mainResponsibleParticipantRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Responsible user.
+     */
+    get "mainResponsibleUserRef"(): ApiObjectReference | null;
+    set "mainResponsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * target Storage for material pickup
+     */
+    get "materialTargetStorageRef"(): ApiObjectReference | null;
+    set "materialTargetStorageRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Notes.
+     */
+    "notes": string | null;
+
+    /**
+     * Task number.
+     */
+    readonly "number": string | null;
+
+    /**
+     * Observers.
+     */
+    "observerRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Parent CRM objects.
+     */
+    "parentRefs": Array<CrmObjectRef> | null;
+
+    /**
+     * Task priority.
+     */
+    get "priorityRef"(): ApiObjectReference;
+    set "priorityRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Is this in workflow processing?
+     */
+    readonly "processedByWorkflow": boolean | null;
+
+    /**
+     * Progress in percent.
+     */
+    "progress": number | null;
+
+    /**
+     * Should the task be published?
+     */
+    "publish": boolean | null;
+
+    /**
+     * Purchase documents.
+     */
+    "purchaseDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * References.
+     */
+    "references": Array<CrmReference> | null;
+
+    /**
+     * Related to these tasks.
+     */
+    "relatedToTaskRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Reminders.
+     */
+    "reminders": Array<CrmReminder> | null;
+
+    /**
+     * Main responsible customer contact person.
+     */
+    get "responsibleCustomerPersonRef"(): ApiObjectReference | null;
+    set "responsibleCustomerPersonRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Sales documents.
+     */
+    "salesDocumentRefs": Array<DocumentRef> | null;
+
+    /**
+     * Task status.
+     */
+    get "stateRef"(): ApiObjectReference | null;
+    set "stateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * task lines
+     */
+    "taskLines": Array<CrmTaskLine> | null;
+
+    /**
+     * To be done from.
+     */
+    "toBeDoneStartingFrom": ScriptingDateTime | null;
+
+    /**
+     * Task type.
+     */
+    get "typeRef"(): ApiObjectReference;
+    set "typeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmTaskBillingRule {
@@ -4155,49 +4264,52 @@ export const enum CrmTaskBillingType {
 export interface CrmTaskForm {
 
     /**
-     * Form template (additional field group)
-     */
-    formRef: ApiObjectReference;
-
-    /**
      * Asset of the task the form refers to; empty for forms of the task itself
      */
-    assetRef: ApiObjectReference;
-
-    /**
-     * Sort order within the task
-     */
-    sortOrder: number;
+    get "assetRef"(): ApiObjectReference | null;
+    set "assetRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Task the form belongs to
      */
-    crmTaskRef: ApiObjectReference;
-
-    /**
-     * State of the form
-     */
-    state: CrmTaskFormState;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    get "crmTaskRef"(): ApiObjectReference;
+    set "crmTaskRef"(value: (ApiObjectReference | Long));
 
     /**
      * Values of the form, stored below the key of the form template
      */
-    customField: EavCrmtaskform;
+    "customField": EavCrmtaskform | null;
+
+    /**
+     * Form template (additional field group)
+     */
+    get "formRef"(): ApiObjectReference;
+    set "formRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Sort order within the task
+     */
+    "sortOrder": number | null;
+
+    /**
+     * State of the form
+     */
+    "state": CrmTaskFormState | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmTaskFormState {
@@ -4209,89 +4321,91 @@ export const enum CrmTaskFormState {
 export interface CrmTaskLine {
 
     /**
-     * quantity
-     */
-    quantity: number;
-
-    /**
-     * Position type of the line.
-     */
-    positionType: CrmTaskPositionType;
-
-    /**
-     * picklist-line reference
-     */
-    picklistLineRef: ApiObjectReference;
-
-    /**
      * article reference
      */
-    articleRef: ApiObjectReference;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * label
-     */
-    label: string;
-
-    /**
-     * document-line reference
-     */
-    documentLineRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * material availability options
-     */
-    commissionType: CrmTaskLineCommissionType;
-
-    /**
-     * reference to the storage
-     */
-    storageRef: ApiObjectReference;
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * billingtype of the line
      */
-    billingType: CrmTaskLineBillingType;
+    "billingType": CrmTaskLineBillingType | null;
+
+    /**
+     * material availability options
+     */
+    "commissionType": CrmTaskLineCommissionType | null;
+
+    /**
+     * description
+     */
+    "description": string | null;
+
+    /**
+     * document-line reference
+     */
+    readonly "documentLineRef": ApiObjectReference | null;
 
     /**
      * material handed over?
      */
-    handedOver: boolean;
-
-    /**
-     * price
-     */
-    price: number;
-
-    /**
-     * price modifiers of this line
-     */
-    priceModifiers: Array<CrmTaskPriceModifier>;
-
-    /**
-     * position number
-     */
-    position: number;
+    readonly "handedOver": boolean | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label
+     */
+    "label": string;
+
+    /**
+     * picklist-line reference
+     */
+    readonly "picklistLineRef": ApiObjectReference | null;
+
+    /**
+     * position number
+     */
+    "position": number | null;
+
+    /**
+     * Position type of the line.
+     */
+    "positionType": CrmTaskPositionType;
+
+    /**
+     * price
+     */
+    "price": number | null;
+
+    /**
+     * price modifiers of this line
+     */
+    "priceModifiers": Array<CrmTaskPriceModifier> | null;
+
+    /**
+     * quantity
+     */
+    "quantity": number | null;
+
+    /**
+     * reference to the storage
+     */
+    get "storageRef"(): ApiObjectReference | null;
+    set "storageRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmTaskLineBillingType {
@@ -4307,44 +4421,45 @@ export const enum CrmTaskLineCommissionType {
 export interface CrmTaskParticipant {
 
     /**
-     * Observers.
+     * Contact person.
      */
-    observer: boolean;
+    get "accountPersonRef"(): ApiObjectReference;
+    set "accountPersonRef"(value: (ApiObjectReference | Long));
 
     /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Comment on the vote.
-     */
-    voteComment: string;
-
-    /**
-     * Contact person.
-     */
-    accountPersonRef: ApiObjectReference;
-
-    /**
-     * Vote.
-     */
-    vote: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Observers.
+     */
+    "observer": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Vote.
+     */
+    "vote": boolean | null;
+
+    /**
+     * Comment on the vote.
+     */
+    "voteComment": string | null;
 }
 
 export const enum CrmTaskPositionType {
@@ -4355,49 +4470,49 @@ export const enum CrmTaskPositionType {
 export interface CrmTaskPriceModifier {
 
     /**
-     * origin of the price modifier
-     */
-    sourceType: DocumentPriceModifier$PriceModifierSourceType;
-
-    /**
-     * decides whether the value is a percentage or a fixed amount
-     */
-    valueType: ValueType;
-
-    /**
-     * name of the price modifier
-     */
-    name: string;
-
-    /**
      * resulting discount or surcharge amount
      */
-    calculatedValue: number;
+    readonly "calculatedValue": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * value of the price modifier
-     */
-    value: number;
-
-    /**
-     * decides whether the value reduces or increases the price
-     */
-    modifierType: PriceModifierType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * decides whether the value reduces or increases the price
+     */
+    "modifierType": PriceModifierType;
+
+    /**
+     * name of the price modifier
+     */
+    "name": string | null;
+
+    /**
+     * origin of the price modifier
+     */
+    "sourceType": DocumentPriceModifier$PriceModifierSourceType | null;
+
+    /**
+     * value of the price modifier
+     */
+    "value": number;
+
+    /**
+     * decides whether the value is a percentage or a fixed amount
+     */
+    "valueType": ValueType;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum CrmType {
@@ -4407,289 +4522,296 @@ export const enum CrmType {
 }
 
 /**
- * CRM-Belegreferenz
+ * CRM document reference
  */
 export interface CrmTypedDocumentRef {
 
     /**
-     * Typ der Belegreferenz
+     * Document qualifier
      */
-    specialRefType: ECrmSpecialDocumentRefType;
+    readonly "documentQualifier": EDocumentQualifier | null;
 
     /**
-     * Beleg-Qualifizierer
+     * Document reference
      */
-    documentQualifier: EDocumentQualifier;
+    readonly "documentRef": DocumentRef | null;
 
     /**
-     * Belegreferenz
+     * Type of the document reference
      */
-    documentRef: DocumentRef;
+    readonly "specialRefType": ECrmSpecialDocumentRefType | null;
 }
 
 /**
- * Liste von CRM-Belegreferenzen
+ * List of CRM document references
  */
-export interface CrmTypedDocumentRefList {
+export interface CrmTypedDocumentRefList extends Array<CrmTypedDocumentRef> {
 }
 
 export interface CurrencyReference {
 
     /**
-     * Currency symbol.
+     * Currency identifier.
      */
-    symbol: string;
+    "id": Long | null;
 
     /**
      * Currency ISO Alpha-3 code.
      */
-    isoAlpha3: string;
-
-    /**
-     * Currency identifier.
-     */
-    id: number;
+    "isoAlpha3": string | null;
 
     /**
      * Currency label.
      */
-    label: string;
+    readonly "label": string | null;
+
+    /**
+     * Currency symbol.
+     */
+    readonly "symbol": string | null;
 }
 
 export interface Customer {
 
     /**
-     * reference to customer group
-     */
-    customerGroupRef: ApiObjectReference;
-
-    /**
-     * Option for the batch processing.
-     */
-    stackProcessingType: AccountOrderStackProcessingType;
-
-    /**
-     * Cron expression for calculating the collective billing.
-     */
-    dueDateCalculation: string;
-
-    /**
-     * Credit limit.
-     */
-    maximalLoan: number;
-
-    /**
-     * Next collective billing due date.
-     */
-    dueDate: ScriptingDate;
-
-    /**
-     * Maximum possible deliveries.
-     */
-    maxDeliveries: number;
-
-    /**
-     * Does the customer have a delivery block?
-     */
-    deliveryBlocked: boolean;
-
-    /**
-     * number of customer
-     */
-    number: string;
-
-    /**
-     * presetting of billing type
-     */
-    billingType: AccountBillingType;
-
-    /**
-     * Next due date after the current one.
-     */
-    nextDueDate: ScriptingDate;
-
-    /**
-     * Priority for the batch processing.
-     */
-    stackProcessingPriority: number;
-
-    /**
-     * reference to product price group
-     */
-    productPriceGroupRef: ApiObjectReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
      * finance account-number of customer
      */
-    accountingNumber: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * reference to the delivery method
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Taxable or tax free.
-     */
-    taxable: boolean;
+    "accountingNumber": string | null;
 
     /**
      * active true/false
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
-     * reference to responsible user
+     * presetting of billing type
      */
-    responsibleUserRef: ApiObjectReference;
-
-    /**
-     * customers number for us
-     */
-    ourNumber: string;
-
-    /**
-     * reference to the payment term
-     */
-    paymentTermRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * reference to the delivery term
-     */
-    deliveryTermRef: ApiObjectReference;
-
-    /**
-     * country code performance country IsoAlpha3
-     */
-    performanceCountryCode: string;
-
-    /**
-     * reference to the payment method
-     */
-    paymentMethodRef: ApiObjectReference;
-
-    /**
-     * currency code  IsoAlpha3
-     */
-    currencyCode: string;
+    "billingType": AccountBillingType | null;
 
     /**
      * collective billable
      */
-    collectiveBillable: boolean;
+    "collectiveBillable": boolean | null;
 
     /**
      * Trigger the collective billing manually only?
      */
-    collectiveInvoiceManually: boolean;
+    "collectiveInvoiceManually": boolean | null;
+
+    /**
+     * currency code  IsoAlpha3
+     */
+    "currencyCode": string | null;
+
+    /**
+     * reference to customer group
+     */
+    get "customerGroupRef"(): ApiObjectReference | null;
+    set "customerGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Does the customer have a delivery block?
+     */
+    "deliveryBlocked": boolean;
+
+    /**
+     * reference to the delivery method
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * reference to the delivery term
+     */
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Next collective billing due date.
+     */
+    "dueDate": ScriptingDate | null;
+
+    /**
+     * Cron expression for calculating the collective billing.
+     */
+    "dueDateCalculation": string | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Maximum possible deliveries.
+     */
+    "maxDeliveries": number | null;
+
+    /**
+     * Credit limit.
+     */
+    "maximalLoan": number | null;
+
+    /**
+     * Next due date after the current one.
+     */
+    "nextDueDate": ScriptingDate | null;
+
+    /**
+     * number of customer
+     */
+    "number": string | null;
+
+    /**
+     * customers number for us
+     */
+    "ourNumber": string | null;
+
+    /**
+     * reference to the payment method
+     */
+    get "paymentMethodRef"(): ApiObjectReference | null;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * reference to the payment term
+     */
+    get "paymentTermRef"(): ApiObjectReference | null;
+    set "paymentTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * country code performance country IsoAlpha3
+     */
+    "performanceCountryCode": string | null;
+
+    /**
+     * reference to product price group
+     */
+    get "productPriceGroupRef"(): ApiObjectReference | null;
+    set "productPriceGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * reference to responsible user
+     */
+    get "responsibleUserRef"(): ApiObjectReference | null;
+    set "responsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Priority for the batch processing.
+     */
+    "stackProcessingPriority": number | null;
+
+    /**
+     * Option for the batch processing.
+     */
+    "stackProcessingType": AccountOrderStackProcessingType | null;
+
+    /**
+     * Taxable or tax free.
+     */
+    "taxable": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DangerousGoodInformation {
 
     /**
-     * shipping name
+     * adr identification number
      */
-    shippingName: string;
-
-    /**
-     * tunnel restriction classes
-     */
-    tunnelRestrictionCode: TunnelRestrictionCode;
-
-    /**
-     * transportation category
-     */
-    transportCategory: string;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * technical name
-     */
-    technicalName: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * secundary risk of the dangerous good
-     */
-    subsidiaryRisk: boolean;
+    "adrNumber": string | null;
 
     /**
      * classification code
      */
-    classificationCode: string;
+    "classificationCode": string | null;
 
     /**
-     * packing code
+     * description
      */
-    packingCode: string;
-
-    /**
-     * united nations number (un number)
-     */
-    unNumber: string;
-
-    /**
-     * identification class
-     */
-    identificationClass: string;
-
-    /**
-     * regulation code
-     */
-    regulationCode: RegulationCode;
-
-    /**
-     * regulation Set, e.g. ADR
-     */
-    regulationSet: RegulationSet;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * packing group (I, II, III or blank)
-     */
-    packingGroup: string;
+    "description": string | null;
 
     /**
      * weight of the hazardous part
      */
-    hazardousWeight: number;
+    "hazardousWeight": number | null;
 
     /**
-     * adr identification number
+     * Unique identifier of the Object
      */
-    adrNumber: string;
+    "id": Long | null;
+
+    /**
+     * identification class
+     */
+    "identificationClass": string | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * packing code
+     */
+    "packingCode": string | null;
+
+    /**
+     * packing group (I, II, III or blank)
+     */
+    "packingGroup": string | null;
+
+    /**
+     * regulation code
+     */
+    "regulationCode": RegulationCode | null;
+
+    /**
+     * regulation Set, e.g. ADR
+     */
+    "regulationSet": RegulationSet | null;
+
+    /**
+     * shipping name
+     */
+    "shippingName": string | null;
+
+    /**
+     * secundary risk of the dangerous good
+     */
+    "subsidiaryRisk": boolean | null;
+
+    /**
+     * technical name
+     */
+    "technicalName": string | null;
+
+    /**
+     * transportation category
+     */
+    "transportCategory": string | null;
+
+    /**
+     * tunnel restriction classes
+     */
+    "tunnelRestrictionCode": TunnelRestrictionCode | null;
+
+    /**
+     * united nations number (un number)
+     */
+    "unNumber": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DayOfWeek {
@@ -4713,104 +4835,106 @@ export const enum DealNotificationEventConfig {
 export interface DeliveryMethod {
 
     /**
-     * Should a line with this delivery method be transferred into a delivery document with this method?
-     */
-    splitIntoNewDocument: boolean;
-
-    /**
-     * Pass the email to the shipper.
-     */
-    forwardEmailToShipper: boolean;
-
-    /**
-     * Barcode.
-     */
-    identifier: string;
-
-    /**
-     * Minimum weight per parcel.
-     */
-    minWeightPerParcel: number;
-
-    /**
-     * Shipping duration in days.
-     */
-    deliveryTime: number;
-
-    /**
-     * printDescription
-     */
-    printDescription: string;
-
-    /**
-     * Maximum weight per parcel.
-     */
-    maxWeightPerParcel: number;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * label for this delivery method
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Pass the phone number to the shipper.
-     */
-    forwardPhoneToShipper: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Default length unit.
      */
-    defaultSizeUnit: UnitTypeReference;
-
-    /**
-     * translations
-     */
-    translations: Array<DocumentTypeTerm>;
-
-    /**
-     * Parcel weight source.
-     */
-    parcelWeightSource: DeliveryMethodParcelWeightSource;
-
-    /**
-     * Shipping provider.
-     */
-    vdsCarrierId: number;
-
-    /**
-     * Valid country codes.
-     */
-    validCountryCodes: Array<string>;
+    get "defaultSizeUnit"(): UnitTypeReference | null;
+    set "defaultSizeUnit"(value: (UnitTypeReference | Long) | null);
 
     /**
      * Default weight unit.
      */
-    defaultWeightUnit: UnitTypeReference;
+    get "defaultWeightUnit"(): UnitTypeReference | null;
+    set "defaultWeightUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Shipping duration in days.
+     */
+    "deliveryTime": number | null;
+
+    /**
+     * description
+     */
+    "description": string;
+
+    /**
+     * Pass the email to the shipper.
+     */
+    "forwardEmailToShipper": boolean;
+
+    /**
+     * Pass the phone number to the shipper.
+     */
+    "forwardPhoneToShipper": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
+
+    /**
+     * Barcode.
+     */
+    "identifier": string | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label for this delivery method
+     */
+    "label": string;
+
+    /**
+     * Maximum weight per parcel.
+     */
+    "maxWeightPerParcel": number | null;
+
+    /**
+     * Minimum weight per parcel.
+     */
+    "minWeightPerParcel": number | null;
+
+    /**
+     * Parcel weight source.
+     */
+    "parcelWeightSource": DeliveryMethodParcelWeightSource;
+
+    /**
+     * printDescription
+     */
+    "printDescription": string | null;
+
+    /**
+     * Should a line with this delivery method be transferred into a delivery document with this method?
+     */
+    "splitIntoNewDocument": boolean;
+
+    /**
+     * translations
+     */
+    "translations": Array<DocumentTypeTerm> | null;
+
+    /**
+     * Valid country codes.
+     */
+    "validCountryCodes": Array<string> | null;
+
+    /**
+     * Shipping provider.
+     */
+    "vdsCarrierId": Long | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DeliveryMethodParcelWeightSource {
@@ -4821,806 +4945,817 @@ export const enum DeliveryMethodParcelWeightSource {
 export interface DeliveryTerm {
 
     /**
-     * free shipping gross value
-     */
-    freeShippingGrossValue: number;
-
-    /**
-     * cod net fee to charge on document
-     */
-    codNetFee: number;
-
-    /**
-     * printDescription
-     */
-    printDescription: string;
-
-    /**
-     * cod gross fee to charge on document
-     */
-    codGrossFee: number;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * label for this delivery term
-     */
-    label: string;
-
-    /**
-     * information, when the shipping charges should be calculated
-     */
-    calculateFreightChargesWithType: CalculateFreightChargesWithType;
-
-    /**
-     * Account language.
-     */
-    languageCode: string;
-
-    /**
-     * calculate shipping charges per parcel
-     */
-    freightChargesPerParcel: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "active": boolean | null;
 
     /**
      * information, how the shipping charges should be calculated
      */
-    calculateFreightChargesFromType: CalculateFreightChargesFromType;
+    "calculateFreightChargesFromType": CalculateFreightChargesFromType;
 
     /**
-     * translations
+     * information, when the shipping charges should be calculated
      */
-    translations: Array<DocumentTypeTerm>;
+    "calculateFreightChargesWithType": CalculateFreightChargesWithType;
+
+    /**
+     * cod gross fee to charge on document
+     */
+    "codGrossFee": number | null;
+
+    /**
+     * cod net fee to charge on document
+     */
+    "codNetFee": number | null;
 
     /**
      * Delivery methods.
      */
-    deliveryMethodRefs: Array<ApiObjectReference>;
+    "deliveryMethodRefs": Array<ApiObjectReference> | null;
 
     /**
-     * Unique identifier of the Object
+     * description
      */
-    id: number;
+    "description": string;
+
+    /**
+     * free shipping gross value
+     */
+    "freeShippingGrossValue": number | null;
 
     /**
      * free shipping net value
      */
-    freeShippingNetValue: number;
+    "freeShippingNetValue": number | null;
 
     /**
-     * Shipping cost article.
+     * calculate shipping charges per parcel
      */
-    shippingCostArticleRef: ApiObjectReference;
+    "freightChargesPerParcel": boolean | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label for this delivery term
+     */
+    "label": string;
+
+    /**
+     * Account language.
+     */
+    "languageCode": string | null;
+
+    /**
+     * printDescription
+     */
+    "printDescription": string | null;
+
+    /**
+     * Shipping cost article.
+     */
+    get "shippingCostArticleRef"(): ApiObjectReference;
+    set "shippingCostArticleRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * translations
+     */
+    "translations": Array<DocumentTypeTerm> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 /**
- * Leitet die geschriebenen Daten an ein Dokument im DMS weiter.
+ * Forwards the written data to a document in the DMS
  */
 export interface DmsOutputStream {
 
-    delegate: ShelfFileUploadSession;
+    "delegate": ShelfFileUploadSession | null;
 
-    producedFile: ShelfFile;
+    "producedFile": ShelfFile | null;
 
-    shelfCommonMapper: ShelfCommonMapper;
+    "shelfCommonMapper": ShelfCommonMapper | null;
 
     /**
-     * Nach Ende des Schreibvorgangs: Gibt die erzeugte Datei zurück
+     * After writing has finished: returns the produced file
      * 
      * @return {ShelfFile} 
      */
-    getProducedFile(): ShelfFile;
+    getProducedFile(): ShelfFile | null;
 }
 
 export interface Document {
 
     /**
-     * Reference to the billing account.
-     */
-    billingAccountRef: ApiObjectReference;
-
-    /**
-     * Confirmed delivery end (only when the confirmed delivery date is set).
-     */
-    confirmedDeliveryDateEnd: ScriptingDate;
-
-    /**
-     * External document number.
-     */
-    externalNumber: string;
-
-    /**
-     * Calculation mode actually applied, horizontal as soon as a line has a user defined tax amount
-     */
-    effectiveCalculationMode: CalculationMode;
-
-    /**
-     * Document tax summary.
-     */
-    taxes: Array<DocumentTax>;
-
-    /**
-     * Total price - net in base currency.
-     */
-    baseTotalNetPrice: number;
-
-    /**
-     * Receipt details.
-     */
-    posDetail: DocumentPosDetail;
-
-    /**
-     * Confirmed delivery date.
-     */
-    confirmedDeliveryDate: ScriptingDate;
-
-    /**
-     * Document number.
-     */
-    number: string;
-
-    /**
-     * Total VAT.
-     */
-    totalVat: number;
-
-    /**
-     * Default storage for new lines.
-     */
-    defaultStorageRef: ApiObjectReference;
-
-    /**
-     * Name of the ordering person.
-     */
-    orderedBy: string;
-
-    /**
-     * Delivery address.
-     */
-    deliveryAddress: DocumentAddress;
-
-    /**
-     * Priority in the batch processing.
-     */
-    stackProcessingPriority: number;
-
-    /**
-     * Total line discount [gross, net].
-     */
-    totalLinePriceModifier: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Receipt: balance.
-A positive value is the amount still to be paid.
-A negative value is the overpaid amount or change.
-
-     */
-    posReceiptBalance: number;
-
-    /**
-     * Expected number of parcels (information only).
-     */
-    deliveryQuantityPackages: number;
-
-    /**
-     * Return delivery address.
-     */
-    returnDeliveryAddress: DocumentAddress;
-
-    /**
-     * Taxable or tax free.
-     */
-    taxable: boolean;
-
-    /**
-     * Leitweg-ID
-     */
-    buyerReference: string;
-
-    /**
-     * Order number from the predecessor document.
-     */
-    referencedOrderNumber: string;
-
-    /**
-     * Price adjustments - document line total, in base currency.
-     */
-    baseTotalLinePriceModifier: number;
-
-    /**
-     * Prepayment amount in base currency.
-     */
-    baseDepositPaymentAmount: number;
-
-    /**
-     * Total price before discount [gross, net].
-     */
-    totalBeforeModifier: number;
-
-    /**
-     * Is the document frozen?
-     */
-    frozen: boolean;
-
-    /**
-     * Reference to the responsible user.
-     */
-    responsibleUserRef: ApiObjectReference;
-
-    /**
-     * Sales agent number.
-     */
-    salesAgentNumber: string;
-
-    /**
-     * Language.
-     */
-    languageCode: string;
-
-    /**
-     * Reason why the document has been cancelled
-     */
-    cancellationReasonRef: ApiCreatableReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Document tags.
-     */
-    tags: Array<TagDto>;
-
-    /**
      * Organizational unit identifier.
      */
-    accountId: number;
-
-    /**
-     * Country code of the performance country (ISO Alpha-3).
-     */
-    performanceCountryCode: string;
-
-    /**
-     * Country code of the country of origin (ISO Alpha-3).
-     */
-    sourceCountryCode: string;
-
-    /**
-     * Agreed deposit date.
-     */
-    depositPaymentDate: ScriptingDate;
-
-    /**
-     * Total of the shipping costs (net and gross).
-     */
-    shippingCostSum: number;
-
-    /**
-     * Document qualifier.
-     */
-    qualifier: DocumentQualifier;
-
-    /**
-     * Reference to the payment method.
-     */
-    paymentMethodRef: ApiObjectReference;
-
-    /**
-     * Document date.
-     */
-    documentDate: ScriptingDate;
-
-    /**
-     * Final amount rounding: difference between the rounded gross amount and (net + VAT).
-     */
-    roundingAmount: number;
-
-    /**
-     * Is the reverse charge procedure under §13b UStG applied?
-     */
-    taxLiabilityReversed: boolean;
-
-    /**
-     * Shipping date.
-     */
-    shippingDate: ScriptingDate;
-
-    /**
-     * Supplier number.
-     */
-    supplierNumber: string;
-
-    /**
-     * Is the document released for delivery?
-     */
-    deliveryApproved: boolean;
-
-    /**
-     * Total price gross.
-     */
-    totalGrossPrice: number;
-
-    /**
-     * POS payment lines.
-     */
-    posPayments: Array<DocumentPosPayment>;
-
-    /**
-     * Is the receipt paid?
-True when the receipt is paid.
-
-     */
-    posReceiptPayed: boolean;
-
-    /**
-     * Maximum possible deliveries.
-     */
-    maxDeliveries: number;
-
-    /**
-     * Customer number at the supplier.
-     */
-    ourCustomerNumber: string;
-
-    /**
-     * Receipt: total payment amount.
-     */
-    posReceiptPaymentSum: number;
-
-    /**
-     * Expected delivery date.
-     */
-    deliveryDate: ScriptingDate;
-
-    /**
-     * Expected delivery end (only when the delivery date is set).
-     */
-    deliveryDateEnd: ScriptingDate;
-
-    /**
-     * Contract details.
-     */
-    contractDetail: DocumentContractDetail;
-
-    /**
-     * Total gross amount eligible for the payment discount.
-     */
-    cashDiscountableTotalGrossPrice: number;
-
-    /**
-     * Is a payment plan present?
-     */
-    paymentPlan: boolean;
-
-    /**
-     * Fabrication details.
-     */
-    fabricationDetail: DocumentFabricationDetail;
+    "accountId": Long;
 
     /**
      * Account number of the associated organizational unit.
      */
-    accountNumber: string;
-
-    /**
-     * Calculation mode.
-     */
-    calculationMode: CalculationMode;
-
-    /**
-     * Reference to the payment term.
-     */
-    paymentTermRef: PaymentTermRef;
-
-    /**
-     * Is this processed by the workflow?
-     */
-    processedByWorkflow: boolean;
-
-    /**
-     * Price adjustments - document, in base currency.
-     */
-    baseTotalDocumentPriceModifier: number;
-
-    /**
-     * Pass the phone number to the shipper.
-     */
-    forwardPhoneToShipper: boolean;
-
-    /**
-     * Document texts.
-     */
-    texts: Array<DocumentText>;
-
-    /**
-     * Location (for fabrication orders).
-     */
-    locationRef: ApiObjectReference;
-
-    /**
-     * Is this a collective invoice?
-     */
-    collectiveInvoice: boolean;
-
-    /**
-     * Origin of the main supply type. AUTOMATIC determines it from the document lines, PREDECESSOR takes over the value set by the user in the predecessor of a credit note or cancellation, USER_DEFINED keeps the value set by the user.
-     */
-    mainSupplyTypeOrigin: DocumentSupplyTypeOrigin;
-
-    /**
-     * Total additional VAT on used parts (§ 10 Abs. 5 UStG).
-     */
-    totalPartsTax: number;
-
-    /**
-     * Currency (ISO code, Alpha-3).
-     */
-    currencyCode: string;
-
-    /**
-     * Default address.
-     */
-    defaultAddress: DocumentAddress;
-
-    /**
-     * Performance date.
-     */
-    performanceDate: ScriptingDate;
-
-    /**
-     * Processing option for the batch.
-     */
-    stackProcessingType: OrderStackProcessingType;
-
-    /**
-     * Is the drop shipping document released for invoicing?
-     */
-    dropShippingInvoiceApproved: boolean;
-
-    /**
-     * EN16931 profile for electronic invoices.
-     */
-    en16931Profile: EN16931Profile;
-
-    /**
-     * Total of all tax amounts (VAT and used-parts VAT).
-     */
-    totalTax: number;
-
-    /**
-     * Prepayment applies because a deposit invoice was created for this order. The payment term of the order remains unchanged.
-     */
-    prepaymentByDepositInvoice: boolean;
-
-    /**
-     * Exchange rate.
-     */
-    exchangeRate: number;
-
-    /**
-     * Place of the taxable performance.
-     */
-    taxPerformanceLocation: TaxPerformanceLocationType;
+    readonly "accountNumber": string | null;
 
     /**
      * Additional information about decisions in the document context.
      */
-    additionalInfo: DocumentAdditionalInfo;
-
-    /**
-     * Invoice amount eligible for the payment discount in base currency.
-     */
-    baseCashDiscountableTotalGrossPrice: number;
-
-    /**
-     * Order date.
-     */
-    orderedOn: ScriptingDate;
-
-    /**
-     * Gross invoice amount according to the supplier, only compared with the calculated total (purchase only)
-     */
-    userDefinedTotalGrossPrice: number;
-
-    /**
-     * Payment reference from an external system, e.g. the transaction id of the payment provider.
-     */
-    externalPaymentReference: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Reference to the delivery method.
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Total discount [gross, net].
-     */
-    totalPriceModifier: number;
-
-    /**
-     * Drop shipping.
-     */
-    dropShipping: boolean;
-
-    /**
-     * Validation status for electronic invoices.
-     */
-    valitoolValidationState: EInvoiceValidationState;
-
-    /**
-     * Total price net.
-     */
-    totalNetPrice: number;
-
-    /**
-     * Is the document published (printed, sent by email)?
-     */
-    published: boolean;
+    readonly "additionalInfo": DocumentAdditionalInfo | null;
 
     /**
      * Target document category after the picking.
      */
-    afterPickingTargetDocumentTypeRef: ApiObjectReference;
+    get "afterPickingTargetDocumentTypeRef"(): ApiObjectReference | null;
+    set "afterPickingTargetDocumentTypeRef"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * Agreed deposit amount.
+     * Invoice amount eligible for the payment discount in base currency.
      */
-    depositPaymentAmount: number;
-
-    /**
-     * Total document discount [gross, net].
-     */
-    totalDocumentPriceModifier: number;
-
-    /**
-     * Predominant supply of a sales document (goods or services). Empty for all other documents. Only taken over from the request if mainSupplyTypeOrigin is USER_DEFINED, then it is required.
-     */
-    mainSupplyType: DocumentSupplyType;
-
-    /**
-     * Document type (internal).
-     */
-    documentType: string;
-
-    /**
-     * total gross Volume in cubic meters
-     */
-    totalGrossVolumeInCubicMeters: number;
-
-    /**
-     * Document type identifier.
-     */
-    documentTypeId: number;
-
-    /**
-     * Document category.
-     */
-    documentTypeCategory: DocumentCategory;
-
-    /**
-     * Document import mode.
-     */
-    importType: DocumentImportType;
-
-    /**
-     * The total weight was set manually.
-     */
-    userDefinedWeight: boolean;
-
-    /**
-     * Reference to the assigned sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Billing type.
-     */
-    billingType: BillingType;
-
-    /**
-     * Total price - gross in base currency.
-     */
-    baseTotalGrossPrice: number;
-
-    /**
-     * External identifier.
-     */
-    externalIdentifier: string;
-
-    /**
-     * Total weight unit.
-     */
-    grossWeightUnit: UnitTypeReference;
-
-    /**
-     * Document lines.
-     */
-    lines: Array<DocumentLine>;
-
-    /**
-     * Pass the email to the shipper.
-     */
-    forwardEmailToShipper: boolean;
-
-    /**
-     * Additional delivery text.
-     */
-    deliveryText: string;
-
-    /**
-     * Custom fields.
-     */
-    custom: EavDocument;
-
-    /**
-     * Value date.
-     */
-    valueDate: ScriptingDate;
-
-    /**
-     * Customer number.
-     */
-    customerNumber: string;
-
-    /**
-     * Shipping cost lines.
-     */
-    shippingCosts: Array<DocumentShippingCost>;
-
-    /**
-     * VAT identification number.
-     */
-    taxIdentificationNumber: string;
-
-    /**
-     * Document state instance.
-     */
-    documentState: DocumentTypeState;
-
-    /**
-     * Change.
-     */
-    posReceiptChangeAmount: number;
-
-    /**
-     * Reference to the delivery term.
-     */
-    deliveryTermRef: ApiObjectReference;
-
-    /**
-     * Is the receipt balanced, i.e. paid with no change?
-True when the receipt is balanced.
-
-     */
-    posReceiptBalanced: boolean;
-
-    /**
-     * Total gross weight.
-     */
-    grossWeight: number;
+    "baseCashDiscountableTotalGrossPrice": number | null;
 
     /**
      * Document base currency.
      */
-    baseCurrencyCode: string;
+    "baseCurrencyCode": string | null;
 
     /**
-     * Exchange rate determination origin.
+     * Prepayment amount in base currency.
      */
-    exchangeRateOrigin: ExchangeRateOrigin;
+    "baseDepositPaymentAmount": number | null;
 
     /**
-     * Price changes (e.g. discounts).
+     * Price adjustments - document, in base currency.
      */
-    priceModifiers: Array<DocumentPriceModifier>;
+    "baseTotalDocumentPriceModifier": number | null;
+
+    /**
+     * Total price - gross in base currency.
+     */
+    "baseTotalGrossPrice": number | null;
+
+    /**
+     * Price adjustments - document line total, in base currency.
+     */
+    "baseTotalLinePriceModifier": number | null;
+
+    /**
+     * Total price - net in base currency.
+     */
+    "baseTotalNetPrice": number | null;
+
+    /**
+     * Reference to the billing account.
+     */
+    get "billingAccountRef"(): ApiObjectReference | null;
+    set "billingAccountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Billing address.
      */
-    billingAddress: DocumentAddress;
+    "billingAddress": DocumentAddress | null;
 
     /**
-     * VAT ID validation status.
+     * Billing type.
      */
-    taxIdVerificationState: TaxIdVerificationState;
+    "billingType": BillingType;
 
     /**
-     * Report group, if it deviates from the default.
+     * Leitweg-ID
      */
-    reportGroupRef: ApiObjectReference;
+    "buyerReference": string | null;
+
+    /**
+     * Calculation mode.
+     */
+    "calculationMode": CalculationMode;
+
+    /**
+     * Reason why the document has been cancelled
+     */
+    get "cancellationReasonRef"(): ApiCreatableReference | null;
+    set "cancellationReasonRef"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Total gross amount eligible for the payment discount.
+     */
+    readonly "cashDiscountableTotalGrossPrice": number | null;
+
+    /**
+     * Is this a collective invoice?
+     */
+    "collectiveInvoice": boolean;
+
+    /**
+     * Confirmed delivery date.
+     */
+    "confirmedDeliveryDate": ScriptingDate | null;
+
+    /**
+     * Confirmed delivery end (only when the confirmed delivery date is set).
+     */
+    "confirmedDeliveryDateEnd": ScriptingDate | null;
+
+    /**
+     * Contract details.
+     */
+    "contractDetail": DocumentContractDetail | null;
+
+    /**
+     * Currency (ISO code, Alpha-3).
+     */
+    "currencyCode": string;
+
+    /**
+     * Custom fields.
+     */
+    "custom": EavDocument | null;
+
+    /**
+     * Customer number.
+     */
+    readonly "customerNumber": string | null;
+
+    /**
+     * Default address.
+     */
+    "defaultAddress": DocumentAddress;
+
+    /**
+     * Default storage for new lines.
+     */
+    get "defaultStorageRef"(): ApiObjectReference | null;
+    set "defaultStorageRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Delivery address.
+     */
+    "deliveryAddress": DocumentAddress | null;
+
+    /**
+     * Is the document released for delivery?
+     */
+    "deliveryApproved": boolean;
+
+    /**
+     * Expected delivery date.
+     */
+    "deliveryDate": ScriptingDate | null;
+
+    /**
+     * Expected delivery end (only when the delivery date is set).
+     */
+    "deliveryDateEnd": ScriptingDate | null;
+
+    /**
+     * Reference to the delivery method.
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Expected number of parcels (information only).
+     */
+    "deliveryQuantityPackages": number | null;
+
+    /**
+     * Reference to the delivery term.
+     */
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Additional delivery text.
+     */
+    "deliveryText": string | null;
+
+    /**
+     * Agreed deposit amount.
+     */
+    "depositPaymentAmount": number | null;
+
+    /**
+     * Agreed deposit date.
+     */
+    readonly "depositPaymentDate": ScriptingDate | null;
+
+    /**
+     * Document date.
+     */
+    "documentDate": ScriptingDate;
+
+    /**
+     * Document state instance.
+     */
+    readonly "documentState": DocumentTypeState | null;
+
+    /**
+     * Document type (internal).
+     */
+    readonly "documentType": string | null;
+
+    /**
+     * Document category.
+     */
+    readonly "documentTypeCategory": DocumentCategory | null;
+
+    /**
+     * Document type identifier.
+     */
+    readonly "documentTypeId": Long | null;
+
+    /**
+     * Drop shipping.
+     */
+    readonly "dropShipping": boolean | null;
+
+    /**
+     * Is the drop shipping document released for invoicing?
+     */
+    readonly "dropShippingInvoiceApproved": boolean | null;
+
+    /**
+     * Calculation mode actually applied, horizontal as soon as a line has a user defined tax amount
+     */
+    readonly "effectiveCalculationMode": CalculationMode | null;
+
+    /**
+     * EN16931 profile for electronic invoices.
+     */
+    "en16931Profile": EN16931Profile | null;
+
+    /**
+     * Exchange rate.
+     */
+    "exchangeRate": number | null;
+
+    /**
+     * Exchange rate determination origin.
+     */
+    "exchangeRateOrigin": ExchangeRateOrigin | null;
+
+    /**
+     * External identifier.
+     */
+    "externalIdentifier": string | null;
+
+    /**
+     * External document number.
+     */
+    "externalNumber": string | null;
+
+    /**
+     * Payment reference from an external system, e.g. the transaction id of the payment provider.
+     */
+    "externalPaymentReference": string | null;
+
+    /**
+     * Fabrication details.
+     */
+    "fabricationDetail": DocumentFabricationDetail | null;
+
+    /**
+     * Pass the email to the shipper.
+     */
+    "forwardEmailToShipper": boolean;
+
+    /**
+     * Pass the phone number to the shipper.
+     */
+    "forwardPhoneToShipper": boolean;
+
+    /**
+     * Is the document frozen?
+     */
+    readonly "frozen": boolean | null;
+
+    /**
+     * Total gross weight.
+     */
+    "grossWeight": number | null;
+
+    /**
+     * Total weight unit.
+     */
+    get "grossWeightUnit"(): UnitTypeReference | null;
+    set "grossWeightUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * Document import mode.
+     */
+    readonly "importType": DocumentImportType | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Language.
+     */
+    "languageCode": string | null;
+
+    /**
+     * Document lines.
+     */
+    "lines": Array<DocumentLine> | null;
+
+    /**
+     * Location (for fabrication orders).
+     */
+    get "locationRef"(): ApiObjectReference | null;
+    set "locationRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Predominant supply of a sales document (goods or services). Empty for all other documents. Only taken over from the request if mainSupplyTypeOrigin is USER_DEFINED, then it is required.
+     */
+    "mainSupplyType": DocumentSupplyType | null;
+
+    /**
+     * Origin of the main supply type. AUTOMATIC determines it from the document lines, PREDECESSOR takes over the value set by the user in the predecessor of a credit note or cancellation, USER_DEFINED keeps the value set by the user.
+     */
+    "mainSupplyTypeOrigin": DocumentSupplyTypeOrigin | null;
+
+    /**
+     * Maximum possible deliveries.
+     */
+    "maxDeliveries": number | null;
+
+    /**
+     * Document number.
+     */
+    "number": string;
+
+    /**
+     * Name of the ordering person.
+     */
+    "orderedBy": string | null;
 
     /**
      * Ordered by the contact person.
      */
-    orderedByPersonRef: ApiObjectReference;
+    get "orderedByPersonRef"(): ApiObjectReference | null;
+    set "orderedByPersonRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Order date.
+     */
+    "orderedOn": ScriptingDate | null;
+
+    /**
+     * Customer number at the supplier.
+     */
+    readonly "ourCustomerNumber": string | null;
+
+    /**
+     * Reference to the payment method.
+     */
+    get "paymentMethodRef"(): ApiObjectReference | null;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Is a payment plan present?
+     */
+    "paymentPlan": boolean;
+
+    /**
+     * Reference to the payment term.
+     */
+    "paymentTermRef": PaymentTermRef | null;
+
+    /**
+     * Country code of the performance country (ISO Alpha-3).
+     */
+    "performanceCountryCode": string | null;
+
+    /**
+     * Performance date.
+     */
+    "performanceDate": ScriptingDate | null;
+
+    /**
+     * Receipt details.
+     */
+    "posDetail": DocumentPosDetail | null;
+
+    /**
+     * POS payment lines.
+     */
+    "posPayments": Array<DocumentPosPayment> | null;
+
+    /**
+     * Receipt: balance.
+     * A positive value is the amount still to be paid.
+     * A negative value is the overpaid amount or change.
+     */
+    "posReceiptBalance": number | null;
+
+    /**
+     * Is the receipt balanced, i.e. paid with no change?
+     * True when the receipt is balanced.
+     */
+    "posReceiptBalanced": boolean;
+
+    /**
+     * Change.
+     */
+    "posReceiptChangeAmount": number | null;
+
+    /**
+     * Is the receipt paid?
+     * True when the receipt is paid.
+     */
+    "posReceiptPayed": boolean;
+
+    /**
+     * Receipt: total payment amount.
+     */
+    "posReceiptPaymentSum": number | null;
+
+    /**
+     * Prepayment applies because a deposit invoice was created for this order. The payment term of the order remains unchanged.
+     */
+    readonly "prepaymentByDepositInvoice": boolean;
+
+    /**
+     * Price changes (e.g. discounts).
+     */
+    "priceModifiers": Array<DocumentPriceModifier> | null;
+
+    /**
+     * Is this processed by the workflow?
+     */
+    readonly "processedByWorkflow": boolean | null;
+
+    /**
+     * Is the document published (printed, sent by email)?
+     */
+    readonly "published": boolean | null;
+
+    /**
+     * Document qualifier.
+     */
+    readonly "qualifier": DocumentQualifier | null;
+
+    /**
+     * Order number from the predecessor document.
+     */
+    readonly "referencedOrderNumber": string | null;
+
+    /**
+     * Report group, if it deviates from the default.
+     */
+    get "reportGroupRef"(): ApiObjectReference | null;
+    set "reportGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Reference to the responsible user.
+     */
+    get "responsibleUserRef"(): ApiObjectReference | null;
+    set "responsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Return delivery address.
+     */
+    "returnDeliveryAddress": DocumentAddress | null;
+
+    /**
+     * Final amount rounding: difference between the rounded gross amount and (net + VAT).
+     */
+    readonly "roundingAmount": number | null;
+
+    /**
+     * Sales agent number.
+     */
+    readonly "salesAgentNumber": string | null;
+
+    /**
+     * Reference to the assigned sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference | null;
+    set "salesChannelRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Total of the shipping costs (net and gross).
+     */
+    readonly "shippingCostSum": number | null;
+
+    /**
+     * Shipping cost lines.
+     */
+    "shippingCosts": Array<DocumentShippingCost> | null;
+
+    /**
+     * Shipping date.
+     */
+    "shippingDate": ScriptingDate | null;
+
+    /**
+     * Country code of the country of origin (ISO Alpha-3).
+     */
+    "sourceCountryCode": string | null;
+
+    /**
+     * Priority in the batch processing.
+     */
+    "stackProcessingPriority": number | null;
+
+    /**
+     * Processing option for the batch.
+     */
+    "stackProcessingType": OrderStackProcessingType | null;
+
+    /**
+     * Supplier number.
+     */
+    readonly "supplierNumber": string | null;
+
+    /**
+     * Document tags.
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * VAT ID validation status.
+     */
+    readonly "taxIdVerificationState": TaxIdVerificationState | null;
+
+    /**
+     * VAT identification number.
+     */
+    "taxIdentificationNumber": string | null;
+
+    /**
+     * Is the reverse charge procedure under §13b UStG applied?
+     */
+    "taxLiabilityReversed": boolean;
+
+    /**
+     * Place of the taxable performance.
+     */
+    "taxPerformanceLocation": TaxPerformanceLocationType | null;
+
+    /**
+     * Taxable or tax free.
+     */
+    "taxable": boolean;
+
+    /**
+     * Document tax summary.
+     */
+    readonly "taxes": Array<DocumentTax> | null;
+
+    /**
+     * Document texts.
+     */
+    "texts": Array<DocumentText> | null;
+
+    /**
+     * Total price before discount [gross, net].
+     */
+    readonly "totalBeforeModifier": number | null;
+
+    /**
+     * Total document discount [gross, net].
+     */
+    readonly "totalDocumentPriceModifier": number | null;
+
+    /**
+     * Total price gross.
+     */
+    readonly "totalGrossPrice": number | null;
+
+    /**
+     * total gross Volume in cubic meters
+     */
+    readonly "totalGrossVolumeInCubicMeters": number | null;
+
+    /**
+     * Total line discount [gross, net].
+     */
+    readonly "totalLinePriceModifier": number | null;
+
+    /**
+     * Total price net.
+     */
+    readonly "totalNetPrice": number | null;
+
+    /**
+     * Total additional VAT on used parts (§ 10 Abs. 5 UStG).
+     */
+    readonly "totalPartsTax": number | null;
+
+    /**
+     * Total discount [gross, net].
+     */
+    readonly "totalPriceModifier": number | null;
+
+    /**
+     * Total of all tax amounts (VAT and used-parts VAT).
+     */
+    readonly "totalTax": number | null;
+
+    /**
+     * Total VAT.
+     */
+    readonly "totalVat": number | null;
+
+    /**
+     * Gross invoice amount according to the supplier, only compared with the calculated total (purchase only)
+     */
+    "userDefinedTotalGrossPrice": number | null;
+
+    /**
+     * The total weight was set manually.
+     */
+    "userDefinedWeight": boolean | null;
+
+    /**
+     * Validation status for electronic invoices.
+     */
+    readonly "valitoolValidationState": EInvoiceValidationState | null;
+
+    /**
+     * Value date.
+     */
+    "valueDate": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentAdditionalInfo {
 
     /**
-     * Tax situation origin.
-     */
-    taxSituationOrigin: TaxSituationOrigin;
-
-    /**
-     * Active rounding mode for this document (frozen from the SalesChannel).
-     */
-    roundingMode: DocumentRounding;
-
-    /**
-     * Language origin.
-     */
-    languageCodeOrigin: LanguageCodeOrigin;
-
-    /**
-     * Parameters used in the {@link DocumentContext}.
-     */
-    contextParameters: Array<AdditionalParameter>;
-
-    /**
      * Buyer reference origin.
      */
-    buyerReferenceOrigin: BuyerReferenceOrigin;
+    readonly "buyerReferenceOrigin": BuyerReferenceOrigin | null;
 
     /**
      * Calculation mode origin.
      */
-    calculationModeOrigin: CalculationModeOrigin;
+    readonly "calculationModeOrigin": CalculationModeOrigin | null;
 
     /**
-     * Targets for the incoming goods for the whole document.
+     * Parameters used in the {@link DocumentContext}.
      */
-    incomingGoodsTarget: DocumentAdditionalInfo$IncomingGoodsTarget;
+    "contextParameters": Array<AdditionalParameter> | null;
 
     /**
      * Electronic invoice profile origin.
      */
-    en16931Origin: EN16931Origin;
+    readonly "en16931Origin": EN16931Origin | null;
 
     /**
-     * Translations.
+     * Targets for the incoming goods for the whole document.
      */
-    translations: Array<DocumentAdditionalInfo$PrintedTranslatedField>;
-
-    /**
-     * Contains the results of previous user decisions on this Document.
-     */
-    previousDecisions: string;
+    "incomingGoodsTarget": DocumentAdditionalInfo$IncomingGoodsTarget | null;
 
     /**
      * Targets for the incoming goods per document line.
      */
-    incomingGoodsTargetsPerLine: Array<DocumentAdditionalInfo$IncomingGoodsTargetOfLine>;
+    "incomingGoodsTargetsPerLine": Array<DocumentAdditionalInfo$IncomingGoodsTargetOfLine> | null;
+
+    /**
+     * Language origin.
+     */
+    "languageCodeOrigin": LanguageCodeOrigin | null;
+
+    /**
+     * Contains the results of previous user decisions on this Document.
+     */
+    readonly "previousDecisions": string | null;
+
+    /**
+     * Active rounding mode for this document (frozen from the SalesChannel).
+     */
+    readonly "roundingMode": DocumentRounding | null;
+
+    /**
+     * Tax situation origin.
+     */
+    "taxSituationOrigin": TaxSituationOrigin | null;
+
+    /**
+     * Translations.
+     */
+    "translations": Array<DocumentAdditionalInfo$PrintedTranslatedField> | null;
 }
 
 export interface DocumentAdditionalInfo$IncomingGoodsTarget {
@@ -5628,186 +5763,192 @@ export interface DocumentAdditionalInfo$IncomingGoodsTarget {
     /**
      * Pick trolley for the incoming goods.
      */
-    pickTrolleyId: number;
+    "pickTrolleyId": Long | null;
 
     /**
      * Storage bin for the incoming goods.
      */
-    storageBinId: number;
+    "storageBinId": Long | null;
 }
 
 export interface DocumentAdditionalInfo$IncomingGoodsTargetOfLine {
 
     /**
-     * Pick trolley for the incoming goods.
-     */
-    pickTrolleyId: number;
-
-    /**
-     * Storage bin for the incoming goods.
-     */
-    storageBinId: number;
-
-    /**
      * Document line identifier.
      */
-    lineId: number;
+    "lineId": Long | null;
+
+    /**
+     * Pick trolley for the incoming goods.
+     */
+    "pickTrolleyId": Long | null;
 
     /**
      * Predecessor document line identifier.
      */
-    sourceLineId: number;
+    "sourceLineId": Long | null;
+
+    /**
+     * Storage bin for the incoming goods.
+     */
+    "storageBinId": Long | null;
 }
 
 export interface DocumentAdditionalInfo$PrintedTranslatedField {
 
     /**
-     * Field name.
+     * Translation.
      */
-    fieldName: string;
+    "content": string | null;
 
     /**
      * For which entity?
      */
-    entityName: string;
+    "entityName": string | null;
 
     /**
-     * Translation.
+     * Field name.
      */
-    content: string;
+    "fieldName": string | null;
 }
 
 export interface DocumentAddress {
 
     /**
-     * city
+     * Reference to the account.
      */
-    city: string;
-
-    /**
-     * Title.
-     */
-    title: string;
-
-    /**
-     * Region
-     */
-    regionRef: ApiObjectReference;
-
-    /**
-     * Post office box
-     */
-    postOfficeBox: string;
-
-    /**
-     * country code IsoAlpha3
-     */
-    countryCode: string;
-
-    /**
-     * Street
-     */
-    street: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Mail contact
-     */
-    mailContact: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * GLN
-     */
-    globalLocationNumber: string;
-
-    /**
-     * Delivery method.
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Postcode
-     */
-    postcode: string;
-
-    /**
-     * Language Code
-     */
-    languageCode: string;
-
-    /**
-     * Payment terms.
-     */
-    paymentTermRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Additional address line1
      */
-    additionalAddressLine1: string;
+    "additionalAddressLine1": string | null;
 
     /**
      * Additional address line2
      */
-    additionalAddressLine2: string;
+    "additionalAddressLine2": string | null;
+
+    /**
+     * city
+     */
+    "city": string | null;
+
+    /**
+     * country code IsoAlpha3
+     */
+    "countryCode": string | null;
+
+    /**
+     * Delivery method.
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Delivery terms.
      */
-    deliveryTermRef: ApiObjectReference;
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * Street address number
+     * GLN
      */
-    streetAddressNumber: string;
+    "globalLocationNumber": string | null;
 
     /**
-     * address line 3
+     * Unique identifier of the Object
      */
-    name3: string;
+    "id": Long | null;
 
     /**
-     * Phone contact
+     * MetaInformations for this Object
      */
-    phoneContact: string;
+    readonly "info": MetaInfo | null;
 
     /**
-     * Payment method.
+     * Language Code
      */
-    paymentMethodRef: ApiObjectReference;
+    "languageCode": string | null;
 
     /**
-     * Reference to the account.
+     * Mail contact
      */
-    accountRef: ApiObjectReference;
-
-    /**
-     * salutation for this address
-     */
-    salutation: string;
-
-    /**
-     * address line 2
-     */
-    name2: string;
+    "mailContact": string | null;
 
     /**
      * address line 1
      */
-    name1: string;
+    "name1": string | null;
+
+    /**
+     * address line 2
+     */
+    "name2": string | null;
+
+    /**
+     * address line 3
+     */
+    "name3": string | null;
+
+    /**
+     * Payment method.
+     */
+    get "paymentMethodRef"(): ApiObjectReference | null;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Payment terms.
+     */
+    get "paymentTermRef"(): ApiObjectReference | null;
+    set "paymentTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Phone contact
+     */
+    "phoneContact": string | null;
+
+    /**
+     * Post office box
+     */
+    "postOfficeBox": string | null;
+
+    /**
+     * Postcode
+     */
+    "postcode": string | null;
+
+    /**
+     * Region
+     */
+    get "regionRef"(): ApiObjectReference | null;
+    set "regionRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * salutation for this address
+     */
+    "salutation": string | null;
+
+    /**
+     * Street
+     */
+    "street": string | null;
+
+    /**
+     * Street address number
+     */
+    "streetAddressNumber": string | null;
+
+    /**
+     * Title.
+     */
+    "title": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DocumentCategory {
@@ -5873,245 +6014,255 @@ export const enum DocumentCommissionOrigin {
 export interface DocumentContractDetail {
 
     /**
-     * Template for automatic task creation (header only).
-     */
-    taskTemplateRef: ApiObjectReference;
-
-    /**
-     * Cron expression for calculating the due date.
-     */
-    dueDateCalculation: string;
-
-    /**
-     * Cron expression for calculating the next task creation. Lines without their own expression use the one of the header.
-     */
-    taskCreationPeriod: string;
-
-    /**
-     * Term from.
-     */
-    runtimeFromDate: ScriptingDate;
-
-    /**
-     * Due date for which the last task was created. A task is created again as soon as the due date differs from it.
-     */
-    taskCreatedForDueDate: ScriptingDate;
-
-    /**
-     * Contract end (header only).
-     */
-    endDate: ScriptingDate;
-
-    /**
-     * Show in the portal?
-     */
-    publishInPortal: boolean;
-
-    /**
-     * Due date.
-     */
-    dueDate: ScriptingDate;
-
-    /**
      * Is the contract active?
      */
-    active: boolean;
-
-    /**
-     * Date from which the task for the current due date is created.
-     */
-    nextTaskCreationDate: ScriptingDate;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Bill immediately?
-     */
-    calculateDirectly: boolean;
-
-    /**
-     * Term until.
-     */
-    runtimeToDate: ScriptingDate;
+    "active": boolean | null;
 
     /**
      * Assets the contract detail refers to.
      */
-    assetRefs: Array<ApiObjectReference>;
+    "assetRefs": Array<ApiObjectReference> | null;
 
     /**
-     * Next due date.
+     * Bill immediately?
      */
-    nextDueDate: ScriptingDate;
+    "calculateDirectly": boolean | null;
 
     /**
-     * Latest possible termination date for the provider.
+     * Due date.
      */
-    lastProviderCancellationDate: ScriptingDate;
+    "dueDate": ScriptingDate | null;
 
     /**
-     * Latest possible termination date for the customer.
+     * Cron expression for calculating the due date.
      */
-    lastCustomerCancellationDate: ScriptingDate;
+    "dueDateCalculation": string;
+
+    /**
+     * Contract end (header only).
+     */
+    "endDate": ScriptingDate | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Contract start (header only).
-     */
-    startDate: ScriptingDate;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Latest possible termination date for the customer.
+     */
+    "lastCustomerCancellationDate": ScriptingDate | null;
+
+    /**
+     * Latest possible termination date for the provider.
+     */
+    "lastProviderCancellationDate": ScriptingDate | null;
+
+    /**
+     * Next due date.
+     */
+    "nextDueDate": ScriptingDate | null;
+
+    /**
+     * Date from which the task for the current due date is created.
+     */
+    readonly "nextTaskCreationDate": ScriptingDate | null;
+
+    /**
+     * Show in the portal?
+     */
+    "publishInPortal": boolean | null;
+
+    /**
+     * Term from.
+     */
+    "runtimeFromDate": ScriptingDate | null;
+
+    /**
+     * Term until.
+     */
+    "runtimeToDate": ScriptingDate | null;
+
+    /**
+     * Contract start (header only).
+     */
+    "startDate": ScriptingDate | null;
+
+    /**
+     * Due date for which the last task was created. A task is created again as soon as the due date differs from it.
+     */
+    readonly "taskCreatedForDueDate": ScriptingDate | null;
+
+    /**
+     * Cron expression for calculating the next task creation. Lines without their own expression use the one of the header.
+     */
+    "taskCreationPeriod": string | null;
+
+    /**
+     * Template for automatic task creation (header only).
+     */
+    get "taskTemplateRef"(): ApiObjectReference | null;
+    set "taskTemplateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentFabricationDetail {
 
     /**
-     * Target storage.
+     * References to the child fabrication orders, sorted by their position.
      */
-    targetStorageRef: ApiObjectReference;
+    readonly "childFabricationOrderRefs": Array<DocumentRef> | null;
 
     /**
      * Material storage.
      */
-    componentsStorageRef: ApiObjectReference;
-
-    /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Quality assurance storage.
-     */
-    qualityAssuranceStorageRef: ApiObjectReference;
-
-    /**
-     * Workbench storage.
-     */
-    workbenchStorageRef: ApiObjectReference;
+    get "componentsStorageRef"(): ApiObjectReference | null;
+    set "componentsStorageRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Custom field.
      */
-    custom: EavFabrication;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Reference to the parent fabrication order.
-     */
-    parentFabricationOrderRef: DocumentRef;
+    "custom": EavFabrication | null;
 
     /**
      * Defect storage bin (when the storage uses storage bins).
      */
-    defectiveStorageBinRef: ApiObjectReference;
-
-    /**
-     * Quality assurance storage bin (when the storage uses storage bins).
-     */
-    qualityAssuranceStorageBinRef: ApiObjectReference;
+    get "defectiveStorageBinRef"(): ApiObjectReference | null;
+    set "defectiveStorageBinRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Defect storage.
      */
-    defectiveStorageRef: ApiObjectReference;
-
-    /**
-     * Target storage bin (when the storage uses storage bins).
-     */
-    targetStorageBinRef: ApiObjectReference;
-
-    /**
-     * Workbench storage bin (when the storage uses storage bins).
-     */
-    workbenchStorageBinRef: ApiObjectReference;
+    get "defectiveStorageRef"(): ApiObjectReference | null;
+    set "defectiveStorageRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Minimum degree of fulfillment.
-     */
-    minimumDegreeOfFulfillment: number;
-
-    /**
-     * References to the child fabrication orders, sorted by their position.
-     */
-    childFabricationOrderRefs: Array<DocumentRef>;
-
-    /**
-     * Start date.
-     */
-    startDate: ScriptingDate;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Minimum degree of fulfillment.
+     */
+    "minimumDegreeOfFulfillment": number | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Reference to the parent fabrication order.
+     */
+    readonly "parentFabricationOrderRef": DocumentRef | null;
+
+    /**
+     * Quality assurance storage bin (when the storage uses storage bins).
+     */
+    get "qualityAssuranceStorageBinRef"(): ApiObjectReference | null;
+    set "qualityAssuranceStorageBinRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Quality assurance storage.
+     */
+    get "qualityAssuranceStorageRef"(): ApiObjectReference | null;
+    set "qualityAssuranceStorageRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Start date.
+     */
+    "startDate": ScriptingDate | null;
+
+    /**
+     * Target storage bin (when the storage uses storage bins).
+     */
+    get "targetStorageBinRef"(): ApiObjectReference | null;
+    set "targetStorageBinRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Target storage.
+     */
+    get "targetStorageRef"(): ApiObjectReference | null;
+    set "targetStorageRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Workbench storage bin (when the storage uses storage bins).
+     */
+    get "workbenchStorageBinRef"(): ApiObjectReference | null;
+    set "workbenchStorageBinRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Workbench storage.
+     */
+    get "workbenchStorageRef"(): ApiObjectReference | null;
+    set "workbenchStorageRef"(value: (ApiObjectReference | Long) | null);
 }
 
 export interface DocumentFinanceBooking {
 
     /**
+     * Comment.
+     */
+    "comment": string | null;
+
+    /**
      * Cost center.
      */
-    costCenter1: string;
-
-    /**
-     * Finance account number.
-     */
-    ledgerNumber: string;
-
-    /**
-     * Document line identifier.
-     */
-    documentLineId: number;
+    "costCenter1": string | null;
 
     /**
      * Booking text.
      */
-    description: string;
+    "description": string | null;
 
     /**
-     * Comment.
+     * Document line identifier.
      */
-    comment: string;
-
-    /**
-     * Transaction key.
-     */
-    transactionKey: string;
+    "documentLineId": Long | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Finance account number.
+     */
+    "ledgerNumber": string | null;
+
+    /**
+     * Transaction key.
+     */
+    "transactionKey": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DocumentImportType {
@@ -6126,871 +6277,895 @@ export const enum DocumentImportType {
 export interface DocumentLine {
 
     /**
-     * Confirmed delivery period end (only required for delivery periods when the delivery date is set).
+     * Article.
      */
-    confirmedDeliveryDateEnd: ScriptingDate;
-
-    /**
-     * Base unit.
-     */
-    baseCapacityUnit: UnitTypeReference;
-
-    /**
-     * Processed quantity.
-     */
-    quantityCommitted: number;
-
-    /**
-     * Taxes.
-     */
-    taxes: Array<DocumentTax>;
-
-    /**
-     * POS information.
-     */
-    posDetail: DocumentLinePosDetail;
-
-    /**
-     * Confirmed delivery date.
-     */
-    confirmedDeliveryDate: ScriptingDate;
-
-    /**
-     * Article number.
-     */
-    number: string;
-
-    /**
-     * Total gross weight.
-     */
-    totalGrossWeight: number;
-
-    /**
-     * Reference to the customer order line.
-     */
-    customerOrderLineRef: DocumentLineRef;
-
-    /**
-     * Reference to the open item to settle (only for OPEN_ITEM_SETTLEMENT).
-     */
-    settledOpenItemRef: ApiObjectReference;
-
-    /**
-     * Is this line eligible for the payment discount?
-     */
-    cashDiscountable: boolean;
-
-    /**
-     * Whether used-parts tax (Altteilesteuer) applies to this line; null takes the setting of the line's tax schema, true/false overrides it.
-     */
-    partsTaxApplicable: boolean;
-
-    /**
-     * Price per quantity [gross, net].
-     */
-    price: number;
-
-    /**
-     * Finance booking.
-     */
-    financeBooking: DocumentFinanceBooking;
-
-    /**
-     * Bundle article the received goods of this line are converted into.
-     */
-    onGoodsArrivalConvertIntoBundleArticleRef: ApiObjectReference;
-
-    /**
-     * Total of the line price changes [gross, net].
-     */
-    totalLinePriceModifier: number;
-
-    /**
-     * Drop shipping policy.
-     */
-    dropShippingPolicy: DropShippingPolicy;
+    "articleId": Long | null;
 
     /**
      * §13b UStG preset of the article.
      */
-    articleTaxLiabilityReversed: boolean;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Position number across all article lines.
-     */
-    positionOfArticleLine: number;
-
-    /**
-     * Price per unit in base currency.
-     */
-    basePrice: number;
-
-    /**
-     * Serial type.
-     */
-    serialType: ArticleSerialType;
-
-    /**
-     * Tax schema.
-     */
-    taxSchemaRef: ApiObjectReference;
-
-    /**
-     * Price unit.
-     */
-    priceUnit: number;
-
-    /**
-     * Price adjustments - line, in base currency.
-     */
-    baseTotalLinePriceModifier: number;
-
-    /**
-     * Calculated tax amount, only set while the tax amount is user defined
-     */
-    calculatedTaxValue: number;
-
-    /**
-     * Tax amount.
-     */
-    vat: number;
-
-    /**
-     * Reference to the accessory's main article line.
-     */
-    mainArticleLineRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * External article name.
-     */
-    externalArticleName: string;
-
-    /**
-     * User defined tax rate, takes precedence over the determined tax rate (purchase only)
-     */
-    userDefinedTaxRateRef: ApiObjectReference;
-
-    /**
-     * Taxable base amount of the used-parts tax for this line.
-     */
-    partsTaxBaseAmount: number;
-
-    /**
-     * Total net weight.
-     */
-    totalNetWeight: number;
-
-    /**
-     * Is §13b UStG applied?
-     */
-    taxLiabilityReversed: boolean;
-
-    /**
-     * Distribution of the amount of this line onto other purchase lines. Lines assigned here receive the costs, otherwise they are distributed onto the lines of this document.
-     */
-    costDistributions: Array<DocumentLineCostDistribution>;
-
-    /**
-     * Components.
-     */
-    components: Array<DocumentLineComponent>;
-
-    /**
-     * Shipping date.
-     */
-    shippingDate: ScriptingDate;
-
-    /**
-     * Open remaining amount of the open item to settle (only in the response).
-     */
-    settledOpenItemBalance: number;
-
-    /**
-     * Return details.
-     */
-    returnDetail: DocumentLineReturnDetail;
-
-    /**
-     * Calculation structure.
-     */
-    calculationData: string;
-
-    /**
-     * Reference to the predecessor document line.
-     */
-    sourceLineRef: DocumentLineRef;
-
-    /**
-     * Voucher type to issue (VOUCHER_SALE only)
-     */
-    voucherTypeRef: ApiObjectReference;
-
-    /**
-     * Price determination criteria.
-     */
-    priceSelectionCriteria: PriceSelectionCriteria;
-
-    /**
-     * Unit of measure content.
-     */
-    capacity: number;
-
-    /**
-     * Unit type.
-     */
-    unitType: UnitTypeReference;
-
-    /**
-     * Accessory insert term.
-     */
-    insertTerm: AccessoryInsertTerm;
-
-    /**
-     * Delivery date.
-     */
-    deliveryDate: ScriptingDate;
-
-    /**
-     * Expected delivery period end (only required for delivery periods when the delivery date is set).
-     */
-    deliveryDateEnd: ScriptingDate;
-
-    /**
-     * Scanned code of the preprinted voucher card (VOUCHER_SALE of a voucher type with scanned codes only)
-     */
-    voucherCode: string;
-
-    /**
-     * Payment discount of the open item to settle that is applicable at the document date (only in the response).
-     */
-    settledOpenItemDiscountAmount: number;
-
-    /**
-     * Line net sales value in base currency.
-     */
-    baseSalesValueNet: number;
-
-    /**
-     * Net weight unit.
-     */
-    netWeightUnit: UnitTypeReference;
-
-    /**
-     * Contract information.
-     */
-    contractDetail: DocumentContractDetail;
-
-    /**
-     * Shipping cost details; only set for shipping cost lines that are kept as a numbered document line (e.g. in a collective invoice).
-     */
-    shippingCostDetail: RequestDocumentLineShippingCostDetail;
-
-    /**
-     * User defined tax amount, takes precedence over the calculated tax amount (purchase only)
-     */
-    userDefinedTaxValue: number;
-
-    /**
-     * Fabrication details.
-     */
-    fabricationDetail: DocumentLineFabricationDetail;
-
-    /**
-     * picking hint
-     */
-    storageInfo: string;
-
-    /**
-     * Price adjustments - proportionally from the document, in base currency.
-     */
-    baseTotalDocumentPriceModifier: number;
-
-    /**
-     * Line texts.
-     */
-    texts: Array<DocumentText>;
-
-    /**
-     * Is this line eligible for commission?
-     */
-    commissionable: boolean;
-
-    /**
-     * Does the article have accessories?
-     */
-    hasAccessories: boolean;
-
-    /**
-     * Is this line completely processed?
-     */
-    complete: boolean;
-
-    /**
-     * Due date of the open item to settle (only in the response).
-     */
-    settledOpenItemPaymentDueDate: ScriptingDate;
-
-    /**
-     * Country of origin.
-     */
-    country: CountryReference;
-
-    /**
-     * Customs tariff number.
-     */
-    customsTariffNumber: string;
-
-    /**
-     * Performance date.
-     */
-    performanceDate: ScriptingDate;
-
-    /**
-     * Dissolved into container articles.
-     */
-    convertedIntoBundleArticleRef: ApiObjectReference;
-
-    /**
-     * Internal tax information.
-     */
-    internalVatInfo: string;
-
-    /**
-     * Warranty in months.
-     */
-    warrantyInMonths: number;
-
-    /**
-     * User defined line total [gross, net], takes precedence over price * quantity minus line discounts (purchase only)
-     */
-    userDefinedTotalLinePrice: number;
-
-    /**
-     * Is this a progress invoice line?
-     */
-    progressInvoice: boolean;
-
-    /**
-     * Shipper-specific information.
-     */
-    packageOptions: string;
-
-    /**
-     * Commissions.
-     */
-    commissions: Array<DocumentLineCommission>;
-
-    /**
-     * Total line price in base currency.
-     */
-    baseTotalLinePrice: number;
-
-    /**
-     * Line type.
-     */
-    lineType: DocumentLineType;
-
-    /**
-     * Pre-ordered quantity in the picking process.
-     */
-    preOrderPickedQuantity: number;
-
-    /**
-     * Reference to the supplier order line.
-     */
-    supplierOrderLineIds: Array<number>;
-
-    /**
-     * External reference to the VDS parcel.
-     */
-    externalReferenceVds: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Should labels be printed for this line?
-     */
-    doPrintLabel: boolean;
-
-    /**
-     * Delivery method.
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * User defined as tax-free, takes precedence over the determined tax rate (purchase only)
-     */
-    userDefinedTaxFree: boolean;
-
-    /**
-     * Region of the payment when it comes from within the country.
-     */
-    countryRegion: ApiObjectReference;
-
-    /**
-     * The affected voucher: for VOUCHER_REDEMPTION the one to redeem, for VOUCHER_SALE the issued or reserved one, or on return, credit note or cancellation the returned one
-     */
-    voucherRef: ApiObjectReference;
-
-    /**
-     * Commission origin.
-     */
-    commissionOrigin: DocumentCommissionOrigin;
-
-    /**
-     * Net weight.
-     */
-    netWeight: number;
-
-    /**
-     * Net total price (after the price changes).
-     */
-    salesValueNet: number;
-
-    /**
-     * Calculated line total [gross, net], only set while the line total is user defined
-     */
-    calculatedTotalLinePrice: number;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
-     * Position number.
-     */
-    position: number;
-
-    /**
-     * Should the DocumentLine be recalculated from the components?
-     */
-    recalcLinePriceViaComponents: boolean;
-
-    /**
-     * Schema to distribute the amount of this line onto other purchase lines.
-     */
-    costDistributionSchemaRef: ApiObjectReference;
-
-    /**
-     * Bookings.
-     */
-    bookings: Array<DocumentLineBooking>;
-
-    /**
-     * unit gross Volume in cubic meters
-     */
-    unitGrossVolumeInCubicMeters: number;
-
-    /**
-     * Total of the document price changes [gross, net].
-     */
-    totalDocumentPriceModifier: number;
-
-    /**
-     * Quantity in the picking process.
-     */
-    pickingQuantity: number;
-
-    /**
-     * unit gross Volume in cubic meters
-     */
-    totalGrossVolumeInCubicMeters: number;
-
-    /**
-     * Article description.
-     */
-    description: string;
-
-    /**
-     * Price origin.
-     */
-    priceOrigin: ProductPriceOrigin;
-
-    /**
-     * Reference to the storage.
-     */
-    storage: ApiObjectReference;
-
-    /**
-     * Gross profit determination.
-     */
-    revenueCalculation: RevenueCalculation;
-
-    /**
-     * Line total [gross, net], i.e. price * quantity less the line discounts.
-     */
-    totalLinePrice: number;
-
-    /**
-     * Reference to the base line.
-     */
-    baseLineId: number;
-
-    /**
-     * Gross weight unit.
-     */
-    grossWeightUnit: UnitTypeReference;
-
-    /**
-     * Is this line eligible for discount?
-     */
-    discountable: boolean;
+    readonly "articleTaxLiabilityReversed": boolean | null;
 
     /**
      * Base unit content.
      */
-    baseCapacity: number;
+    "baseCapacity": number | null;
 
     /**
-     * Product type.
+     * Base unit.
      */
-    productType: ProductType;
+    get "baseCapacityUnit"(): UnitTypeReference | null;
+    set "baseCapacityUnit"(value: (UnitTypeReference | Long) | null);
 
     /**
-     * Quantity.
+     * Reference to the base line.
      */
-    quantity: number;
+    "baseLineId": Long | null;
 
     /**
-     * Delivery text.
+     * Price per unit in base currency.
      */
-    deliveryText: string;
+    "basePrice": number | null;
 
     /**
-     * Preset value for the price calculation.
+     * Line net sales value in base currency.
      */
-    presetPrice: number;
+    "baseSalesValueNet": number | null;
 
     /**
-     * Custom fields.
+     * Price adjustments - proportionally from the document, in base currency.
      */
-    custom: EavDocumentline;
+    "baseTotalDocumentPriceModifier": number | null;
 
     /**
-     * Article.
+     * Total line price in base currency.
      */
-    articleId: number;
+    "baseTotalLinePrice": number | null;
 
     /**
-     * Note on the open item line - transferred into the open item comment on closing.
+     * Price adjustments - line, in base currency.
      */
-    settledOpenItemComment: string;
+    "baseTotalLinePriceModifier": number | null;
 
     /**
-     * Internal price change information.
+     * Bookings.
      */
-    internalPriceModifierInfo: string;
+    "bookings": Array<DocumentLineBooking> | null;
+
+    /**
+     * Calculated tax amount, only set while the tax amount is user defined
+     */
+    readonly "calculatedTaxValue": number | null;
+
+    /**
+     * Calculated line total [gross, net], only set while the line total is user defined
+     */
+    readonly "calculatedTotalLinePrice": number | null;
+
+    /**
+     * Calculation structure.
+     */
+    "calculationData": string | null;
+
+    /**
+     * Unit of measure content.
+     */
+    "capacity": number | null;
 
     /**
      * Unit of measure.
      */
-    capacityUnit: UnitTypeReference;
+    get "capacityUnit"(): UnitTypeReference | null;
+    set "capacityUnit"(value: (UnitTypeReference | Long) | null);
 
     /**
-     * Delivery term.
+     * Is this line eligible for the payment discount?
      */
-    deliveryTermRef: ApiObjectReference;
+    "cashDiscountable": boolean | null;
 
     /**
-     * Gross weight.
+     * Commission origin.
      */
-    grossWeight: number;
+    "commissionOrigin": DocumentCommissionOrigin | null;
 
     /**
-     * External article description.
+     * Is this line eligible for commission?
      */
-    externalArticleDescription: string;
+    "commissionable": boolean | null;
 
     /**
-     * Applied price changes.
+     * Commissions.
      */
-    priceModifiers: Array<DocumentPriceModifier>;
+    "commissions": Array<DocumentLineCommission> | null;
 
     /**
-     * Contains the results of previous user decisions on this DocumentLine.
+     * Is this line completely processed?
      */
-    previousDecisions: JsonNode;
-
-    /**
-     * External article number.
-     */
-    externalArticleNumber: string;
+    readonly "complete": boolean;
 
     /**
      * Components.
      */
-    fabricationComponents: Array<DocumentLineFabricationComponent>;
+    "components": Array<DocumentLineComponent> | null;
+
+    /**
+     * Confirmed delivery date.
+     */
+    "confirmedDeliveryDate": ScriptingDate | null;
+
+    /**
+     * Confirmed delivery period end (only required for delivery periods when the delivery date is set).
+     */
+    "confirmedDeliveryDateEnd": ScriptingDate | null;
+
+    /**
+     * Contract information.
+     */
+    "contractDetail": DocumentContractDetail | null;
+
+    /**
+     * Dissolved into container articles.
+     */
+    readonly "convertedIntoBundleArticleRef": ApiObjectReference | null;
+
+    /**
+     * Schema to distribute the amount of this line onto other purchase lines.
+     */
+    get "costDistributionSchemaRef"(): ApiObjectReference | null;
+    set "costDistributionSchemaRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Distribution of the amount of this line onto other purchase lines. Lines assigned here receive the costs, otherwise they are distributed onto the lines of this document.
+     */
+    "costDistributions": Array<DocumentLineCostDistribution> | null;
+
+    /**
+     * Country of origin.
+     */
+    "country": CountryReference | null;
+
+    /**
+     * Region of the payment when it comes from within the country.
+     */
+    get "countryRegion"(): ApiObjectReference | null;
+    set "countryRegion"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Custom fields.
+     */
+    "custom": EavDocumentline | null;
+
+    /**
+     * Reference to the customer order line.
+     */
+    "customerOrderLineRef": DocumentLineRef | null;
+
+    /**
+     * Customs tariff number.
+     */
+    "customsTariffNumber": string | null;
+
+    /**
+     * Delivery date.
+     */
+    "deliveryDate": ScriptingDate | null;
+
+    /**
+     * Expected delivery period end (only required for delivery periods when the delivery date is set).
+     */
+    "deliveryDateEnd": ScriptingDate | null;
+
+    /**
+     * Delivery method.
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Delivery term.
+     */
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Delivery text.
+     */
+    "deliveryText": string | null;
+
+    /**
+     * Article description.
+     */
+    "description": string | null;
+
+    /**
+     * Is this line eligible for discount?
+     */
+    "discountable": boolean | null;
+
+    /**
+     * Should labels be printed for this line?
+     */
+    "doPrintLabel": boolean;
+
+    /**
+     * Drop shipping policy.
+     */
+    "dropShippingPolicy": DropShippingPolicy | null;
+
+    /**
+     * External article description.
+     */
+    readonly "externalArticleDescription": string | null;
+
+    /**
+     * External article name.
+     */
+    readonly "externalArticleName": string | null;
+
+    /**
+     * External article number.
+     */
+    readonly "externalArticleNumber": string | null;
+
+    /**
+     * External reference to the VDS parcel.
+     */
+    "externalReferenceVds": string | null;
+
+    /**
+     * Components.
+     */
+    "fabricationComponents": Array<DocumentLineFabricationComponent> | null;
+
+    /**
+     * Fabrication details.
+     */
+    "fabricationDetail": DocumentLineFabricationDetail | null;
+
+    /**
+     * Finance booking.
+     */
+    "financeBooking": DocumentFinanceBooking | null;
+
+    /**
+     * Gross weight.
+     */
+    "grossWeight": number | null;
+
+    /**
+     * Gross weight unit.
+     */
+    get "grossWeightUnit"(): UnitTypeReference | null;
+    set "grossWeightUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Does the article have accessories?
+     */
+    "hasAccessories": boolean;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Accessory insert term.
+     */
+    "insertTerm": AccessoryInsertTerm | null;
+
+    /**
+     * Internal price change information.
+     */
+    "internalPriceModifierInfo": string | null;
+
+    /**
+     * Internal tax information.
+     */
+    "internalVatInfo": string | null;
+
+    /**
+     * Line type.
+     */
+    "lineType": DocumentLineType;
+
+    /**
+     * Reference to the accessory's main article line.
+     */
+    get "mainArticleLineRef"(): ApiObjectReference | null;
+    set "mainArticleLineRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Net calculation purchase price
+     */
+    "netCalculationPurchasePrice": number | null;
+
+    /**
+     * Net weight.
+     */
+    "netWeight": number | null;
+
+    /**
+     * Net weight unit.
+     */
+    get "netWeightUnit"(): UnitTypeReference | null;
+    set "netWeightUnit"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Article number.
+     */
+    "number": string | null;
+
+    /**
+     * Bundle article the received goods of this line are converted into.
+     */
+    readonly "onGoodsArrivalConvertIntoBundleArticleRef": ApiObjectReference | null;
+
+    /**
+     * Shipper-specific information.
+     */
+    "packageOptions": string | null;
+
+    /**
+     * Whether used-parts tax (Altteilesteuer) applies to this line; null takes the setting of the line's tax schema, true/false overrides it.
+     */
+    "partsTaxApplicable": boolean | null;
+
+    /**
+     * Taxable base amount of the used-parts tax for this line.
+     */
+    readonly "partsTaxBaseAmount": number | null;
+
+    /**
+     * Performance date.
+     */
+    "performanceDate": ScriptingDate | null;
+
+    /**
+     * Quantity in the picking process.
+     */
+    readonly "pickingQuantity": number | null;
+
+    /**
+     * POS information.
+     */
+    "posDetail": DocumentLinePosDetail | null;
+
+    /**
+     * Position number.
+     */
+    readonly "position": number | null;
+
+    /**
+     * Position number across all article lines.
+     */
+    readonly "positionOfArticleLine": number | null;
+
+    /**
+     * Pre-ordered quantity in the picking process.
+     */
+    readonly "preOrderPickedQuantity": number | null;
+
+    /**
+     * Preset value for the price calculation.
+     */
+    readonly "presetPrice": number | null;
+
+    /**
+     * Contains the results of previous user decisions on this DocumentLine.
+     */
+    readonly "previousDecisions": JsonNode | null;
+
+    /**
+     * Price per quantity [gross, net].
+     */
+    "price": number | null;
+
+    /**
+     * Applied price changes.
+     */
+    "priceModifiers": Array<DocumentPriceModifier> | null;
+
+    /**
+     * Price origin.
+     */
+    readonly "priceOrigin": ProductPriceOrigin | null;
+
+    /**
+     * Price determination criteria.
+     */
+    readonly "priceSelectionCriteria": PriceSelectionCriteria | null;
+
+    /**
+     * Price unit.
+     */
+    "priceUnit": number | null;
+
+    /**
+     * Product type.
+     */
+    "productType": ProductType | null;
+
+    /**
+     * Is this a progress invoice line?
+     */
+    "progressInvoice": boolean | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number | null;
+
+    /**
+     * Processed quantity.
+     */
+    readonly "quantityCommitted": number | null;
+
+    /**
+     * Should the DocumentLine be recalculated from the components?
+     */
+    "recalcLinePriceViaComponents": boolean;
+
+    /**
+     * Return details.
+     */
+    "returnDetail": DocumentLineReturnDetail | null;
+
+    /**
+     * Gross profit determination.
+     */
+    readonly "revenueCalculation": RevenueCalculation | null;
+
+    /**
+     * Net total price (after the price changes).
+     */
+    readonly "salesValueNet": number | null;
+
+    /**
+     * Serial type.
+     */
+    readonly "serialType": ArticleSerialType | null;
+
+    /**
+     * Open remaining amount of the open item to settle (only in the response).
+     */
+    "settledOpenItemBalance": number | null;
+
+    /**
+     * Note on the open item line - transferred into the open item comment on closing.
+     */
+    "settledOpenItemComment": string | null;
+
+    /**
+     * Payment discount of the open item to settle that is applicable at the document date (only in the response).
+     */
+    "settledOpenItemDiscountAmount": number | null;
+
+    /**
+     * Due date of the open item to settle (only in the response).
+     */
+    "settledOpenItemPaymentDueDate": ScriptingDate | null;
+
+    /**
+     * Reference to the open item to settle (only for OPEN_ITEM_SETTLEMENT).
+     */
+    get "settledOpenItemRef"(): ApiObjectReference | null;
+    set "settledOpenItemRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Shipping cost details; only set for shipping cost lines that are kept as a numbered document line (e.g. in a collective invoice).
+     */
+    "shippingCostDetail": RequestDocumentLineShippingCostDetail | null;
+
+    /**
+     * Shipping date.
+     */
+    "shippingDate": ScriptingDate | null;
+
+    /**
+     * Reference to the predecessor document line.
+     */
+    "sourceLineRef": DocumentLineRef | null;
+
+    /**
+     * Reference to the storage.
+     */
+    get "storage"(): ApiObjectReference | null;
+    set "storage"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * picking hint
+     */
+    "storageInfo": string | null;
+
+    /**
+     * Reference to the supplier order line.
+     */
+    "supplierOrderLineIds": Array<Long> | null;
+
+    /**
+     * Is §13b UStG applied?
+     */
+    readonly "taxLiabilityReversed": boolean | null;
+
+    /**
+     * Tax schema.
+     */
+    get "taxSchemaRef"(): ApiObjectReference | null;
+    set "taxSchemaRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Taxes.
+     */
+    "taxes": Array<DocumentTax> | null;
+
+    /**
+     * Line texts.
+     */
+    "texts": Array<DocumentText> | null;
+
+    /**
+     * Total of the document price changes [gross, net].
+     */
+    readonly "totalDocumentPriceModifier": number | null;
+
+    /**
+     * unit gross Volume in cubic meters
+     */
+    readonly "totalGrossVolumeInCubicMeters": number | null;
+
+    /**
+     * Total gross weight.
+     */
+    "totalGrossWeight": number | null;
+
+    /**
+     * Line total [gross, net], i.e. price * quantity less the line discounts.
+     */
+    readonly "totalLinePrice": number | null;
+
+    /**
+     * Total of the line price changes [gross, net].
+     */
+    readonly "totalLinePriceModifier": number | null;
+
+    /**
+     * Total net weight.
+     */
+    "totalNetWeight": number | null;
+
+    /**
+     * unit gross Volume in cubic meters
+     */
+    "unitGrossVolumeInCubicMeters": number | null;
+
+    /**
+     * Unit type.
+     */
+    get "unitType"(): UnitTypeReference | null;
+    set "unitType"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * User defined as tax-free, takes precedence over the determined tax rate (purchase only)
+     */
+    "userDefinedTaxFree": boolean | null;
+
+    /**
+     * User defined tax rate, takes precedence over the determined tax rate (purchase only)
+     */
+    get "userDefinedTaxRateRef"(): ApiObjectReference | null;
+    set "userDefinedTaxRateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * User defined tax amount, takes precedence over the calculated tax amount (purchase only)
+     */
+    "userDefinedTaxValue": number | null;
+
+    /**
+     * User defined line total [gross, net], takes precedence over price * quantity minus line discounts (purchase only)
+     */
+    "userDefinedTotalLinePrice": number | null;
 
     /**
      * Product variant values.
      */
-    variantValues: Array<ApiObjectReference>;
+    readonly "variantValues": Array<ApiObjectReference> | null;
+
+    /**
+     * Tax amount.
+     */
+    readonly "vat": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Scanned code of the preprinted voucher card (VOUCHER_SALE of a voucher type with scanned codes only)
+     */
+    "voucherCode": string | null;
+
+    /**
+     * The affected voucher: for VOUCHER_REDEMPTION the one to redeem, for VOUCHER_SALE the issued or reserved one, or on return, credit note or cancellation the returned one
+     */
+    get "voucherRef"(): ApiObjectReference | null;
+    set "voucherRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Voucher type to issue (VOUCHER_SALE only)
+     */
+    get "voucherTypeRef"(): ApiObjectReference | null;
+    set "voucherTypeRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Warranty in months.
+     */
+    "warrantyInMonths": number | null;
 }
 
 export interface DocumentLineBooking {
 
     /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Serial number (object).
-     */
-    serialNumberRef: ApiObjectReference;
-
-    /**
-     * Booked quantity.
-     */
-    quantity: number;
-
-    /**
-     * Serial number 2.
-     */
-    serialNumber2: string;
-
-    /**
-     * Serial number 1.
-     */
-    serialNumber1: string;
-
-    /**
-     * Booked storage bin.
-     */
-    storageBinRef: ApiObjectReference;
-
-    /**
      * Booked article.
      */
-    articleRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Expiry date.
-     */
-    expiryDate: ScriptingDate;
+    readonly "articleRef": ApiObjectReference | null;
 
     /**
      * Was the batch selected automatically at the POS by the earliest best before date?
      */
-    batchSelectedAutomatically: boolean;
+    readonly "batchSelectedAutomatically": boolean | null;
 
     /**
-     * Unique Device Identifier (UDI)
+     * Expiry date.
      */
-    udi: string;
+    "expiryDate": ScriptingDate | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Booked quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Serial number 1.
+     */
+    "serialNumber1": string | null;
+
+    /**
+     * Serial number 2.
+     */
+    "serialNumber2": string | null;
+
+    /**
+     * Serial number (object).
+     */
+    get "serialNumberRef"(): ApiObjectReference | null;
+    set "serialNumberRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Booked storage bin.
+     */
+    get "storageBinRef"(): ApiObjectReference;
+    set "storageBinRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Unique Device Identifier (UDI)
+     */
+    "udi": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineCommission {
 
     /**
-     * the currency-code IsoAlpha3
+     * Comment.
      */
-    valueCurrencyCode: string;
-
-    /**
-     * Commission type.
-     */
-    valueType: ValueType;
-
-    /**
-     * Origin.
-     */
-    origin: DocumentCommissionOrigin;
+    "comment": string | null;
 
     /**
      * Description.
      */
-    description: string;
-
-    /**
-     * Comment.
-     */
-    comment: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Commission percentage or value.
-     */
-    value: number;
-
-    /**
-     * Sales agent.
-     */
-    salesAgentAccountRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Origin.
+     */
+    "origin": DocumentCommissionOrigin;
+
+    /**
+     * Sales agent.
+     */
+    get "salesAgentAccountRef"(): ApiObjectReference;
+    set "salesAgentAccountRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Commission percentage or value.
+     */
+    "value": number;
+
+    /**
+     * the currency-code IsoAlpha3
+     */
+    "valueCurrencyCode": string | null;
+
+    /**
+     * Commission type.
+     */
+    "valueType": ValueType;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineComponent {
 
     /**
-     * Quantity.
-     */
-    quantity: number;
-
-    /**
-     * Quantity in picking.
-     */
-    pickingQuantity: number;
-
-    /**
-     * Custom fields.
-     */
-    custom: EavDocumentlinecomponent;
-
-    /**
-     * Fabrication details.
-     */
-    fabricationDetail: DocumentLineComponentFabricationDetail;
-
-    /**
      * Reference to the component article.
      */
-    articleId: number;
-
-    /**
-     * Delivered quantity.
-     */
-    quantityCommitted: number;
-
-    /**
-     * Article description.
-     */
-    description: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Reference to the component in the source Document.
-     */
-    sourceDocumentLineComponentId: number;
-
-    /**
-     * Component texts.
-     */
-    texts: Array<DocumentText>;
-
-    /**
-     * Unit price.
-     */
-    price: number;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
-     * Quantity per assembly.
-     */
-    quantityPerAssemblyGroup: number;
-
-    /**
-     * Component position in the assembly.
-     */
-    position: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "articleId": Long | null;
 
     /**
      * Bookings for this component.
      */
-    bookings: Array<DocumentLineBooking>;
+    "bookings": Array<DocumentLineBooking> | null;
 
     /**
-     * Serial type.
+     * Custom fields.
      */
-    serialType: ArticleSerialType;
+    "custom": EavDocumentlinecomponent | null;
+
+    /**
+     * Article description.
+     */
+    "description": string | null;
+
+    /**
+     * Fabrication details.
+     */
+    "fabricationDetail": DocumentLineComponentFabricationDetail | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Quantity in picking.
+     */
+    "pickingQuantity": number | null;
+
+    /**
+     * Component position in the assembly.
+     */
+    "position": number | null;
+
+    /**
+     * Unit price.
+     */
+    "price": number | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Delivered quantity.
+     */
+    "quantityCommitted": number | null;
+
+    /**
+     * Quantity per assembly.
+     */
+    "quantityPerAssemblyGroup": number | null;
+
+    /**
+     * Serial type.
+     */
+    readonly "serialType": ArticleSerialType | null;
+
+    /**
+     * Reference to the component in the source Document.
+     */
+    "sourceDocumentLineComponentId": Long | null;
+
+    /**
+     * Component texts.
+     */
+    "texts": Array<DocumentText> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineComponentFabricationDetail {
 
     /**
-     * Source container article for the material transfer.
+     * Custom field.
      */
-    sourceBundleArticleRef: ProductArticleRef;
+    "custom": EavFabricationlinecomponent | null;
 
     /**
      * Deviating production costs.
      */
-    deviatingUnitPrice: number;
-
-    /**
-     * Custom field.
-     */
-    custom: EavFabricationlinecomponent;
+    "deviatingUnitPrice": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Use for the serial number inheritance.
-     */
-    serialInheritanceComponent: boolean;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Use for the serial number inheritance.
+     */
+    "serialInheritanceComponent": boolean;
+
+    /**
+     * Source container article for the material transfer.
+     */
+    "sourceBundleArticleRef": ProductArticleRef | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineCostDistribution {
@@ -6998,501 +7173,510 @@ export interface DocumentLineCostDistribution {
     /**
      * Distributed amount in base currency.
      */
-    amount: number;
-
-    /**
-     * Article number of the purchase line the costs are distributed onto.
-     */
-    targetArticleNumber: string;
-
-    /**
-     * Value date of the cost booking.
-     */
-    valueDate: ScriptingDate;
-
-    /**
-     * Basis of the target line: its value in base currency, its gross weight or its quantity.
-     */
-    basis: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * The share is booked as purchase price correction onto a goods receipt and affects the average purchase price. False if the target line has no goods receipt.
-     */
-    stockBooked: boolean;
-
-    /**
-     * Purchase line the costs are distributed onto.
-     */
-    targetLineRef: ApiObjectReference;
+    readonly "amount": number | null;
 
     /**
      * Distribution method applied on booking.
      */
-    appliedMethod: CostDistributionMethod;
+    readonly "appliedMethod": CostDistributionMethod | null;
 
     /**
-     * The target line was assigned by the user and not determined on booking.
+     * Basis of the target line: its value in base currency, its gross weight, its gross volume in cubic meters or its quantity.
      */
-    manuallyAssigned: boolean;
-
-    /**
-     * Document of the purchase line the costs are distributed onto.
-     */
-    targetDocumentRef: ApiObjectReference;
-
-    /**
-     * Article name of the purchase line the costs are distributed onto.
-     */
-    targetArticleName: string;
+    readonly "basis": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * The target line was assigned by the user and not determined on booking.
+     */
+    readonly "manuallyAssigned": boolean;
+
+    /**
+     * The share is booked as purchase price correction onto a goods receipt and affects the average purchase price. False if the target line has no goods receipt.
+     */
+    readonly "stockBooked": boolean;
+
+    /**
+     * Article name of the purchase line the costs are distributed onto.
+     */
+    readonly "targetArticleName": string | null;
+
+    /**
+     * Article number of the purchase line the costs are distributed onto.
+     */
+    readonly "targetArticleNumber": string | null;
+
+    /**
+     * Document of the purchase line the costs are distributed onto.
+     */
+    readonly "targetDocumentRef": ApiObjectReference | null;
+
+    /**
+     * Purchase line the costs are distributed onto.
+     */
+    get "targetLineRef"(): ApiObjectReference;
+    set "targetLineRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Value date of the cost booking.
+     */
+    readonly "valueDate": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineFabricationBookedComponent {
 
     /**
-     * Article number.
-     */
-    number: string;
-
-    /**
-     * Serial number.
-     */
-    serialNumberRef: ApiObjectReference;
-
-    /**
-     * Quantity used.
-     */
-    quantity: number;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
      * Article identifier.
      */
-    articleId: number;
+    "articleId": Long | null;
 
     /**
      * Article description.
      */
-    description: string;
+    "description": string | null;
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Article number.
+     */
+    "number": string | null;
+
+    /**
+     * Quantity used.
+     */
+    "quantity": number | null;
+
+    /**
+     * Serial number.
+     */
+    get "serialNumberRef"(): ApiObjectReference | null;
+    set "serialNumberRef"(value: (ApiObjectReference | Long) | null);
 }
 
 export interface DocumentLineFabricationComponent {
 
     /**
-     * Source container article for the material transfer.
+     * Component article.
      */
-    sourceBundleArticleRef: ProductArticleRef;
-
-    /**
-     * Deviating production costs.
-     */
-    deviatingUnitPrice: number;
-
-    /**
-     * Quantity.
-     */
-    quantity: number;
+    "componentArticleRef": ProductArticleRef;
 
     /**
      * Description.
      */
-    description: string;
+    "description": string | null;
+
+    /**
+     * Deviating production costs.
+     */
+    "deviatingUnitPrice": number | null;
 
     /**
      * Deviating product unit.
      */
-    deviatingUnitRef: UnitTypeReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    get "deviatingUnitRef"(): UnitTypeReference | null;
+    set "deviatingUnitRef"(value: (UnitTypeReference | Long) | null);
 
     /**
      * Basis for inheriting the serial number.
      */
-    forSerialInheritance: boolean;
-
-    /**
-     * Label.
-     */
-    name: string;
-
-    /**
-     * Position.
-     */
-    position: number;
+    "forSerialInheritance": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Component article.
-     */
-    componentArticleRef: ProductArticleRef;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "name": string | null;
+
+    /**
+     * Position.
+     */
+    "position": number | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Source container article for the material transfer.
+     */
+    "sourceBundleArticleRef": ProductArticleRef | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineFabricationDetail {
 
     /**
-     * Quantity completed.
-     */
-    quantityFinished: number;
-
-    /**
-     * Quantity defective.
-     */
-    quantityDefective: number;
-
-    /**
-     * Produced serial numbers.
-     */
-    serialNumbers: Array<DocumentLineFabricationDetailSerialNumber>;
-
-    /**
      * Custom field.
      */
-    custom: EavFabricationline;
-
-    /**
-     * Quantity produced.
-     */
-    quantityCommitted: number;
+    "custom": EavFabricationline | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Quantity in quality assurance.
-     */
-    quantityInQA: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Quantity produced.
+     */
+    "quantityCommitted": number | null;
+
+    /**
+     * Quantity defective.
+     */
+    "quantityDefective": number | null;
+
+    /**
+     * Quantity completed.
+     */
+    "quantityFinished": number | null;
+
+    /**
+     * Quantity in quality assurance.
+     */
+    "quantityInQA": number | null;
+
+    /**
+     * Produced serial numbers.
+     */
+    "serialNumbers": Array<DocumentLineFabricationDetailSerialNumber> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLineFabricationDetailSerialNumber {
 
     /**
-     * Quantity completed.
-     */
-    quantityFinished: number;
-
-    /**
-     * Produced or planned quantity.
-     */
-    quantity: number;
-
-    /**
-     * Produced serial number.
-     */
-    serialNumber: ArticleSerialNumber;
-
-    /**
      * Booked components.
      */
-    bookedComponents: Array<DocumentLineFabricationBookedComponent>;
-
-    /**
-     * Quantity defective.
-     */
-    quantityDefective: number;
-
-    /**
-     * Actually produced quantity.
-     */
-    quantityCommitted: number;
+    "bookedComponents": Array<DocumentLineFabricationBookedComponent> | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Quantity in quality assurance.
-     */
-    quantityInQA: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Produced or planned quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Actually produced quantity.
+     */
+    "quantityCommitted": number;
+
+    /**
+     * Quantity defective.
+     */
+    "quantityDefective": number | null;
+
+    /**
+     * Quantity completed.
+     */
+    "quantityFinished": number | null;
+
+    /**
+     * Quantity in quality assurance.
+     */
+    "quantityInQA": number | null;
+
+    /**
+     * Produced serial number.
+     */
+    "serialNumber": ArticleSerialNumber;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentLinePatchRequest {
 
     /**
-     * Zu ändernde Positionsfelder als partieller Patch
+     * Line fields to change, as a partial patch
      */
-    line: JsonNode;
+    "line": JsonNode;
 
     /**
      * additional parameters for transition
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 }
 
 export interface DocumentLinePosDetail {
 
     /**
-     * Payment operation type (PAYMENT, CANCEL, REFUND).
+     * Payment method balance before the withdrawal.
      */
-    paymentOperation: PosPaymentOperation;
-
-    /**
-     * Mode for the withdrawal at the cash closing.
-     */
-    withdrawalMode: CashJournalWithdrawalMode;
-
-    /**
-     * Can this payment line be removed from the document? False while the payment is still running or has already been executed successfully.
-     */
-    deletable: boolean;
-
-    /**
-     * Deposit or expense type.
-     */
-    depositExpenseTypeId: number;
-
-    /**
-     * External payment status.
-     */
-    externalPaymentStatus: PosPaymentStatus;
-
-    /**
-     * Withdrawal to amount (mode BALANCE) — remaining amount that stays in the POS register.
-     */
-    withdrawToBalance: number;
+    readonly "balanceBeforeWithdrawal": number | null;
 
     /**
      * External payment identifier of the payment to cancel (only for CANCEL).
      */
-    cancelledExternalPaymentId: string;
+    "cancelledExternalPaymentId": string | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Can this payment line be removed from the document? False while the payment is still running or has already been executed successfully.
      */
-    version: number;
+    readonly "deletable": boolean;
 
     /**
-     * Withdrawal amount (mode MANUAL).
+     * Deposit or expense type.
      */
-    withdrawalAmount: number;
-
-    /**
-     * Payment method.
-     */
-    paymentMethodId: number;
+    "depositExpenseTypeId": Long | null;
 
     /**
      * Error message from the payment backend (only for a failed payment).
      */
-    externalPaymentErrorMessage: string;
-
-    /**
-     * Payment method balance before the withdrawal.
-     */
-    balanceBeforeWithdrawal: number;
+    "externalPaymentErrorMessage": string | null;
 
     /**
      * External payment identifier for the connection to the payment backend.
      */
-    externalPaymentId: string;
+    "externalPaymentId": string | null;
 
     /**
-     * Line type.
+     * External payment status.
      */
-    posLineType: PosLineType;
+    "externalPaymentStatus": PosPaymentStatus | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Payment method.
+     */
+    "paymentMethodId": Long | null;
+
+    /**
+     * Payment operation type (PAYMENT, CANCEL, REFUND).
+     */
+    "paymentOperation": PosPaymentOperation | null;
+
+    /**
+     * Line type.
+     */
+    "posLineType": PosLineType | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Withdrawal to amount (mode BALANCE) — remaining amount that stays in the POS register.
+     */
+    readonly "withdrawToBalance": number | null;
+
+    /**
+     * Withdrawal amount (mode MANUAL).
+     */
+    readonly "withdrawalAmount": number | null;
+
+    /**
+     * Mode for the withdrawal at the cash closing.
+     */
+    readonly "withdrawalMode": CashJournalWithdrawalMode | null;
 }
 
 export interface DocumentLineRef {
 
     /**
-     * Document number.
-     */
-    number: string;
-
-    /**
-     * quantity
-     */
-    quantity: number;
-
-    /**
      * Article number.
      */
-    articleNumber: string;
-
-    /**
-     * Document type.
-     */
-    documentType: string;
-
-    /**
-     * Customer short label.
-     */
-    displayName: string;
-
-    /**
-     * price per quantity [GROSS, NET]
-     */
-    price: number;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
-     * Document identifier.
-     */
-    documentId: number;
-
-    /**
-     * Document line identifier.
-     */
-    id: number;
-
-    /**
-     * Position number.
-     */
-    position: number;
+    "articleNumber": string | null;
 
     /**
      * Document category.
      */
-    category: DocumentCategory;
+    "category": DocumentCategory | null;
+
+    /**
+     * Customer short label.
+     */
+    "displayName": string | null;
+
+    /**
+     * Document identifier.
+     */
+    "documentId": Long | null;
 
     /**
      * Document state.
      */
-    documentState: string;
+    "documentState": string | null;
+
+    /**
+     * Document type.
+     */
+    "documentType": string | null;
+
+    /**
+     * Document line identifier.
+     */
+    "id": Long;
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Document number.
+     */
+    "number": string | null;
+
+    /**
+     * Position number.
+     */
+    "position": number | null;
+
+    /**
+     * price per quantity [GROSS, NET]
+     */
+    "price": number | null;
+
+    /**
+     * quantity
+     */
+    "quantity": number | null;
 }
 
 export interface DocumentLineReturnDetail {
 
     /**
-     * Delivery term for the replacement shipment when transferred into a shipment or customer order.
-     */
-    replacementDeliveryTermRef: ApiObjectReference;
-
-    /**
-     * Delivery method for the return (how the customer sends it back).
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Reference to the replacement article (only for GOODS_EXCHANGE_*; default: the same article as in the document line).
-     */
-    goodsExchangeArticleRef: ApiObjectReference;
-
-    /**
-     * Is a repair requested (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
-     */
-    repairRequested: boolean;
-
-    /**
-     * Is this a warranty exchange (only for *_ITEM_GETS_SEND_BACK)?
-     */
-    warrantyExchange: boolean;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
      * Customer share of a price reduction in percent (0-100). How much % of the saving is credited to the customer?
      */
-    customerShareOnReduction: number;
-
-    /**
-     * Delivery term for the return (how the customer sends it back).
-     */
-    deliveryTermRef: ApiObjectReference;
-
-    /**
-     * Wait for the return before the goods replacement (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
-     */
-    waitForReturnBeforeExchange: boolean;
-
-    /**
-     * Reference to the return cause.
-     */
-    returnCauseRef: ApiObjectReference;
+    "customerShareOnReduction": number | null;
 
     /**
      * Customer share of a surcharge in percent (0-100). How much % of the surcharge does the customer pay?
      */
-    customerShareOnSurcharge: number;
+    "customerShareOnSurcharge": number | null;
 
     /**
-     * Delivery method for the replacement shipment when transferred into a shipment or customer order.
+     * Delivery method for the return (how the customer sends it back).
      */
-    replacementDeliveryMethodRef: ApiObjectReference;
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Delivery term for the return (how the customer sends it back).
+     */
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Reference to the replacement article (only for GOODS_EXCHANGE_*; default: the same article as in the document line).
+     */
+    get "goodsExchangeArticleRef"(): ApiObjectReference | null;
+    set "goodsExchangeArticleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Return category.
-     */
-    returnCategory: ReturnCategory;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Is a repair requested (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
+     */
+    "repairRequested": boolean | null;
+
+    /**
+     * Delivery method for the replacement shipment when transferred into a shipment or customer order.
+     */
+    get "replacementDeliveryMethodRef"(): ApiObjectReference | null;
+    set "replacementDeliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Delivery term for the replacement shipment when transferred into a shipment or customer order.
+     */
+    get "replacementDeliveryTermRef"(): ApiObjectReference | null;
+    set "replacementDeliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Return category.
+     */
+    "returnCategory": ReturnCategory | null;
+
+    /**
+     * Reference to the return cause.
+     */
+    get "returnCauseRef"(): ApiObjectReference | null;
+    set "returnCauseRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Wait for the return before the goods replacement (only for GOODS_EXCHANGE_ITEM_GETS_SEND_BACK)?
+     */
+    "waitForReturnBeforeExchange": boolean | null;
+
+    /**
+     * Is this a warranty exchange (only for *_ITEM_GETS_SEND_BACK)?
+     */
+    "warrantyExchange": boolean | null;
 }
 
 export const enum DocumentLineType {
@@ -7516,271 +7700,278 @@ export interface DocumentPatchRequest {
     /**
      * Document fields to change as a partial patch.
      */
-    document: JsonNode;
+    "document": JsonNode;
 
     /**
      * additional parameters for transition
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 }
 
 export interface DocumentPosDetail {
 
     /**
-     * Transaction end time.
+     * Cash drawer.
      */
-    timeEnd: number;
-
-    /**
-     * TSS serial number.
-     */
-    tssSerialNumber: string;
-
-    /**
-     * Fiscalization backend the document was created with.
-     */
-    fiscalizationBackendRef: ApiObjectReference;
-
-    /**
-     * Signature.
-     */
-    signature: string;
-
-    /**
-     * Client serial number.
-     */
-    clientSerialNumber: string;
-
-    /**
-     * Transaction number.
-     */
-    transactionNumber: number;
-
-    /**
-     * Was this cash withdrawal created by the cash closing? Such a withdrawal cannot be cancelled on its own.
-     */
-    withdrawalFromClosing: boolean;
-
-    /**
-     * Signature counter.
-     */
-    signatureCounter: number;
-
-    /**
-     * TSS signature.
-     */
-    tssSignature: TssSignature;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Revision
-     */
-    revision: number;
-
-    /**
-     * External reference.
-     */
-    externalReference: string;
-
-    /**
-     * Transaction start time.
-     */
-    timeStart: number;
+    get "cashDrawerRef"(): ApiObjectReference | null;
+    set "cashDrawerRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Cash book.
      */
-    cashJournalRef: ApiObjectReference;
+    get "cashJournalRef"(): ApiObjectReference | null;
+    set "cashJournalRef"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * POS register.
+     * Client serial number.
      */
-    posRegisterRef: ApiObjectReference;
+    "clientSerialNumber": string | null;
+
+    /**
+     * External reference.
+     */
+    readonly "externalReference": string | null;
+
+    /**
+     * Fiscalization backend the document was created with.
+     */
+    readonly "fiscalizationBackendRef": ApiObjectReference | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Cash drawer.
-     */
-    cashDrawerRef: ApiObjectReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * POS register.
+     */
+    get "posRegisterRef"(): ApiObjectReference | null;
+    set "posRegisterRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Revision
+     */
+    "revision": number | null;
+
+    /**
+     * Signature.
+     */
+    "signature": string | null;
+
+    /**
+     * Signature counter.
+     */
+    "signatureCounter": Long | null;
+
+    /**
+     * Transaction end time.
+     */
+    "timeEnd": Long | null;
+
+    /**
+     * Transaction start time.
+     */
+    "timeStart": Long | null;
+
+    /**
+     * Transaction number.
+     */
+    "transactionNumber": Long | null;
+
+    /**
+     * TSS serial number.
+     */
+    "tssSerialNumber": string | null;
+
+    /**
+     * TSS signature.
+     */
+    "tssSignature": TssSignature | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Was this cash withdrawal created by the cash closing? Such a withdrawal cannot be cancelled on its own.
+     */
+    readonly "withdrawalFromClosing": boolean;
 }
 
 export interface DocumentPosPayment {
 
     /**
-     * Payment operation type (PAYMENT, CANCEL, REFUND).
-     */
-    paymentOperation: PosPaymentOperation;
-
-    /**
      * Amount.
      */
-    amount: number;
-
-    /**
-     * Mode for the withdrawal at the cash closing (only relevant for a CASH_FINAL_BALANCE line).
-     */
-    withdrawalMode: CashJournalWithdrawalMode;
-
-    /**
-     * Deposit or expense type.
-     */
-    depositExpenseTypeRef: ApiObjectReference;
-
-    /**
-     * Can this payment line be removed from the document? False while the payment is still running or has already been executed successfully.
-     */
-    deletable: boolean;
-
-    /**
-     * External payment status.
-     */
-    externalPaymentStatus: PosPaymentStatus;
-
-    /**
-     * Withdrawal to amount (mode BALANCE) — remaining amount that stays in the POS register.
-     */
-    withdrawToBalance: number;
-
-    /**
-     * Voucher type of a voucher balance (final balance and withdrawal lines) or of a redeemed foreign voucher
-     */
-    voucherTypeRef: ApiObjectReference;
-
-    /**
-     * External payment identifier of the payment to cancel (only for CANCEL).
-     */
-    cancelledExternalPaymentId: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Redeemed voucher, voucher payments only; on a POS return the voucher that is credited
-     */
-    voucherRef: ApiObjectReference;
-
-    /**
-     * Withdrawal amount; in mode MANUAL provided by the user, in modes FULL/BALANCE/NONE calculated by the backend from the current balance.
-     */
-    withdrawalAmount: number;
-
-    /**
-     * Payment method.
-     */
-    posPaymentMethodRef: ApiObjectReference;
-
-    /**
-     * Error message from the payment backend (only for a failed payment).
-     */
-    externalPaymentErrorMessage: string;
+    "amount": number;
 
     /**
      * Payment method balance before the withdrawal (set by the backend).
      */
-    balanceBeforeWithdrawal: number;
+    readonly "balanceBeforeWithdrawal": number | null;
+
+    /**
+     * External payment identifier of the payment to cancel (only for CANCEL).
+     */
+    readonly "cancelledExternalPaymentId": string | null;
+
+    /**
+     * Can this payment line be removed from the document? False while the payment is still running or has already been executed successfully.
+     */
+    readonly "deletable": boolean;
+
+    /**
+     * Deposit or expense type.
+     */
+    get "depositExpenseTypeRef"(): ApiObjectReference | null;
+    set "depositExpenseTypeRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Error message from the payment backend (only for a failed payment).
+     */
+    readonly "externalPaymentErrorMessage": string | null;
 
     /**
      * External payment identifier for the connection to the payment backend.
      */
-    externalPaymentId: string;
+    readonly "externalPaymentId": string | null;
 
     /**
-     * Line type.
+     * External payment status.
      */
-    posLineType: PosLineType;
+    readonly "externalPaymentStatus": PosPaymentStatus | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Scanned code of the preprinted voucher card a POS return is refunded on, or the captured number of a redeemed foreign voucher
-     */
-    voucherCode: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Payment operation type (PAYMENT, CANCEL, REFUND).
+     */
+    readonly "paymentOperation": PosPaymentOperation | null;
+
+    /**
+     * Line type.
+     */
+    "posLineType": PosLineType;
+
+    /**
+     * Payment method.
+     */
+    get "posPaymentMethodRef"(): ApiObjectReference | null;
+    set "posPaymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Scanned code of the preprinted voucher card a POS return is refunded on, or the captured number of a redeemed foreign voucher
+     */
+    "voucherCode": string | null;
+
+    /**
+     * Redeemed voucher, voucher payments only; on a POS return the voucher that is credited
+     */
+    get "voucherRef"(): ApiObjectReference | null;
+    set "voucherRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Voucher type of a voucher balance (final balance and withdrawal lines) or of a redeemed foreign voucher
+     */
+    get "voucherTypeRef"(): ApiObjectReference | null;
+    set "voucherTypeRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Withdrawal to amount (mode BALANCE) — remaining amount that stays in the POS register.
+     */
+    "withdrawToBalance": number | null;
+
+    /**
+     * Withdrawal amount; in mode MANUAL provided by the user, in modes FULL/BALANCE/NONE calculated by the backend from the current balance.
+     */
+    "withdrawalAmount": number | null;
+
+    /**
+     * Mode for the withdrawal at the cash closing (only relevant for a CASH_FINAL_BALANCE line).
+     */
+    "withdrawalMode": CashJournalWithdrawalMode | null;
 }
 
 export interface DocumentPriceModifier {
 
     /**
-     * ID of Source entity of price modifier
-     */
-    sourceId: number;
-
-    /**
      * Calculated modifier value in base currency.
      */
-    baseCalculatedValue: number;
-
-    /**
-     * calculated discount/surcharge
-     */
-    calculatedValue: number;
-
-    /**
-     * modifierType
-     */
-    modifierType: PriceModifierType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "baseCalculatedValue": number | null;
 
     /**
      * Modifier value in base currency.
      */
-    baseValue: number;
+    "baseValue": number | null;
 
     /**
-     * Source of price modifier
+     * calculated discount/surcharge
      */
-    sourceType: DocumentPriceModifier$PriceModifierSourceType;
-
-    /**
-     * Type of value
-     */
-    valueType: ValueType;
-
-    /**
-     * Name of modifier
-     */
-    name: string;
+    "calculatedValue": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Value
-     */
-    value: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * modifierType
+     */
+    "modifierType": PriceModifierType;
+
+    /**
+     * Name of modifier
+     */
+    "name": string | null;
+
+    /**
+     * ID of Source entity of price modifier
+     */
+    "sourceId": Long | null;
+
+    /**
+     * Source of price modifier
+     */
+    "sourceType": DocumentPriceModifier$PriceModifierSourceType | null;
+
+    /**
+     * Value
+     */
+    "value": number;
+
+    /**
+     * Type of value
+     */
+    "valueType": ValueType;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DocumentPriceModifier$PriceModifierSourceType {
@@ -7804,29 +7995,29 @@ export const enum DocumentQualifier {
 export interface DocumentRef {
 
     /**
-     * Document number.
-     */
-    number: string;
-
-    /**
-     * Document type.
-     */
-    documentType: string;
-
-    /**
-     * Unique identifier.
-     */
-    id: number;
-
-    /**
      * Document category.
      */
-    category: DocumentCategory;
+    "category": DocumentCategory | null;
 
     /**
      * Document state.
      */
-    documentState: string;
+    "documentState": string | null;
+
+    /**
+     * Document type.
+     */
+    "documentType": string | null;
+
+    /**
+     * Unique identifier.
+     */
+    "id": Long;
+
+    /**
+     * Document number.
+     */
+    "number": string | null;
 }
 
 export const enum DocumentRounding {
@@ -7837,69 +8028,69 @@ export const enum DocumentRounding {
 export interface DocumentShippingCost {
 
     /**
-     * Shipping costs.
+     * Is this eligible for the payment discount?
      */
-    costs: number;
+    "cashDiscountable": boolean | null;
 
     /**
-     * Taxes.
+     * Shipping costs.
      */
-    taxes: Array<DocumentTax>;
+    "costs": number | null;
 
     /**
      * Article description.
      */
-    description: string;
-
-    /**
-     * Purchase price.
-     */
-    purchasePrice: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Were the shipping costs entered manually?
-     */
-    manualCosts: boolean;
-
-    /**
-     * No shipping costs (free shipping).
-     */
-    freeShipping: boolean;
-
-    /**
-     * Texts.
-     */
-    texts: Array<DocumentText>;
-
-    /**
-     * Is this eligible for the payment discount?
-     */
-    cashDiscountable: boolean;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "description": string | null;
 
     /**
      * Is this eligible for discount?
      */
-    discountable: boolean;
+    "discountable": boolean | null;
+
+    /**
+     * No shipping costs (free shipping).
+     */
+    "freeShipping": boolean;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Were the shipping costs entered manually?
+     */
+    "manualCosts": boolean;
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Purchase price.
+     */
+    "purchasePrice": number | null;
+
+    /**
+     * Taxes.
+     */
+    "taxes": Array<DocumentTax> | null;
+
+    /**
+     * Texts.
+     */
+    "texts": Array<DocumentText> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DocumentSupplyType {
@@ -7916,69 +8107,70 @@ export const enum DocumentSupplyTypeOrigin {
 export interface DocumentTax {
 
     /**
-     * taxable amount
+     * Gross amount in base currency.
      */
-    taxableAmount: number;
-
-    /**
-     * Is this tax free?
-     */
-    taxFree: boolean;
+    "baseGrossAmount": number | null;
 
     /**
      * Tax amount in base currency.
      */
-    baseTaxValue: number;
-
-    /**
-     * internal calculation infos
-     */
-    internalCalculationInfo: string;
-
-    /**
-     * gross amount
-     */
-    grossAmount: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Gross amount in base currency.
-     */
-    baseGrossAmount: number;
-
-    /**
-     * reference to tax rate
-     */
-    taxRateRef: ApiObjectReference;
+    "baseTaxValue": number | null;
 
     /**
      * Taxable amount in base currency.
      */
-    baseTaxableAmount: number;
+    "baseTaxableAmount": number | null;
 
     /**
-     * tax value
+     * gross amount
      */
-    taxValue: number;
+    "grossAmount": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * tax type
-     */
-    taxType: DocumentTaxType;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * internal calculation infos
+     */
+    "internalCalculationInfo": string | null;
+
+    /**
+     * Is this tax free?
+     */
+    "taxFree": boolean;
+
+    /**
+     * reference to tax rate
+     */
+    get "taxRateRef"(): ApiObjectReference | null;
+    set "taxRateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * tax type
+     */
+    "taxType": DocumentTaxType | null;
+
+    /**
+     * tax value
+     */
+    "taxValue": number | null;
+
+    /**
+     * taxable amount
+     */
+    "taxableAmount": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DocumentTaxType {
@@ -7989,49 +8181,50 @@ export const enum DocumentTaxType {
 export interface DocumentText {
 
     /**
-     * Does this text remain after transfer into a subsequent document
+     * if this attribute is used, the text is used as free-text
      */
-    transferableIntoSubsequentDocuments: boolean;
+    "content": string | null;
 
     /**
      * Removed and should therefore no longer be shown.
      */
-    deleted: boolean;
-
-    /**
-     * position relative to the product line OR Document. For usage within text-line, this position is irrelevant
-     */
-    textPosition: TextPosition;
-
-    /**
-     * Text template.
-     */
-    textTemplateRef: ApiObjectReference;
-
-    /**
-     * Is the content filled?
-     */
-    initialized: boolean;
+    "deleted": boolean;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * if this attribute is used, the text is used as free-text
-     */
-    content: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Is the content filled?
+     */
+    readonly "initialized": boolean | null;
+
+    /**
+     * position relative to the product line OR Document. For usage within text-line, this position is irrelevant
+     */
+    "textPosition": TextPosition | null;
+
+    /**
+     * Text template.
+     */
+    get "textTemplateRef"(): ApiObjectReference | null;
+    set "textTemplateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Does this text remain after transfer into a subsequent document
+     */
+    "transferableIntoSubsequentDocuments": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 /**
@@ -8039,136 +8232,137 @@ export interface DocumentText {
  */
 export interface DocumentTransferToStateRequest {
 
+    "copyTargetDocumentType": DocumentType | null;
+
     /**
      * Additional info to process the target document.
      */
-    document: RequestDocument;
-
-    copyTargetDocumentType: DocumentType;
+    "document": RequestDocument | null;
 
     /**
-     * ID of document.
+     * ID of a document
      */
-    documentId: number;
+    "documentId": Long | null;
 
     /**
-     * Additional parameters.
+     * Additional parameters
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 
     /**
-     * Transition to the target state.
+     * Transition to the desired target state
      */
-    transition: EDocumentTransition;
+    "transition": EDocumentTransition | null;
 }
 
 /**
- * Transfer-to-Type-Request für Belege
+ * Transfer-to-type request for documents
  */
 export interface DocumentTransferToTypeRequest {
 
     /**
-     * Gewünschte Ziel-Belegart
+     * Whether the document should be copied (default: no)
      */
-    targetDocumentType: string;
+    "copyDocument": boolean;
 
     /**
-     * ID eines Belegs
+     * ID of a document
      */
-    documentId: number;
+    "documentId": Long | null;
 
     /**
-     * Zusätzliche Parameter
+     * Additional parameters
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 
     /**
-     * Soll der Beleg kopiert werden? (Standard: nein)
+     * Desired target document type
      */
-    copyDocument: boolean;
+    "targetDocumentType": string | null;
 }
 
 export interface DocumentType {
 
     /**
-     * May this type be used to create new documents?
-     */
-    showForManualDocumentCreation: boolean;
-
-    /**
      * Is this document type active?
      */
-    active: boolean;
-
-    /**
-     * Reference to the document type in the DMS.
-     */
-    shelfDocumentTypeRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * label/name of this type
-     */
-    labels: Array<DocumentTypeLabel>;
-
-    /**
-     * Number range.
-     */
-    sequencerConfiguration: SequencerConfiguration;
-
-    /**
-     * Next document number.
-     */
-    nextNumber: string;
-
-    /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
-     * follow up document types
-     */
-    followUpDocumentTypes: Array<DocumentTypeFollowUp>;
-
-    /**
-     * Assigned DMS document behavior.
-     */
-    publishingPolicy: PublishingPolicy;
-
-    /**
-     * The business relation is mandatory.
-     */
-    requiresBusinessRelationship: boolean;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "active": boolean | null;
 
     /**
      * associated category
      */
-    category: DocumentCategory;
+    "category": DocumentCategory;
 
     /**
      * Is this document type the default document type of its category?
      */
-    defaultTypeOfCategory: boolean;
+    "defaultTypeOfCategory": boolean | null;
 
     /**
-     * unique key for this type (internal representation)
+     * follow up document types
      */
-    key: string;
+    readonly "followUpDocumentTypes": Array<DocumentTypeFollowUp> | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * unique key for this type (internal representation)
+     */
+    "key": string | null;
+
+    /**
+     * label/name of this type
+     */
+    "labels": Array<DocumentTypeLabel> | null;
+
+    /**
+     * Next document number.
+     */
+    readonly "nextNumber": string | null;
+
+    /**
+     * Assigned DMS document behavior.
+     */
+    "publishingPolicy": PublishingPolicy | null;
+
+    /**
+     * The business relation is mandatory.
+     */
+    "requiresBusinessRelationship": boolean;
+
+    /**
+     * Number range.
+     */
+    "sequencerConfiguration": SequencerConfiguration | null;
+
+    /**
+     * Reference to the document type in the DMS.
+     */
+    get "shelfDocumentTypeRef"(): ApiObjectReference | null;
+    set "shelfDocumentTypeRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * May this type be used to create new documents?
+     */
+    "showForManualDocumentCreation": boolean;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentTypeFollowUp {
@@ -8176,65 +8370,67 @@ export interface DocumentTypeFollowUp {
     /**
      * Is this successor document type active?
      */
-    active: boolean;
-
-    /**
-     * target type
-     */
-    targetDocumentTypeRef: ApiObjectReference;
+    readonly "active": boolean | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * source type
-     */
-    sourceDocumentTypeRef: ApiObjectReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * source type
+     */
+    get "sourceDocumentTypeRef"(): ApiObjectReference;
+    set "sourceDocumentTypeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * target type
+     */
+    get "targetDocumentTypeRef"(): ApiObjectReference;
+    set "targetDocumentTypeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentTypeLabel {
 
     /**
-     * label/name of this type (for printout)
-     */
-    labelPrintout: string;
-
-    /**
-     * label/name of this type (for display)
-     */
-    label: string;
-
-    /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Language code
-     */
-    languageCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label/name of this type (for display)
+     */
+    "label": string;
+
+    /**
+     * label/name of this type (for printout)
+     */
+    "labelPrintout": string;
+
+    /**
+     * Language code
+     */
+    "languageCode": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface DocumentTypeState {
@@ -8242,17 +8438,17 @@ export interface DocumentTypeState {
     /**
      * additional state information
      */
-    definition: DocumentTypeState$StateDefinition;
-
-    /**
-     * label/name of this state
-     */
-    label: string;
+    "definition": DocumentTypeState$StateDefinition | null;
 
     /**
      * unique key for this state
      */
-    key: string;
+    "key": string;
+
+    /**
+     * label/name of this state
+     */
+    "label": string;
 }
 
 export const enum DocumentTypeState$StateDefinition {
@@ -8264,34 +8460,35 @@ export const enum DocumentTypeState$StateDefinition {
 export interface DocumentTypeTerm {
 
     /**
+     * content
+     */
+    "content": string;
+
+    /**
      * documentType
      */
-    documentType: ApiObjectReference;
+    get "documentType"(): ApiObjectReference | null;
+    set "documentType"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Language.
-     */
-    languageCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * content
-     */
-    content: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Language.
+     */
+    "languageCode": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum DropShippingPolicy {
@@ -8304,69 +8501,69 @@ export const enum DropShippingPolicy {
 export interface DummySerialNumberStockTransferApi {
 
     /**
-     * Target storage.
+     * Article.
      */
-    targetStorageId: number;
-
-    /**
-     * Serial number.
-     */
-    serialNumberId: number;
-
-    /**
-     * Note.
-     */
-    note: string;
+    "articleId": Long;
 
     /**
      * Booking date.
      */
-    bookDate: ScriptingDate;
-
-    /**
-     * Best-before or expiry date, if the article requires one.
-     */
-    targetExpiryDate: ScriptingDate;
-
-    /**
-     * Quantity.
-     */
-    quantity: number;
-
-    /**
-     * Source storage.
-     */
-    sourceStorageId: number;
-
-    /**
-     * Target storage bin.
-     */
-    targetStorageBinId: number;
-
-    /**
-     * Article.
-     */
-    articleId: number;
-
-    /**
-     * Valid serial number.
-     */
-    targetSerialNumber: string;
-
-    /**
-     * Source storage bin.
-     */
-    sourceStorageBinId: number;
+    "bookDate": ScriptingDate | null;
 
     /**
      * Ignore expiry date on stock booking
      */
-    ignoreExpiryDateOnStockBooking: boolean;
+    "ignoreExpiryDateOnStockBooking": boolean;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
 
     /**
      * Picklist line component, if the booking takes place for it.
      */
-    picklistLineComponentId: number;
+    "picklistLineComponentId": Long | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Serial number.
+     */
+    "serialNumberId": Long | null;
+
+    /**
+     * Source storage bin.
+     */
+    "sourceStorageBinId": Long | null;
+
+    /**
+     * Source storage.
+     */
+    "sourceStorageId": Long;
+
+    /**
+     * Best-before or expiry date, if the article requires one.
+     */
+    "targetExpiryDate": ScriptingDate | null;
+
+    /**
+     * Valid serial number.
+     */
+    "targetSerialNumber": string | null;
+
+    /**
+     * Target storage bin.
+     */
+    "targetStorageBinId": Long | null;
+
+    /**
+     * Target storage.
+     */
+    "targetStorageId": Long;
 }
 
 export const enum ECrmPriorityType {
@@ -8376,22 +8573,22 @@ export const enum ECrmPriorityType {
 }
 
 export const enum ECrmSpecialDocumentRefType {
-    /**Normaler Beleg **/
+    /**Regular document **/
     NONE = 'NONE',
-    /**Angebot **/
+    /**Quotation **/
     CUSTOMER_OFFER = 'CUSTOMER_OFFER',
-    /**Auftrag **/
+    /**Order **/
     CUSTOMER_ORDER = 'CUSTOMER_ORDER',
-    /**Abrechnungsbeleg **/
+    /**Billing document **/
     BILLING_DOCUMENT = 'BILLING_DOCUMENT'
 }
 
 export const enum ECrmType {
-    /**Aufgaben **/
+    /**Tasks **/
     TASK = 'TASK',
     /**Deals **/
     DEAL = 'DEAL',
-    /**Projekte **/
+    /**Projects **/
     PROJECT = 'PROJECT'
 }
 
@@ -8459,17 +8656,17 @@ export const enum EDocumentQualifier {
 }
 
 export const enum EDocumentTransition {
-    /**Bearbeitung beginnen **/
+    /**Start editing **/
     BEGIN_EDITING = 'BEGIN_EDITING',
-    /**Speichern **/
+    /**Save **/
     END_EDITING = 'END_EDITING',
-    /**Bearbeitung abbrechen **/
+    /**Cancel editing **/
     CANCEL_EDITING = 'CANCEL_EDITING',
-    /**Bearbeiten (für übernommenen Beleg) **/
+    /**Edit (for transferred document) **/
     EDIT_ACCEPTED = 'EDIT_ACCEPTED',
-    /**Bearbeitung abbrechen (für übernommenen Beleg) **/
+    /**Cancel editing (for transferred document) **/
     CANCEL_EDITING_ACCEPTED = 'CANCEL_EDITING_ACCEPTED',
-    /**Speichern (für übernommenen Beleg) **/
+    /**Save (for transferred document) **/
     SAVE_ACCEPTED = 'SAVE_ACCEPTED',
     /**Submit to invoice verification **/
     SUBMIT_TO_INVOICE_VERIFICATION = 'SUBMIT_TO_INVOICE_VERIFICATION',
@@ -8477,49 +8674,49 @@ export const enum EDocumentTransition {
     APPROVE_INVOICE = 'APPROVE_INVOICE',
     /**Reject invoice **/
     REJECT_INVOICE = 'REJECT_INVOICE',
-    /**Neue Version erstellen **/
+    /**Create new version **/
     CREATE_NEW_VERSION = 'CREATE_NEW_VERSION',
-    /**Auftrag in Kommissionierung übernehmen **/
+    /**Transfer order to picking **/
     ORDER_IN_PICKING = 'ORDER_IN_PICKING',
-    /**Auftrags aus Kommissionierung stornieren **/
+    /**Reset order from picking **/
     ORDER_RESET_FROM_PICKING = 'ORDER_RESET_FROM_PICKING',
-    /**Auftrag abschließen **/
+    /**Complete order **/
     ORDER_CLOSE_REMAINING = 'ORDER_CLOSE_REMAINING',
-    /**Auftrag wieder öffnen **/
+    /**Reopen order **/
     ORDER_REOPEN = 'ORDER_REOPEN',
-    /**Beleg auflösen **/
+    /**Dissolve document **/
     DISSOLVE = 'DISSOLVE',
-    /**Quittung abbrechen **/
+    /**Cancel receipt **/
     CANCEL_POS_RECEIPT = 'CANCEL_POS_RECEIPT',
     /**Plan fabrication **/
     PLAN_FABRICATION = 'PLAN_FABRICATION',
     /**Remove fabrication from planning **/
     PLAN_OUT_FABRICATION = 'PLAN_OUT_FABRICATION',
-    /**Produktion starten **/
+    /**Start fabrication **/
     START_FABRICATION = 'START_FABRICATION',
-    /**Produktion stornieren **/
+    /**Cancel fabrication **/
     CANCEL_FABRICATION = 'CANCEL_FABRICATION',
     UPDATE_WHILE_IN_FABRICATION = 'UPDATE_WHILE_IN_FABRICATION',
-    /**Produktion pausieren **/
+    /**Pause fabrication **/
     PAUSE_FABRICATION = 'PAUSE_FABRICATION',
-    /**Produktion fortsetzen **/
+    /**Resume fabrication **/
     RESUME_FABRICATION = 'RESUME_FABRICATION',
-    /**Produktion fertigstellen **/
+    /**Finish fabrication **/
     COMPLETE_FABRICATION = 'COMPLETE_FABRICATION',
-    /**Produktion fortsetzen **/
+    /**Restart fabrication **/
     RESTART_FABRICATION = 'RESTART_FABRICATION',
-    /**QS-Prüfung starten **/
+    /**Start QA inspection **/
     START_FABRICATION_QA = 'START_FABRICATION_QA',
     START_PROCESSING_FABRICATION_QA = 'START_PROCESSING_FABRICATION_QA',
     PROCESSING_FABRICATION_QA = 'PROCESSING_FABRICATION_QA',
     FINISH_PROCESSING_FABRICATION_QA = 'FINISH_PROCESSING_FABRICATION_QA',
-    /**QS-Prüfung abbrechen **/
+    /**Cancel QA inspection **/
     CANCEL_FABRICATION_QA = 'CANCEL_FABRICATION_QA',
-    /**QS-Prüfung abschließen **/
+    /**Complete QA inspection **/
     FINISH_FABRICATION_QA = 'FINISH_FABRICATION_QA',
-    /**Produktion abschließen **/
+    /**Complete fabrication **/
     FINISH_FABRICATION = 'FINISH_FABRICATION',
-    /**Kundenauftrag in Produktionsauftrag übernehmen **/
+    /**Transfer customer order to fabrication order **/
     CUSTOMER_ORDER_TO_FABRICATION_ORDER = 'CUSTOMER_ORDER_TO_FABRICATION_ORDER'
 }
 
@@ -8578,25 +8775,25 @@ export const enum EShelfDocumentDeletionState {
 }
 
 export const enum EWorkflowInstanceState {
-    /**Erstellt **/
+    /**Created **/
     CREATED = 'CREATED',
-    /**In Verarbeitung **/
+    /**In progress **/
     IN_PROCESS = 'IN_PROCESS',
-    /**Erfolgreich beendet **/
+    /**Completed successfully **/
     COMPLETED_SUCCESSFULLY = 'COMPLETED_SUCCESSFULLY',
-    /**Fehlgeschlagen **/
+    /**Failed **/
     COMPLETED_WITH_FAILURE = 'COMPLETED_WITH_FAILURE',
-    /**Fehlerhaft **/
+    /**Erroneous **/
     ERRONEOUS = 'ERRONEOUS',
-    /**Abgestürzt abgebrochen **/
+    /**Aborted after crash **/
     ABORTED_CRASHED = 'ABORTED_CRASHED',
-    /**Manuell abgebrochen **/
+    /**Aborted manually **/
     ABORTED_MANUALLY = 'ABORTED_MANUALLY',
-    /**Abgestürzt **/
+    /**Crashed **/
     CRASHED = 'CRASHED',
-    /**Wartend **/
+    /**Waiting **/
     WAITING = 'WAITING',
-    /**Unterbrochen **/
+    /**Interrupted **/
     INTERRUPTED = 'INTERRUPTED'
 }
 
@@ -8612,182 +8809,182 @@ export const enum ExchangeRateOrigin {
 export interface ExternalDocumentShippingCost {
 
     /**
-     * Net amount of the shipping costs
-     */
-    netAmount: number;
-
-    /**
-     * Tax amount (only for taxable documents)
-     */
-    taxValue: number;
-
-    /**
      * ID of the shipping cost article
      */
-    articleId: number;
+    "articleId": Long | null;
 
     /**
      * Gross amount of the shipping costs
      */
-    grossAmount: number;
+    "grossAmount": number | null;
+
+    /**
+     * Net amount of the shipping costs
+     */
+    "netAmount": number | null;
 
     /**
      * ID of the tax rate (only for taxable documents)
      */
-    taxRateId: number;
+    "taxRateId": Long | null;
 
     /**
      * Tax type (default: VAT)
      */
-    taxType: DocumentTaxType;
+    "taxType": DocumentTaxType | null;
+
+    /**
+     * Tax amount (only for taxable documents)
+     */
+    "taxValue": number | null;
 }
 
 /**
- * Position eines extern erstellten Belegs inkl. gelieferter Steuerangaben
+ * Line of an externally created document including the supplied taxes
  */
 export interface ExternalDocumentWithTaxesLine {
 
     /**
-     * Menge
+     * ID of the article
      */
-    quantity: number;
+    "articleId": Long | null;
 
     /**
-     * Zeilen-Netto
+     * Gross line amount
      */
-    netAmount: number;
+    "grossAmount": number | null;
 
     /**
-     * Steuerbetrag (nur bei steuerpflichtigem Beleg)
+     * Net line amount
      */
-    taxValue: number;
+    "netAmount": number | null;
 
     /**
-     * Netto-Einzelpreis
+     * Net unit price
      */
-    price: number;
+    "price": number | null;
 
     /**
-     * ID des Artikels
+     * Quantity
      */
-    articleId: number;
+    "quantity": number | null;
 
     /**
-     * Zeilen-Brutto
+     * ID of the tax rate (only for taxable documents)
      */
-    grossAmount: number;
+    "taxRateId": Long | null;
 
     /**
-     * ID des Steuersatzes (nur bei steuerpflichtigem Beleg)
+     * Tax type (default: VAT)
      */
-    taxRateId: number;
+    "taxType": DocumentTaxType | null;
 
     /**
-     * Steuerart (Standard: VAT)
+     * Tax amount (only for taxable documents)
      */
-    taxType: DocumentTaxType;
+    "taxValue": number | null;
 }
 
 /**
- * Details zum Import eines extern erstellten Belegs
+ * Details for importing an externally created document
  */
 export interface ExternalDocumentWithTaxesRequest {
 
     /**
-     * Belegdatum
+     * ID of the account
      */
-    documentDate: ScriptingDate;
+    "accountId": Long | null;
 
     /**
-     * ID des Kontos/Accounts
+     * Billing mode (gross/net)
      */
-    accountId: number;
-
-    /**
-     * Shipping costs as a separate shipping cost line
-     */
-    shippingCost: ExternalDocumentShippingCost;
-
-    /**
-     * Steuerpflichtig? true = mit Steuern, false = steuerfrei (keine Steuerzeilen). Null = Steuerstatus aus dem Kundenstamm übernehmen
-     */
-    taxable: boolean;
-
-    /**
-     * Abrechnungsart (Brutto/Netto)
-     */
-    billingType: BillingType;
-
-    /**
-     * Document number of the external system
-     */
-    externalNumber: string;
+    "billingType": BillingType | null;
 
     /**
      * Custom fields of the document
      */
-    custom: JsonNode;
+    "custom": JsonNode | null;
+
+    /**
+     * Document date
+     */
+    "documentDate": ScriptingDate | null;
+
+    /**
+     * Key of the document type
+     */
+    "documentTypeKey": string | null;
 
     /**
      * Identifier of the transaction in the external system
      */
-    externalIdentifier: string;
+    "externalIdentifier": string | null;
 
     /**
-     * Belegpositionen inkl. gelieferter Steuerangaben
+     * Document number of the external system
      */
-    lines: Array<ExternalDocumentWithTaxesLine>;
+    "externalNumber": string | null;
 
     /**
-     * Key der Belegart
+     * Document lines including the supplied taxes
      */
-    documentTypeKey: string;
+    "lines": Array<ExternalDocumentWithTaxesLine> | null;
 
     /**
-     * USt-IdNr des Empfängers (z.B. bei steuerfreier innergemeinschaftlicher Lieferung)
+     * Shipping costs as a separate shipping cost line
      */
-    taxIdentificationNumber: string;
+    "shippingCost": ExternalDocumentShippingCost | null;
+
+    /**
+     * VAT ID of the recipient (e.g. for a tax-exempt intra-community delivery)
+     */
+    "taxIdentificationNumber": string | null;
+
+    /**
+     * Taxable? true = with taxes, false = tax-exempt (no tax lines). null = take the tax status from the customer master data.
+     */
+    "taxable": boolean | null;
 }
 
 export interface FabricationComponentForProduction {
 
     /**
-     * Serial number to produce the component is used for.
+     * Serial number identifier.
      */
-    serialNumberId: number;
-
-    /**
-     * Quantity to use.
-     */
-    quantity: number;
+    "articleSerialNumberId": Long | null;
 
     /**
      * Component identifier.
      */
-    documentLineComponentId: number;
+    "documentLineComponentId": Long;
 
     /**
-     * Serial number identifier.
+     * Quantity to use.
      */
-    articleSerialNumberId: number;
+    "quantity": number;
+
+    /**
+     * Serial number to produce the component is used for.
+     */
+    "serialNumberId": Long | null;
 }
 
 export interface FabricationDefectiveRequest {
 
     /**
+     * Should a new line be created for reproducing the defective articles?
+     */
+    "createLineForReproduction": boolean;
+
+    /**
      * Quantity that is (no longer) defective.
      */
-    quantity: number;
+    "quantity": number | null;
 
     /**
      * Serial numbers that are (no longer) defective.
      */
-    serialNumberIdsWithQuantity: Array<SerialNumberWithQuantityApi>;
-
-    /**
-     * Should a new line be created for reproducing the defective articles?
-     */
-    createLineForReproduction: boolean;
+    "serialNumberIdsWithQuantity": Array<SerialNumberWithQuantityApi> | null;
 }
 
 export const enum FabricationOfComponents {
@@ -8802,116 +8999,117 @@ export interface FabricationProduceRequest {
     /**
      * Confirm the material automatically.
      */
-    autoCommitComponents: boolean;
-
-    /**
-     * Quantity to produce.
-     */
-    quantity: number;
+    "autoCommitComponents": boolean;
 
     /**
      * Material to use for the fabrication.
      */
-    componentsForProduction: Array<FabricationComponentForProduction>;
+    "componentsForProduction": Array<FabricationComponentForProduction> | null;
 
     /**
      * Identifier of the line to produce.
      */
-    documentLineId: number;
+    "documentLineId": Long;
+
+    /**
+     * Quantity to produce.
+     */
+    "quantity": number;
 
     /**
      * Serial numbers to produce.
      */
-    serialNumbers: Array<FabricationSerialNumber>;
+    "serialNumbers": Array<FabricationSerialNumber> | null;
 }
 
 export interface FabricationRemainingComponent {
 
     /**
-     * Serial number to produce the component belongs to.
+     * Article.
      */
-    lineSerialNumber: ArticleSerialNumber;
-
-    /**
-     * Open quantity.
-     */
-    quantity: number;
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Component identifier.
      */
-    documentLineComponentId: number;
+    "documentLineComponentId": Long | null;
 
     /**
-     * Article.
+     * Serial number to produce the component belongs to.
      */
-    articleRef: ApiObjectReference;
+    "lineSerialNumber": ArticleSerialNumber | null;
+
+    /**
+     * Open quantity.
+     */
+    "quantity": number | null;
 
     /**
      * Serial type.
      */
-    serialType: ArticleSerialType;
+    "serialType": ArticleSerialType | null;
 }
 
 export interface FabricationRevertRequest {
 
     /**
-     * Quantity to cancel.
-     */
-    quantity: number;
-
-    /**
      * Cancel the material automatically.
      */
-    autoRevertComponents: boolean;
-
-    /**
-     * Identifier of the line to cancel.
-     */
-    documentLineId: number;
-
-    /**
-     * Serial numbers to cancel.
-     */
-    serialNumbers: Array<FabricationSerialNumber>;
+    "autoRevertComponents": boolean;
 
     /**
      * Material to cancel.
      */
-    componentsToRevert: Array<FabricationComponentForProduction>;
+    "componentsToRevert": Array<FabricationComponentForProduction> | null;
+
+    /**
+     * Identifier of the line to cancel.
+     */
+    "documentLineId": Long;
+
+    /**
+     * Quantity to cancel.
+     */
+    "quantity": number;
+
+    /**
+     * Serial numbers to cancel.
+     */
+    "serialNumbers": Array<FabricationSerialNumber> | null;
 }
 
 export interface FabricationSerialNumber {
 
     /**
-     * Identifier of the serial number to produce (only for the targeted production of serial numbers that are already defined).
-     */
-    serialNumberId: number;
-
-    /**
      * Best-before or expiry date.
      */
-    expiryDate: ScriptingDate;
+    "expiryDate": ScriptingDate | null;
 
     /**
      * Note.
      */
-    note: string;
+    "note": string | null;
 
     /**
      * Deviating quantity for lots.
      */
-    quantity: number;
-
-    /**
-     * Serial number 2.
-     */
-    serialNumber2: string;
+    "quantity": number | null;
 
     /**
      * Serial number 1.
      */
-    serialNumber1: string;
+    "serialNumber1": string | null;
+
+    /**
+     * Serial number 2.
+     */
+    "serialNumber2": string | null;
+
+    /**
+     * Identifier of the serial number to produce (only for the targeted production of serial numbers that are already defined).
+     */
+    "serialNumberId": Long | null;
 }
 
 export const enum FabricationSerialNumberLabelingType {
@@ -8925,48 +9123,48 @@ export const enum FabricationSerialNumberLabelingType {
 export interface Group {
 
     /**
-     * roles associated with this group
-     */
-    roles: Array<ApiObjectReference>;
-
-    /**
      * Is the group active?
      */
-    active: boolean;
+    "active": boolean | null;
 
     /**
      * Description of this Group
      */
-    description: string;
-
-    /**
-     * Label of this Group
-     */
-    label: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * users associated with this group
-     */
-    users: Array<ApiObjectReference>;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label of this Group
+     */
+    "label": string;
+
+    /**
+     * roles associated with this group
+     */
+    "roles": Array<ApiObjectReference> | null;
+
+    /**
+     * users associated with this group
+     */
+    readonly "users": Array<ApiObjectReference> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 /**
- * Zu importierende Daten
+ * Data to import
  */
 export interface ImportDataMap {
 }
@@ -8995,29 +9193,29 @@ export const enum ListingState {
 export interface LocalizedTextTemplateContent {
 
     /**
-     * Text language.
+     * Text
      */
-    languageCodeIsoAlpha2: string;
+    "content": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Text
-     */
-    content: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Text language.
+     */
+    "languageCodeIsoAlpha2": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface MetaInfo {
@@ -9025,412 +9223,404 @@ export interface MetaInfo {
     /**
      * Created At Timestamp
      */
-    createdAt: ScriptingDateTime;
+    readonly "createdAt": ScriptingDateTime | null;
 
     /**
      * TenantUser-Identifier of the creator
      */
-    createdFrom: number;
-
-    /**
-     * TenantUser-Identifier of most recent updater
-     */
-    updatedFrom: number;
+    readonly "createdFrom": Long | null;
 
     /**
      * Last Updated AT Timestamp
      */
-    updatedAt: ScriptingDateTime;
-}
+    readonly "updatedAt": ScriptingDateTime | null;
 
-export interface NotificationDataprovider {
-
-    referenceable: Referenceable;
-
-    links: Set<Referenceable>;
-
-    event: NotificationEventConfig_Object;
-}
-
-export interface NotificationEventConfig_Object {
+    /**
+     * TenantUser-Identifier of most recent updater
+     */
+    readonly "updatedFrom": Long | null;
 }
 
 export interface OpenItem {
 
     /**
-     * Performance date (settable externally when no document is present).
+     * account
      */
-    performanceDate: ScriptingDate;
-
-    /**
-     * Due date (payment discount 2).
-     */
-    paymentDiscount2DueDate: ScriptingDate;
-
-    /**
-     * External open item number.
-     */
-    externalNumber: string;
-
-    /**
-     * How many days are given for using the first discount rule
-     */
-    paymentDays1: number;
-
-    /**
-     * How many days are given for using the second discount rule
-     */
-    paymentDays2: number;
-
-    /**
-     * Due date (payment discount 1).
-     */
-    paymentDiscount1DueDate: ScriptingDate;
-
-    /**
-     * Origin of the payment discount values (days and percentages).
-     */
-    paymentDiscountOrigin: PaymentDiscountOrigin;
-
-    /**
-     * balanced date of this open item (calculated)
-     */
-    balancedDate: ScriptingDate;
-
-    /**
-     * Number of dunning lines or dunnings for this open item.
-     */
-    dunningCount: number;
-
-    /**
-     * Total sum of the invoice amounts in base currency.
-     */
-    baseSumTotalAmount: number;
-
-    /**
-     * Open item number.
-     */
-    number: string;
-
-    /**
-     * The kind of payment
-     */
-    paymentKind: OpenItem$OpenItemPaymentKind;
+    readonly "account": ApiObjectReference | null;
 
     /**
      * Balance.
      */
-    balance: number;
-
-    /**
-     * Currency exchange rate against the base currency.
-     */
-    exchangeRate: number;
-
-    /**
-     * Performance tax situation (settable externally when no document is present).
-     */
-    taxPerformanceLocation: TaxPerformanceLocationType;
-
-    /**
-     * Dunning level.
-     */
-    dunningLevel: number;
-
-    /**
-     * Due period in days.
-     */
-    paymentDaysNet: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Payment state.
-     */
-    paymentState: OpenItemPaymentState;
-
-    /**
-     * Payment reference from an external system
-     */
-    externalPaymentReference: string;
-
-    /**
-     * Dunning block.
-     */
-    dunningBlock: boolean;
-
-    /**
-     * Total of the payments in base currency.
-     */
-    baseSumPayments: number;
-
-    /**
-     * order
-     */
-    order: ApiObjectReference;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Total of the dunning fees and interest.
-     */
-    sumDunnings: number;
-
-    /**
-     * General fees in base currency.
-     */
-    baseSumFee: number;
-
-    /**
-     * Origin of the payment block, empty as long as there is no payment block.
-     */
-    paymentBlockOrigin: PaymentBlockOrigin;
-
-    /**
-     * Agreed deposit amount in base currency.
-     */
-    baseDepositPaymentAmount: number;
-
-    /**
-     * Total of the booked payments.
-     */
-    sumPayments: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Total of the invoice amounts eligible for the payment discount in base currency.
-     */
-    baseSumDiscountableAmount: number;
-
-    /**
-     * List of tags
-     */
-    tags: Array<TagDto>;
-
-    /**
-     * Due date.
-     */
-    paymentDueDate: ScriptingDate;
-
-    /**
-     * Country code of the performance country (ISO Alpha-3, settable externally when no document is present).
-     */
-    performanceCountryCode: string;
-
-    /**
-     * Country code of the country of origin (ISO Alpha-3, settable externally when no document is present).
-     */
-    sourceCountryCode: string;
-
-    /**
-     * Value date, read-only.
-     */
-    valueDateReadOnly: boolean;
-
-    /**
-     * agreed Deposit payment date
-     */
-    depositPaymentDate: ScriptingDate;
-
-    /**
-     * Does this open item belong to accounts payable or accounts receivable
-     */
-    qualifier: OpenItem$OpenItemQualifier;
-
-    /**
-     * Original payment term.
-     */
-    basisPaymentTermRef: ApiObjectReference;
-
-    /**
-     * Payment method.
-     */
-    paymentMethodRef: ApiObjectReference;
-
-    /**
-     * Open amount (balance) in base currency.
-     */
-    baseBalance: number;
-
-    /**
-     * is the agreed deposit payed?
-     */
-    depositPayed: boolean;
-
-    /**
-     * agreed Deposit payment amount
-     */
-    depositPaymentAmount: number;
-
-    /**
-     * free payments
-     */
-    records: Array<OpenItemRecord>;
-
-    /**
-     * Payment purpose.
-     */
-    purpose: string;
-
-    /**
-     * How much discount can be given for speedy payment, rule 2
-     */
-    paymentDiscount2: number;
-
-    /**
-     * How much discount can be given for speedy payment, rule 1
-     */
-    paymentDiscount1: number;
-
-    /**
-     * Can this open item be reopened?
-     */
-    canBeReopened: boolean;
-
-    /**
-     * Currently valid amount to be paid.
-     */
-    paymentAmount: number;
-
-    /**
-     * Credit note.
-     */
-    creditNote: ApiObjectReference;
-
-    /**
-     * how should a refund be done?
-     */
-    refundType: OpenItem$OpenItemRefundType;
-
-    /**
-     * Booking to a supplier or a customer for manual open items.
-     */
-    bookingAccountType: OpenItem$BookingAccountType;
-
-    /**
-     * Dunning state.
-     */
-    dunningState: OpenItemDunningState;
-
-    /**
-     * Payment discount amount 2.
-     */
-    paymentDiscount2Amount: number;
-
-    /**
-     * General fees.
-     */
-    sumFee: number;
-
-    /**
-     * The full amount of the payment
-     */
-    fullPaymentAmount: number;
-
-    /**
-     * Payment plan.
-     */
-    paymentPlan: OpenItemPaymentPlan;
-
-    /**
-     * Payment block.
-     */
-    paymentBlock: boolean;
-
-    /**
-     * Original due date.
-     */
-    originalPaymentDueDate: ScriptingDate;
-
-    /**
-     * Value date.
-     */
-    valueDate: ScriptingDate;
+    readonly "balance": number | null;
 
     /**
      * whether this open item is balanced, partially paid or open
      */
-    balanceState: OpenItemBalanceState;
+    readonly "balanceState": OpenItemBalanceState | null;
 
     /**
-     * Total of the deductions (payment discount etc.) in base currency.
+     * balanced date of this open item (calculated)
      */
-    baseSumDiscount: number;
+    readonly "balancedDate": ScriptingDate | null;
 
     /**
-     * Payment discount amount 1.
+     * Open amount (balance) in base currency.
      */
-    paymentDiscount1Amount: number;
-
-    /**
-     * Payment template.
-     */
-    paymentTemplateRef: ApiObjectReference;
-
-    /**
-     * Total of the dunning fees and interest in base currency.
-     */
-    baseSumDunnings: number;
-
-    /**
-     * Invoice amount.
-     */
-    sumTotalAmount: number;
-
-    /**
-     * Tax rate (settable externally when no document is present).
-     */
-    taxRateRef: ApiObjectReference;
+    "baseBalance": number | null;
 
     /**
      * Open item base currency (ISO-A3).
      */
-    baseCurrencyCode: string;
+    "baseCurrencyCode": string | null;
 
     /**
-     * Deposit invoice.
+     * Agreed deposit amount in base currency.
      */
-    depositInvoice: ApiObjectReference;
+    "baseDepositPaymentAmount": number | null;
 
     /**
-     * Tax state (settable externally when no document is present).
+     * Total of the deductions (payment discount etc.) in base currency.
      */
-    taxState: TaxStateType;
+    "baseSumDiscount": number | null;
+
+    /**
+     * Total of the invoice amounts eligible for the payment discount in base currency.
+     */
+    "baseSumDiscountableAmount": number | null;
+
+    /**
+     * Total of the dunning fees and interest in base currency.
+     */
+    "baseSumDunnings": number | null;
+
+    /**
+     * General fees in base currency.
+     */
+    "baseSumFee": number | null;
+
+    /**
+     * Total of the payments in base currency.
+     */
+    "baseSumPayments": number | null;
+
+    /**
+     * Total sum of the invoice amounts in base currency.
+     */
+    "baseSumTotalAmount": number | null;
+
+    /**
+     * Original payment term.
+     */
+    get "basisPaymentTermRef"(): ApiObjectReference | null;
+    set "basisPaymentTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Booking to a supplier or a customer for manual open items.
+     */
+    readonly "bookingAccountType": OpenItem$BookingAccountType | null;
+
+    /**
+     * Can this open item be reopened?
+     */
+    "canBeReopened": boolean;
 
     /**
      * Comment.
      */
-    comment: string;
+    "comment": string | null;
 
     /**
-     * invoice
+     * Credit note.
      */
-    invoice: ApiObjectReference;
-
-    /**
-     * Invoice amount eligible for the payment discount.
-     */
-    sumDiscountableAmount: number;
+    readonly "creditNote": ApiObjectReference | null;
 
     /**
      * Open item currency (ISO-A3).
      */
-    currencyCode: string;
+    "currencyCode": string | null;
 
     /**
-     * account
+     * Deposit invoice.
      */
-    account: ApiObjectReference;
+    readonly "depositInvoice": ApiObjectReference | null;
+
+    /**
+     * is the agreed deposit payed?
+     */
+    readonly "depositPayed": boolean;
+
+    /**
+     * agreed Deposit payment amount
+     */
+    readonly "depositPaymentAmount": number | null;
+
+    /**
+     * agreed Deposit payment date
+     */
+    readonly "depositPaymentDate": ScriptingDate | null;
+
+    /**
+     * Dunning block.
+     */
+    "dunningBlock": boolean;
+
+    /**
+     * Number of dunning lines or dunnings for this open item.
+     */
+    readonly "dunningCount": number | null;
+
+    /**
+     * Dunning level.
+     */
+    readonly "dunningLevel": number | null;
+
+    /**
+     * Dunning state.
+     */
+    "dunningState": OpenItemDunningState | null;
+
+    /**
+     * Currency exchange rate against the base currency.
+     */
+    "exchangeRate": number | null;
+
+    /**
+     * External open item number.
+     */
+    readonly "externalNumber": string | null;
+
+    /**
+     * Payment reference from an external system
+     */
+    readonly "externalPaymentReference": string | null;
+
+    /**
+     * The full amount of the payment
+     */
+    readonly "fullPaymentAmount": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * invoice
+     */
+    readonly "invoice": ApiObjectReference | null;
+
+    /**
+     * Open item number.
+     */
+    readonly "number": string | null;
+
+    /**
+     * order
+     */
+    readonly "order": ApiObjectReference | null;
+
+    /**
+     * Original due date.
+     */
+    readonly "originalPaymentDueDate": ScriptingDate | null;
+
+    /**
+     * Currently valid amount to be paid.
+     */
+    readonly "paymentAmount": number | null;
+
+    /**
+     * Payment block.
+     */
+    "paymentBlock": boolean;
+
+    /**
+     * Origin of the payment block, empty as long as there is no payment block.
+     */
+    readonly "paymentBlockOrigin": PaymentBlockOrigin | null;
+
+    /**
+     * How many days are given for using the first discount rule
+     */
+    readonly "paymentDays1": number | null;
+
+    /**
+     * How many days are given for using the second discount rule
+     */
+    readonly "paymentDays2": number | null;
+
+    /**
+     * Due period in days.
+     */
+    "paymentDaysNet": number | null;
+
+    /**
+     * How much discount can be given for speedy payment, rule 1
+     */
+    readonly "paymentDiscount1": number | null;
+
+    /**
+     * Payment discount amount 1.
+     */
+    "paymentDiscount1Amount": number | null;
+
+    /**
+     * Due date (payment discount 1).
+     */
+    readonly "paymentDiscount1DueDate": ScriptingDate | null;
+
+    /**
+     * How much discount can be given for speedy payment, rule 2
+     */
+    readonly "paymentDiscount2": number | null;
+
+    /**
+     * Payment discount amount 2.
+     */
+    "paymentDiscount2Amount": number | null;
+
+    /**
+     * Due date (payment discount 2).
+     */
+    readonly "paymentDiscount2DueDate": ScriptingDate | null;
+
+    /**
+     * Origin of the payment discount values (days and percentages).
+     */
+    "paymentDiscountOrigin": PaymentDiscountOrigin | null;
+
+    /**
+     * Due date.
+     */
+    "paymentDueDate": ScriptingDate | null;
+
+    /**
+     * The kind of payment
+     */
+    readonly "paymentKind": OpenItem$OpenItemPaymentKind | null;
+
+    /**
+     * Payment method.
+     */
+    get "paymentMethodRef"(): ApiObjectReference | null;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Payment plan.
+     */
+    "paymentPlan": OpenItemPaymentPlan | null;
+
+    /**
+     * Payment state.
+     */
+    "paymentState": OpenItemPaymentState | null;
+
+    /**
+     * Payment template.
+     */
+    get "paymentTemplateRef"(): ApiObjectReference | null;
+    set "paymentTemplateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Country code of the performance country (ISO Alpha-3, settable externally when no document is present).
+     */
+    "performanceCountryCode": string | null;
+
+    /**
+     * Performance date (settable externally when no document is present).
+     */
+    "performanceDate": ScriptingDate | null;
+
+    /**
+     * Payment purpose.
+     */
+    "purpose": string | null;
+
+    /**
+     * Does this open item belong to accounts payable or accounts receivable
+     */
+    readonly "qualifier": OpenItem$OpenItemQualifier | null;
+
+    /**
+     * free payments
+     */
+    readonly "records": Array<OpenItemRecord> | null;
+
+    /**
+     * how should a refund be done?
+     */
+    "refundType": OpenItem$OpenItemRefundType | null;
+
+    /**
+     * Country code of the country of origin (ISO Alpha-3, settable externally when no document is present).
+     */
+    "sourceCountryCode": string | null;
+
+    /**
+     * Invoice amount eligible for the payment discount.
+     */
+    readonly "sumDiscountableAmount": number | null;
+
+    /**
+     * Total of the dunning fees and interest.
+     */
+    readonly "sumDunnings": number | null;
+
+    /**
+     * General fees.
+     */
+    readonly "sumFee": number | null;
+
+    /**
+     * Total of the booked payments.
+     */
+    readonly "sumPayments": number | null;
+
+    /**
+     * Invoice amount.
+     */
+    readonly "sumTotalAmount": number | null;
+
+    /**
+     * List of tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Performance tax situation (settable externally when no document is present).
+     */
+    "taxPerformanceLocation": TaxPerformanceLocationType | null;
+
+    /**
+     * Tax rate (settable externally when no document is present).
+     */
+    get "taxRateRef"(): ApiObjectReference | null;
+    set "taxRateRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Tax state (settable externally when no document is present).
+     */
+    "taxState": TaxStateType | null;
+
+    /**
+     * Value date.
+     */
+    "valueDate": ScriptingDate | null;
+
+    /**
+     * Value date, read-only.
+     */
+    "valueDateReadOnly": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum OpenItem$BookingAccountType {
@@ -9471,84 +9661,84 @@ export const enum OpenItemDunningState {
 export interface OpenItemPaymentPlan {
 
     /**
-     * Due date rule.
+     * Active.
      */
-    dueDateCalculation: string;
+    "active": boolean | null;
 
     /**
      * Amount.
      */
-    amount: number;
-
-    /**
-     * End date.
-     */
-    endDate: ScriptingDate;
-
-    /**
-     * Due date.
-     */
-    dueDate: ScriptingDate;
-
-    /**
-     * Payment plan type.
-     */
-    paymentPlanType: OpenItemPaymentPlan$PaymentPlanType;
-
-    /**
-     * Active.
-     */
-    active: boolean;
-
-    /**
-     * Description.
-     */
-    description: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "amount": number | null;
 
     /**
      * Amount in base currency.
      */
-    baseAmount: number;
+    "baseAmount": number | null;
 
     /**
      * Payment plan base currency (ISO-A3).
      */
-    baseCurrencyCode: string;
-
-    /**
-     * Currency exchange rate against the base currency.
-     */
-    exchangeRate: number;
-
-    /**
-     * Manual booking presets.
-     */
-    manualRuleEntries: Array<PaymentPlanManualRule>;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "baseCurrencyCode": string | null;
 
     /**
      * Payment plan currency (ISO-A3).
      */
-    currencyCode: string;
+    "currencyCode": string | null;
 
     /**
-     * Start date.
+     * Description.
      */
-    startDate: ScriptingDate;
+    "description": string | null;
+
+    /**
+     * Due date.
+     */
+    "dueDate": ScriptingDate | null;
+
+    /**
+     * Due date rule.
+     */
+    "dueDateCalculation": string | null;
+
+    /**
+     * End date.
+     */
+    "endDate": ScriptingDate | null;
+
+    /**
+     * Currency exchange rate against the base currency.
+     */
+    "exchangeRate": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Manual booking presets.
+     */
+    "manualRuleEntries": Array<PaymentPlanManualRule> | null;
+
+    /**
+     * Payment plan type.
+     */
+    "paymentPlanType": OpenItemPaymentPlan$PaymentPlanType | null;
+
+    /**
+     * Start date.
+     */
+    "startDate": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum OpenItemPaymentPlan$PaymentPlanType {
@@ -9566,184 +9756,184 @@ export const enum OpenItemPaymentState {
 export interface OpenItemRecord {
 
     /**
-     * document 
-     */
-    document: ApiObjectReference;
-
-    /**
-     * origin for this record
-     */
-    origin: OpenItemRecord$RecordOrigin;
-
-    /**
      * company account bankdetails
      */
-    accountBankdetailsRef: ApiObjectReference;
-
-    /**
-     * record discount amount
-     */
-    discountAmount: number;
-
-    /**
-     * Dunning interest in base currency.
-     */
-    baseDunningInterest: number;
-
-    /**
-     * record reference number
-     */
-    recordReferenceNumber: string;
-
-    /**
-     * Process number that led to the booking.
-     */
-    number: string;
-
-    /**
-     * ref to the financialBookingRecord
-     */
-    bookingRecordId: number;
-
-    /**
-     * revertable
-     */
-    revertable: boolean;
-
-    /**
-     * Currency exchange rate against the base currency.
-     */
-    exchangeRate: number;
-
-    /**
-     * Booking type of the open item record (derived from the origin and the booking type).
-     */
-    bookingType: OpenItemRecord$BookingType;
-
-    /**
-     * record discountable amount
-     */
-    discountableAmount: number;
-
-    /**
-     * Amount in the currency of the assigned bank transaction, converted with the book exchange rate of the open item for foreign currencies.
-     */
-    transactionAmount: number;
-
-    /**
-     * record date
-     */
-    recordDate: ScriptingDate;
-
-    /**
-     * Total amount in base currency.
-     */
-    baseTotalAmount: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * locked
-     */
-    locked: boolean;
-
-    /**
-     * Total amount eligible for the payment discount in base currency.
-     */
-    baseDiscountableAmount: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Dunning level.
-     */
-    dunningLvl: number;
+    readonly "accountBankdetailsRef": ApiObjectReference | null;
 
     /**
      * record amount
      */
-    amount: number;
-
-    /**
-     * bank transaction details
-     */
-    transactionRef: ApiObjectReference;
+    readonly "amount": number | null;
 
     /**
      * Bank account of the transaction.
      */
-    bankAccountRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    readonly "bankAccountRef": ApiObjectReference | null;
 
     /**
      * Booking amount in base currency.
      */
-    baseAmount: number;
-
-    /**
-     * Identifier of the transaction that caused this record.
-     */
-    transactionId: number;
-
-    /**
-     * Deduction amount in base currency.
-     */
-    baseDiscountAmount: number;
-
-    /**
-     * Dunning fees in base currency.
-     */
-    baseDunningFee: number;
-
-    /**
-     * record total amount
-     */
-    totalAmount: number;
-
-    /**
-     * Identifier of the record that cancelled this one.
-     */
-    revertedByRecordId: number;
+    "baseAmount": number | null;
 
     /**
      * Open item base currency (ISO-A3).
      */
-    baseCurrencyCode: string;
+    "baseCurrencyCode": string | null;
 
     /**
-     * qualifier of open item
+     * Deduction amount in base currency.
      */
-    qualifier: OpenItemRecord$RecordQualifier;
+    "baseDiscountAmount": number | null;
 
     /**
-     * payment-method 
+     * Total amount eligible for the payment discount in base currency.
      */
-    paymentMethod: ApiObjectReference;
+    "baseDiscountableAmount": number | null;
 
     /**
-     * comment
+     * Dunning fees in base currency.
      */
-    comment: string;
+    "baseDunningFee": number | null;
+
+    /**
+     * Dunning interest in base currency.
+     */
+    "baseDunningInterest": number | null;
+
+    /**
+     * Total amount in base currency.
+     */
+    "baseTotalAmount": number | null;
+
+    /**
+     * ref to the financialBookingRecord
+     */
+    readonly "bookingRecordId": Long | null;
+
+    /**
+     * Booking type of the open item record (derived from the origin and the booking type).
+     */
+    readonly "bookingType": OpenItemRecord$BookingType | null;
 
     /**
      * Business transaction.
      */
-    businessTransaction: ApiObjectReference;
+    readonly "businessTransaction": ApiObjectReference | null;
+
+    /**
+     * comment
+     */
+    readonly "comment": string | null;
 
     /**
      * Open item currency (ISO-A3).
      */
-    currencyCode: string;
+    "currencyCode": string | null;
+
+    /**
+     * record discount amount
+     */
+    readonly "discountAmount": number | null;
+
+    /**
+     * record discountable amount
+     */
+    readonly "discountableAmount": number | null;
+
+    /**
+     * document 
+     */
+    readonly "document": ApiObjectReference | null;
+
+    /**
+     * Dunning level.
+     */
+    readonly "dunningLvl": number | null;
+
+    /**
+     * Currency exchange rate against the base currency.
+     */
+    "exchangeRate": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * locked
+     */
+    readonly "locked": boolean | null;
+
+    /**
+     * Process number that led to the booking.
+     */
+    readonly "number": string | null;
+
+    /**
+     * origin for this record
+     */
+    readonly "origin": OpenItemRecord$RecordOrigin | null;
+
+    /**
+     * payment-method 
+     */
+    readonly "paymentMethod": ApiObjectReference | null;
+
+    /**
+     * qualifier of open item
+     */
+    readonly "qualifier": OpenItemRecord$RecordQualifier | null;
+
+    /**
+     * record date
+     */
+    readonly "recordDate": ScriptingDate | null;
+
+    /**
+     * record reference number
+     */
+    readonly "recordReferenceNumber": string | null;
+
+    /**
+     * revertable
+     */
+    readonly "revertable": boolean | null;
+
+    /**
+     * Identifier of the record that cancelled this one.
+     */
+    readonly "revertedByRecordId": Long | null;
+
+    /**
+     * record total amount
+     */
+    readonly "totalAmount": number | null;
+
+    /**
+     * Amount in the currency of the assigned bank transaction, converted with the book exchange rate of the open item for foreign currencies.
+     */
+    readonly "transactionAmount": number | null;
+
+    /**
+     * Identifier of the transaction that caused this record.
+     */
+    readonly "transactionId": Long | null;
+
+    /**
+     * bank transaction details
+     */
+    readonly "transactionRef": ApiObjectReference | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum OpenItemRecord$BookingType {
@@ -9821,24 +10011,24 @@ export const enum OrderStackProcessingType {
 export interface OutputModuleScriptingResponse {
 
     /**
+     * Export format, required for outputType = FILE_EXPORT
+     */
+    "exportFormat": OutputTargetFormat | null;
+
+    /**
      * Overrides the output locale as a language tag (e.g. "de" or "de-DE")
      */
-    outputLocale: string;
+    "outputLocale": string | null;
 
     /**
      * Number of copies to output, overrides output quantity from output rules
      */
-    outputQuantity: number;
+    "outputQuantity": number | null;
 
     /**
      * Overrides the requested output type
      */
-    outputType: EOutputType;
-
-    /**
-     * Export format, required for outputType = FILE_EXPORT
-     */
-    exportFormat: OutputTargetFormat;
+    "outputType": EOutputType | null;
 }
 
 export const enum OutputQueueRecipientEmbedded$DeliveryType {
@@ -9871,245 +10061,248 @@ export const enum PaymentDiscountOrigin {
 export interface PaymentMethod {
 
     /**
-     * Close the payable open item?
-     */
-    closePayable: boolean;
-
-    /**
-     * Additional days for the first direct debit.
-     */
-    daysToAddForDirectDebit: number;
-
-    /**
-     * printDescription
-     */
-    printDescription: string;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * Account used for factoring. Only allowed when the payment type is FACTORING.
-     */
-    factoringAccount: ApiObjectReference;
-
-    /**
-     * label for this payment method
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Payment Type
-     */
-    paymentType: BankPaymentType;
-
-    /**
-     * dunnable
-     */
-    dunnable: boolean;
-
-    /**
-     * Close the debtor open item?
-     */
-    closeCustomerAccountType: boolean;
-
-    /**
-     * translations
-     */
-    translations: Array<DocumentTypeTerm>;
-
-    /**
-     * Additional days for the recurring direct debit.
-     */
-    daysToAddForFollowup: number;
+    "active": boolean | null;
 
     /**
      * Business transaction.
      */
-    businessTransaction: ApiObjectReference;
+    get "businessTransaction"(): ApiObjectReference | null;
+    set "businessTransaction"(value: (ApiObjectReference | Long) | null);
 
     /**
-     * external Payment Id
+     * Close the debtor open item?
      */
-    externalPaymentId: string;
+    "closeCustomerAccountType": boolean | null;
 
     /**
-     * Unique identifier of the Object
+     * Close the payable open item?
      */
-    id: number;
-
-    /**
-     * Close the creditor open item?
-     */
-    closeSupplierAccountType: boolean;
+    "closePayable": boolean | null;
 
     /**
      * Close the receivable open item?
      */
-    closeReceivable: boolean;
+    "closeReceivable": boolean | null;
+
+    /**
+     * Close the creditor open item?
+     */
+    "closeSupplierAccountType": boolean | null;
+
+    /**
+     * Additional days for the first direct debit.
+     */
+    "daysToAddForDirectDebit": number | null;
+
+    /**
+     * Additional days for the recurring direct debit.
+     */
+    "daysToAddForFollowup": number | null;
+
+    /**
+     * description
+     */
+    "description": string;
+
+    /**
+     * dunnable
+     */
+    "dunnable": boolean | null;
+
+    /**
+     * external Payment Id
+     */
+    "externalPaymentId": string | null;
+
+    /**
+     * Account used for factoring. Only allowed when the payment type is FACTORING.
+     */
+    get "factoringAccount"(): ApiObjectReference | null;
+    set "factoringAccount"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label for this payment method
+     */
+    "label": string;
+
+    /**
+     * Payment Type
+     */
+    "paymentType": BankPaymentType;
+
+    /**
+     * printDescription
+     */
+    "printDescription": string | null;
+
+    /**
+     * translations
+     */
+    "translations": Array<DocumentTypeTerm> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PaymentPlanManualRule {
 
     /**
-     * Already processed.
-     */
-    processed: boolean;
-
-    /**
      * Amount.
      */
-    amount: number;
-
-    /**
-     * Base currency (ISO-A3).
-     */
-    baseCurrencyCode: string;
-
-    /**
-     * Currency exchange rate against the base currency.
-     */
-    exchangeRate: number;
-
-    /**
-     * Due date.
-     */
-    dueDate: ScriptingDate;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Currency (ISO-A3).
-     */
-    currencyCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "amount": number | null;
 
     /**
      * Amount in base currency.
      */
-    baseAmount: number;
+    "baseAmount": number | null;
+
+    /**
+     * Base currency (ISO-A3).
+     */
+    "baseCurrencyCode": string | null;
+
+    /**
+     * Currency (ISO-A3).
+     */
+    "currencyCode": string | null;
+
+    /**
+     * Due date.
+     */
+    "dueDate": ScriptingDate | null;
+
+    /**
+     * Currency exchange rate against the base currency.
+     */
+    "exchangeRate": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Already processed.
+     */
+    readonly "processed": boolean | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PaymentTerm {
 
     /**
-     * Percent for Discount 2 
-     */
-    paymentDiscount2: number;
-
-    /**
-     * printDescription
-     */
-    printDescription: string;
-
-    /**
-     * Percent for Discount 1 
-     */
-    paymentDiscount1: number;
-
-    /**
-     * Payment term an invoice receives instead of an inherited prepayment or deposit term; must be a regular payment
-     */
-    remainingTermRef: ApiObjectReference;
-
-    /**
-     * Days for Discount 1 
-     */
-    paymentDays1: number;
-
-    /**
-     * Days for Discount 2 
-     */
-    paymentDays2: number;
-
-    /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * description
-     */
-    description: string;
-
-    /**
-     * label for this payment term
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * payment type
-     */
-    paymentType: PaymentType;
-
-    /**
-     * translations
-     */
-    translations: Array<DocumentTypeTerm>;
+    "active": boolean | null;
 
     /**
      * Is this considered for the credit limit?
      */
-    considerForCreditLimit: boolean;
+    "considerForCreditLimit": boolean;
 
     /**
-     * external Payment Id
+     * description
      */
-    externalPaymentId: string;
-
-    /**
-     * Days for net payment 
-     */
-    paymentDaysNet: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "description": string;
 
     /**
      * Dunning block.
      */
-    dunningBlock: boolean;
+    "dunningBlock": boolean;
+
+    /**
+     * external Payment Id
+     */
+    "externalPaymentId": string | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * label for this payment term
+     */
+    "label": string;
+
+    /**
+     * Days for Discount 1 
+     */
+    "paymentDays1": number;
+
+    /**
+     * Days for Discount 2 
+     */
+    "paymentDays2": number;
+
+    /**
+     * Days for net payment 
+     */
+    "paymentDaysNet": number;
+
+    /**
+     * Percent for Discount 1 
+     */
+    "paymentDiscount1": number | null;
+
+    /**
+     * Percent for Discount 2 
+     */
+    "paymentDiscount2": number | null;
+
+    /**
+     * payment type
+     */
+    "paymentType": PaymentType;
+
+    /**
+     * printDescription
+     */
+    "printDescription": string | null;
+
+    /**
+     * Payment term an invoice receives instead of an inherited prepayment or deposit term; must be a regular payment
+     */
+    get "remainingTermRef"(): ApiObjectReference | null;
+    set "remainingTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * translations
+     */
+    "translations": Array<DocumentTypeTerm> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PaymentTermRef {
@@ -10117,27 +10310,27 @@ export interface PaymentTermRef {
     /**
      * Active.
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
      * a short description
      */
-    description: string;
+    readonly "description": string | null;
 
     /**
      * Identifier
      */
-    id: number;
+    "id": Long;
 
     /**
      * a label
      */
-    label: string;
+    readonly "label": string | null;
 
     /**
      * payment type
      */
-    paymentType: PaymentType;
+    "paymentType": PaymentType;
 }
 
 export const enum PaymentType {
@@ -10155,122 +10348,123 @@ export const enum PersonGenderType {
 export interface PickTrolley {
 
     /**
-     * Barcode for selecting the trolley.
+     * The trolley currently belongs to this picklist.
      */
-    identifier: string;
-
-    /**
-     * Boxes belonging to this trolley.
-     */
-    pickTrolleyBoxes: Array<PickTrolleyBox>;
-
-    /**
-     * Storage bin this pick trolley is assigned to.
-     */
-    storageBinRef: StorageBinRef;
-
-    /**
-     * User processing the picklist.
-     */
-    processedByUserRef: ApiObjectReference;
+    readonly "currentPicklistId": Long | null;
 
     /**
      * Trolley description.
      */
-    description: string;
-
-    /**
-     * The trolley currently belongs to this picklist.
-     */
-    currentPicklistId: number;
-
-    /**
-     * Trolley label.
-     */
-    label: string;
-
-    /**
-     * Trolley type.
-     */
-    type: PickTrolleyType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Picklist templates that can be used to create picklists for the trolley on the mobile device.
-     */
-    picklistTemplateRefs: Array<ApiObjectReference>;
-
-    /**
-     * Trolley status.
-     */
-    state: PickTrolleyState;
-
-    /**
-     * The trolley belongs to this pick trolley group.
-     */
-    pickTrolleyGroupRef: ApiObjectReference;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
+
+    /**
+     * Barcode for selecting the trolley.
+     */
+    "identifier": string | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Trolley label.
+     */
+    "label": string;
+
+    /**
+     * Boxes belonging to this trolley.
+     */
+    "pickTrolleyBoxes": Array<PickTrolleyBox> | null;
+
+    /**
+     * The trolley belongs to this pick trolley group.
+     */
+    get "pickTrolleyGroupRef"(): ApiObjectReference | null;
+    set "pickTrolleyGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Picklist templates that can be used to create picklists for the trolley on the mobile device.
+     */
+    "picklistTemplateRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * User processing the picklist.
+     */
+    readonly "processedByUserRef": ApiObjectReference | null;
+
+    /**
+     * Trolley status.
+     */
+    readonly "state": PickTrolleyState | null;
+
+    /**
+     * Storage bin this pick trolley is assigned to.
+     */
+    "storageBinRef": StorageBinRef | null;
+
+    /**
+     * Trolley type.
+     */
+    "type": PickTrolleyType | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PickTrolleyBox {
 
     /**
-     * The box belongs to this pick trolley.
-     */
-    pickTrolleyId: number;
-
-    /**
-     * Barcode for selecting the box.
-     */
-    identifier: string;
-
-    /**
      * Document currently being picked.
      */
-    currentDocumentId: number;
+    "currentDocumentId": Long | null;
 
     /**
      * Box description.
      */
-    description: string;
-
-    /**
-     * Box status.
-     */
-    state: PickTrolleyBoxState;
-
-    /**
-     * Box label.
-     */
-    label: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Barcode for selecting the box.
      */
-    version: number;
+    "identifier": string | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Box label.
+     */
+    "label": string;
+
+    /**
+     * The box belongs to this pick trolley.
+     */
+    "pickTrolleyId": Long;
+
+    /**
+     * Box status.
+     */
+    readonly "state": PickTrolleyBoxState | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum PickTrolleyBoxState {
@@ -10334,268 +10528,271 @@ export const enum PickingType {
 export interface Picklist {
 
     /**
-     * Target storage for the replenishment.
-     */
-    targetStorageRef: ApiObjectReference;
-
-    /**
-     * Template used to create the picklist.
-     */
-    usedTemplate: PicklistTemplate;
-
-    /**
-     * Picklist number.
-     */
-    number: string;
-
-    /**
-     * Time the picking process was finished.
-     */
-    pickingFinishedAt: ScriptingDateTime;
-
-    /**
-     * User performing the picking process.
-     */
-    pickingUserRef: ApiObjectReference;
-
-    /**
-     * Time the picking process was started.
-     */
-    pickingStartedAt: ScriptingDateTime;
-
-    /**
-     * Picklist status.
-     */
-    state: PicklistState;
-
-    /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Picklist lines.
-     */
-    lines: Array<PicklistLine>;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Picklist lines.
+     */
+    "lines": Array<PicklistLine>;
+
+    /**
+     * Picklist number.
+     */
+    "number": string;
+
+    /**
+     * Time the picking process was finished.
+     */
+    "pickingFinishedAt": ScriptingDateTime | null;
+
+    /**
+     * Time the picking process was started.
+     */
+    "pickingStartedAt": ScriptingDateTime | null;
+
+    /**
+     * User performing the picking process.
+     */
+    get "pickingUserRef"(): ApiObjectReference | null;
+    set "pickingUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Picklist status.
+     */
+    "state": PicklistState;
+
+    /**
+     * Target storage for the replenishment.
+     */
+    readonly "targetStorageRef": ApiObjectReference | null;
+
+    /**
+     * Template used to create the picklist.
+     */
+    "usedTemplate": PicklistTemplate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PicklistLine {
 
     /**
-     * Pick box this line is to be picked with.
-     */
-    pickTrolleyBoxRef: ApiObjectReference;
-
-    /**
-     * Picked line quantity.
-     */
-    quantityCollected: number;
-
-    /**
-     * Line components, if this line is an assembly.
-     */
-    components: Array<PicklistLineComponent>;
-
-    /**
-     * Line quantity.
-     */
-    quantity: number;
-
-    /**
      * Article.
      */
-    articleRef: ProductArticleRef;
-
-    /**
-     * Target document identifier.
-     */
-    targetDocumentId: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Source document line identifier.
-     */
-    sourceDocumentLineId: number;
-
-    /**
-     * Storage.
-     */
-    storageRef: ApiObjectReference;
-
-    /**
-     * Line type.
-     */
-    lineType: PicklistLineType;
-
-    /**
-     * Target document line identifier.
-     */
-    targetDocumentLineId: number;
-
-    /**
-     * Line status.
-     */
-    state: PicklistLineState;
-
-    /**
-     * Packed line quantity.
-     */
-    quantityPacked: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "articleRef": ProductArticleRef;
 
     /**
      * Bookings for this line.
      */
-    bookings: Array<PicklistLineBooking>;
+    "bookings": Array<PicklistLineBooking> | null;
 
     /**
-     * Source document identifier.
+     * Line components, if this line is an assembly.
      */
-    sourceDocumentId: number;
+    "components": Array<PicklistLineComponent> | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Line type.
+     */
+    "lineType": PicklistLineType;
+
+    /**
+     * Pick box this line is to be picked with.
+     */
+    get "pickTrolleyBoxRef"(): ApiObjectReference | null;
+    set "pickTrolleyBoxRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Line quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Picked line quantity.
+     */
+    "quantityCollected": number | null;
+
+    /**
+     * Packed line quantity.
+     */
+    "quantityPacked": number | null;
+
+    /**
+     * Source document identifier.
+     */
+    "sourceDocumentId": Long;
+
+    /**
+     * Source document line identifier.
+     */
+    "sourceDocumentLineId": Long;
+
+    /**
+     * Line status.
+     */
+    "state": PicklistLineState;
+
+    /**
+     * Storage.
+     */
+    get "storageRef"(): ApiObjectReference;
+    set "storageRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Target document identifier.
+     */
+    "targetDocumentId": Long | null;
+
+    /**
+     * Target document line identifier.
+     */
+    "targetDocumentLineId": Long | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PicklistLineBooking {
 
     /**
+     * Booking preset?
+     */
+    "preset": boolean;
+
+    /**
      * Quantity to book (picked).
      */
-    quantity: number;
-
-    /**
-     * Serial number.
-     */
-    serialNumber: ArticleSerialNumber;
-
-    /**
-     * Storage bin display name.
-     */
-    storageBinDisplayName: string;
-
-    /**
-     * Identifier of the storage bin booked to.
-     */
-    storageBinId: number;
+    "quantity": number;
 
     /**
      * Quantity to book (packed).
      */
-    quantityPacked: number;
+    "quantityPacked": number;
 
     /**
-     * Booking preset?
+     * Serial number.
      */
-    preset: boolean;
+    "serialNumber": ArticleSerialNumber | null;
+
+    /**
+     * Storage bin display name.
+     */
+    readonly "storageBinDisplayName": string | null;
+
+    /**
+     * Identifier of the storage bin booked to.
+     */
+    "storageBinId": Long;
 }
 
 export interface PicklistLineComponent {
 
     /**
-     * Picked line quantity.
+     * Deviating article name.
      */
-    quantityCollected: number;
-
-    /**
-     * Article name.
-     */
-    articleName: string;
-
-    /**
-     * Line quantity.
-     */
-    quantity: number;
+    readonly "articleAlternativeName": string | null;
 
     /**
      * Article description.
      */
-    articleDescription: string;
+    readonly "articleDescription": string | null;
 
     /**
      * Article identifier.
      */
-    articleId: number;
+    "articleId": Long;
 
     /**
-     * Picklist line identifier.
+     * Article name.
      */
-    picklistLineId: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Component identifier of the source document line.
-     */
-    sourceDocumentLineComponentId: number;
+    readonly "articleName": string | null;
 
     /**
      * Article number.
      */
-    articleNumber: string;
-
-    /**
-     * Component identifier of the target document line.
-     */
-    targetDocumentLineComponentId: number;
-
-    /**
-     * Deviating article name.
-     */
-    articleAlternativeName: string;
-
-    /**
-     * Quantity per assembly (if the picklist line is an assembly).
-     */
-    quantityPerAssemblyGroup: number;
-
-    /**
-     * Component position in the assembly.
-     */
-    position: number;
-
-    /**
-     * Packed line quantity.
-     */
-    quantityPacked: number;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    readonly "articleNumber": string | null;
 
     /**
      * Bookings for this component.
      */
-    bookings: Array<PicklistLineBooking>;
+    "bookings": Array<PicklistLineBooking> | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Picklist line identifier.
+     */
+    "picklistLineId": Long;
+
+    /**
+     * Component position in the assembly.
+     */
+    "position": number;
+
+    /**
+     * Line quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Picked line quantity.
+     */
+    "quantityCollected": number | null;
+
+    /**
+     * Packed line quantity.
+     */
+    "quantityPacked": number | null;
+
+    /**
+     * Quantity per assembly (if the picklist line is an assembly).
+     */
+    "quantityPerAssemblyGroup": number | null;
+
+    /**
+     * Component identifier of the source document line.
+     */
+    "sourceDocumentLineComponentId": Long;
+
+    /**
+     * Component identifier of the target document line.
+     */
+    "targetDocumentLineComponentId": Long | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum PicklistLineState {
@@ -10633,64 +10830,64 @@ export const enum PicklistState {
 export interface PicklistTemplate {
 
     /**
-     * Picking type.
+     * Is Template active?
      */
-    pickingType: PickingType;
-
-    /**
-     * Options for selecting orders for the picklist.
-     */
-    orderSelectionOptions: PicklistTemplate$OrderSelectionOptions;
-
-    /**
-     * Scripts for creating and processing picklists.
-     */
-    picklistScripts: Map<PicklistScriptType,PicklistTemplate$PicklistScript>;
+    readonly "active": boolean | null;
 
     /**
      * Is this a default template?
      */
-    defaultTemplate: boolean;
-
-    /**
-     * Is Template active?
-     */
-    active: boolean;
+    "defaultTemplate": boolean;
 
     /**
      * Template description.
      */
-    description: string;
-
-    /**
-     * Template name.
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Options for creating the picklist.
-     */
-    picklistCreationOptions: PicklistTemplate$PicklistCreationOptions;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Options for processing picklists.
-     */
-    picklistProcessingOptions: PicklistTemplate$PicklistProcessingOptions;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Template name.
+     */
+    "label": string;
+
+    /**
+     * Options for selecting orders for the picklist.
+     */
+    "orderSelectionOptions": PicklistTemplate$OrderSelectionOptions | null;
+
+    /**
+     * Picking type.
+     */
+    "pickingType": PickingType;
+
+    /**
+     * Options for creating the picklist.
+     */
+    "picklistCreationOptions": PicklistTemplate$PicklistCreationOptions | null;
+
+    /**
+     * Options for processing picklists.
+     */
+    "picklistProcessingOptions": PicklistTemplate$PicklistProcessingOptions | null;
+
+    /**
+     * Scripts for creating and processing picklists.
+     */
+    "picklistScripts": Map<PicklistScriptType, PicklistTemplate$PicklistScript> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface PicklistTemplate$DateRange {
@@ -10698,311 +10895,320 @@ export interface PicklistTemplate$DateRange {
     /**
      * The date range may be empty.
      */
-    allowEmpty: boolean;
+    "allowEmpty": boolean;
 
     /**
      * Date from (optionally as a relative date).
      */
-    from: string;
+    "from": string | null;
 
     /**
      * Date to (optionally as a relative date).
      */
-    to: string;
+    "to": string | null;
 }
 
 export interface PicklistTemplate$OrderSelectionOptions {
 
     /**
-     * Maximum shipping weight per order.
+     * Additional exists statements in VQL.
      */
-    maxShippingWeightPerOrder: number;
-
-    /**
-     * Selection by the confirmed delivery date range.
-     */
-    confirmedDeliveryDateRange: PicklistTemplate$DateRange;
+    "additionalExistsStatementsInVql": Array<string> | null;
 
     /**
      * May only valid delivery methods be used?
      */
-    allowOnlyDefinedDeliveryMethods: boolean;
-
-    /**
-     * Minimum number of articles per order.
-     */
-    minArticleCountPerOrder: number;
-
-    /**
-     * Document types of the document category "customer order".
-     */
-    documentTypeRefs: Array<ApiObjectReference>;
-
-    /**
-     * Maximum number of articles per order.
-     */
-    maxArticleCountPerOrder: number;
+    "allowOnlyDefinedDeliveryMethods": boolean;
 
     /**
      * Alternative selection in VQL.
      */
-    alternativeSelectionInVql: string;
+    "alternativeSelectionInVql": string | null;
 
     /**
-     * Maximum order value.
+     * Selection by the confirmed delivery date range.
      */
-    maxOrderValue: number;
-
-    /**
-     * Only fully deliverable lines.
-     */
-    onlyFullDeliverableOrderLines: boolean;
+    "confirmedDeliveryDateRange": PicklistTemplate$DateRange | null;
 
     /**
      * Selection by the delivery date range.
      */
-    deliveryDateRange: PicklistTemplate$DateRange;
-
-    /**
-     * Only for single picking and consolidation: maximum number of orders to transfer.
-     */
-    maxOrderCount: number;
-
-    /**
-     * Selection by the document date range.
-     */
-    documentDateRange: PicklistTemplate$DateRange;
-
-    /**
-     * Identifier of the salesChannel considered in the selection.
-     */
-    salesChannelId: number;
-
-    /**
-     * Valid storage areas.
-     */
-    storageAreaRefs: Array<ApiObjectReference>;
-
-    /**
-     * Only fully deliverable orders.
-     */
-    onlyFullDeliverableOrders: boolean;
+    "deliveryDateRange": PicklistTemplate$DateRange | null;
 
     /**
      * Valid delivery methods.
      */
-    deliveryMethodRefs: Array<ApiObjectReference>;
+    "deliveryMethodRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Selection by the document date range.
+     */
+    "documentDateRange": PicklistTemplate$DateRange | null;
+
+    /**
+     * Document types of the document category "customer order".
+     */
+    "documentTypeRefs": Array<ApiObjectReference> | null;
+
+    /**
+     * Maximum number of articles per order.
+     */
+    "maxArticleCountPerOrder": number | null;
+
+    /**
+     * Only for single picking and consolidation: maximum number of orders to transfer. Applies to each picklist if createMultiplePicklists is set.
+     */
+    "maxOrderCount": Long | null;
+
+    /**
+     * Maximum order value.
+     */
+    "maxOrderValue": number | null;
+
+    /**
+     * Maximum shipping weight per order.
+     */
+    "maxShippingWeightPerOrder": number | null;
 
     /**
      * Maximum total volume per order (in cubic centimeters).
      */
-    maxTotalVolumePerOrderInCCM: number;
+    "maxTotalVolumePerOrderInCCM": number | null;
 
     /**
-     * Additional exists statements in VQL.
+     * Minimum number of articles per order.
      */
-    additionalExistsStatementsInVql: Array<string>;
+    "minArticleCountPerOrder": number | null;
+
+    /**
+     * Only fully deliverable lines.
+     */
+    "onlyFullDeliverableOrderLines": boolean;
+
+    /**
+     * Only fully deliverable orders.
+     */
+    "onlyFullDeliverableOrders": boolean;
+
+    /**
+     * Identifier of the salesChannel considered in the selection.
+     */
+    "salesChannelId": Long | null;
+
+    /**
+     * Valid storage areas.
+     */
+    "storageAreaRefs": Array<ApiObjectReference> | null;
 }
 
 export interface PicklistTemplate$PicklistCreationOptions {
 
     /**
-     * For serial articles with an expiry or best-before date: predefine the oldest series in the picklist.
+     * Only for consolidation, collective and fast picking: create as many picklists per run as needed to transfer all matching orders. The maximum number of orders then applies to each picklist.
      */
-    specifySerialWithOldestExpiryDate: boolean;
+    "createMultiplePicklists": boolean;
 
     /**
      * Cycle for creating picklists (for background jobs, as a Quartz cron expression) (https://www.freeformatter.com/cron-expression-generator-quartz.html).
      */
-    cycleToCreatePicklistsCronExpression: string;
+    "cycleToCreatePicklistsCronExpression": string | null;
 
     /**
      * Template to use for creating picklists for quick picking.
      */
-    fastOrderPickingTemplateToUseRef: ApiObjectReference;
-
-    /**
-     * Should the labels be printed automatically after the creation?
-     */
-    printLabelsOnCreation: boolean;
-
-    /**
-     * Maximum order line quantity for quick-picking picklists.
-     */
-    maxQuantityOfOrderLineForFastOrderPicking: number;
-
-    /**
-     * Should the picklist be printed?
-     */
-    printPicklist: boolean;
-
-    /**
-     * Maximum number of picklist lines.
-     */
-    maxPicklistLineCount: number;
-
-    /**
-     * Pick trolley group to use.
-     */
-    orderPickingTrolleyGroupRef: ApiObjectReference;
-
-    /**
-     * Which report group the picklist is printed with.
-     */
-    picklistOutputReportGroupRef: ApiObjectReference;
-
-    /**
-     * Predefine the storage bins.
-     */
-    specifyStorageBins: boolean;
-
-    /**
-     * Pick trolley to use.
-     */
-    orderPickingTrolleyRef: ApiObjectReference;
-
-    /**
-     * Should all available pick trolleys be used?
-     */
-    useAllAvailOrderPickingTrolleys: boolean;
-
-    /**
-     * Sort the picklist lines by route position.
-     */
-    sortByRoutePosition: boolean;
+    get "fastOrderPickingTemplateToUseRef"(): ApiObjectReference | null;
+    set "fastOrderPickingTemplateToUseRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Should picklists for the quick picking be created first?
      */
-    firstCreateFastOrderPickingPicklists: boolean;
+    "firstCreateFastOrderPickingPicklists": boolean;
+
+    /**
+     * Maximum number of picklist lines.
+     */
+    "maxPicklistLineCount": Long | null;
+
+    /**
+     * Maximum order line quantity for quick-picking picklists.
+     */
+    "maxQuantityOfOrderLineForFastOrderPicking": Long;
+
+    /**
+     * Pick trolley group to use.
+     */
+    get "orderPickingTrolleyGroupRef"(): ApiObjectReference | null;
+    set "orderPickingTrolleyGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Pick trolley to use.
+     */
+    get "orderPickingTrolleyRef"(): ApiObjectReference | null;
+    set "orderPickingTrolleyRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Which report group the picklist is printed with.
+     */
+    get "picklistOutputReportGroupRef"(): ApiObjectReference | null;
+    set "picklistOutputReportGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Should the labels be printed automatically after the creation?
+     */
+    "printLabelsOnCreation": boolean;
+
+    /**
+     * Should the picklist be printed?
+     */
+    "printPicklist": boolean;
+
+    /**
+     * Sort the picklist lines by route position.
+     */
+    "sortByRoutePosition": boolean;
+
+    /**
+     * For serial articles with an expiry or best-before date: predefine the oldest series in the picklist.
+     */
+    "specifySerialWithOldestExpiryDate": boolean;
+
+    /**
+     * Predefine the storage bins.
+     */
+    "specifyStorageBins": boolean;
+
+    /**
+     * Should all available pick trolleys be used?
+     */
+    "useAllAvailOrderPickingTrolleys": boolean;
 }
 
 export interface PicklistTemplate$PicklistProcessingOptions {
 
     /**
-     * Pick assemblies as a whole.
-     */
-    assemblyGroupAtOnce: boolean;
-
-    /**
-     * Should the parcel labels be printed automatically after the picking is completed?
-     */
-    autoPrintShippingLabel: boolean;
-
-    /**
-     * Is skipping lines allowed?
-     */
-    allowSkipPosition: boolean;
-
-    /**
-     * Use pick and pack.
-     */
-    usePickNPack: boolean;
-
-    /**
-     * Picking of deviating quantities.
-     */
-    deviatingQuantity: PickingDeviatingQuantity;
-
-    /**
-     * Should the labels be printed automatically during the recording?
-     */
-    printLabelOnScan: boolean;
-
-    /**
-     * Should services be picked?
-     */
-    allowPickingOfServiceArticles: boolean;
-
-    /**
-     * Should the labels be printed automatically when the order is completed?
-     */
-    printLabelOnCompleteOrder: boolean;
-
-    /**
-     * Rolling picking and consolidation: during picking the box has to be confirmed by scanning after an article is scanned.
-     */
-    scanPickTrolleyBoxToConfirmPickedArticle: boolean;
-
-    /**
-     * Should the labels be printed automatically when the picking is completed?
-     */
-    printLabelAfterPicking: boolean;
-
-    /**
-     * Confirm lots automatically when they are predefined or were already recorded during picking.
-     */
-    autoDeterminationOfLots: boolean;
-
-    /**
-     * Hide the target quantities in the dialogs?
-     */
-    hideTargetQuantityInViews: boolean;
-
-    /**
-     * Storage bins must be recorded despite a predefined value.
-     */
-    alwaysRequireScanOfStorageBin: boolean;
-
-    /**
-     * May articles be recorded only by scanning (or also by entering the article number)?
-     */
-    articleScanRequirement: PickingArticleProcessing;
-
-    /**
-     * Automatic completion after the last article of the current order.
-     */
-    autoPickingFinishAfterLastArticleInOrder: boolean;
-
-    /**
-     * Perform an automatic action (e.g., stock transfer) after picking.
-     */
-    executeAfterCommitActions: boolean;
-
-    /**
-     * Always show the delivery term in the dialogs.
-     */
-    alwaysShowDeliveryMethod: boolean;
-
-    /**
-     * Should the delivery documents be printed automatically after the picking is completed?
-     */
-    autoPrintDeliveryDocument: boolean;
-
-    /**
-     * Block exceeding the maximum parcel weight?
-     */
-    blockIfMaximumPackageWeightIsExceeded: boolean;
-
-    /**
-     * Show the shipping dialog on completion.
-     */
-    showShippingFormOnPickingFinish: boolean;
-
-    /**
-     * Use the digital picklist: only the lines are shown in the frontend and confirmed by tapping or swiping.
-     */
-    useDigitalPicklist: boolean;
-
-    /**
      * Allow collective confirmation.
      */
-    allowFullConfirmation: boolean;
-
-    /**
-     * Use the sales unit as the default quantity.
-     */
-    useSalesUnit: boolean;
-
-    /**
-     * Only for consolidation: scan the delivery document and the shipping label to complete.
-     */
-    scanDeliveryDocumentAndShippingLabelOnFinish: boolean;
+    "allowFullConfirmation": boolean;
 
     /**
      * Should articles without stock management be picked?
      */
-    allowPickingOfNonInventoryManagedArticles: boolean;
+    "allowPickingOfNonInventoryManagedArticles": boolean;
+
+    /**
+     * Should services be picked?
+     */
+    "allowPickingOfServiceArticles": boolean;
+
+    /**
+     * Is skipping lines allowed?
+     */
+    "allowSkipPosition": boolean;
+
+    /**
+     * Storage bins must be recorded despite a predefined value.
+     */
+    "alwaysRequireScanOfStorageBin": boolean;
+
+    /**
+     * Always show the delivery term in the dialogs.
+     */
+    "alwaysShowDeliveryMethod": boolean;
+
+    /**
+     * May articles be recorded only by scanning (or also by entering the article number)?
+     */
+    "articleScanRequirement": PickingArticleProcessing | null;
+
+    /**
+     * Pick assemblies as a whole.
+     */
+    "assemblyGroupAtOnce": boolean;
+
+    /**
+     * Confirm lots automatically when they are predefined or were already recorded during picking.
+     */
+    "autoDeterminationOfLots": boolean;
+
+    /**
+     * Automatic completion after the last article of the current order.
+     */
+    "autoPickingFinishAfterLastArticleInOrder": boolean;
+
+    /**
+     * Should the delivery documents be printed automatically after the picking is completed?
+     */
+    "autoPrintDeliveryDocument": boolean;
+
+    /**
+     * Should the parcel labels be printed automatically after the picking is completed?
+     */
+    "autoPrintShippingLabel": boolean;
+
+    /**
+     * Block exceeding the maximum parcel weight?
+     */
+    "blockIfMaximumPackageWeightIsExceeded": boolean;
+
+    /**
+     * Picking of deviating quantities.
+     */
+    "deviatingQuantity": PickingDeviatingQuantity | null;
+
+    /**
+     * Perform an automatic action (e.g., stock transfer) after picking.
+     */
+    "executeAfterCommitActions": boolean;
+
+    /**
+     * Hide the target quantities in the dialogs?
+     */
+    "hideTargetQuantityInViews": boolean;
+
+    /**
+     * Should the labels be printed automatically when the picking is completed?
+     */
+    "printLabelAfterPicking": boolean;
+
+    /**
+     * Should the labels be printed automatically when the order is completed?
+     */
+    "printLabelOnCompleteOrder": boolean;
+
+    /**
+     * Should the labels be printed automatically during the recording?
+     */
+    "printLabelOnScan": boolean;
+
+    /**
+     * Only for consolidation: scan the delivery document and the shipping label to complete.
+     */
+    "scanDeliveryDocumentAndShippingLabelOnFinish": boolean;
+
+    /**
+     * Rolling picking and consolidation: during picking the box has to be confirmed by scanning after an article is scanned.
+     */
+    "scanPickTrolleyBoxToConfirmPickedArticle": boolean;
+
+    /**
+     * Show the shipping dialog on completion.
+     */
+    "showShippingFormOnPickingFinish": boolean;
+
+    /**
+     * Use the digital picklist: only the lines are shown in the frontend and confirmed by tapping or swiping.
+     */
+    "useDigitalPicklist": boolean;
+
+    /**
+     * Use pick and pack.
+     */
+    "usePickNPack": boolean;
+
+    /**
+     * Use the sales unit as the default quantity.
+     */
+    "useSalesUnit": boolean;
 }
 
 export interface PicklistTemplate$PicklistScript {
@@ -11010,38 +11216,38 @@ export interface PicklistTemplate$PicklistScript {
     /**
      * Is the script active?
      */
-    active: boolean;
+    "active": boolean;
 
     /**
      * Script source code.
      */
-    source: string;
+    "source": string | null;
 }
 
 /**
- * Writer für einfache Texte ohne besondere Formatierung
+ * Writer for plain text without special formatting
  */
 export interface PlainScriptingWriter {
 
     /**
-     * Hängt den Inhalt an den bisher geschriebenen Inhalt an.
+     * Closes the writer and the associated data source
      * 
-     * @param {string} content - Text, der in die Datei geschrieben wird
      */
-    write(content: string): void;
+    close(): void | null;
 
     /**
-     * Hängt den Inhalt an den bisher geschriebenen Inhalt an und schreibt anschließend einen Zeilenumbruch.
+     * Appends the content to the content written so far
      * 
-     * @param {string} content - Text, der in die Datei geschrieben wird
+     * @param {string} content - Text to be written to the file
      */
-    writeLine(content: string): void;
+    write(content: string): void | null;
 
     /**
-     * Schließt den Writer und die damit verbundene Datenquelle
+     * Appends the content to the content written so far, followed by a line break
      * 
+     * @param {string} content - Text to be written to the file
      */
-    close(): void;
+    writeLine(content: string): void | null;
 }
 
 export const enum PosLineType {
@@ -11085,205 +11291,209 @@ export const enum PriceModifierType {
 export interface PriceSelectionCriteria {
 
     /**
-     * Date.
+     * Account identifiers.
      */
-    date: ScriptingDate;
-
-    /**
-     * Price group.
-     */
-    priceGroupId: number;
-
-    /**
-     * Quantity.
-     */
-    quantity: number;
+    "accountIds": Array<Long> | null;
 
     /**
      * Article identifiers.
      */
-    articleIds: Array<number>;
+    "articleIds": Array<Long> | null;
 
     /**
-     * Account identifiers.
+     * Date.
      */
-    accountIds: Array<number>;
-
-    /**
-     * Qualifier.
-     */
-    qualifier: ProductPriceQualifier;
-
-    /**
-     * Product group.
-     */
-    productGroupId: number;
-
-    /**
-     * Should only the default price be selected?
-     */
-    selectOnlyDefaultPrice: boolean;
+    "date": ScriptingDate | null;
 
     /**
      * Consider the special offer price?
      */
-    noteSpecialOfferPrice: boolean;
+    "noteSpecialOfferPrice": boolean | null;
+
+    /**
+     * Price group.
+     */
+    "priceGroupId": Long | null;
+
+    /**
+     * Product group.
+     */
+    "productGroupId": Long | null;
+
+    /**
+     * Qualifier.
+     */
+    "qualifier": ProductPriceQualifier | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number | null;
+
+    /**
+     * Should only the default price be selected?
+     */
+    "selectOnlyDefaultPrice": boolean;
 }
 
 export interface Product {
 
     /**
-     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
+     * All articles belonging to this product.
      */
-    lotOnlyRequiredWhenBookedToSalesStorage: boolean;
-
-    /**
-     * Customs tariff number.
-     */
-    customsTariffNumber: string;
-
-    /**
-     * Product container schema.
-     */
-    bundleSchemaRef: ApiObjectReference;
-
-    /**
-     * Serial number labeling type.
-     */
-    serialNumberLabelingType: ArticleSerialNumberLabelingType;
-
-    /**
-     * Region of origin.
-     */
-    regionOfOrigin: ApiObjectReference;
-
-    /**
-     * Product type.
-     */
-    type: ProductType;
-
-    /**
-     * Warranty in months.
-     */
-    warrantyInMonths: number;
-
-    /**
-     * Minimum remaining shelf life incoming (days): minimum remaining shelf life in days an article must still have when booked into a sales storage.
-     */
-    minimumRemainingDaysBeforeExpiryDateOnGoodsReceipt: number;
+    readonly "articleRefs": Array<ProductArticleRef> | null;
 
     /**
      * Options for calculating the availability.
      */
-    availabilityDetermination: ArticleAvailabilityDetermination;
-
-    /**
-     * All articles belonging to this product.
-     */
-    articleRefs: Array<ProductArticleRef>;
-
-    /**
-     * Should an own number range be used for the serial numbers?
-     */
-    useSerialSequencerConfiguration: boolean;
-
-    /**
-     * Fabrication serial number labeling type.
-     */
-    fabricationSerialNumberLabelingType: FabricationSerialNumberLabelingType;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "availabilityDetermination": ArticleAvailabilityDetermination | null;
 
     /**
      * Is this a container?
      */
-    bundle: boolean;
+    "bundle": boolean;
 
     /**
-     * Serial type.
+     * Product container schema.
      */
-    serialType: ArticleSerialType;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * Main variant article.
-     */
-    mainVariantProductRef: ApiObjectReference;
-
-    /**
-     * Variant schema.
-     */
-    variantSchemaRef: ApiObjectReference;
-
-    /**
-     * Own number range for serial numbers.
-     */
-    serialSequencerConfiguration: SequencerConfiguration;
-
-    /**
-     * Expiry date type.
-     */
-    expiryDateType: ArticleSerialExpiryDateType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Minimum remaining shelf life outgoing (days): minimum remaining shelf life in days an article must still have when sold.
-     */
-    minimumRemainingDaysBeforeExpiryDateForGoodsIssued: number;
+    readonly "bundleSchemaRef": ApiObjectReference | null;
 
     /**
      * Country code
      */
-    countryOfOrigin: CountryReference;
+    "countryOfOrigin": CountryReference | null;
+
+    /**
+     * Customs tariff number.
+     */
+    "customsTariffNumber": string | null;
+
+    /**
+     * Expiry date type.
+     */
+    "expiryDateType": ArticleSerialExpiryDateType | null;
+
+    /**
+     * Fabrication serial number labeling type.
+     */
+    "fabricationSerialNumberLabelingType": FabricationSerialNumberLabelingType | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * A lot must be assigned when booking into a sales storage (for serial types LOT and BEST_BEFORE).
+     */
+    "lotOnlyRequiredWhenBookedToSalesStorage": boolean;
+
+    /**
+     * Main variant article.
+     */
+    get "mainVariantProductRef"(): ApiObjectReference | null;
+    set "mainVariantProductRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Minimum remaining shelf life outgoing (days): minimum remaining shelf life in days an article must still have when sold.
+     */
+    "minimumRemainingDaysBeforeExpiryDateForGoodsIssued": number | null;
+
+    /**
+     * Minimum remaining shelf life incoming (days): minimum remaining shelf life in days an article must still have when booked into a sales storage.
+     */
+    "minimumRemainingDaysBeforeExpiryDateOnGoodsReceipt": number | null;
+
+    /**
+     * Region of origin.
+     */
+    get "regionOfOrigin"(): ApiObjectReference | null;
+    set "regionOfOrigin"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Serial number labeling type.
+     */
+    "serialNumberLabelingType": ArticleSerialNumberLabelingType | null;
+
+    /**
+     * Own number range for serial numbers.
+     */
+    "serialSequencerConfiguration": SequencerConfiguration | null;
+
+    /**
+     * Serial type.
+     */
+    "serialType": ArticleSerialType | null;
+
+    /**
+     * Product type.
+     */
+    "type": ProductType | null;
+
+    /**
+     * Should an own number range be used for the serial numbers?
+     */
+    "useSerialSequencerConfiguration": boolean | null;
+
+    /**
+     * Variant schema.
+     */
+    get "variantSchemaRef"(): ApiObjectReference | null;
+    set "variantSchemaRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Variant values.
      */
-    variantValues: Array<VariantValueReference>;
+    "variantValues": Array<VariantValueReference> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Warranty in months.
+     */
+    "warrantyInMonths": number | null;
 }
 
 export interface ProductArticleRef {
 
     /**
-     * Article number
-     */
-    number: string;
-
-    /**
-     * named unit of this article (piece, palette, container)
-     */
-    unit: UnitTypeReference;
-
-    /**
-     * Label.
-     */
-    name: string;
-
-    /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
      * Article identifier.
      */
-    id: number;
+    "id": Long | null;
+
+    /**
+     * Label.
+     */
+    "name": string | null;
+
+    /**
+     * Article number
+     */
+    "number": string | null;
 
     /**
      * Serial type.
      */
-    serialType: ArticleSerialType;
+    "serialType": ArticleSerialType | null;
+
+    /**
+     * named unit of this article (piece, palette, container)
+     */
+    get "unit"(): UnitTypeReference;
+    set "unit"(value: (UnitTypeReference | Long));
 }
 
 export interface ProductDiscount {
@@ -11291,218 +11501,236 @@ export interface ProductDiscount {
     /**
      * Main article this discount is valid for.
      */
-    accessoryMainArticleRef: ApiObjectReference;
-
-    /**
-     * Customer group.
-     */
-    customerGroupRef: ApiObjectReference;
-
-    /**
-     * Supplier group.
-     */
-    supplierGroupRef: ApiObjectReference;
-
-    /**
-     * Determines from which quantity this discount is valid.
-     */
-    fromQuantity: number;
-
-    /**
-     * Product this discount is valid for.
-     */
-    articleRef: ApiObjectReference;
-
-    /**
-     * Manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
-     * Valid from.
-     */
-    validFrom: ScriptingDate;
-
-    /**
-     * Product group.
-     */
-    productGroupRef: ApiObjectReference;
-
-    /**
-     * Determines the discount type.
-     */
-    modifierType: PriceModifierType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Currency.
-     */
-    currencyRef: CurrencyReference;
-
-    /**
-     * Discount value.
-     */
-    modifierValue: number;
-
-    /**
-     * Price group.
-     */
-    priceGroupRef: ApiObjectReference;
-
-    /**
-     * Determines whether this is a sales or a purchase discount.
-     */
-    qualifier: ProductPriceQualifier;
-
-    /**
-     * Special offer price.
-     */
-    specialOfferPrice: boolean;
-
-    /**
-     * Discount group.
-     */
-    discountGroupRef: ApiObjectReference;
-
-    /**
-     * Valid until.
-     */
-    validUntil: ScriptingDate;
-
-    /**
-     * Determines the discount value type (fixed or percentage).
-     */
-    modifierValueType: ValueType;
-
-    /**
-     * Discount name.
-     */
-    modifierName: string;
+    get "accessoryMainArticleRef"(): ApiObjectReference | null;
+    set "accessoryMainArticleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Account the discount is valid for.
      */
-    accountRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Product this discount is valid for.
+     */
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Currency.
+     */
+    get "currencyRef"(): CurrencyReference | null;
+    set "currencyRef"(value: (CurrencyReference | Long) | null);
+
+    /**
+     * Customer group.
+     */
+    get "customerGroupRef"(): ApiObjectReference | null;
+    set "customerGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Discount group.
+     */
+    get "discountGroupRef"(): ApiObjectReference | null;
+    set "discountGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Determines from which quantity this discount is valid.
+     */
+    "fromQuantity": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Manufacturer.
+     */
+    get "manufacturerRef"(): ApiObjectReference | null;
+    set "manufacturerRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Discount name.
+     */
+    "modifierName": string | null;
+
+    /**
+     * Determines the discount type.
+     */
+    "modifierType": PriceModifierType | null;
+
+    /**
+     * Discount value.
+     */
+    "modifierValue": number | null;
+
+    /**
+     * Determines the discount value type (fixed or percentage).
+     */
+    "modifierValueType": ValueType | null;
+
+    /**
+     * Price group.
+     */
+    get "priceGroupRef"(): ApiObjectReference | null;
+    set "priceGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Product group.
+     */
+    get "productGroupRef"(): ApiObjectReference | null;
+    set "productGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Determines whether this is a sales or a purchase discount.
+     */
+    readonly "qualifier": ProductPriceQualifier | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference | null;
+    set "salesChannelRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Special offer price.
+     */
+    "specialOfferPrice": boolean;
+
+    /**
+     * Sub-listing the discount is valid for. It must belong to the article and the sales channel of the discount; the article is mandatory then.
+     */
+    get "subListingRef"(): ApiObjectReference | null;
+    set "subListingRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Supplier group.
+     */
+    get "supplierGroupRef"(): ApiObjectReference | null;
+    set "supplierGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Valid from.
+     */
+    "validFrom": ScriptingDate | null;
+
+    /**
+     * Valid until.
+     */
+    "validUntil": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ProductGroup {
 
     /**
-     * needed for data migration from third party applications
+     * Is the product group active?
      */
-    externalReference: string;
-
-    /**
-     * Customs tariff number.
-     */
-    customsTariffNumber: string;
-
-    /**
-     * Target trading margin.
-     */
-    targetTradingMargin: number;
-
-    /**
-     * main product group
-     */
-    mainGroupRef: ApiObjectReference;
+    readonly "active": boolean | null;
 
     /**
      * Custom field.
      */
-    custom: EavProductgroup;
+    "custom": EavProductgroup | null;
 
     /**
-     * Is the product group active?
+     * Customs tariff number.
      */
-    active: boolean;
+    "customsTariffNumber": string | null;
 
     /**
      * product group description
      */
-    description: string;
+    "description": string;
 
     /**
-     * product group name
+     * needed for data migration from third party applications
      */
-    label: string;
+    "externalReference": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * product group name
+     */
+    "label": string;
+
+    /**
+     * main product group
+     */
+    get "mainGroupRef"(): ApiObjectReference | null;
+    set "mainGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Target trading margin.
+     */
+    "targetTradingMargin": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ProductMainGroup {
 
     /**
-     * Target trading margin.
+     * Is the main product group active?
      */
-    targetTradingMargin: number;
+    readonly "active": boolean | null;
 
     /**
      * Custom field.
      */
-    custom: EavProductmaingroup;
-
-    /**
-     * Is the main product group active?
-     */
-    active: boolean;
+    "custom": EavProductmaingroup | null;
 
     /**
      * Main product group description.
      */
-    description: string;
-
-    /**
-     * Main product group.
-     */
-    label: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Main product group.
+     */
+    "label": string;
+
+    /**
+     * Target trading margin.
+     */
+    "targetTradingMargin": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ProductPrice {
@@ -11510,127 +11738,143 @@ export interface ProductPrice {
     /**
      * Main article this price is valid for.
      */
-    accessoryMainArticleRef: ApiObjectReference;
-
-    /**
-     * Customer group.
-     */
-    customerGroupRef: ApiObjectReference;
-
-    /**
-     * Purchase price for the calculation.
-     */
-    purchasePriceSource: PurchasePriceSource;
-
-    /**
-     * Determines from which quantity this price is valid.
-     */
-    fromQuantity: number;
-
-    /**
-     * Net price.
-     */
-    netPrice: number;
-
-    /**
-     * Gross price.
-     */
-    grossPrice: number;
-
-    /**
-     * Valid from.
-     */
-    validFrom: ScriptingDate;
-
-    /**
-     * Product group.
-     */
-    productGroupRef: ApiObjectReference;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Price group.
-     */
-    priceGroupRef: ApiObjectReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * VAT used for converting between net and gross.
-     */
-    usedTaxRate: TaxRate;
-
-    /**
-     * Supplier group.
-     */
-    supplierGroupRef: ApiObjectReference;
-
-    /**
-     * Product this price is valid for.
-     */
-    articleRef: ApiObjectReference;
-
-    /**
-     * Manufacturer.
-     */
-    manufacturerRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Currency.
-     */
-    currencyRef: CurrencyReference;
-
-    /**
-     * Surcharge value in the purchase price calculation.
-     */
-    modifierValue: number;
-
-    /**
-     * Determines whether this is a sales or a purchase price.
-     */
-    qualifier: ProductPriceQualifier;
-
-    /**
-     * Price base.
-     */
-    priceBase: ArticlePriceBase;
-
-    /**
-     * Special offer price.
-     */
-    specialOfferPrice: boolean;
-
-    /**
-     * Valid until.
-     */
-    validUntil: ScriptingDate;
-
-    /**
-     * Determines the surcharge type (fixed or percentage) in the purchase price calculation.
-     */
-    modifierValueType: ValueType;
+    get "accessoryMainArticleRef"(): ApiObjectReference | null;
+    set "accessoryMainArticleRef"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Account the price is valid for.
      */
-    accountRef: ApiObjectReference;
+    get "accountRef"(): ApiObjectReference | null;
+    set "accountRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Product this price is valid for.
+     */
+    get "articleRef"(): ApiObjectReference | null;
+    set "articleRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Currency.
+     */
+    get "currencyRef"(): CurrencyReference | null;
+    set "currencyRef"(value: (CurrencyReference | Long) | null);
+
+    /**
+     * Customer group.
+     */
+    get "customerGroupRef"(): ApiObjectReference | null;
+    set "customerGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Determines from which quantity this price is valid.
+     */
+    "fromQuantity": number | null;
+
+    /**
+     * Gross price.
+     */
+    "grossPrice": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Manufacturer.
+     */
+    get "manufacturerRef"(): ApiObjectReference | null;
+    set "manufacturerRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Surcharge value in the purchase price calculation.
+     */
+    "modifierValue": number | null;
+
+    /**
+     * Determines the surcharge type (fixed or percentage) in the purchase price calculation.
+     */
+    "modifierValueType": ValueType | null;
+
+    /**
+     * Net price.
+     */
+    "netPrice": number | null;
+
+    /**
+     * Price base.
+     */
+    "priceBase": ArticlePriceBase | null;
+
+    /**
+     * Price group.
+     */
+    get "priceGroupRef"(): ApiObjectReference | null;
+    set "priceGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Product group.
+     */
+    get "productGroupRef"(): ApiObjectReference | null;
+    set "productGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Purchase price for the calculation.
+     */
+    "purchasePriceSource": PurchasePriceSource | null;
+
+    /**
+     * Determines whether this is a sales or a purchase price.
+     */
+    readonly "qualifier": ProductPriceQualifier | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference | null;
+    set "salesChannelRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Special offer price.
+     */
+    "specialOfferPrice": boolean;
+
+    /**
+     * Sub-listing the price is valid for. It must belong to the article and the sales channel of the price.
+     */
+    get "subListingRef"(): ApiObjectReference | null;
+    set "subListingRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Supplier group.
+     */
+    get "supplierGroupRef"(): ApiObjectReference | null;
+    set "supplierGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * VAT used for converting between net and gross.
+     */
+    readonly "usedTaxRate": TaxRate | null;
+
+    /**
+     * Valid from.
+     */
+    "validFrom": ScriptingDate | null;
+
+    /**
+     * Valid until.
+     */
+    "validUntil": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ProductPriceOrigin {
@@ -11670,42 +11914,41 @@ export const enum PurchasePriceSource {
 export interface RecommendedRetailPrice {
 
     /**
-     * Country (ISO Alpha-2).
-     */
-    countryCode: CountryReference;
-
-    /**
      * Reference to the article.
      */
-    articleRef: ApiObjectReference;
+    get "articleRef"(): ApiObjectReference;
+    set "articleRef"(value: (ApiObjectReference | Long));
 
     /**
-     * Unique identifier of the Object
+     * Country (ISO Alpha-2).
      */
-    id: number;
-
-    /**
-     * Price.
-     */
-    value: number;
+    "countryCode": CountryReference | null;
 
     /**
      * Currency (ISO Alpha-3).
      */
-    currencyCode: CurrencyReference;
+    get "currencyCode"(): CurrencyReference;
+    set "currencyCode"(value: (CurrencyReference | Long));
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Unique identifier of the Object
      */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
-}
+    readonly "info": MetaInfo | null;
 
-export interface Referenceable {
+    /**
+     * Price.
+     */
+    "value": number;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum RegulationCode {
@@ -11723,450 +11966,461 @@ export const enum RegulationSet {
 export interface RequestDocument {
 
     /**
-     * Storage bin identifier for the incoming goods (when incomingGoodsPickTrolleyId is null).
+     * account-id to create a new Document
      */
-    incomingGoodsStorageBinId: number;
-
-    /**
-     * Document date.
-     */
-    documentDate: ScriptingDate;
-
-    /**
-     * Cash drawer identifier (for POS).
-     */
-    cashDrawerId: number;
-
-    /**
-     * Performance date.
-     */
-    performanceDate: ScriptingDate;
-
-    /**
-     * Deposit amount.
-     */
-    depositPaymentAmount: number;
-
-    /**
-     * For internal use: the Document delivery method.
-     */
-    deliveryMethodId: number;
-
-    /**
-     * External document number.
-     */
-    externalNumber: string;
-
-    /**
-     * For internal use: the Document performance country.
-     */
-    performanceCountryId: number;
-
-    /**
-     * Delivery approval of the document. If set, it overrides the delivery approval determined by the system.
-     */
-    deliveryApproved: boolean;
-
-    /**
-     * One or more POS payments.
-     */
-    posPayments: Array<DocumentPosPayment>;
-
-    /**
-     * Receipt details.
-     */
-    posDetail: DocumentPosDetail;
-
-    /**
-     * sales-channel-id to create a new Document
-     */
-    salesChannelId: number;
-
-    /**
-     * billing type
-     */
-    billingType: BillingType;
-
-    /**
-     * location-id to create a new Document
-     */
-    locationId: number;
-
-    /**
-     * For internal use: the Document payment method.
-     */
-    paymentMethodId: number;
-
-    /**
-     * For internal use: the Document delivery term.
-     */
-    deliveryTermId: number;
-
-    /**
-     * For internal use: the Document currency.
-     */
-    currencyId: number;
-
-    /**
-     * Document lines.
-     */
-    lines: Array<RequestDocumentLine>;
-
-    /**
-     * Payment reference from an external system, e.g. the transaction id of the payment provider.
-     */
-    externalPaymentReference: string;
+    "accountId": Long | null;
 
     /**
      * For internal use only: new lines for individually returned assembly components.
      */
-    assemblyComponentReturnsToAddOnTransfer: Array<AssemblyComponentReturnLine>;
+    "assemblyComponentReturnsToAddOnTransfer": Array<AssemblyComponentReturnLine> | null;
 
     /**
-     * POS register identifier (for POS).
+     * billing type
      */
-    posRegisterId: number;
-
-    /**
-     * Contract details.
-     */
-    contractDetail: DocumentContractDetail;
-
-    /**
-     * Default supplier when transferring from an order to supplier orders.
-     */
-    supplierAccountId: number;
-
-    /**
-     * For internal use: the Document payment term.
-     */
-    paymentTermId: number;
-
-    /**
-     * Schema custom fields.
-     */
-    custom: EavDocument;
-
-    /**
-     * target document type for document copy
-     */
-    targetDocumentType: DocumentType;
-
-    /**
-     * reference to the corresponding document in an external system
-     */
-    externalId: string;
-
-    /**
-     * Pick trolley identifier for the incoming goods (when incomingGoodsStorageBinId is null).
-     */
-    incomingGoodsPickTrolleyId: number;
-
-    /**
-     * For internal use: the Documents default Storage
-     */
-    defaultStorageId: number;
+    "billingType": BillingType | null;
 
     /**
      * calculation mode
      */
-    calculationMode: CalculationMode;
+    "calculationMode": CalculationMode | null;
 
     /**
      * Reason for the cancellation when creating a cash journal cancellation document.
      */
-    cancellationReasonRef: ApiCreatableReference;
+    get "cancellationReasonRef"(): ApiCreatableReference | null;
+    set "cancellationReasonRef"(value: (ApiCreatableReference | Long) | null);
 
     /**
-     * account-id to create a new Document
+     * Cash drawer identifier (for POS).
      */
-    accountId: number;
+    "cashDrawerId": Long | null;
 
     /**
-     * Document header and footer texts.
+     * Contract details.
      */
-    texts: Array<DocumentText>;
+    "contractDetail": DocumentContractDetail | null;
 
     /**
-     * Is this document processed by the picklist processing?
+     * For internal use: the Document currency.
      */
-    processedByPicklistProcessing: boolean;
+    "currencyId": Long | null;
+
+    /**
+     * Schema custom fields.
+     */
+    "custom": EavDocument | null;
+
+    /**
+     * For internal use: the Documents default Storage
+     */
+    "defaultStorageId": Long | null;
+
+    /**
+     * Delivery approval of the document. If set, it overrides the delivery approval determined by the system.
+     */
+    "deliveryApproved": boolean | null;
+
+    /**
+     * For internal use: the Document delivery method.
+     */
+    "deliveryMethodId": Long | null;
+
+    /**
+     * For internal use: the Document delivery term.
+     */
+    "deliveryTermId": Long | null;
+
+    /**
+     * Deposit amount.
+     */
+    "depositPaymentAmount": number | null;
+
+    /**
+     * Document date.
+     */
+    "documentDate": ScriptingDate | null;
+
+    /**
+     * reference to the corresponding document in an external system
+     */
+    "externalId": string | null;
+
+    /**
+     * External document number.
+     */
+    "externalNumber": string | null;
+
+    /**
+     * Payment reference from an external system, e.g. the transaction id of the payment provider.
+     */
+    "externalPaymentReference": string | null;
+
+    /**
+     * Pick trolley identifier for the incoming goods (when incomingGoodsStorageBinId is null).
+     */
+    "incomingGoodsPickTrolleyId": Long | null;
+
+    /**
+     * Storage bin identifier for the incoming goods (when incomingGoodsPickTrolleyId is null).
+     */
+    "incomingGoodsStorageBinId": Long | null;
+
+    /**
+     * Document lines.
+     */
+    "lines": Array<RequestDocumentLine> | null;
+
+    /**
+     * location-id to create a new Document
+     */
+    "locationId": Long | null;
+
+    /**
+     * For internal use: the Document payment method.
+     */
+    "paymentMethodId": Long | null;
+
+    /**
+     * For internal use: the Document payment term.
+     */
+    "paymentTermId": Long | null;
+
+    /**
+     * For internal use: the Document performance country.
+     */
+    "performanceCountryId": Long | null;
+
+    /**
+     * Performance date.
+     */
+    "performanceDate": ScriptingDate | null;
 
     /**
      * For internal use only: new lines to be created when transferring from a picklist.
      */
-    picklistLinesToAddOnTransfer: Array<PicklistLine>;
+    "picklistLinesToAddOnTransfer": Array<PicklistLine> | null;
+
+    /**
+     * Receipt details.
+     */
+    "posDetail": DocumentPosDetail | null;
+
+    /**
+     * One or more POS payments.
+     */
+    "posPayments": Array<DocumentPosPayment> | null;
+
+    /**
+     * POS register identifier (for POS).
+     */
+    "posRegisterId": Long | null;
 
     /**
      * Document discounts.
      */
-    priceModifiers: Array<RequestDocumentPriceModifier>;
+    "priceModifiers": Array<RequestDocumentPriceModifier> | null;
+
+    /**
+     * Is this document processed by the picklist processing?
+     */
+    "processedByPicklistProcessing": boolean;
+
+    /**
+     * sales-channel-id to create a new Document
+     */
+    "salesChannelId": Long | null;
+
+    /**
+     * Default supplier when transferring from an order to supplier orders.
+     */
+    "supplierAccountId": Long | null;
+
+    /**
+     * target document type for document copy
+     */
+    "targetDocumentType": DocumentType | null;
+
+    /**
+     * Document header and footer texts.
+     */
+    "texts": Array<DocumentText> | null;
 }
 
 export interface RequestDocumentLine {
 
     /**
-     * Storage bin identifier for the incoming goods (when `incomingGoodsPickTrolleyId` is null).
-     */
-    incomingGoodsStorageBinId: number;
-
-    /**
-     * Performance date.
-     */
-    performanceDate: ScriptingDate;
-
-    /**
-     * Document line return details.
-     */
-    returnDetail: DocumentLineReturnDetail;
-
-    /**
-     * Should the source line be marked as completed after a successful processing?
-     */
-    markCompleted: boolean;
-
-    /**
-     * Article description.
-     */
-    description: string;
-
-    /**
-     * Price origin.
-     */
-    priceOrigin: ProductPriceOrigin;
-
-    /**
-     * Document line receipt details.
-     */
-    posDetail: DocumentLinePosDetail;
-
-    /**
-     * Total line price (optional).
-     */
-    totalLinePrice: number;
-
-    /**
-     * Referenced document line identifier (optional).
-     */
-    refLineId: number;
-
-    /**
-     * The affected voucher: for VOUCHER_REDEMPTION the one to redeem, for VOUCHER_SALE on return, credit note or cancellation the returned one
-     */
-    voucherId: number;
-
-    /**
-     * Commissions for this document line.
-     */
-    commissions: Array<RequestDocumentLineCommission>;
-
-    /**
-     * Finance details.
-     */
-    financeBooking: DocumentFinanceBooking;
-
-    /**
-     * Line type.
-     */
-    lineType: DocumentLineType;
-
-    /**
-     * For internal use: the tax rate in percent.
-     */
-    taxPercent: number;
-
-    /**
-     * Is this drop shipping?
-     */
-    dropShippingPolicy: DropShippingPolicy;
-
-    /**
-     * Scanned code of the preprinted voucher card (VOUCHER_SALE of a voucher type with scanned codes only)
-     */
-    voucherCode: string;
-
-    /**
-     * Storage identifier (optional).
-     */
-    storageId: number;
-
-    /**
-     * Article position number.
-     */
-    positionOfArticleLine: number;
-
-    /**
-     * Document line contract details.
-     */
-    contractDetail: DocumentContractDetail;
-
-    /**
-     * Required for converting a customer order into a supplier order.
-     */
-    supplierAccountId: number;
-
-    mainArticleLinePosition: number;
-
-    /**
-     * Quantity to process in this transaction.
-     */
-    quantity: number;
-
-    /**
-     * Shipping costs with conditions.
-     */
-    shippingCostDetail: RequestDocumentLineShippingCostDetail;
-
-    /**
-     * For internal use: the custom fields.
-     */
-    custom: EavDocumentline;
-
-    /**
-     * Fabrication document details.
-     */
-    fabricationDetail: RequestDocumentLineFabricationDetail;
-
-    /**
      * Article identifier of this line (optional).
      */
-    articleId: number;
-
-    /**
-     * Note on the open item line - transferred into the open item comment on closing.
-     */
-    settledOpenItemComment: string;
-
-    /**
-     * Document line identifier in the current document.
-     */
-    lineId: number;
-
-    /**
-     * Reference to the corresponding line in an external system.
-     */
-    externalId: string;
-
-    /**
-     * Pick trolley identifier for the incoming goods (when `incomingGoodsStorageBinId` is null).
-     */
-    incomingGoodsPickTrolleyId: number;
-
-    /**
-     * Bundle article the received goods of this line are converted into (optional).
-     */
-    onGoodsArrivalConvertIntoBundleArticleId: number;
-
-    /**
-     * Identifier of the open item to settle (only for OPEN_ITEM_SETTLEMENT).
-     */
-    settledOpenItemId: number;
-
-    /**
-     * Document line commission origin.
-     */
-    commissionOrigin: DocumentCommissionOrigin;
-
-    /**
-     * Texts for this line (optional).
-     */
-    texts: Array<RequestDocumentText>;
-
-    /**
-     * Voucher type of the sales line (VOUCHER_SALE only)
-     */
-    voucherTypeId: number;
-
-    /**
-     * Article name.
-     */
-    name: string;
-
-    /**
-     * Price modifiers for this line (optional).
-     */
-    priceModifiers: Array<RequestDocumentPriceModifier>;
-
-    /**
-     * For internal use: the external article number.
-     */
-    externalArticleNumber: string;
-
-    /**
-     * Source document line identifier.
-     */
-    sourceLineId: number;
+    "articleId": Long | null;
 
     /**
      * Bookings for this document line.
      */
-    bookings: Array<RequestDocumentLineBooking>;
+    "bookings": Array<RequestDocumentLineBooking> | null;
+
+    /**
+     * Document line commission origin.
+     */
+    "commissionOrigin": DocumentCommissionOrigin | null;
+
+    /**
+     * Commissions for this document line.
+     */
+    "commissions": Array<RequestDocumentLineCommission> | null;
+
+    /**
+     * Document line contract details.
+     */
+    "contractDetail": DocumentContractDetail | null;
+
+    /**
+     * For internal use: the custom fields.
+     */
+    "custom": EavDocumentline | null;
+
+    /**
+     * Article description.
+     */
+    "description": string | null;
 
     /**
      * Trigger the label printing for this line.
      */
-    doLabelPrint: boolean;
+    "doLabelPrint": boolean | null;
+
+    /**
+     * Is this drop shipping?
+     */
+    "dropShippingPolicy": DropShippingPolicy | null;
+
+    /**
+     * For internal use: the external article number.
+     */
+    "externalArticleNumber": string | null;
+
+    /**
+     * Reference to the corresponding line in an external system.
+     */
+    "externalId": string | null;
+
+    /**
+     * Fabrication document details.
+     */
+    "fabricationDetail": RequestDocumentLineFabricationDetail | null;
+
+    /**
+     * Finance details.
+     */
+    "financeBooking": DocumentFinanceBooking | null;
+
+    /**
+     * Shall the storage of the source line be ignored?
+     */
+    "ignoreSourceLineStorage": boolean;
+
+    /**
+     * Pick trolley identifier for the incoming goods (when `incomingGoodsStorageBinId` is null).
+     */
+    "incomingGoodsPickTrolleyId": Long | null;
+
+    /**
+     * Storage bin identifier for the incoming goods (when `incomingGoodsPickTrolleyId` is null).
+     */
+    "incomingGoodsStorageBinId": Long | null;
+
+    /**
+     * Document line identifier in the current document.
+     */
+    "lineId": Long | null;
+
+    /**
+     * Line type.
+     */
+    "lineType": DocumentLineType | null;
+
+    "mainArticleLinePosition": number | null;
+
+    /**
+     * Should the source line be marked as completed after a successful processing?
+     */
+    "markCompleted": boolean | null;
+
+    /**
+     * Article name.
+     */
+    "name": string | null;
+
+    /**
+     * Bundle article the received goods of this line are converted into (optional).
+     */
+    "onGoodsArrivalConvertIntoBundleArticleId": Long | null;
+
+    /**
+     * Performance date.
+     */
+    "performanceDate": ScriptingDate | null;
+
+    /**
+     * Document line receipt details.
+     */
+    "posDetail": DocumentLinePosDetail | null;
+
+    /**
+     * Article position number.
+     */
+    "positionOfArticleLine": number | null;
+
+    /**
+     * Price modifiers for this line (optional).
+     */
+    "priceModifiers": Array<RequestDocumentPriceModifier> | null;
+
+    /**
+     * Price origin.
+     */
+    "priceOrigin": ProductPriceOrigin | null;
 
     /**
      * Article price of this line (optional).
      */
-    productPrice: number;
+    "productPrice": number | null;
+
+    /**
+     * Quantity to process in this transaction.
+     */
+    "quantity": number | null;
+
+    /**
+     * Referenced document line identifier (optional).
+     */
+    "refLineId": Long | null;
+
+    /**
+     * Document line return details.
+     */
+    "returnDetail": DocumentLineReturnDetail | null;
+
+    /**
+     * Note on the open item line - transferred into the open item comment on closing.
+     */
+    "settledOpenItemComment": string | null;
+
+    /**
+     * Identifier of the open item to settle (only for OPEN_ITEM_SETTLEMENT).
+     */
+    "settledOpenItemId": Long | null;
+
+    /**
+     * Shipping costs with conditions.
+     */
+    "shippingCostDetail": RequestDocumentLineShippingCostDetail | null;
+
+    /**
+     * Source document line identifier.
+     */
+    "sourceLineId": Long | null;
+
+    /**
+     * Storage identifier (optional).
+     */
+    "storageId": Long | null;
+
+    /**
+     * Required for converting a customer order / offer into a supplier order / offer.
+     */
+    "supplierAccountId": Long | null;
+
+    /**
+     * For internal use: the tax liability is reversed (reverse charge).
+     */
+    "taxLiabilityReversed": boolean | null;
+
+    /**
+     * For internal use: the tax rate in percent.
+     */
+    "taxPercent": number | null;
+
+    /**
+     * Texts for this line (optional).
+     */
+    "texts": Array<RequestDocumentText> | null;
+
+    /**
+     * Total line price (optional).
+     */
+    "totalLinePrice": number | null;
+
+    /**
+     * Scanned code of the preprinted voucher card (VOUCHER_SALE of a voucher type with scanned codes only)
+     */
+    "voucherCode": string | null;
+
+    /**
+     * The affected voucher: for VOUCHER_REDEMPTION the one to redeem, for VOUCHER_SALE on return, credit note or cancellation the returned one
+     */
+    "voucherId": Long | null;
+
+    /**
+     * Voucher type of the sales line (VOUCHER_SALE only)
+     */
+    "voucherTypeId": Long | null;
 }
 
 export interface RequestDocumentLineBooking {
 
     /**
-     * Identifier of a serial number to book, if any.
-     */
-    serialNumberId: number;
-
-    /**
      * Booked quantity.
      */
-    quantity: number;
+    "quantity": number;
 
     /**
-     * Identifier of the storage bin booked to.
+     * Identifier of a serial number to book, if any.
      */
-    storageBinId: number;
+    "serialNumberId": Long | null;
 
     /**
      * Booked source DocumentLineComponent identifier.
      */
-    sourceComponentId: number;
+    "sourceComponentId": Long | null;
+
+    /**
+     * Identifier of the storage bin booked to.
+     */
+    "storageBinId": Long;
 }
 
 export interface RequestDocumentLineCommission {
 
     /**
-     * Commission type.
+     * Comment.
      */
-    valueType: ValueType;
-
-    /**
-     * Origin.
-     */
-    origin: DocumentCommissionOrigin;
+    "comment": string | null;
 
     /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
-     * Comment.
+     * Origin.
      */
-    comment: string;
-
-    /**
-     * Commission percentage or value.
-     */
-    value: number;
+    "origin": DocumentCommissionOrigin;
 
     /**
      * Sales agent.
      */
-    salesAgentAccountRef: Account;
+    "salesAgentAccountRef": Account;
+
+    /**
+     * Commission percentage or value.
+     */
+    "value": number;
+
+    /**
+     * Commission type.
+     */
+    "valueType": ValueType;
 }
 
 export interface RequestDocumentLineFabricationDetail {
@@ -12174,66 +12428,66 @@ export interface RequestDocumentLineFabricationDetail {
     /**
      * Fill this only when the serial numbers are to be determined manually before the fabrication starts.
      */
-    fabricationSerialNumbers: Array<FabricationSerialNumber>;
+    "fabricationSerialNumbers": Array<FabricationSerialNumber> | null;
 }
 
 export interface RequestDocumentLineShippingCostDetail {
 
     /**
-     * Were the shipping costs entered manually?
-     */
-    manualCosts: boolean;
-
-    /**
      * No shipping costs (free shipping).
      */
-    freeShipping: boolean;
+    "freeShipping": boolean;
+
+    /**
+     * Were the shipping costs entered manually?
+     */
+    "manualCosts": boolean;
 
     /**
      * Purchase price in base currency.
      */
-    purchasePrice: number;
+    "purchasePrice": number | null;
 }
 
 export interface RequestDocumentPriceModifier {
 
     /**
-     * Source of price modifier
-     */
-    sourceType: DocumentPriceModifier$PriceModifierSourceType;
-
-    /**
-     * modifierValue of this line
-     */
-    modifierValue: number;
-
-    /**
-     * value-type of modifier of this line
-     */
-    valueType: ValueType;
-
-    /**
      * modifierName of this line
      */
-    modifierName: string;
+    "modifierName": string | null;
 
     /**
      * type of this price modifier (discount/surcharge)
      */
-    modifierType: PriceModifierType;
+    "modifierType": PriceModifierType;
+
+    /**
+     * modifierValue of this line
+     */
+    "modifierValue": number;
+
+    /**
+     * Source of price modifier
+     */
+    "sourceType": DocumentPriceModifier$PriceModifierSourceType | null;
+
+    /**
+     * value-type of modifier of this line
+     */
+    "valueType": ValueType;
 }
 
 export interface RequestDocumentText {
 
     /**
-     * header or footer text
-     */
-    textPosition: TextPosition;
-
-    /**
      * text content
      */
-    content: string;
+    "content": string | null;
+
+    /**
+     * header or footer text
+     */
+    "textPosition": TextPosition | null;
 }
 
 export const enum ReturnCategory {
@@ -12247,122 +12501,128 @@ export const enum ReturnCategory {
 export interface RevenueCalculation {
 
     /**
-     * Contribution margin (absolute).
-     */
-    revenue: number;
-
-    /**
-     * Net revenue.
-     */
-    salesValue: number;
-
-    /**
      * Purchase price.
      */
-    productPurchasePrice: number;
+    readonly "productPurchasePrice": number | null;
+
+    /**
+     * Contribution margin (absolute).
+     */
+    readonly "revenue": number | null;
 
     /**
      * Contribution margin (percent).
      */
-    revenueInPercent: number;
+    readonly "revenueInPercent": number | null;
+
+    /**
+     * Net revenue.
+     */
+    readonly "salesValue": number | null;
 }
 
 export interface SalesAgent {
 
     /**
-     * Note.
+     * accounting number
      */
-    note: string;
-
-    /**
-     * is sales agent taxable
-     */
-    taxable: boolean;
-
-    /**
-     * reference to the delivery method
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Custom fields.
-     */
-    custom: EavSalesagent;
+    "accountingNumber": string | null;
 
     /**
      * active true/false
      */
-    active: boolean;
-
-    /**
-     * reference to the payment term
-     */
-    paymentTermRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * commission type of sales agent
-     */
-    commissionType: SalesAgentCommissionType;
-
-    /**
-     * reference to the delivery term
-     */
-    deliveryTermRef: ApiObjectReference;
-
-    /**
-     * number of sales agent
-     */
-    number: string;
-
-    /**
-     * reference to the tax rate
-     */
-    taxRateRef: ApiObjectReference;
-
-    /**
-     * country code performance country IsoAlpha3
-     */
-    performanceCountryCode: string;
-
-    /**
-     * reference to the assigned user
-     */
-    userRef: ApiObjectReference;
+    readonly "active": boolean | null;
 
     /**
      * billing type
      */
-    billingType: AccountBillingType;
+    "billingType": AccountBillingType;
 
     /**
-     * reference to the payment method
+     * commission type of sales agent
      */
-    paymentMethodRef: ApiObjectReference;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "commissionType": SalesAgentCommissionType;
 
     /**
      * currency code  IsoAlpha3
      */
-    currencyCode: string;
+    "currencyCode": string | null;
 
     /**
-     * accounting number
+     * Custom fields.
      */
-    accountingNumber: string;
+    "custom": EavSalesagent | null;
+
+    /**
+     * reference to the delivery method
+     */
+    get "deliveryMethodRef"(): ApiObjectReference;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * reference to the delivery term
+     */
+    get "deliveryTermRef"(): ApiObjectReference;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * number of sales agent
+     */
+    "number": string | null;
+
+    /**
+     * reference to the payment method
+     */
+    get "paymentMethodRef"(): ApiObjectReference;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * reference to the payment term
+     */
+    get "paymentTermRef"(): ApiObjectReference;
+    set "paymentTermRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * country code performance country IsoAlpha3
+     */
+    "performanceCountryCode": string | null;
+
+    /**
+     * reference to the tax rate
+     */
+    get "taxRateRef"(): ApiObjectReference;
+    set "taxRateRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * is sales agent taxable
+     */
+    "taxable": boolean;
+
+    /**
+     * reference to the assigned user
+     */
+    get "userRef"(): ApiObjectReference | null;
+    set "userRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum SalesAgentCommissionType {
@@ -12374,54 +12634,54 @@ export const enum SalesAgentCommissionType {
 export interface Scenario {
 
     /**
-     * Scenario identifier.
+     * Scenario description.
      */
-    identifier: string;
+    "description": string | null;
 
     /**
      * Dimension definition.
      */
-    dimDefinitions: Array<ScenarioDimension>;
+    "dimDefinitions": Array<ScenarioDimension> | null;
 
     /**
      * Fact and data definition.
      */
-    factDefinitions: Array<ScenarioFactDef>;
-
-    /**
-     * Data source the scenario distributes
-     */
-    sourceType: Scenario$ScenarioSource;
-
-    /**
-     * Scenario description.
-     */
-    description: string;
-
-    /**
-     * Scenario description.
-     */
-    label: string;
+    "factDefinitions": Array<ScenarioFactDef> | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Scenario identifier.
      */
-    version: number;
-
-    /**
-     * Start date for the calculation (optional).
-     */
-    startDate: ScriptingDate;
+    readonly "identifier": string | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Scenario description.
+     */
+    "label": string | null;
+
+    /**
+     * Data source the scenario distributes
+     */
+    "sourceType": Scenario$ScenarioSource | null;
+
+    /**
+     * Start date for the calculation (optional).
+     */
+    "startDate": ScriptingDate | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum Scenario$ScenarioSource {
@@ -12434,39 +12694,41 @@ export const enum Scenario$ScenarioSource {
 export interface ScenarioActualValue {
 
     /**
-     * Reference to a ScenarioDimDef.
+     * Reference to a scenario dimension value.
      */
-    scenarioDimRef: ApiObjectReference;
-
-    /**
-     * Weighting.
-     */
-    weight: number;
+    get "dimValueRef"(): ApiObjectReference;
+    set "dimValueRef"(value: (ApiObjectReference | Long));
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Reference to the LookupReference.
-     */
-    referenceId: number;
-
-    /**
-     * Reference to a scenario dimension value.
-     */
-    dimValueRef: ApiObjectReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Reference to the LookupReference.
+     */
+    "referenceId": Long;
+
+    /**
+     * Reference to a ScenarioDimDef.
+     */
+    get "scenarioDimRef"(): ApiObjectReference;
+    set "scenarioDimRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
+
+    /**
+     * Weighting.
+     */
+    "weight": number | null;
 }
 
 export interface ScenarioDimension {
@@ -12474,98 +12736,98 @@ export interface ScenarioDimension {
     /**
      * Distribution key values.
      */
-    definedValues: Array<ScenarioDimensionValue>;
+    "definedValues": Array<ScenarioDimensionValue> | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Distribution key - key or group.
-     */
-    key: string;
-
-    /**
-     * Can several keys be used in the distribution?
-     */
-    multiSelect: boolean;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Distribution key - key or group.
+     */
+    "key": string;
+
+    /**
+     * Can several keys be used in the distribution?
+     */
+    "multiSelect": boolean | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ScenarioDimensionValue {
 
     /**
-     * Sort order.
-     */
-    sortOrder: number;
-
-    /**
      * Is the value still active and selectable?
      */
-    active: boolean;
-
-    /**
-     * Value.
-     */
-    label: string;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
+    "active": boolean | null;
 
     /**
      * Is this the fallback value?
      */
-    fallback: boolean;
+    "fallback": boolean | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Unique identifier of the Object
      */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Value.
+     */
+    "label": string | null;
+
+    /**
+     * Sort order.
+     */
+    readonly "sortOrder": Long | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ScenarioFactDef {
 
     /**
-     * Attribute name.
-     */
-    factAttribute: string;
-
-    /**
      * Attribute type.
      */
-    attributeType: ScenarioFactDef$FactType;
+    "attributeType": ScenarioFactDef$FactType;
+
+    /**
+     * Attribute name.
+     */
+    "factAttribute": string;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ScenarioFactDef$FactType {
@@ -12576,112 +12838,51 @@ export const enum ScenarioFactDef$FactType {
 }
 
 /**
- * Ausgabe-Anforderung
+ * Output request
  */
 export interface ScriptOutputRequest {
 
     /**
-     * setzt einen freien Platzhalter-Parameter, im Template als [(${arg$.<key>})] nutzbar
+     * Sets a free placeholder parameter, usable in the template as [(${arg$.<key>})]
      * 
-     * @param {string} key - Name des Platzhalters
-     * @param {object} value - Wert des Platzhalters
+     * @param {string} key - Name of the placeholder
+     * @param {object} value - Value of the placeholder
      * @return {ScriptOutputRequest} 
      */
-    arg(key: string, value: object): ScriptOutputRequest;
+    arg(key: string, value: object | null): ScriptOutputRequest;
 
     /**
-     * setzt den Ausgabetyp auf Mail
+     * Adds a DMS document (by ID) as a mail attachment
      * 
+     * @param {Long} shelfDocumentId - ID of the DMS document
      * @return {ScriptOutputRequest} 
      */
-    outputMail(): ScriptOutputRequest;
+    attachDocument(shelfDocumentId: Long): ScriptOutputRequest;
 
     /**
-     * setzt den Ausgabetyp auf Drucken
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputPrint(): ScriptOutputRequest;
-
-    /**
-     * setzt den Ausgabetyp auf User-Message
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputUserMessage(): ScriptOutputRequest;
-
-    /**
-     * setzt den Ausgabetyp auf File-Export
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputFileExport(): ScriptOutputRequest;
-
-    /**
-     * setzt den Ausgabetyp auf reine DMS-Ablage
-     * 
-     * @return {ScriptOutputRequest} 
-     */
-    outputDmsOnly(): ScriptOutputRequest;
-
-    /**
-     * fügt emailadresse und alias einer ausgabe hinzu
-     * 
-     * @param {number} userId - setzt die Userid
-     * @param {string} emailAddress - setzt die emailAddress
-     * @param {string} alias - setzt den Alias
-     * @return {ScriptOutputRequest} 
-     */
-    userRecipient(userId: number, emailAddress: string, alias: string): ScriptOutputRequest;
-
-    /**
-     * fügt ein DMS-Dokument (per ID) als Mail-Anhang hinzu
-     * 
-     * @param {number} shelfDocumentId - ID des DMS-Dokuments
-     * @return {ScriptOutputRequest} 
-     */
-    attachDocument(shelfDocumentId: number): ScriptOutputRequest;
-
-    /**
-     * setzt den user-id
-     * 
-     * @param {number} userId - 
-     * @return {ScriptOutputRequest} 
-     */
-    setUserId(userId: number): ScriptOutputRequest;
-
-    /**
-     * setzt den export-filename
+     * Sets the export file name
      * 
      * @param {string} exportFilename - 
      * @return {ScriptOutputRequest} 
      */
-    exportFilename(exportFilename: string): ScriptOutputRequest;
+    exportFilename(exportFilename: string | null): ScriptOutputRequest;
 
     /**
-     * setzt den Ausgabetyp
-     * 
-     * @param {string} outputType - 
-     * @return {ScriptOutputRequest} 
-     */
-    outputType(outputType: string): ScriptOutputRequest;
-
-    /**
-     * setzt den report-group-identifier
+     * Sets the report group identifier
      * 
      * @param {string} groupIdentifier - 
      * @return {ScriptOutputRequest} 
      */
-    groupIdentifier(groupIdentifier: string): ScriptOutputRequest;
+    groupIdentifier(groupIdentifier: string | null): ScriptOutputRequest;
 
     /**
-     * fügt emailadresse und alias einer ausgabe hinzu
+     * Adds an email address and alias to the output
      * 
-     * @param {string} emailAddress - setzt die EmailAddress
-     * @param {string} alias - setzt den Alias
+     * @param {string} emailAddress - Sets the email address
+     * @param {string} alias - Sets the alias
      * @return {ScriptOutputRequest} 
      */
-    mailRecipient(emailAddress: string, alias: string): ScriptOutputRequest;
+    mailRecipient(emailAddress: string, alias: string | null): ScriptOutputRequest;
 
     /**
      * adds an email address with alias and delivery type (TO, CC, BCC) to the output
@@ -12691,176 +12892,84 @@ export interface ScriptOutputRequest {
      * @param {OutputQueueRecipientEmbedded$DeliveryType} deliveryType - the delivery type: TO, CC or BCC
      * @return {ScriptOutputRequest} 
      */
-    mailRecipient(emailAddress: string, alias: string, deliveryType: OutputQueueRecipientEmbedded$DeliveryType): ScriptOutputRequest;
+    mailRecipient(emailAddress: string, alias: string | null, deliveryType: OutputQueueRecipientEmbedded$DeliveryType): ScriptOutputRequest | null;
+
+    /**
+     * Sets the output type to DMS storage only
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputDmsOnly(): ScriptOutputRequest;
+
+    /**
+     * Sets the output type to file export
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputFileExport(): ScriptOutputRequest;
+
+    /**
+     * Sets the output type to mail
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputMail(): ScriptOutputRequest;
+
+    /**
+     * Sets the output type to printing
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputPrint(): ScriptOutputRequest;
+
+    /**
+     * Sets the output type
+     * 
+     * @param {string} outputType - 
+     * @return {ScriptOutputRequest} 
+     */
+    outputType(outputType: string | null): ScriptOutputRequest;
+
+    /**
+     * Sets the output type to user message
+     * 
+     * @return {ScriptOutputRequest} 
+     */
+    outputUserMessage(): ScriptOutputRequest;
+
+    /**
+     * Sets the user ID
+     * 
+     * @param {Long} userId - 
+     * @return {ScriptOutputRequest} 
+     */
+    setUserId(userId: Long | null): ScriptOutputRequest;
+
+    /**
+     * Adds an user recipient to the output
+     * 
+     * @param {Long} userId - Sets the user id
+     * @param {string} emailAddress - Sets the email address
+     * @param {string} alias - Sets the alias
+     * @return {ScriptOutputRequest} 
+     */
+    userRecipient(userId: Long, emailAddress: string | null, alias: string | null): ScriptOutputRequest;
 }
 
 /**
- * Datentyp für Datumswerte
+ * Data type for date values
  */
 export interface ScriptingDate {
 
     /**
-     * Ist dieser Datumswert zeitlich gleich dem anderen Datumswert?
+     * Creates a date-time value at the start of the day based on this date value
      * 
-     * @param {ScriptingDate} other - The other date value
-     * @return {boolean} 
+     * @return {ScriptingDateTime} 
      */
-    isEqual(other: ScriptingDate): boolean;
+    atStartOfDay(): ScriptingDateTime;
 
     /**
-     * Liefert das Jahr aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getYear(): number;
-
-    /**
-     * Liefert den Monat (1-12) aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getMonthValue(): number;
-
-    /**
-     * Liefert den Tag des Monats (1-31) aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getDayOfMonth(): number;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und addierte Tage zum Datumswert
-     * 
-     * @param {number} days - 
-     * @return {ScriptingDate} 
-     */
-    plusDays(days: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und subtrahiert Tage vom Datumswert
-     * 
-     * @param {number} days - 
-     * @return {ScriptingDate} 
-     */
-    minusDays(days: number): ScriptingDate;
-
-    /**
-     * Ist dieser Datumswert zeitlich hinter dem anderen Datumswert?
-     * 
-     * @param {ScriptingDate} other - The other date value
-     * @return {boolean} 
-     */
-    isAfter(other: ScriptingDate): boolean;
-
-    /**
-     * Ist dieser Datumswert zeitlich vor dem anderen Datumswert?
-     * 
-     * @param {ScriptingDate} other - The other date value
-     * @return {boolean} 
-     */
-    isBefore(other: ScriptingDate): boolean;
-
-    /**
-     * Liegt das Datum in einem Schaltjahr?
-     * 
-     * @return {boolean} 
-     */
-    isLeapYear(): boolean;
-
-    /**
-     * Anzahl Tage im Monat des Datumswerts
-     * 
-     * @return {number} 
-     */
-    lengthOfMonth(): number;
-
-    /**
-     * Anzahl Tage im Jahr des Datumswerts
-     * 
-     * @return {number} 
-     */
-    lengthOfYear(): number;
-
-    /**
-     * Liefert den Wochentag (1-7 = Mo-So) aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getDayOfWeek(): number;
-
-    /**
-     * Liefert den Tag des Jahres (1-365/366) aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getDayOfYear(): number;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und ersetzt den Tag des Monats (1-31)
-     * 
-     * @param {number} dayOfMonth - 
-     * @return {ScriptingDate} 
-     */
-    withDayOfMonth(dayOfMonth: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und ersetzt den Tag des Jahres (1-365/366)
-     * 
-     * @param {number} dayOfYear - 
-     * @return {ScriptingDate} 
-     */
-    withDayOfYear(dayOfYear: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und addierte Wochen zum Datumswert
-     * 
-     * @param {number} weeks - 
-     * @return {ScriptingDate} 
-     */
-    plusWeeks(weeks: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und ersetzt den Monat (1-12)
-     * 
-     * @param {number} month - 
-     * @return {ScriptingDate} 
-     */
-    withMonth(month: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und addierte Monate zum Datumswert
-     * 
-     * @param {number} months - 
-     * @return {ScriptingDate} 
-     */
-    plusMonths(months: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und ersetzt das Jahr
-     * 
-     * @param {number} year - 
-     * @return {ScriptingDate} 
-     */
-    withYear(year: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und addierte Jahre zum Datumswert
-     * 
-     * @param {number} years - 
-     * @return {ScriptingDate} 
-     */
-    plusYears(years: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und subtrahiert Monate vom Datumswert
-     * 
-     * @param {number} months - 
-     * @return {ScriptingDate} 
-     */
-    minusMonths(months: number): ScriptingDate;
-
-    /**
-     * Erstellt einen Datum-Zeit-Wert auf Basis dieses Datumswerts
+     * Creates a date-time value based on this date value
      * 
      * @param {number} hour - 
      * @param {number} minute - 
@@ -12870,134 +12979,245 @@ export interface ScriptingDate {
     atTime(hour: number, minute: number, second: number): ScriptingDateTime;
 
     /**
-     * Neuer Datumswert aus diesem Datumswert und subtrahiert Jahre vom Datumswert
-     * 
-     * @param {number} years - 
-     * @return {ScriptingDate} 
-     */
-    minusYears(years: number): ScriptingDate;
-
-    /**
-     * Neuer Datumswert aus diesem Datumswert und subtrahiert Wochen vom Datumswert
-     * 
-     * @param {number} weeks - 
-     * @return {ScriptingDate} 
-     */
-    minusWeeks(weeks: number): ScriptingDate;
-
-    /**
-     * Erstellt einen Datum-Zeit-Wert zu Beginn des Tages auf Basis dieses Datumswerts
-     * 
-     * @return {ScriptingDateTime} 
-     */
-    atStartOfDay(): ScriptingDateTime;
-}
-
-/**
- * Datentyp für Datum-Zeit-Werte
- */
-export interface ScriptingDateTime {
-
-    /**
-     * Ist dieser Datum-Zeit-Wert zeitlich gleich dem anderen Datum-Zeit-Wert?
-     * 
-     * @param {ScriptingDateTime} other - The other date-time value
-     * @return {boolean} 
-     */
-    isEqual(other: ScriptingDateTime): boolean;
-
-    /**
-     * Liefert das Jahr aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getYear(): number;
-
-    /**
-     * Liefert den Monat (1-12) aus dem Datumswert
-     * 
-     * @return {number} 
-     */
-    getMonthValue(): number;
-
-    /**
-     * Liefert den Tag des Monats (1-31) aus dem Datumswert
+     * Returns the day of the month (1-31) of the date value
      * 
      * @return {number} 
      */
     getDayOfMonth(): number;
 
     /**
-     * Liefert die Stunde (0-23) aus diesem Datum-Zeit-Werts
+     * Returns the day of the week (1-7 = Mon-Sun) of the date value
+     * 
+     * @return {number} 
+     */
+    getDayOfWeek(): number;
+
+    /**
+     * Returns the day of the year (1-365/366) of the date value
+     * 
+     * @return {number} 
+     */
+    getDayOfYear(): number;
+
+    /**
+     * Returns the month (1-12) of the date value
+     * 
+     * @return {number} 
+     */
+    getMonthValue(): number;
+
+    /**
+     * Returns the year of the date value
+     * 
+     * @return {number} 
+     */
+    getYear(): number;
+
+    /**
+     * Is this date value after the other date value?
+     * 
+     * @param {ScriptingDate} other - The other date value
+     * @return {boolean} 
+     */
+    isAfter(other: ScriptingDate): boolean;
+
+    /**
+     * Is this date value before the other date value?
+     * 
+     * @param {ScriptingDate} other - The other date value
+     * @return {boolean} 
+     */
+    isBefore(other: ScriptingDate): boolean;
+
+    /**
+     * Is this date value equal to the other date value?
+     * 
+     * @param {ScriptingDate} other - The other date value
+     * @return {boolean} 
+     */
+    isEqual(other: ScriptingDate): boolean;
+
+    /**
+     * Is the date in a leap year?
+     * 
+     * @return {boolean} 
+     */
+    isLeapYear(): boolean;
+
+    /**
+     * Number of days in the month of the date value
+     * 
+     * @return {number} 
+     */
+    lengthOfMonth(): number;
+
+    /**
+     * Number of days in the year of the date value
+     * 
+     * @return {number} 
+     */
+    lengthOfYear(): number;
+
+    /**
+     * New date value based on this date value with the given days subtracted
+     * 
+     * @param {Long} days - 
+     * @return {ScriptingDate} 
+     */
+    minusDays(days: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given months subtracted
+     * 
+     * @param {Long} months - 
+     * @return {ScriptingDate} 
+     */
+    minusMonths(months: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given weeks subtracted
+     * 
+     * @param {Long} weeks - 
+     * @return {ScriptingDate} 
+     */
+    minusWeeks(weeks: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given years subtracted
+     * 
+     * @param {Long} years - 
+     * @return {ScriptingDate} 
+     */
+    minusYears(years: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given days added
+     * 
+     * @param {Long} days - 
+     * @return {ScriptingDate} 
+     */
+    plusDays(days: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given months added
+     * 
+     * @param {Long} months - 
+     * @return {ScriptingDate} 
+     */
+    plusMonths(months: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given weeks added
+     * 
+     * @param {Long} weeks - 
+     * @return {ScriptingDate} 
+     */
+    plusWeeks(weeks: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the given years added
+     * 
+     * @param {Long} years - 
+     * @return {ScriptingDate} 
+     */
+    plusYears(years: Long): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the day of the month (1-31) replaced
+     * 
+     * @param {number} dayOfMonth - 
+     * @return {ScriptingDate} 
+     */
+    withDayOfMonth(dayOfMonth: number): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the day of the year (1-365/366) replaced
+     * 
+     * @param {number} dayOfYear - 
+     * @return {ScriptingDate} 
+     */
+    withDayOfYear(dayOfYear: number): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the month (1-12) replaced
+     * 
+     * @param {number} month - 
+     * @return {ScriptingDate} 
+     */
+    withMonth(month: number): ScriptingDate;
+
+    /**
+     * New date value based on this date value with the year replaced
+     * 
+     * @param {number} year - 
+     * @return {ScriptingDate} 
+     */
+    withYear(year: number): ScriptingDate;
+}
+
+/**
+ * Data type for date-time values
+ */
+export interface ScriptingDateTime {
+
+    /**
+     * Returns the day of the month (1-31) of the date-time value
+     * 
+     * @return {number} 
+     */
+    getDayOfMonth(): number;
+
+    /**
+     * Returns the day of the week (1-7 = Mon-Sun) of the date-time value
+     * 
+     * @return {number} 
+     */
+    getDayOfWeek(): number;
+
+    /**
+     * Returns the day of the year (1-365/366) of the date-time value
+     * 
+     * @return {number} 
+     */
+    getDayOfYear(): number;
+
+    /**
+     * Returns the hour (0-23) of this date-time value
      * 
      * @return {number} 
      */
     getHour(): number;
 
     /**
-     * Liefert die Minute (0-59) aus diesem Datum-Zeit-Werts
+     * Returns the minute (0-59) of this date-time value
      * 
      * @return {number} 
      */
     getMinute(): number;
 
     /**
-     * Liefert die Sekunde (0-59) aus diesem Datum-Zeit-Werts
+     * Returns the month (1-12) of the date-time value
+     * 
+     * @return {number} 
+     */
+    getMonthValue(): number;
+
+    /**
+     * Returns the second (0-59) of this date-time value
      * 
      * @return {number} 
      */
     getSecond(): number;
 
     /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und addiert Sekunden
+     * Returns the year of the date-time value
      * 
-     * @param {number} seconds - 
-     * @return {ScriptingDateTime} 
+     * @return {number} 
      */
-    plusSeconds(seconds: number): ScriptingDateTime;
+    getYear(): number;
 
     /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und addiert Stunden
-     * 
-     * @param {number} hours - 
-     * @return {ScriptingDateTime} 
-     */
-    plusHours(hours: number): ScriptingDateTime;
-
-    /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und addiert Minuten
-     * 
-     * @param {number} minutes - 
-     * @return {ScriptingDateTime} 
-     */
-    plusMinutes(minutes: number): ScriptingDateTime;
-
-    /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und subtrahiert Stunden
-     * 
-     * @param {number} hours - 
-     * @return {ScriptingDateTime} 
-     */
-    minusHours(hours: number): ScriptingDateTime;
-
-    /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und subtrahiert Minuten
-     * 
-     * @param {number} minutes - 
-     * @return {ScriptingDateTime} 
-     */
-    minusMinutes(minutes: number): ScriptingDateTime;
-
-    /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und subtrahiert Sekunden
-     * 
-     * @param {number} seconds - 
-     * @return {ScriptingDateTime} 
-     */
-    minusSeconds(seconds: number): ScriptingDateTime;
-
-    /**
-     * Ist dieser Datum-Zeit-Wert zeitlich hinter dem anderen Datum-Zeit-Wert?
+     * Is this date-time value after the other date-time value?
      * 
      * @param {ScriptingDateTime} other - The other date-time value
      * @return {boolean} 
@@ -13005,7 +13225,7 @@ export interface ScriptingDateTime {
     isAfter(other: ScriptingDateTime): boolean;
 
     /**
-     * Ist dieser Datum-Zeit-Wert zeitlich vor dem anderen Datum-Zeit-Wert?
+     * Is this date-time value before the other date-time value?
      * 
      * @param {ScriptingDateTime} other - The other date-time value
      * @return {boolean} 
@@ -13013,21 +13233,70 @@ export interface ScriptingDateTime {
     isBefore(other: ScriptingDateTime): boolean;
 
     /**
-     * Liefert den Wochentag (1-7 = Mo-So) aus dem Datumswert
+     * Is this date-time value equal to the other date-time value?
      * 
-     * @return {number} 
+     * @param {ScriptingDateTime} other - The other date-time value
+     * @return {boolean} 
      */
-    getDayOfWeek(): number;
+    isEqual(other: ScriptingDateTime): boolean;
 
     /**
-     * Liefert den Tag des Jahres (1-365/366) aus dem Datumswert
+     * New date-time value based on this value with the given hours subtracted
      * 
-     * @return {number} 
+     * @param {Long} hours - 
+     * @return {ScriptingDateTime} 
      */
-    getDayOfYear(): number;
+    minusHours(hours: Long): ScriptingDateTime;
 
     /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und ersetzt die Stunde (0-23)
+     * New date-time value based on this value with the given minutes subtracted
+     * 
+     * @param {Long} minutes - 
+     * @return {ScriptingDateTime} 
+     */
+    minusMinutes(minutes: Long): ScriptingDateTime;
+
+    /**
+     * New date-time value based on this value with the given seconds subtracted
+     * 
+     * @param {Long} seconds - 
+     * @return {ScriptingDateTime} 
+     */
+    minusSeconds(seconds: Long): ScriptingDateTime;
+
+    /**
+     * New date-time value based on this value with the given hours added
+     * 
+     * @param {Long} hours - 
+     * @return {ScriptingDateTime} 
+     */
+    plusHours(hours: Long): ScriptingDateTime;
+
+    /**
+     * New date-time value based on this value with the given minutes added
+     * 
+     * @param {Long} minutes - 
+     * @return {ScriptingDateTime} 
+     */
+    plusMinutes(minutes: Long): ScriptingDateTime;
+
+    /**
+     * New date-time value based on this value with the given seconds added
+     * 
+     * @param {Long} seconds - 
+     * @return {ScriptingDateTime} 
+     */
+    plusSeconds(seconds: Long): ScriptingDateTime;
+
+    /**
+     * Returns only the date value of this date-time value
+     * 
+     * @return {ScriptingDate} 
+     */
+    toDate(): ScriptingDate;
+
+    /**
+     * New date-time value based on this value with the hour (0-23) replaced
      * 
      * @param {number} hour - 
      * @return {ScriptingDateTime} 
@@ -13035,7 +13304,7 @@ export interface ScriptingDateTime {
     withHour(hour: number): ScriptingDateTime;
 
     /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und ersetzt die Minute (0-59)
+     * New date-time value based on this value with the minute (0-59) replaced
      * 
      * @param {number} minute - 
      * @return {ScriptingDateTime} 
@@ -13043,252 +13312,266 @@ export interface ScriptingDateTime {
     withMinute(minute: number): ScriptingDateTime;
 
     /**
-     * Neuer Datum-Zeit-Wert aus diesem Wert und ersetzt die Sekunde (0-59)
+     * New date-time value based on this value with the second (0-59) replaced
      * 
      * @param {number} second - 
      * @return {ScriptingDateTime} 
      */
     withSecond(second: number): ScriptingDateTime;
-
-    /**
-     * Liefert nur den Datumswert aus diesem Datum-Zeit-Werts
-     * 
-     * @return {ScriptingDate} 
-     */
-    toDate(): ScriptingDate;
 }
 
 export interface ScriptingOutputStream {
 }
 
 /**
- * Zum einfachen Schreiben von Daten im XML-Format
+ * Reference info.
+ */
+export interface ScriptingReferenceable {
+
+    /**
+     * Reference id.
+     */
+    readonly "id": Long | null;
+
+    /**
+     * Reference label.
+     */
+    readonly "label": string | null;
+
+    /**
+     * Reference key.
+     */
+    readonly "refKey": string | null;
+}
+
+/**
+ * For easily writing data in XML format
  */
 export interface ScriptingXmlWriter {
 
     /**
-     * Schreibt ein Attribut auf das aktuelle Element.
+     * Closes the writer and the associated data source
      * 
-     * @param {string} name - Attribut-Name
-     * @param {string} value - Attribut-Wert
      */
-    writeAttribute(name: string, value: string): void;
+    close(): void | null;
 
     /**
-     * Schreibt den XML-Prolog (<?xml ...?>).
+     * Ends the XML document (closes any elements that are still open)
      * 
-     * @param {string} encoding - Encoding, z.B. UTF-8
-     * @param {string} version - XML-Version, z.B. 1.0
      */
-    writeProlog(encoding: string, version: string): void;
+    closeAllOpenElements(): void | null;
 
     /**
-     * Öffnet ein Element.
+     * Closes the current element
      * 
-     * @param {string} name - Element-Name
      */
-    openElement(name: string): void;
+    closeElement(): void | null;
 
     /**
-     * Schließt das aktuelle Element.
+     * Opens an element
      * 
+     * @param {string} name - Element name
      */
-    closeElement(): void;
+    openElement(name: string): void | null;
 
     /**
-     * Schreibt einen CDATA-Block.
+     * Writes an attribute to the current element
      * 
-     * @param {string} data - CDATA-Inhalt
+     * @param {string} name - Attribute name
+     * @param {string} value - Attribute value
      */
-    writeCData(data: string): void;
+    writeAttribute(name: string, value: string): void | null;
 
     /**
-     * Schreibt eine Zeichenkette (z.B. innerhalb eines XML-Tags).
+     * Writes a CDATA block
      * 
-     * @param {string} data - Zeichenkette
+     * @param {string} data - CDATA content
      */
-    writeCharacters(data: string): void;
+    writeCData(data: string): void | null;
 
     /**
-     * Schreibt ein leeres (self-closing) Element.
+     * Writes a character string (e.g. within an XML tag)
      * 
-     * @param {string} name - Element-Name
+     * @param {string} data - Character string
      */
-    writeEmptyElement(name: string): void;
+    writeCharacters(data: string): void | null;
 
     /**
-     * Schreibt einen XML-Kommentar.
+     * Writes an XML comment
      * 
-     * @param {string} comment - Kommentar-Text
+     * @param {string} comment - Comment text
      */
-    writeComment(comment: string): void;
+    writeComment(comment: string): void | null;
 
     /**
-     * Beendet das XML-Dokument (schließt noch offene Elemente).
+     * Writes an empty (self-closing) element
      * 
+     * @param {string} name - Element name
      */
-    closeAllOpenElements(): void;
+    writeEmptyElement(name: string): void | null;
 
     /**
-     * Schließt den Writer und die damit verbundene Datenquelle
+     * Writes the XML prolog (<?xml ...?>)
      * 
+     * @param {string} encoding - Encoding, e.g. UTF-8
+     * @param {string} version - XML version, e.g. 1.0
      */
-    close(): void;
+    writeProlog(encoding: string, version: string): void | null;
 }
 
 /**
- * HTTP-Client fürs Scripting
+ * HTTP client for scripting
  */
 export interface SecureHttpClient {
 
     /**
-     * Erstellt einen POST-Request
+     * Creates a GET request
      * 
-     * @return {SecureHttpRequest} POST-Request
+     * @return {SecureHttpRequest} GET request
+     */
+    createGetRequest(): SecureHttpRequest;
+
+    /**
+     * Creates a POST request
+     * 
+     * @return {SecureHttpRequest} POST request
      */
     createPostRequest(): SecureHttpRequest;
 
     /**
-     * Erstellt einen PUT-Request
+     * Creates a PUT request
      * 
-     * @return {SecureHttpRequest} PUT-Request
+     * @return {SecureHttpRequest} PUT request
      */
     createPutRequest(): SecureHttpRequest;
-
-    /**
-     * Erstellt einen GET-Request
-     * 
-     * @return {SecureHttpRequest} GET-Request
-     */
-    createGetRequest(): SecureHttpRequest;
 }
 
 /**
- * Request vom SecureHttpClient
+ * HTTP request created by the SecureHttpClient
  */
 export interface SecureHttpRequest {
 
     /**
-     * Führt den Request aus
+     * Sets the body for the request
      * 
-     * @return {SecureHttpResponse} Response zum Request
-     */
-    execute(): SecureHttpResponse;
-
-    /**
-     * Setzt die URI für den Request
-     * 
-     * @param {string} uri - URI
-     * @return {SecureHttpRequest} Diese Instanz
-     */
-    uri(uri: string): SecureHttpRequest;
-
-    /**
-     * Setzt den Body für den Request
-     * 
-     * @param {string} body - Request-Body
-     * @return {SecureHttpRequest} Diese Instanz
+     * @param {string} body - Request body
+     * @return {SecureHttpRequest} This instance
      */
     body(body: string): SecureHttpRequest;
 
     /**
-     * Fügt einen Header zum Request hinzu
+     * Sets the content type for the request
      * 
-     * @param {string} name - Name des Headers
-     * @param {Array<string>} value - Werte des Headers (optional)
-     * @return {SecureHttpRequest} Diese Instanz
+     * @param {string} contentType - Content-Type
+     * @return {SecureHttpRequest} This instance
      */
-    header(name: string, value: Array<string>): SecureHttpRequest;
+    contentType(contentType: string): SecureHttpRequest;
 
     /**
-     * Fügt eine URI-Parameter zum Request hinzu
+     * Executes the request
      * 
-     * @param {string} name - Name des Parameters
-     * @param {object} value - Wert des Parameters
-     * @return {SecureHttpRequest} Diese Instanz
+     * @return {SecureHttpResponse} Response to the request
      */
-    uriParameter(name: string, value: object): SecureHttpRequest;
+    execute(): SecureHttpResponse;
 
     /**
-     * Setzt den Timeout in Sekunden für den Request
+     * Sets a header for the request, replacing existing values of the same header. At least one value is required; for a header with an empty value, pass an empty string.
      * 
-     * @param {number} timeoutInSeconds - Timeout in Sekunden
-     * @return {SecureHttpRequest} Diese Instanz
+     * @param {string} name - Name of the header
+     * @param {Array<string>} value - Values of the header, at least one
+     * @return {SecureHttpRequest} This instance
+     */
+    header(name: string, ...value: [string, ...string[]]): SecureHttpRequest;
+
+    /**
+     * Sets the timeout in seconds for the request
+     * 
+     * @param {number} timeoutInSeconds - Timeout in seconds
+     * @return {SecureHttpRequest} This instance
      */
     timeoutInSeconds(timeoutInSeconds: number): SecureHttpRequest;
 
     /**
-     * Setzt den Content-Type für den Request
+     * Sets the URI for the request
      * 
-     * @param {string} contentType - Content-Type
-     * @return {SecureHttpRequest} Diese Instanz
+     * @param {string} uri - URI
+     * @return {SecureHttpRequest} This instance
      */
-    contentType(contentType: string): SecureHttpRequest;
+    uri(uri: string): SecureHttpRequest;
+
+    /**
+     * Adds a URI parameter to the request
+     * 
+     * @param {string} name - Name of the parameter
+     * @param {object} value - Value of the parameter
+     * @return {SecureHttpRequest} This instance
+     */
+    uriParameter(name: string, value: object | null): SecureHttpRequest;
 }
 
 /**
- * Response auf einen Request vom SecureHttpClient
+ * Response to a request of the SecureHttpClient
  */
 export interface SecureHttpResponse {
 
     /**
-     * Prüft, ob ein Header vorhanden ist
+     * Returns the body of the response
      * 
-     * @param {string} name - Name eines Header
-     * @return {boolean} Ist ein Header vorhanden?
+     * @return {string} Response body
      */
-    hasHeader(name: string): boolean;
+    getBody(): string | null;
 
     /**
-     * Liefert den Wert eines Header als Liste
+     * Returns the body of the response as a byte array
      * 
-     * @param {string} name - Name eines Header
-     * @return {Array<string>} Werte eines Header als Liste
+     * @return {Array<number>} Response body as a byte array
+     */
+    getBodyAsBytes(): Array<number> | null;
+
+    /**
+     * Returns the content type of the response body
+     * 
+     * @return {string} Content type of the response body
+     */
+    getContentType(): string | null;
+
+    /**
+     * Returns the value of a header
+     * 
+     * @param {string} name - Name of a header
+     * @return {string} Value of the header, or null if it is not present
+     */
+    getHeaderValue(name: string): string | null;
+
+    /**
+     * Returns the values of a header as a list
+     * 
+     * @param {string} name - Name of a header
+     * @return {Array<string>} Values of the header as a list
      */
     getHeaderValueAsList(name: string): Array<string>;
 
     /**
-     * HTTP-Statuscode der Response
+     * Returns the headers of the response as a name-value list
      * 
-     * @return {number} HTTP-Statuscode
+     * @return {Array<string>} Response headers as a name-value list
+     */
+    getHeaders(): Array<string>;
+
+    /**
+     * HTTP status code of the response
+     * 
+     * @return {number} HTTP status code
      */
     getHttpStatus(): number;
 
     /**
-     * Liefert den Body aus der Response als Byte-Array
+     * Checks whether a header is present
      * 
-     * @return {Array<number>} Response-Body als Byte-Array
+     * @param {string} name - Name of a header
+     * @return {boolean} Whether the header is present
      */
-    getBodyAsBytes(): Array<number>;
-
-    /**
-     * Liefert den Wert eines Header als Liste
-     * 
-     * @param {string} name - Name eines Header
-     * @return {string} Wert eines Header oder null, falls dieser nicht vorhanden ist
-     */
-    getHeaderValue(name: string): string;
-
-    /**
-     * Liefert den Body aus der Response
-     * 
-     * @return {string} Response-Body
-     */
-    getBody(): string;
-
-    /**
-     * Liefert den Content-Type vom Body aus der Response
-     * 
-     * @return {string} Content-Type vom Response-Body
-     */
-    getContentType(): string;
-
-    /**
-     * Liefert die Header vom Response als Name-Wert-Liste
-     * 
-     * @return {Array<string>} Response-Header als Name-Wert-Liste
-     */
-    getHeaders(): Array<string>;
+    hasHeader(name: string): boolean;
 }
 
 export const enum SequenceAssignmentMode {
@@ -13307,87 +13590,88 @@ export const enum SequenceType {
 export interface SequencerConfiguration {
 
     /**
-     * Group of the sequencer configuration (e.g. Document, Account, ...)
-     */
-    configurationGroup: string;
-
-    /**
      * Is the sequencer active?
      */
-    active: boolean;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Unique key to identify the sequencer configuration
-     */
-    key: string;
+    "active": boolean | null;
 
     /**
      * Alternative configuration used to generate sequences instead of this configuration
      */
-    alternativeConfiguration: ApiObjectReference;
+    get "alternativeConfiguration"(): ApiObjectReference | null;
+    set "alternativeConfiguration"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Contains details about the sequencer configuration
      */
-    configurationDetail: SequencerConfigurationDetail;
+    "configurationDetail": SequencerConfigurationDetail;
+
+    /**
+     * Group of the sequencer configuration (e.g. Document, Account, ...)
+     */
+    readonly "configurationGroup": string | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Unique key to identify the sequencer configuration
+     */
+    readonly "key": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface SequencerConfigurationDetail {
 
     /**
-     * Uniqueness check.
+     * Assignment procedure.
      */
-    numberUnique: boolean;
+    "assignmentMode": SequenceAssignmentMode;
 
     /**
      * Prefix expression.
      */
-    expression: string;
-
-    /**
-     * Assignment procedure.
-     */
-    assignmentMode: SequenceAssignmentMode;
-
-    /**
-     * Length.
-     */
-    length: number;
-
-    /**
-     * Padding character.
-     */
-    padChar: string;
-
-    /**
-     * Postfix expression.
-     */
-    postExpression: string;
-
-    /**
-     * Sequence type.
-     */
-    type: SequenceType;
+    "expression": string | null;
 
     /**
      * Initial value.
      */
-    initialValue: number;
+    "initialValue": Long;
+
+    /**
+     * Length.
+     */
+    "length": number;
+
+    /**
+     * Uniqueness check.
+     */
+    "numberUnique": boolean;
+
+    /**
+     * Padding character.
+     */
+    "padChar": string;
+
+    /**
+     * Postfix expression.
+     */
+    "postExpression": string | null;
+
+    /**
+     * Sequence type.
+     */
+    "type": SequenceType;
 }
 
 export interface SerialNumberWithQuantityApi {
@@ -13395,12 +13679,12 @@ export interface SerialNumberWithQuantityApi {
     /**
      * Quantity.
      */
-    quantity: number;
+    "quantity": number | null;
 
     /**
      * Serial number.
      */
-    serialNumber: ArticleSerialNumber;
+    "serialNumber": ArticleSerialNumber | null;
 }
 
 export interface ShelfCommonMapper {
@@ -13409,157 +13693,157 @@ export interface ShelfCommonMapper {
 export interface ShelfDocument {
 
     /**
-     * Note.
+     * Alias
      */
-    note: string;
-
-    /**
-     * Date of this Entry/Document
-     */
-    entryDate: ScriptingDate;
+    "alias": string | null;
 
     /**
      * Custom data.
      */
-    custom: EavShelfdocument;
-
-    /**
-     * External identifier.
-     */
-    externalId: UUID;
-
-    /**
-     * description of this document
-     */
-    description: string;
+    "custom": EavShelfdocument | null;
 
     /**
      * Deletion status.
      */
-    deletionState: ShelfDocumentDeletionState;
+    readonly "deletionState": ShelfDocumentDeletionState | null;
 
     /**
-     * Document type.
+     * description of this document
      */
-    type: ShelfDocumentType;
+    "description": string | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Date of this Entry/Document
      */
-    version: number;
+    "entryDate": ScriptingDate;
 
     /**
-     * List of tags
+     * External identifier.
      */
-    tags: Array<TagDto>;
-
-    /**
-     * Share information.
-     */
-    shares: Array<ShelfShare>;
-
-    /**
-     * Multilingual labels.
-     */
-    translatableTexts: Array<ShelfTranslatableText>;
-
-    /**
-     * Automatic deletion from.
-     */
-    plannedRemovalDate: ScriptingDate;
+    readonly "externalId": UUID | null;
 
     /**
      * file data
      */
-    file: ShelfFile;
-
-    /**
-     * Alias
-     */
-    alias: string;
-
-    /**
-     * Status.
-     */
-    state: ShelfDocumentState;
+    readonly "file": ShelfFile | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Automatic deletion from.
+     */
+    readonly "plannedRemovalDate": ScriptingDate | null;
+
+    /**
+     * Share information.
+     */
+    readonly "shares": Array<ShelfShare> | null;
+
+    /**
+     * Status.
+     */
+    readonly "state": ShelfDocumentState | null;
+
+    /**
+     * List of tags
+     */
+    "tags": Array<TagDto> | null;
+
+    /**
+     * Multilingual labels.
+     */
+    "translatableTexts": Array<ShelfTranslatableText> | null;
+
+    /**
+     * Document type.
+     */
+    "type": ShelfDocumentType | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ShelfDocumentAttribution {
 
     /**
-     * Field managed by the UI.
-     */
-    uiSort: number;
-
-    /**
-     * Relation type or purpose.
-     */
-    purpose: string;
-
-    /**
-     * type of the referenced object
-     */
-    refType: string;
-
-    /**
-     * Field managed by the UI.
-     */
-    uiComment: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Field managed by the UI.
-     */
-    uiFavorite: boolean;
-
-    /**
-     * Should the document be published?
-     */
-    publish: boolean;
-
-    /**
-     * Linked DMS resource identifier.
-     */
-    shelfResourceId: number;
-
-    /**
-     * Available image transformations.
-     */
-    transformationKeys: Array<string>;
-
-    /**
-     * id of the referenced object
-     */
-    refId: number;
-
-    /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Main DMS resource link.
-     */
-    mainAttribution: boolean;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Main DMS resource link.
+     */
+    readonly "mainAttribution": boolean | null;
+
+    /**
+     * Should the document be published?
+     */
+    "publish": boolean | null;
+
+    /**
+     * Relation type or purpose.
+     */
+    "purpose": string;
+
+    /**
+     * id of the referenced object
+     */
+    "refId": Long;
+
+    /**
+     * type of the referenced object
+     */
+    "refType": string | null;
+
+    /**
+     * Linked DMS resource identifier.
+     */
+    "shelfResourceId": Long | null;
+
+    /**
+     * Available image transformations.
+     */
+    readonly "transformationKeys": Array<string> | null;
+
+    /**
+     * Field managed by the UI.
+     */
+    "uiComment": string | null;
+
+    /**
+     * Field managed by the UI.
+     */
+    "uiFavorite": boolean;
+
+    /**
+     * Field managed by the UI.
+     */
+    "uiSort": number | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ShelfDocumentDeletionState {
@@ -13578,150 +13862,150 @@ export const enum ShelfDocumentState {
 export interface ShelfDocumentType {
 
     /**
-     * access level for writing
+     * access level for deleting
      */
-    accessLevelWrite: number;
-
-    /**
-     * system presetting
-     */
-    systemPresetting: boolean;
-
-    /**
-     * Is the document type active?
-     */
-    active: boolean;
-
-    /**
-     * label of type
-     */
-    label: string;
+    "accessLevelDelete": number | null;
 
     /**
      * Access level for reading.
      */
-    accessLevelRead: number;
+    "accessLevelRead": number | null;
 
     /**
-     * storage rule for revisions
+     * access level for writing
      */
-    revisionStorageRule: number;
+    "accessLevelWrite": number | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Is the document type active?
      */
-    version: number;
+    "active": boolean | null;
 
     /**
      * duration of storage (years)
      */
-    duration: number;
+    "duration": number | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * access level for deleting
-     */
-    accessLevelDelete: number;
-
-    /**
-     * unique key of type
-     */
-    key: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * unique key of type
+     */
+    readonly "key": string | null;
+
+    /**
+     * label of type
+     */
+    "label": string;
+
+    /**
+     * storage rule for revisions
+     */
+    "revisionStorageRule": number | null;
+
+    /**
+     * system presetting
+     */
+    readonly "systemPresetting": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ShelfFile {
 
     /**
-     * subFiles for this file
+     * detected content type
      */
-    subFiles: Array<SubFileInfo>;
-
-    /**
-     * revision number of this file
-     */
-    revisionNumber: number;
+    readonly "contentType": string | null;
 
     /**
      * fileSize
      */
-    fileSize: number;
-
-    /**
-     * file-extension of this entry
-     */
-    publicFileExtension: string;
+    readonly "fileSize": Long | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * file-name (without extension) of this entry
-     */
-    publicFileName: string;
-
-    /**
-     * detected content type
-     */
-    contentType: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * meta data
-     */
-    metaDataEntries: Array<ShelfFileMetaData>;
-
-    /**
-     * current reference of this file in our storage 
-     */
-    storageHandle: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * meta data
+     */
+    readonly "metaDataEntries": Array<ShelfFileMetaData> | null;
+
+    /**
+     * file-extension of this entry
+     */
+    readonly "publicFileExtension": string | null;
+
+    /**
+     * file-name (without extension) of this entry
+     */
+    readonly "publicFileName": string | null;
+
+    /**
+     * revision number of this file
+     */
+    readonly "revisionNumber": number;
+
+    /**
+     * current reference of this file in our storage 
+     */
+    readonly "storageHandle": string | null;
+
+    /**
+     * subFiles for this file
+     */
+    readonly "subFiles": Array<SubFileInfo> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ShelfFileMetaData {
 
     /**
-     * Metadata value.
-     */
-    metaValue: string;
-
-    /**
-     * Metadata key.
-     */
-    metaKey: string;
-
-    /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Metadata key.
+     */
+    "metaKey": string;
+
+    /**
+     * Metadata value.
+     */
+    "metaValue": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface ShelfFileUploadSession {
@@ -13730,79 +14014,79 @@ export interface ShelfFileUploadSession {
 export interface ShelfShare {
 
     /**
-     * Publication status.
+     * App identifier.
      */
-    publishState: ShelfSharePublishState;
-
-    /**
-     * Custom fields.
-     */
-    custom: EavShelfshare;
-
-    /**
-     * For how many minutes this resource path stays accessible (null means unlimited).
-     */
-    publicUrlDurationInMinutes: number;
-
-    /**
-     * URL path segment that gives public access to this resource.
-     */
-    publicUrlPath: string;
+    "appId": UUID | null;
 
     /**
      * Availability.
      */
-    availability: ShelfShareAvailability;
+    "availability": ShelfShareAvailability;
 
     /**
-     * External reference to this share.
+     * Custom fields.
      */
-    sharedByExternalRef: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Revision
-     */
-    revision: number;
-
-    /**
-     * Multilingual labels.
-     */
-    translatableTexts: Array<ShelfTranslatableText>;
-
-    /**
-     * App identifier.
-     */
-    appId: UUID;
-
-    /**
-     * Number of uses.
-     */
-    timesUsed: number;
-
-    /**
-     * When the public resource was created.
-     */
-    publicUrlCreatedAt: ScriptingDate;
+    "custom": EavShelfshare | null;
 
     /**
      * Revision hash.
      */
-    eTag: string;
+    readonly "eTag": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * When the public resource was created.
+     */
+    readonly "publicUrlCreatedAt": ScriptingDate | null;
+
+    /**
+     * For how many minutes this resource path stays accessible (null means unlimited).
+     */
+    "publicUrlDurationInMinutes": Long | null;
+
+    /**
+     * URL path segment that gives public access to this resource.
+     */
+    readonly "publicUrlPath": string | null;
+
+    /**
+     * Publication status.
+     */
+    "publishState": ShelfSharePublishState | null;
+
+    /**
+     * Revision
+     */
+    readonly "revision": number;
+
+    /**
+     * External reference to this share.
+     */
+    "sharedByExternalRef": string | null;
+
+    /**
+     * Number of uses.
+     */
+    readonly "timesUsed": number;
+
+    /**
+     * Multilingual labels.
+     */
+    "translatableTexts": Array<ShelfTranslatableText> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ShelfShareAvailability {
@@ -13819,34 +14103,34 @@ export const enum ShelfSharePublishState {
 export interface ShelfTranslatableText {
 
     /**
-     * Meta title.
+     * Alternative text.
      */
-    metaTitle: string;
+    "alternativeText": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Language.
-     */
-    languageCode: string;
-
-    /**
-     * Alternative text.
-     */
-    alternativeText: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Language.
+     */
+    "languageCode": string;
+
+    /**
+     * Meta title.
+     */
+    "metaTitle": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface Stock {
@@ -13854,27 +14138,27 @@ export interface Stock {
     /**
      * Stock.
      */
-    amount: number;
-
-    /**
-     * Serial number.
-     */
-    serialNumber: ArticleSerialNumber;
-
-    /**
-     * Storage bin display name.
-     */
-    storageBinDisplayName: string;
-
-    /**
-     * Storage bin.
-     */
-    storageBinId: number;
+    "amount": number;
 
     /**
      * Article.
      */
-    articleId: number;
+    "articleId": Long;
+
+    /**
+     * Serial number.
+     */
+    "serialNumber": ArticleSerialNumber | null;
+
+    /**
+     * Storage bin display name.
+     */
+    readonly "storageBinDisplayName": string | null;
+
+    /**
+     * Storage bin.
+     */
+    "storageBinId": Long;
 }
 
 export const enum StockJournalFactor {
@@ -13886,222 +14170,229 @@ export const enum StockJournalFactor {
 export interface StockMovementManualApi {
 
     /**
-     * Price unit the purchase price refers to.
-     */
-    priceUnit: number;
-
-    /**
-     * Note.
-     */
-    note: string;
-
-    /**
-     * Quantity.
-     */
-    quantity: number;
-
-    /**
-     * Serial number 2 to book.
-     */
-    serialNumber2: string;
-
-    /**
-     * Serial number 1 to book.
-     */
-    serialNumber1: string;
-
-    /**
-     * Storage bin.
-     */
-    storageBinId: number;
-
-    /**
      * Article.
      */
-    articleId: number;
-
-    /**
-     * Storage location (only relevant for receipts).
-     */
-    storageLocation: string;
-
-    /**
-     * Purchase price per price unit (see priceUnit); only relevant for receipts.
-     */
-    purchasePrice: number;
+    "articleId": Long;
 
     /**
      * Expiry date.
      */
-    expiryDate: ScriptingDate;
-
-    /**
-     * Ignore expiry date on stock booking
-     */
-    ignoreExpiryDateOnStockBooking: boolean;
-
-    /**
-     * Note on the serial number.
-     */
-    serialNumberNote: string;
+    "expiryDate": ScriptingDate | null;
 
     /**
      * Receipt or issue.
      */
-    factor: StockJournalFactor;
+    "factor": StockJournalFactor;
+
+    /**
+     * Ignore expiry date on stock booking
+     */
+    "ignoreExpiryDateOnStockBooking": boolean;
+
+    /**
+     * Note.
+     */
+    "note": string | null;
+
+    /**
+     * Price unit the purchase price refers to.
+     */
+    "priceUnit": number | null;
+
+    /**
+     * Purchase price per price unit (see priceUnit); only relevant for receipts.
+     */
+    "purchasePrice": number | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Serial number 1 to book.
+     */
+    "serialNumber1": string | null;
+
+    /**
+     * Serial number 2 to book.
+     */
+    "serialNumber2": string | null;
+
+    /**
+     * Note on the serial number.
+     */
+    "serialNumberNote": string | null;
+
+    /**
+     * Storage bin.
+     */
+    "storageBinId": Long | null;
 
     /**
      * Storage.
      */
-    storageId: number;
+    "storageId": Long;
+
+    /**
+     * Storage location (only relevant for receipts).
+     */
+    "storageLocation": string | null;
 }
 
 export interface StockTransferApi {
 
     /**
-     * Target storage.
+     * Article.
      */
-    targetStorageId: number;
-
-    /**
-     * Serial number.
-     */
-    serialNumberId: number;
-
-    /**
-     * Note.
-     */
-    note: string;
+    "articleId": Long;
 
     /**
      * Booking date.
      */
-    bookDate: ScriptingDate;
-
-    /**
-     * Source storage bin.
-     */
-    sourceStorageBinId: number;
+    "bookDate": ScriptingDate | null;
 
     /**
      * Ignore expiry date on stock booking
      */
-    ignoreExpiryDateOnStockBooking: boolean;
+    "ignoreExpiryDateOnStockBooking": boolean;
 
     /**
-     * Quantity.
+     * Note.
      */
-    quantity: number;
-
-    /**
-     * Source storage.
-     */
-    sourceStorageId: number;
-
-    /**
-     * Target storage bin.
-     */
-    targetStorageBinId: number;
-
-    /**
-     * Article.
-     */
-    articleId: number;
+    "note": string | null;
 
     /**
      * Picklist line component, if the booking takes place for it.
      */
-    picklistLineComponentId: number;
+    "picklistLineComponentId": Long | null;
+
+    /**
+     * Quantity.
+     */
+    "quantity": number;
+
+    /**
+     * Serial number.
+     */
+    "serialNumberId": Long | null;
+
+    /**
+     * Source storage bin.
+     */
+    "sourceStorageBinId": Long | null;
+
+    /**
+     * Source storage.
+     */
+    "sourceStorageId": Long;
+
+    /**
+     * Target storage bin.
+     */
+    "targetStorageBinId": Long | null;
+
+    /**
+     * Target storage.
+     */
+    "targetStorageId": Long;
 }
 
 export interface StockTransferResult {
 
     /**
-     * Previous stock of the source storage bin.
+     * Transferred article.
      */
-    sourceOldStock: number;
+    get "article"(): ApiObjectReference | null;
+    set "article"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Transferred serial number.
      */
-    serialNumber: ApiObjectReference;
-
-    /**
-     * Source storage.
-     */
-    sourceStorage: ApiObjectReference;
-
-    /**
-     * Target storage bin.
-     */
-    targetStorageBin: ApiObjectReference;
+    get "serialNumber"(): ApiObjectReference | null;
+    set "serialNumber"(value: (ApiObjectReference | Long) | null);
 
     /**
      * New stock of the source storage bin.
      */
-    sourceNewStock: number;
+    "sourceNewStock": number | null;
 
     /**
-     * Target storage.
+     * Previous stock of the source storage bin.
      */
-    targetStorage: ApiObjectReference;
+    "sourceOldStock": number | null;
 
     /**
-     * Previous stock of the target storage bin.
+     * Source storage.
      */
-    targetOldStock: number;
-
-    /**
-     * New stock of the target storage bin.
-     */
-    targetNewStock: number;
-
-    /**
-     * Transferred article.
-     */
-    article: ApiObjectReference;
+    get "sourceStorage"(): ApiObjectReference | null;
+    set "sourceStorage"(value: (ApiObjectReference | Long) | null);
 
     /**
      * Source storage bin.
      */
-    sourceStorageBin: ApiObjectReference;
+    get "sourceStorageBin"(): ApiObjectReference | null;
+    set "sourceStorageBin"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * New stock of the target storage bin.
+     */
+    "targetNewStock": number | null;
+
+    /**
+     * Previous stock of the target storage bin.
+     */
+    "targetOldStock": number | null;
+
+    /**
+     * Target storage.
+     */
+    get "targetStorage"(): ApiObjectReference | null;
+    set "targetStorage"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Target storage bin.
+     */
+    get "targetStorageBin"(): ApiObjectReference | null;
+    set "targetStorageBin"(value: (ApiObjectReference | Long) | null);
 }
 
 export interface StorageBinRef {
 
     /**
-     * Reference to the storage.
-     */
-    storageRef: ApiObjectReference;
-
-    /**
      * Display color.
      */
-    color: string;
+    "color": string | null;
 
     /**
      * Display name.
      */
-    displayName: string;
+    "displayName": string | null;
 
     /**
      * Unique identifier.
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * Route position.
      */
-    routePosition: number;
+    "routePosition": number | null;
+
+    /**
+     * Reference to the storage.
+     */
+    get "storageRef"(): ApiObjectReference | null;
+    set "storageRef"(value: (ApiObjectReference | Long) | null);
 }
 
 /**
- * Speichert die geschriebenen Daten als String.
+ * Stores the written data as a string
  */
 export interface StringCollectorOutputStream {
 
     /**
-     * Gibt den bisher gesammelten Inhalt aus
+     * Returns the content collected so far
      * 
      * @return {string} 
      */
@@ -14111,225 +14402,233 @@ export interface StringCollectorOutputStream {
 export interface SubFileInfo {
 
     /**
+     * Content type.
+     */
+    "contentType": string | null;
+
+    /**
      * Full-Path
      */
-    fullPath: string;
-
-    /**
-     * Associated FileEntity.
-     */
-    shelfFile: ApiObjectReference;
-
-    /**
-     * file last modified
-     */
-    modifiedAt: ScriptingDateTime;
-
-    /**
-     * Parent-Path
-     */
-    parentPath: string;
-
-    /**
-     * fileName
-     */
-    name: string;
+    "fullPath": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Content type.
-     */
-    contentType: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * file last modified
+     */
+    "modifiedAt": ScriptingDateTime | null;
+
+    /**
+     * fileName
+     */
+    "name": string | null;
+
+    /**
+     * Parent-Path
+     */
+    "parentPath": string | null;
+
+    /**
+     * Associated FileEntity.
+     */
+    get "shelfFile"(): ApiObjectReference | null;
+    set "shelfFile"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface Supplier {
 
     /**
-     * Creation of an outgoing delivery document for a drop shipping supplier order.
-     */
-    createCustomerDeliveryWhenDropShipping: boolean;
-
-    /**
-     * Minimum order value.
-     */
-    minimumOrderValue: number;
-
-    /**
-     * number of supplier
-     */
-    number: string;
-
-    /**
-     * Eligible for inclusion in order proposals.
-     */
-    permissibleForOrderProposal: boolean;
-
-    /**
-     * Billing type, net or gross.
-     */
-    billingType: AccountBillingType;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
      * finance account-number of supplier
      */
-    accountingNumber: string;
-
-    /**
-     * MetaInformations for this Object
-     */
-    info: MetaInfo;
-
-    /**
-     * reference to the delivery method
-     */
-    deliveryMethodRef: ApiObjectReference;
-
-    /**
-     * Supplier group.
-     */
-    supplierGroupRef: ApiObjectReference;
-
-    /**
-     * Taxable or tax free.
-     */
-    taxable: boolean;
-
-    /**
-     * Should this be dunned?
-     */
-    dunning: boolean;
-
-    /**
-     * Free of freight costs from.
-     */
-    freeShippingValue: number;
+    "accountingNumber": string | null;
 
     /**
      * active true/false
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
-     * reference to responsible user
+     * Billing type, net or gross.
      */
-    responsibleUserRef: ApiObjectReference;
+    "billingType": AccountBillingType | null;
 
     /**
-     * suppliers number for us
+     * Creation of an outgoing delivery document for a drop shipping supplier order.
      */
-    ourNumber: string;
-
-    /**
-     * reference to the payment term
-     */
-    paymentTermRef: ApiObjectReference;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Indicates whether drop shipping is allowed.
-     */
-    dropShippingAllowed: boolean;
-
-    /**
-     * reference to the delivery term
-     */
-    deliveryTermRef: ApiObjectReference;
-
-    /**
-     * country code performance country IsoAlpha3
-     */
-    performanceCountryCode: string;
-
-    /**
-     * reference to the payment method
-     */
-    paymentMethodRef: ApiObjectReference;
-
-    /**
-     * Delivery time in (working) days.
-     */
-    defaultDeliveryTime: number;
-
-    /**
-     * Order block.
-     */
-    orderBlocked: boolean;
+    "createCustomerDeliveryWhenDropShipping": boolean;
 
     /**
      * currency code  IsoAlpha3
      */
-    currencyCode: string;
+    "currencyCode": string | null;
+
+    /**
+     * Delivery time in (working) days.
+     */
+    "defaultDeliveryTime": number | null;
+
+    /**
+     * reference to the delivery method
+     */
+    get "deliveryMethodRef"(): ApiObjectReference | null;
+    set "deliveryMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * reference to the delivery term
+     */
+    get "deliveryTermRef"(): ApiObjectReference | null;
+    set "deliveryTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Indicates whether drop shipping is allowed.
+     */
+    "dropShippingAllowed": boolean;
+
+    /**
+     * Should this be dunned?
+     */
+    "dunning": boolean;
+
+    /**
+     * Free of freight costs from.
+     */
+    "freeShippingValue": number | null;
+
+    /**
+     * Unique identifier of the Object
+     */
+    "id": Long | null;
+
+    /**
+     * MetaInformations for this Object
+     */
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Minimum order value.
+     */
+    "minimumOrderValue": number | null;
+
+    /**
+     * number of supplier
+     */
+    "number": string | null;
+
+    /**
+     * Order block.
+     */
+    "orderBlocked": boolean;
+
+    /**
+     * suppliers number for us
+     */
+    "ourNumber": string | null;
+
+    /**
+     * reference to the payment method
+     */
+    get "paymentMethodRef"(): ApiObjectReference | null;
+    set "paymentMethodRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * reference to the payment term
+     */
+    get "paymentTermRef"(): ApiObjectReference | null;
+    set "paymentTermRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * country code performance country IsoAlpha3
+     */
+    "performanceCountryCode": string | null;
+
+    /**
+     * Eligible for inclusion in order proposals.
+     */
+    "permissibleForOrderProposal": boolean;
+
+    /**
+     * reference to responsible user
+     */
+    get "responsibleUserRef"(): ApiObjectReference | null;
+    set "responsibleUserRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Supplier group.
+     */
+    get "supplierGroupRef"(): ApiObjectReference | null;
+    set "supplierGroupRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Taxable or tax free.
+     */
+    "taxable": boolean;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface TagDto {
 
     /**
-     * Tag group.
+     * Color for displaying the tag.
      */
-    tagGroup: ApiCreatableReference;
+    "color": string | null;
 
     /**
      * Color in the management UI.
      */
-    editColor: string;
-
-    /**
-     * Color in the search UI.
-     */
-    searchColor: string;
-
-    /**
-     * Color for displaying the tag.
-     */
-    color: string;
-
-    /**
-     * Tag label.
-     */
-    label: string;
+    "editColor": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Tag type.
-     */
-    type: TagType;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Tag label.
+     */
+    "label": string;
+
+    /**
+     * Color in the search UI.
+     */
+    "searchColor": string | null;
+
+    /**
+     * Tag group.
+     */
+    get "tagGroup"(): ApiCreatableReference | null;
+    set "tagGroup"(value: (ApiCreatableReference | Long) | null);
+
+    /**
+     * Tag type.
+     */
+    "type": TagType;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum TagType {
@@ -14346,32 +14645,58 @@ export const enum TagType {
     DMS_SHELF_DOCUMENT = 'DMS_SHELF_DOCUMENT'
 }
 
-export interface TaxIdForeignCountry {
+/**
+ * Filter details for task output.
+ */
+export interface TaskOutputFilterData {
 
     /**
-     * Tax ID of the company in the associated country
+     * Sent event.
      */
-    taxId: string;
+    readonly "event": string | null;
+
+    /**
+     * Reference links.
+     */
+    readonly "links": Array<ScriptingReferenceable>;
+
+    /**
+     * Master id.
+     */
+    readonly "masterId": string | null;
+
+    /**
+     * Reference.
+     */
+    readonly "referenceable": ScriptingReferenceable | null;
+}
+
+export interface TaxIdForeignCountry {
 
     /**
      * ISO 2 Code of the country this tax ID is used for
      */
-    countryCode: string;
+    "countryCode": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Tax ID of the company in the associated country
+     */
+    "taxId": string | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum TaxIdVerificationState {
@@ -14391,44 +14716,45 @@ export const enum TaxPerformanceLocationType {
 export interface TaxRate {
 
     /**
-     * the rate of this tax-rate
+     * is this tax-rate active (selectable)
      */
-    rate: number;
+    readonly "active": boolean | null;
 
     /**
      * the country code for this tax-rate
      */
-    countryCode: string;
-
-    /**
-     * is this tax-rate active (selectable)
-     */
-    active: boolean;
-
-    /**
-     * the date, this entry is valid from
-     */
-    validFrom: ScriptingDate;
+    "countryCode": string;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * a type lable, this tax-rate is associated with. this label is used as a selector in the TaxSchema resource
-     */
-    typeRef: ApiCreatableReference;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * the rate of this tax-rate
+     */
+    "rate": number;
+
+    /**
+     * a type lable, this tax-rate is associated with. this label is used as a selector in the TaxSchema resource
+     */
+    get "typeRef"(): ApiCreatableReference;
+    set "typeRef"(value: (ApiCreatableReference | Long));
+
+    /**
+     * the date, this entry is valid from
+     */
+    "validFrom": ScriptingDate;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum TaxSituationOrigin {
@@ -14451,67 +14777,67 @@ export const enum TaxStateType {
 export interface TextEnumCreate {
 
     /**
-     * Visible.
+     * active
      */
-    visible: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Custom data.
      */
-    custom: EavTextenumeration;
-
-    /**
-     * active
-     */
-    active: boolean;
-
-    /**
-     * Enumeration value.
-     */
-    label: string;
+    "custom": EavTextenumeration | null;
 
     /**
      * Text enumeration group.
      */
-    groupKey: string;
+    "groupKey": string;
+
+    /**
+     * Enumeration value.
+     */
+    "label": string | null;
+
+    /**
+     * Visible.
+     */
+    "visible": boolean | null;
 }
 
 export interface TextEnumGet {
 
     /**
-     * Visible.
+     * active
      */
-    visible: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Custom data.
      */
-    custom: EavTextenumeration;
-
-    /**
-     * System presetting.
-     */
-    systemPresetting: boolean;
-
-    /**
-     * active
-     */
-    active: boolean;
-
-    /**
-     * Unique identifier.
-     */
-    id: number;
-
-    /**
-     * Enumeration value.
-     */
-    label: string;
+    "custom": EavTextenumeration | null;
 
     /**
      * Text enumeration group.
      */
-    groupKey: string;
+    readonly "groupKey": string | null;
+
+    /**
+     * Unique identifier.
+     */
+    readonly "id": Long | null;
+
+    /**
+     * Enumeration value.
+     */
+    "label": string | null;
+
+    /**
+     * System presetting.
+     */
+    readonly "systemPresetting": boolean | null;
+
+    /**
+     * Visible.
+     */
+    "visible": boolean | null;
 }
 
 export const enum TextPosition {
@@ -14522,89 +14848,90 @@ export const enum TextPosition {
 export interface TextTemplate {
 
     /**
-     * Template purpose.
+     * Account these templates apply to.
      */
-    templateType: TextTemplate$TextTemplateType;
-
-    /**
-     * Should the text template content only be resolved when the document is transferred?
-     */
-    resolveContentInFollowUpDocument: boolean;
-
-    /**
-     * Target document types; together with the predecessor document types they define the transitions this template applies to.
-     */
-    targetDocumentTypes: Array<ApiObjectReference>;
-
-    /**
-     * Predecessor document types; together with the target document types they define the transitions this template applies to.
-     */
-    sourceDocumentTypes: Array<ApiObjectReference>;
-
-    /**
-     * Texts in the offered languages.
-     */
-    languageSpecificContents: Array<LocalizedTextTemplateContent>;
-
-    /**
-     * Article these templates apply to.
-     */
-    articleId: number;
-
-    /**
-     * Is a separate DocumentLine created for the text template?
-     */
-    separateLine: boolean;
+    "accountId": Long | null;
 
     /**
      * Is this text template active?
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
-     * When a UI hint is shown.
+     * Article these templates apply to.
      */
-    uiHintTypes: Array<TextTemplate$UiHintType>;
-
-    /**
-     * Text template label.
-     */
-    label: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * Transfer the generated DocumentTexts when moving to successor documents?
-     */
-    transferableIntoSubsequentDocuments: boolean;
-
-    /**
-     * Account these templates apply to.
-     */
-    accountId: number;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Generated DocumentText position.
-     */
-    position: TextPosition;
+    "articleId": Long | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Text template label.
+     */
+    "label": string | null;
+
+    /**
+     * Texts in the offered languages.
+     */
+    "languageSpecificContents": Array<LocalizedTextTemplateContent> | null;
+
+    /**
+     * Generated DocumentText position.
+     */
+    "position": TextPosition | null;
+
+    /**
+     * Should the text template content only be resolved when the document is transferred?
+     */
+    "resolveContentInFollowUpDocument": boolean | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference | null;
+    set "salesChannelRef"(value: (ApiObjectReference | Long) | null);
+
+    /**
+     * Is a separate DocumentLine created for the text template?
+     */
+    "separateLine": boolean | null;
+
+    /**
+     * Predecessor document types; together with the target document types they define the transitions this template applies to.
+     */
+    "sourceDocumentTypes": Array<ApiObjectReference> | null;
+
+    /**
+     * Target document types; together with the predecessor document types they define the transitions this template applies to.
+     */
+    "targetDocumentTypes": Array<ApiObjectReference> | null;
+
+    /**
+     * Template purpose.
+     */
+    "templateType": TextTemplate$TextTemplateType | null;
+
+    /**
+     * Transfer the generated DocumentTexts when moving to successor documents?
+     */
+    "transferableIntoSubsequentDocuments": boolean | null;
+
+    /**
+     * When a UI hint is shown.
+     */
+    "uiHintTypes": Array<TextTemplate$UiHintType> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum TextTemplate$TextTemplateType {
@@ -14623,22 +14950,22 @@ export interface TssSignature {
     /**
      * External reference.
      */
-    externalReference: string;
+    readonly "externalReference": string | null;
 
     /**
      * TSS response data.
      */
-    responseData: string;
+    readonly "responseData": string | null;
 
     /**
      * Revision
      */
-    revision: number;
+    readonly "revision": number | null;
 
     /**
      * Signing status.
      */
-    status: TssSignature$TssSignatureStatus;
+    readonly "status": TssSignature$TssSignatureStatus | null;
 }
 
 export const enum TssSignature$TssSignatureStatus {
@@ -14662,118 +14989,118 @@ export interface UUID {
 export interface UnitTypeReference {
 
     /**
-     * descriptive name
+     * unique abbreviation
      */
-    name: string;
+    "abbreviation": string;
 
     /**
      * unit type id
      */
-    id: number;
+    "id": Long | null;
 
     /**
-     * unique abbreviation
+     * descriptive name
      */
-    abbreviation: string;
+    "name": string | null;
 }
 
 /**
- * Details zur Aktualisierung eines Belegs
+ * Details for updating a document
  */
 export interface UpdateDocumentRequest {
 
     /**
-     * Der Beleg
+     * The document
      */
-    document: Document;
+    "document": Document | null;
 
     /**
-     * Zusätzliche Parameter
+     * Additional parameters
      */
-    parameters: Array<AdditionalParameter>;
+    "parameters": Array<AdditionalParameter> | null;
 }
 
 export interface User {
 
     /**
-     * Is owner user?
-     */
-    owner: boolean;
-
-    /**
-     * last-name
-     */
-    lastName: string;
-
-    /**
-     * Roles.
-     */
-    roles: Array<ApiObjectReference>;
-
-    /**
-     * Referenced customer user identifier (CustomerUserEntity.id from vab-manager).
-     */
-    referencedCustomerUserId: number;
-
-    /**
-     * Groups.
-     */
-    groups: Array<ApiObjectReference>;
-
-    /**
      * Is the user active?
      */
-    active: boolean;
-
-    /**
-     * User type
-     */
-    type: CommonUserType;
+    readonly "active": boolean | null;
 
     /**
      * App-Identifier
      */
-    appIdentifier: UUID;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
-
-    /**
-     * is the email verified
-     */
-    emailVerified: boolean;
-
-    /**
-     * first-name
-     */
-    firstName: string;
+    readonly "appIdentifier": UUID | null;
 
     /**
      * email-address
      */
-    emailAddress: string;
+    "emailAddress": string | null;
+
+    /**
+     * is the email verified
+     */
+    readonly "emailVerified": boolean;
+
+    /**
+     * first-name
+     */
+    "firstName": string | null;
+
+    /**
+     * Groups.
+     */
+    "groups": Array<ApiObjectReference> | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Valid to
-     */
-    validTo: ScriptingDateTime;
-
-    /**
-     * username
-     */
-    username: string;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * last-name
+     */
+    "lastName": string | null;
+
+    /**
+     * Is owner user?
+     */
+    readonly "owner": boolean;
+
+    /**
+     * Referenced customer user identifier (CustomerUserEntity.id from vab-manager).
+     */
+    readonly "referencedCustomerUserId": Long | null;
+
+    /**
+     * Roles.
+     */
+    "roles": Array<ApiObjectReference> | null;
+
+    /**
+     * User type
+     */
+    "type": CommonUserType | null;
+
+    /**
+     * username
+     */
+    "username": string | null;
+
+    /**
+     * Valid to
+     */
+    "validTo": ScriptingDateTime | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export const enum ValueType {
@@ -14784,253 +15111,258 @@ export const enum ValueType {
 export interface VariantAttribute {
 
     /**
-     * Unique identifier.
-     */
-    identifier: string;
-
-    /**
      * Is this active?
      */
-    active: boolean;
+    readonly "active": boolean | null;
 
     /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
+    "id": Long | null;
 
     /**
-     * Version Identifier for this Object (for PUT)
+     * Unique identifier.
      */
-    version: number;
-
-    /**
-     * Label (multilingual).
-     */
-    labels: Array<VariantDescription>;
+    "identifier": string;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label (multilingual).
+     */
+    "labels": Array<VariantDescription> | null;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantAttributeListing {
 
     /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
-     * Variant attribute.
-     */
-    variantAttributeRef: ApiObjectReference;
-
-    /**
      * Custom fields.
      */
-    custom: EavVariantattributelisting;
+    "custom": EavVariantattributelisting | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference;
+    set "salesChannelRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Variant attribute.
+     */
+    get "variantAttributeRef"(): ApiObjectReference;
+    set "variantAttributeRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantDescription {
 
     /**
-     * Label.
-     */
-    label: string;
-
-    /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Language.
-     */
-    languageCode: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Language.
+     */
+    "languageCode": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantSchema {
 
     /**
-     * Eligible values.
+     * Is this active?
      */
-    eligibleValueRefs: Array<ApiObjectReference>;
+    readonly "active": boolean | null;
 
     /**
      * Assigned attributes.
      */
-    attributeRefs: Array<ApiObjectReference>;
-
-    /**
-     * Is this active?
-     */
-    active: boolean;
+    "attributeRefs": Array<ApiObjectReference> | null;
 
     /**
      * Description.
      */
-    description: string;
+    "description": string | null;
 
     /**
-     * Label.
+     * Eligible values.
      */
-    label: string;
+    "eligibleValueRefs": Array<ApiObjectReference> | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Label.
+     */
+    "label": string;
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantValue {
 
     /**
-     * Sort order.
+     * Abbreviation.
      */
-    sortOrder: number;
-
-    /**
-     * Reference to a unit type.
-     */
-    unitTypeRef: UnitTypeReference;
+    "abbreviation": string;
 
     /**
      * Is this active?
      */
-    active: boolean;
-
-    /**
-     * Unique identifier of the Object
-     */
-    id: number;
-
-    /**
-     * Abbreviation.
-     */
-    abbreviation: string;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    readonly "active": boolean | null;
 
     /**
      * Variant attribute.
      */
-    attributeRef: ApiObjectReference;
+    readonly "attributeRef": ApiObjectReference | null;
 
     /**
-     * Multilingual labels.
+     * Unique identifier of the Object
      */
-    labels: Array<VariantDescription>;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Multilingual labels.
+     */
+    "labels": Array<VariantDescription> | null;
+
+    /**
+     * Sort order.
+     */
+    "sortOrder": Long | null;
+
+    /**
+     * Reference to a unit type.
+     */
+    get "unitTypeRef"(): UnitTypeReference | null;
+    set "unitTypeRef"(value: (UnitTypeReference | Long) | null);
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantValueListing {
 
     /**
-     * Variant attribute value.
-     */
-    variantValueRef: ApiObjectReference;
-
-    /**
-     * Sales channel.
-     */
-    salesChannelRef: ApiObjectReference;
-
-    /**
      * Custom fields.
      */
-    custom: EavVariantvaluelisting;
+    "custom": EavVariantvaluelisting | null;
 
     /**
      * Unique identifier of the Object
      */
-    id: number;
-
-    /**
-     * Version Identifier for this Object (for PUT)
-     */
-    version: number;
+    "id": Long | null;
 
     /**
      * MetaInformations for this Object
      */
-    info: MetaInfo;
+    readonly "info": MetaInfo | null;
+
+    /**
+     * Sales channel.
+     */
+    get "salesChannelRef"(): ApiObjectReference;
+    set "salesChannelRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Variant attribute value.
+     */
+    get "variantValueRef"(): ApiObjectReference;
+    set "variantValueRef"(value: (ApiObjectReference | Long));
+
+    /**
+     * Version Identifier for this Object (for PUT)
+     */
+    "version": Long | null;
 }
 
 export interface VariantValueReference {
 
     /**
-     * Variant attribute.
-     */
-    variantAttributeRef: ApiObjectReference;
-
-    /**
      * Description.
      */
-    description: string;
+    readonly "description": string | null;
 
     /**
      * Identifier
      */
-    id: number;
+    "id": Long;
 
     /**
      * Label.
      */
-    label: string;
+    readonly "label": string | null;
+
+    /**
+     * Variant attribute.
+     */
+    readonly "variantAttributeRef": ApiObjectReference | null;
 }
 
 export interface WorkflowInstanceDetails {
 
-    id: number;
+    "id": Long | null;
 
-    state: EWorkflowInstanceState;
+    "state": EWorkflowInstanceState | null;
 }
 

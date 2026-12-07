@@ -1,4 +1,8 @@
 import {
+    Long
+} from "./base_types"
+
+import {
     Account, AccountAddress, AccountBankdetail, AccountListing, 
     AccountLoanValue, AccountManufacturer, AccountManufacturerDescription, 
     AccountPerson, AccountRelation, AdditionalParameter, ApiCreatableReference, 
@@ -56,1100 +60,1099 @@ import {
     RequestDocumentText, RevenueCalculation, SalesAgent, Scenario, 
     ScenarioActualValue, ScenarioDimension, ScenarioDimensionValue, 
     ScriptOutputRequest, ScriptingDate, ScriptingDateTime, 
-    ScriptingOutputStream, ScriptingXmlWriter, SecureHttpClient, 
-    SequencerConfiguration, SequencerConfigurationDetail, 
+    ScriptingOutputStream, ScriptingReferenceable, ScriptingXmlWriter, 
+    SecureHttpClient, SequencerConfiguration, SequencerConfigurationDetail, 
     SerialNumberWithQuantityApi, ShelfDocument, ShelfDocumentAttribution, 
     ShelfDocumentType, ShelfFile, ShelfFileMetaData, ShelfShare, 
     ShelfTranslatableText, Stock, StockMovementManualApi, StockTransferApi, 
     StockTransferResult, StorageBinRef, StringCollectorOutputStream, 
-    SubFileInfo, Supplier, TagDto, TaxIdForeignCountry, TextEnumCreate, 
-    TextEnumGet, TextTemplate, TssSignature, UnitTypeReference, 
+    SubFileInfo, Supplier, TagDto, TaskOutputFilterData, TaxIdForeignCountry, 
+    TextEnumCreate, TextEnumGet, TextTemplate, TssSignature, UnitTypeReference, 
     UpdateDocumentRequest, User, VariantAttribute, VariantAttributeListing, 
     VariantDescription, VariantSchema, VariantValue, VariantValueListing, 
     VariantValueReference
 } from "./types"
 
 /**
- * Service zur Verarbeitung von Account-Listings in Skripten
+ * Service for processing account listings in scripts
  */
 export interface AccountListingScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {AccountListing} toCreate - Das zu persistierende DTO
-     * @return {AccountListing} Das persistierte DTO
+     * @param {AccountListing} toCreate - The DTO to persist
+     * @return {AccountListing} The persisted DTO
      */
     create(toCreate: AccountListing): AccountListing;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {AccountListing} Die neue DTO-Instanz
+     * @return {AccountListing} The new DTO instance
      */
     getNewDto(): AccountListing;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<AccountListing>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<AccountListing>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<AccountListing>;
+    readAllById(ids: Array<Long>): Array<AccountListing>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {AccountListing} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {AccountListing} The DTO read
      */
-    readById(id: number): AccountListing;
+    readById(id: Long): AccountListing;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {AccountListing} toStore - Das zu persistierende DTO
-     * @return {AccountListing} Das persistierte DTO
+     * @param {AccountListing} toStore - The DTO to persist
+     * @return {AccountListing} The persisted DTO
      */
     store(toStore: AccountListing): AccountListing;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {AccountListing} toUpdate - Die zu aktualisierende Entity
-     * @return {AccountListing} Das aktualisierte DTO
+     * @param {AccountListing} toUpdate - The DTO to update
+     * @return {AccountListing} The updated DTO
      */
     update(toUpdate: AccountListing): AccountListing;
 }
 
 /**
- * Service zur Verarbeitung von Accounts
+ * Service for processing accounts
  */
 export interface AccountScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {Account} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {Account} The activated DTO
      */
-    activate(idToActivate: number): Account;
+    activate(idToActivate: Long): Account;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {Account} toCreate - Das zu persistierende DTO
-     * @return {Account} Das persistierte DTO
+     * @param {Account} toCreate - The DTO to persist
+     * @return {Account} The persisted DTO
      */
     create(toCreate: Account): Account;
 
     /**
-     * Erstellt eine Adresse
+     * Creates an address
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountAddress} address - Die zu erstellende Adresse
-     * @return {AccountAddress} Die erstellte Adresse
+     * @param {Long} accountId - ID of an account
+     * @param {AccountAddress} address - The address to create
+     * @return {AccountAddress} The created address
      */
-    createAddress(accountId: number, address: AccountAddress): AccountAddress;
+    createAddress(accountId: Long, address: AccountAddress): AccountAddress;
 
     /**
-     * Erstellt ein Bankdetail
+     * Creates a bank detail
      * 
-     * @param {number} accountId - ID des Accounts
-     * @param {AccountBankdetail} bankdetail - anzulegendes Bankdetails
-     * @return {AccountBankdetail} erstelltes Bankdetail
+     * @param {Long} accountId - ID of the account
+     * @param {AccountBankdetail} bankdetail - The bank detail to create
+     * @return {AccountBankdetail} The created bank detail
      */
-    createBankdetail(accountId: number, bankdetail: AccountBankdetail): AccountBankdetail;
+    createBankdetail(accountId: Long, bankdetail: AccountBankdetail): AccountBankdetail;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {string} templateName - Name einer Vorlage
-     * @return {Account} Das erstellte DTO
+     * @param {string} templateName - Name of a template
+     * @return {Account} The created DTO
      */
-    createNewDtoByTemplate(templateName: string): Account;
+    createNewDtoByTemplate(templateName: string): Account | null;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {number} templateId - ID einer Vorlage
-     * @return {Account} Das erstellte DTO, falls die Vorlage existiert. Sonst NULL
+     * @param {Long} templateId - ID of a template
+     * @return {Account} The created DTO if the template exists, otherwise null
      */
-    createNewDtoByTemplateId(templateId: number): Account;
+    createNewDtoByTemplateId(templateId: Long): Account | null;
 
     /**
-     * Erstellt einen Ansprechpartner
+     * Creates a contact person
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountPerson} person - Der zu erstellende Ansprechpartner
-     * @return {AccountPerson} Der erstellte Ansprechpartner
+     * @param {Long} accountId - ID of an account
+     * @param {AccountPerson} person - The contact person to create
+     * @return {AccountPerson} The created contact person
      */
-    createPerson(accountId: number, person: AccountPerson): AccountPerson;
+    createPerson(accountId: Long, person: AccountPerson): AccountPerson;
 
     /**
-     * Erstellt eine Adressbeziehung
+     * Creates an address relation
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountRelation} relation - Die zu erstellende Adressbeziehung
-     * @return {AccountRelation} Die erstellte Adressbeziehung
+     * @param {Long} accountId - ID of an account
+     * @param {AccountRelation} relation - The address relation to create
+     * @return {AccountRelation} The created address relation
      */
-    createRelation(accountId: number, relation: AccountRelation): AccountRelation;
+    createRelation(accountId: Long, relation: AccountRelation): AccountRelation;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {Account} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {Account} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): Account;
+    deactivate(idToDeactivate: Long): Account;
 
     /**
-     * Löscht eine Adresse
+     * Deletes an address
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} addressId - ID einer Adresse
+     * @param {Long} accountId - ID of an account
+     * @param {Long} addressId - ID of an address
      */
-    deleteAddress(accountId: number, addressId: number): void;
+    deleteAddress(accountId: Long, addressId: Long): void | null;
 
     /**
-     * Löscht ein Bankdetail
+     * Deletes a bank detail
      * 
-     * @param {number} accountId - ID des Accounts
-     * @param {number} bankdetailId - ID des Bankdetails
+     * @param {Long} accountId - ID of the account
+     * @param {Long} bankdetailId - ID of the bank detail
      */
-    deleteBankdetail(accountId: number, bankdetailId: number): void;
+    deleteBankdetail(accountId: Long, bankdetailId: Long): void | null;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Löscht einen Ansprechpartner
+     * Deletes a contact person
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} personId - ID eines Ansprechpartners
+     * @param {Long} accountId - ID of an account
+     * @param {Long} personId - ID of a contact person
      */
-    deletePerson(accountId: number, personId: number): void;
+    deletePerson(accountId: Long, personId: Long): void | null;
 
     /**
-     * Löscht eine Adressbeziehung
+     * Deletes an address relation
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} relationId - ID einer Adressbeziehung
+     * @param {Long} accountId - ID of an account
+     * @param {Long} relationId - ID of an address relation
      */
-    deleteRelation(accountId: number, relationId: number): void;
+    deleteRelation(accountId: Long, relationId: Long): void | null;
 
     /**
-     * Liest eine Adresse
+     * Reads an address
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} addressId - ID einer Adresse
-     * @return {AccountAddress} Die gelesene Adresse
+     * @param {Long} accountId - ID of an account
+     * @param {Long} addressId - ID of an address
+     * @return {AccountAddress} The address read
      */
-    getAddress(accountId: number, addressId: number): AccountAddress;
+    getAddress(accountId: Long, addressId: Long): AccountAddress;
 
     /**
-     * Liefert die Adressen eines Accounts (sortiert)
+     * Returns the addresses of an account (sorted)
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @return {Array<AccountAddress>} Sortierte Liste der Adressen
+     * @param {Long} accountId - ID of an account
+     * @return {Array<AccountAddress>} Sorted list of addresses
      */
-    getAddresses(accountId: number): Array<AccountAddress>;
+    getAddresses(accountId: Long): Array<AccountAddress>;
 
     /**
-     * Liest ein Bankdetail
+     * Reads a bank detail
      * 
-     * @param {number} accountId - ID des Accounts
-     * @param {number} bankdetailId - ID eines Bankdetails
-     * @return {AccountBankdetail} Das geforderte Bankdetail
+     * @param {Long} accountId - ID of the account
+     * @param {Long} bankdetailId - ID of a bank detail
+     * @return {AccountBankdetail} The requested bank detail
      */
-    getBankdetail(accountId: number, bankdetailId: number): AccountBankdetail;
+    getBankdetail(accountId: Long, bankdetailId: Long): AccountBankdetail;
 
     /**
-     * Liefert die Bankdetails eines Accounts
+     * Returns the bank details of an account
      * 
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<AccountBankdetail>} Liste der Bankdetails
+     * @param {Long} accountId - ID of the account
+     * @return {Array<AccountBankdetail>} List of bank details
      */
-    getBankdetails(accountId: number): Array<AccountBankdetail>;
+    getBankdetails(accountId: Long): Array<AccountBankdetail>;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {Account} Die neue DTO-Instanz
+     * @return {Account} The new DTO instance
      */
     getNewDto(): Account;
 
     /**
-     * Liest einen Ansprechpartner
+     * Reads a contact person
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} personId - ID eines Ansprechpartners
-     * @return {AccountPerson} Der gelesene Ansprechpartner
+     * @param {Long} accountId - ID of an account
+     * @param {Long} personId - ID of a contact person
+     * @return {AccountPerson} The contact person read
      */
-    getPerson(accountId: number, personId: number): AccountPerson;
+    getPerson(accountId: Long, personId: Long): AccountPerson;
 
     /**
-     * Liefert die Ansprechpartner eines Accounts (sortiert)
+     * Returns the contact persons of an account (sorted)
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @return {Array<AccountPerson>} Sortierte Liste der Ansprechpartner
+     * @param {Long} accountId - ID of an account
+     * @return {Array<AccountPerson>} Sorted list of contact persons
      */
-    getPersons(accountId: number): Array<AccountPerson>;
+    getPersons(accountId: Long): Array<AccountPerson>;
 
     /**
-     * Liest eine Adressbeziehung
+     * Reads an address relation
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {number} relationId - ID einer Adressbeziehung
-     * @return {AccountRelation} Die gelesene Adressbeziehung
+     * @param {Long} accountId - ID of an account
+     * @param {Long} relationId - ID of an address relation
+     * @return {AccountRelation} The address relation read
      */
-    getRelation(accountId: number, relationId: number): AccountRelation;
+    getRelation(accountId: Long, relationId: Long): AccountRelation;
 
     /**
-     * Liefert die Adressbeziehungen eines Accounts
+     * Returns the address relations of an account
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @return {Array<AccountRelation>} Liste der Adressbeziehungen
+     * @param {Long} accountId - ID of an account
+     * @return {Array<AccountRelation>} List of address relations
      */
-    getRelations(accountId: number): Array<AccountRelation>;
+    getRelations(accountId: Long): Array<AccountRelation>;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<Account>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<Account>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<Account>;
+    readAllById(ids: Array<Long>): Array<Account>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {Account} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {Account} The DTO read
      */
-    readById(id: number): Account;
+    readById(id: Long): Account;
 
     /**
-     * Schreibt eine Benachrichtigung auf Basis des Accounts
+     * Sends a notification based on the account
      * 
-     * @param {number} accountId - 
+     * @param {Long} accountId - 
      * @param {ScriptOutputRequest} outputRequest - 
      */
-    sendNotification(accountId: number, outputRequest: ScriptOutputRequest): void;
+    sendNotification(accountId: Long | null, outputRequest: ScriptOutputRequest | null): void | null;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {Account} toStore - Das zu persistierende DTO
-     * @return {Account} Das persistierte DTO
+     * @param {Account} toStore - The DTO to persist
+     * @return {Account} The persisted DTO
      */
     store(toStore: Account): Account;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {Account} toUpdate - Die zu aktualisierende Entity
-     * @return {Account} Das aktualisierte DTO
+     * @param {Account} toUpdate - The DTO to update
+     * @return {Account} The updated DTO
      */
     update(toUpdate: Account): Account;
 
     /**
-     * Aktualisiert eine Adresse
+     * Updates an address
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountAddress} address - Die zu aktualisierende Adresse
-     * @return {AccountAddress} Die aktualisierte Adresse
+     * @param {Long} accountId - ID of an account
+     * @param {AccountAddress} address - The address to update
+     * @return {AccountAddress} The updated address
      */
-    updateAddress(accountId: number, address: AccountAddress): AccountAddress;
+    updateAddress(accountId: Long, address: AccountAddress): AccountAddress;
 
     /**
-     * Aktualisiert ein Bankdetail
+     * Updates a bank detail
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountBankdetail} bankdetail - zu aktualisierendes Bankdetail
-     * @return {AccountBankdetail} aktualisiertes Bankdetail
+     * @param {Long} accountId - ID of an account
+     * @param {AccountBankdetail} bankdetail - The bank detail to update
+     * @return {AccountBankdetail} The updated bank detail
      */
-    updateBankdetail(accountId: number, bankdetail: AccountBankdetail): AccountBankdetail;
+    updateBankdetail(accountId: Long, bankdetail: AccountBankdetail): AccountBankdetail;
 
     /**
-     * Aktualisiert einen Ansprechpartner
+     * Updates a contact person
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountPerson} person - Der zu aktualisierende Ansprechpartner
-     * @return {AccountPerson} Der aktualisierte Ansprechpartner
+     * @param {Long} accountId - ID of an account
+     * @param {AccountPerson} person - The contact person to update
+     * @return {AccountPerson} The updated contact person
      */
-    updatePerson(accountId: number, person: AccountPerson): AccountPerson;
+    updatePerson(accountId: Long, person: AccountPerson): AccountPerson;
 
     /**
-     * Aktualisiert eine Adressbeziehung
+     * Updates an address relation
      * 
-     * @param {number} accountId - ID eines Accounts
-     * @param {AccountRelation} relation - Die zu aktualisierende Adressbeziehung
-     * @return {AccountRelation} Die aktualisierte Adressbeziehung
+     * @param {Long} accountId - ID of an account
+     * @param {AccountRelation} relation - The address relation to update
+     * @return {AccountRelation} The updated address relation
      */
-    updateRelation(accountId: number, relation: AccountRelation): AccountRelation;
+    updateRelation(accountId: Long, relation: AccountRelation): AccountRelation;
 }
 
 /**
- * Service zur Verarbeitung von Artikel-Kundenbeziehungen im Skripten
+ * Service for processing article-customer relations in scripts
  */
 export interface ArticleCustomerScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {ArticleCustomer} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {ArticleCustomer} The activated DTO
      */
-    activate(idToActivate: number): ArticleCustomer;
+    activate(idToActivate: Long): ArticleCustomer;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {ArticleCustomer} toCreate - Das zu persistierende DTO
-     * @return {ArticleCustomer} Das persistierte DTO
+     * @param {ArticleCustomer} toCreate - The DTO to persist
+     * @return {ArticleCustomer} The persisted DTO
      */
     create(toCreate: ArticleCustomer): ArticleCustomer;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {ArticleCustomer} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {ArticleCustomer} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): ArticleCustomer;
+    deactivate(idToDeactivate: Long): ArticleCustomer;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ArticleCustomer} Die neue DTO-Instanz
+     * @return {ArticleCustomer} The new DTO instance
      */
     getNewDto(): ArticleCustomer;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ArticleCustomer>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ArticleCustomer>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ArticleCustomer>;
+    readAllById(ids: Array<Long>): Array<ArticleCustomer>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ArticleCustomer} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ArticleCustomer} The DTO read
      */
-    readById(id: number): ArticleCustomer;
+    readById(id: Long): ArticleCustomer;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {ArticleCustomer} toStore - Das zu persistierende DTO
-     * @return {ArticleCustomer} Das persistierte DTO
+     * @param {ArticleCustomer} toStore - The DTO to persist
+     * @return {ArticleCustomer} The persisted DTO
      */
     store(toStore: ArticleCustomer): ArticleCustomer;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ArticleCustomer} toUpdate - Die zu aktualisierende Entity
-     * @return {ArticleCustomer} Das aktualisierte DTO
+     * @param {ArticleCustomer} toUpdate - The DTO to update
+     * @return {ArticleCustomer} The updated DTO
      */
     update(toUpdate: ArticleCustomer): ArticleCustomer;
 }
 
 /**
- * Service zur Verarbeitung von Artikel-Listings im Skripten
+ * Service for processing article listings in scripts
  */
 export interface ArticleListingScriptingService {
 
     /**
-     * Erstellt ein Listing
+     * Creates a listing
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {ArticleListing} articleListing - Zu erstellendes Listing
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {ArticleListing} Das erstellte Listing
+     * @param {Long} articleId - ID of the article
+     * @param {ArticleListing} articleListing - Listing to be created
+     * @param {string} languageCode - Language to be used
+     * @return {ArticleListing} The created listing
      */
-    create(articleId: number, articleListing: ArticleListing, languageCode: string): ArticleListing;
+    create(articleId: Long, articleListing: ArticleListing, languageCode: string): ArticleListing;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue ArticleListing-Instanz
+     * Creates a new ArticleListing instance
      * 
-     * @return {ArticleListing} Die neue ArticleListing-Instanz
+     * @return {ArticleListing} The new ArticleListing instance
      */
     getNewDto(): ArticleListing;
 
     /**
-     * Liest alle Listings zu einem Artikel mit Texten zur Sprache languageCode
+     * Reads all listings of an article
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {Array<ArticleListing>} Liste der Listings
+     * @param {Long} articleId - ID of the article
+     * @return {Array<ArticleListing>} List of listings
      */
-    readAllByArticleId(articleId: number, languageCode: string): Array<ArticleListing>;
+    readAllByArticleId(articleId: Long): Array<ArticleListing>;
 
     /**
-     * Liest alle Listings zu einem Artikel
+     * Reads all listings of an article with texts in the language languageCode
      * 
-     * @param {number} articleId - ID des Artikels
-     * @return {Array<ArticleListing>} Liste der Listings
+     * @param {Long} articleId - ID of the article
+     * @param {string} languageCode - Language to be used
+     * @return {Array<ArticleListing>} List of listings
      */
-    readAllByArticleId(articleId: number): Array<ArticleListing>;
+    readAllByArticleId(articleId: Long, languageCode: string): Array<ArticleListing>;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ArticleListing>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ArticleListing>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ArticleListing>;
+    readAllById(ids: Array<Long>): Array<ArticleListing>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ArticleListing} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ArticleListing} The DTO read
      */
-    readById(id: number): ArticleListing;
+    readById(id: Long): ArticleListing;
 
     /**
-     * Liest ein Artikel-Listing mit Texten zur Sprache languageCode
+     * Reads an article listing with texts in the language languageCode
      * 
-     * @param {number} listingId - ID des zu lesenden Listings
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {ArticleListing} Das gelesene Artikel-Listing
+     * @param {Long} listingId - ID of the listing to be read
+     * @param {string} languageCode - Language to be used
+     * @return {ArticleListing} The article listing read
      */
-    readById(listingId: number, languageCode: string): ArticleListing;
+    readById(listingId: Long, languageCode: string): ArticleListing;
 
     /**
-     * Akutalisiert ein Listing
+     * Updates a listing
      * 
-     * @param {number} listingId - ID des Listings
-     * @param {ArticleListing} articleListing - Zu aktualisierendes Listing
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {ArticleListing} Das aktualisierte Listing
+     * @param {Long} listingId - ID of the listing
+     * @param {ArticleListing} articleListing - Listing to be updated
+     * @param {string} languageCode - Language to be used
+     * @return {ArticleListing} The updated listing
      */
-    update(listingId: number, articleListing: ArticleListing, languageCode: string): ArticleListing;
+    update(listingId: Long, articleListing: ArticleListing, languageCode: string): ArticleListing;
 }
 
 /**
- * Service zur Verarbeitung von Artikeln im Skripten
+ * Service for processing articles in scripts
  */
 export interface ArticleScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {Article} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {Article} The activated DTO
      */
-    activate(idToActivate: number): Article;
+    activate(idToActivate: Long): Article;
 
     /**
-     * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+     * Adds information for printing labels of an article to a label print batch
      * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {number} articleId - ID des zu druckenden Artikels
-     * @param {number} articleSerialNumberId - ID der zu druckenden Seriennummer
-     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
+     * @param {string} batchIdentifier - ID of the label print batch
+     * @param {Long} articleId - ID of the article to be printed
      */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number, articleSerialNumberId: number, labelCount: number): void;
+    addLabelToPrintBatch(batchIdentifier: string, articleId: Long): void | null;
 
     /**
-     * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+     * Adds information for printing labels of an article to a label print batch
      * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {number} articleId - ID des zu druckenden Artikels
-     * @param {number} labelCount - Anzahl der zu druckenden Etiketten
+     * @param {string} batchIdentifier - ID of the label print batch
+     * @param {Long} articleId - ID of the article to be printed
+     * @param {number} labelCount - Number of labels to be printed
      */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number, labelCount: number): void;
+    addLabelToPrintBatch(batchIdentifier: string, articleId: Long, labelCount: number): void | null;
 
     /**
-     * Fügt Informationen zum Druck Etiketten zu einem Artikel zu einem Etikettendrucklauf hinzu
+     * Adds information for printing labels of an article to a label print batch
      * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {number} articleId - ID des zu druckenden Artikels
+     * @param {string} batchIdentifier - ID of the label print batch
+     * @param {Long} articleId - ID of the article to be printed
+     * @param {Long} articleSerialNumberId - ID of the serial number to be printed
+     * @param {number} labelCount - Number of labels to be printed
      */
-    addLabelToPrintBatch(batchIdentifier: string, articleId: number): void;
+    addLabelToPrintBatch(batchIdentifier: string, articleId: Long, articleSerialNumberId: Long | null, labelCount: number): void | null;
 
     /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
+     * Persists an article. The texts are saved in the language of the own address.
      * 
-     * @param {Article} toCreate - Der zu persistierende Artikel
-     * @return {Article} Der persistierte Artikel
+     * @param {Article} toCreate - The article to be persisted
+     * @return {Article} The persisted article
      */
     create(toCreate: Article): Article;
 
     /**
-     * Persistiert einen Haupt-Artikel und die dazugehörigen Gebinde-Artikel.
-Die Texte werden zur Sprache der eigenen Adresse gespeichert.
-
+     * Persists an article. The texts are saved in the language {@code languageCode}.
      * 
-     * @param {Article} toCreate - Der zu persistierende Artikel
-     * @param {number} bundleSchemaId - ID des Gebindeschemas, das als Vorlage verwendet werden soll
-     * @param {boolean} useSameNumberForAllArticles - Gleiche Artikelnummer für alle Gebindeartikel verwenden?
-     * @return {Article} Der gespeicherte Haupt-Artikel
-     */
-    create(toCreate: Article, bundleSchemaId: number, useSameNumberForAllArticles: boolean): Article;
-
-    /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
-     * 
-     * @param {Article} toCreate - Der zu persistierende Artikel
-     * @param {string} languageCode - 
-     * @return {Article} Der persistierte Artikel
+     * @param {Article} toCreate - The article to be persisted
+     * @param {string} languageCode - The language to use
+     * @return {Article} The persisted article
      */
     create(toCreate: Article, languageCode: string): Article;
 
     /**
-     * Deaktiviert ein DTO
+     * Persists a main article and the associated bundle articles.
+     * The texts are saved in the language of the own address.
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {Article} Das deaktivierte DTO
+     * @param {Article} toCreate - The article to be persisted
+     * @param {Long} bundleSchemaId - ID of the bundle schema to be used as a template
+     * @param {boolean} useSameNumberForAllArticles - Use the same article number for all bundle articles?
+     * @return {Article} The saved main article
      */
-    deactivate(idToDeactivate: number): Article;
+    create(toCreate: Article, bundleSchemaId: Long, useSameNumberForAllArticles: boolean): Article;
 
     /**
-     * Löscht einen Artikel
+     * Deactivates a DTO
      * 
-     * @param {number} articleId - ID des zu löschenden Artikels
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {Article} The deactivated DTO
      */
-    deleteById(articleId: number): void;
+    deactivate(idToDeactivate: Long): Article;
 
     /**
-     * Löscht ein Listing zu einem Artikel
+     * Deletes an article
      * 
-     * @param {number} articleId - ID des Artikels, zu dem ein Listing gelöscht werden soll
-     * @param {number} listingId - ID des Listings, welches gelöscht werden soll
+     * @param {Long} articleId - ID of the article to be deleted
      */
-    deleteListingById(articleId: number, listingId: number): void;
+    deleteById(articleId: Long): void | null;
 
     /**
-     * Führt einen Etikettendrucklauf aus
+     * Deletes a listing of an article
      * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
-     * @param {string} reportGroupIdentifier - Name einer Etiketten-Report-Gruppe
+     * @param {Long} articleId - ID of the article whose listing is to be deleted
+     * @param {Long} listingId - ID of the listing to be deleted
      */
-    executeLabelPrintBatch(batchIdentifier: string, reportGroupIdentifier: string): void;
+    deleteListingById(articleId: Long, listingId: Long): void | null;
 
     /**
-     * Führt einen Etikettendrucklauf aus
+     * Executes a label print batch
      * 
-     * @param {string} batchIdentifier - ID des Etikettendrucklaufs
+     * @param {string} batchIdentifier - ID of the label print batch
      */
-    executeLabelPrintBatch(batchIdentifier: string): void;
+    executeLabelPrintBatch(batchIdentifier: string): void | null;
 
     /**
-     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
+     * Executes a label print batch
      * 
-     * @param {string} articleNumber - Eine Artikelnummer
-     * @return {Article} Der gelesene Artikel oder null
+     * @param {string} batchIdentifier - ID of the label print batch
+     * @param {string} reportGroupIdentifier - Name of a label report group
      */
-    findByNumber(articleNumber: string): Article;
+    executeLabelPrintBatch(batchIdentifier: string, reportGroupIdentifier: string | null): void | null;
 
     /**
-     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache {@code languageCode}
+     * Reads an article by its article number with texts in the language of the own address
      * 
-     * @param {string} articleNumber - Eine Artikelnummer
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {Article} Der gelesene Artikel  oder null
+     * @param {string} articleNumber - An article number
+     * @return {Article} The article read or null
      */
-    findByNumber(articleNumber: string, languageCode: string): Article;
+    findByNumber(articleNumber: string): Article | null;
 
     /**
-     * Liefert die Einkaufsrabatte zu einem Artikel
+     * Reads an article by its article number with texts in the language languageCode
      * 
-     * @param {number} articleId - ID eines Artikels
-     * @return {Array<ProductPrice>} Einkaufsrabatte zu einem Artikel
+     * @param {string} articleNumber - An article number
+     * @param {string} languageCode - Language to be used
+     * @return {Article} The article read or null
      */
-    getArticlePurchaseDiscounts(articleId: number): Array<ProductPrice>;
+    findByNumber(articleNumber: string, languageCode: string): Article | null;
 
     /**
-     * Liefert die Einkaufspreise zu einem Artikel
+     * Returns the purchase discounts of an article
      * 
-     * @param {number} articleId - ID eines Artikels
-     * @return {Array<ProductPrice>} Einkaufspreise zu einem Artikel
+     * @param {Long} articleId - ID of an article
+     * @return {Array<ProductPrice>} Purchase discounts of an article
      */
-    getArticlePurchasePrices(articleId: number): Array<ProductPrice>;
+    getArticlePurchaseDiscounts(articleId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert die Verkaufsrabatte zu einem Artikel
+     * Returns the purchase prices of an article
      * 
-     * @param {number} articleId - ID eines Artikels
-     * @return {Array<ProductPrice>} Verkaufsrabatte zu einem Artikel
+     * @param {Long} articleId - ID of an article
+     * @return {Array<ProductPrice>} Purchase prices of an article
      */
-    getArticleSalesDiscounts(articleId: number): Array<ProductPrice>;
+    getArticlePurchasePrices(articleId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert die Verkaufspreise zu einem Artikel
+     * Returns the sales discounts of an article
      * 
-     * @param {number} articleId - ID eines Artikels
-     * @return {Array<ProductPrice>} Verkaufspreise zu einem Artikel
+     * @param {Long} articleId - ID of an article
+     * @return {Array<ProductPrice>} Sales discounts of an article
      */
-    getArticleSalesPrices(articleId: number): Array<ProductPrice>;
+    getArticleSalesDiscounts(articleId: Long): Array<ProductPrice>;
 
     /**
-     * Erstellt eine neue Article-Instanz
+     * Returns the sales prices of an article
      * 
-     * @return {Article} Die neue Article-Instanz
+     * @param {Long} articleId - ID of an article
+     * @return {Array<ProductPrice>} Sales prices of an article
+     */
+    getArticleSalesPrices(articleId: Long): Array<ProductPrice>;
+
+    /**
+     * Creates a new Article instance
+     * 
+     * @return {Article} The new Article instance
      */
     getNewDto(): Article;
 
     /**
-     * Generiert die ID für einen neuen Etikettendrucklauf
+     * Generates the ID for a new label print batch
      * 
-     * @return {string} ID eines neuen Etikettendrucklaufs
+     * @return {string} ID of a new label print batch
      */
     newLabelPrintBatchIdentifier(): string;
 
     /**
-     * Liest einen Artikel mit Texten zur Sprache languageCode
+     * Reads an article with texts in the language of the own address
      * 
-     * @param {number} id - ID vom zu lesenden Artikel
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {Article} Der gelesene Artikel
+     * @param {Long} id - ID of the article to be read
+     * @return {Article} The article read
      */
-    readById(id: number, languageCode: string): Article;
+    readById(id: Long): Article;
 
     /**
-     * Liest einen Artikel mit Texten zur Sprache der eigenen Adresse
+     * Reads an article with texts in the language specified by languageCode
      * 
-     * @param {number} id - ID vom zu lesenden Artikel
-     * @return {Article} Der gelesene Artikel
+     * @param {Long} id - ID of the article to be read
+     * @param {string} languageCode - Language to be used
+     * @return {Article} The article read
      */
-    readById(id: number): Article;
+    readById(id: Long, languageCode: string): Article;
 
     /**
-     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache der eigenen Adresse
+     * Reads an article by its article number with texts in the language of the own address
      * 
-     * @param {string} articleNumber - Eine Artikelnummer
-     * @return {Article} Der gelesene Artikel
+     * @param {string} articleNumber - An article number
+     * @return {Article} The article read
      */
     readByNumber(articleNumber: string): Article;
 
     /**
-     * Liest einen Artikel über die Artikelnummer mit Texten zur Sprache {@code languageCode}
+     * Reads an article by its article number with texts in the language languageCode
      * 
-     * @param {string} articleNumber - Eine Artikelnummer
-     * @param {string} languageCode - Zu verwendende Sprache
-     * @return {Article} Der gelesene Artikel
+     * @param {string} articleNumber - An article number
+     * @param {string} languageCode - Language to be used
+     * @return {Article} The article read
      */
     readByNumber(articleNumber: string, languageCode: string): Article;
 
     /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+     * Persists an article. The texts are saved in the language of the own address.
      * 
-     * @param {Article} toStore - Der zu persistierende Artikel
-     * @param {string} languageCode - 
-     * @return {Article} Der persistierte Artikel
-     */
-    store(toStore: Article, languageCode: string): Article;
-
-    /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache der eigenen Adresse gespeichert
-     * 
-     * @param {Article} toStore - Der zu persistierende Artikel
-     * @return {Article} Der persistierte Artikel
+     * @param {Article} toStore - The article to be persisted
+     * @return {Article} The persisted article
      */
     store(toStore: Article): Article;
 
     /**
-     * Persistiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+     * Persists an article. The texts are saved in the language {@code languageCode}.
      * 
-     * @param {Article} toUpdate - Der zu persistierende Artikel
-     * @return {Article} Der aktualisiert Artikel
+     * @param {Article} toStore - The article to be persisted
+     * @param {string} languageCode - The language to use
+     * @return {Article} The persisted article
+     */
+    store(toStore: Article, languageCode: string): Article;
+
+    /**
+     * Updates an article. The texts are saved in the language of the own address.
+     * 
+     * @param {Article} toUpdate - The article to be persisted
+     * @return {Article} The updated article
      */
     update(toUpdate: Article): Article;
 
     /**
-     * Aktualisiert einen Artikel. Die Texte werden zur Sprache {@code languageCode} gespeichert
+     * Updates an article. The texts are saved in the language {@code languageCode}.
      * 
-     * @param {Article} toUpdate - Der zu persistierende Artikel
-     * @param {string} languageCode - 
-     * @return {Article} Der aktualisiert Artikel
+     * @param {Article} toUpdate - The article to be persisted
+     * @param {string} languageCode - The language to use
+     * @return {Article} The updated article
      */
     update(toUpdate: Article, languageCode: string): Article;
 }
 
 /**
- * Service zur Verarbeitung von Artikel-Lager-Beziehungen im Skripten
+ * Service for processing article-storage relations in scripts
  */
 export interface ArticleStorageScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {ArticleStorage} toCreate - Das zu persistierende DTO
-     * @return {ArticleStorage} Das persistierte DTO
+     * @param {ArticleStorage} toCreate - The DTO to persist
+     * @return {ArticleStorage} The persisted DTO
      */
     create(toCreate: ArticleStorage): ArticleStorage;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ArticleStorage} Die neue DTO-Instanz
+     * @return {ArticleStorage} The new DTO instance
      */
     getNewDto(): ArticleStorage;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ArticleStorage>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ArticleStorage>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ArticleStorage>;
+    readAllById(ids: Array<Long>): Array<ArticleStorage>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ArticleStorage} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ArticleStorage} The DTO read
      */
-    readById(id: number): ArticleStorage;
+    readById(id: Long): ArticleStorage;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {ArticleStorage} toStore - Das zu persistierende DTO
-     * @return {ArticleStorage} Das persistierte DTO
+     * @param {ArticleStorage} toStore - The DTO to persist
+     * @return {ArticleStorage} The persisted DTO
      */
     store(toStore: ArticleStorage): ArticleStorage;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ArticleStorage} toUpdate - Die zu aktualisierende Entity
-     * @return {ArticleStorage} Das aktualisierte DTO
+     * @param {ArticleStorage} toUpdate - The DTO to update
+     * @return {ArticleStorage} The updated DTO
      */
     update(toUpdate: ArticleStorage): ArticleStorage;
 }
 
 /**
- * Service zur Verarbeitung von Artikel-Lieferantenbeziehungen im Skripten
+ * Service for processing article-supplier relations in scripts
  */
 export interface ArticleSupplierScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {ArticleSupplier} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {ArticleSupplier} The activated DTO
      */
-    activate(idToActivate: number): ArticleSupplier;
+    activate(idToActivate: Long): ArticleSupplier;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {ArticleSupplier} toCreate - Das zu persistierende DTO
-     * @return {ArticleSupplier} Das persistierte DTO
+     * @param {ArticleSupplier} toCreate - The DTO to persist
+     * @return {ArticleSupplier} The persisted DTO
      */
     create(toCreate: ArticleSupplier): ArticleSupplier;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {ArticleSupplier} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {ArticleSupplier} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): ArticleSupplier;
+    deactivate(idToDeactivate: Long): ArticleSupplier;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ArticleSupplier} Die neue DTO-Instanz
+     * @return {ArticleSupplier} The new DTO instance
      */
     getNewDto(): ArticleSupplier;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ArticleSupplier>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ArticleSupplier>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ArticleSupplier>;
+    readAllById(ids: Array<Long>): Array<ArticleSupplier>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ArticleSupplier} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ArticleSupplier} The DTO read
      */
-    readById(id: number): ArticleSupplier;
+    readById(id: Long): ArticleSupplier;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {ArticleSupplier} toStore - Das zu persistierende DTO
-     * @return {ArticleSupplier} Das persistierte DTO
+     * @param {ArticleSupplier} toStore - The DTO to persist
+     * @return {ArticleSupplier} The persisted DTO
      */
     store(toStore: ArticleSupplier): ArticleSupplier;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ArticleSupplier} toUpdate - Die zu aktualisierende Entity
-     * @return {ArticleSupplier} Das aktualisierte DTO
+     * @param {ArticleSupplier} toUpdate - The DTO to update
+     * @return {ArticleSupplier} The updated DTO
      */
     update(toUpdate: ArticleSupplier): ArticleSupplier;
 }
 
 /**
- * Service zur Verarbeitung von Assets in Skripten
+ * Service for processing assets in scripts
  */
 export interface AssetScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {Asset} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {Asset} The activated DTO
      */
-    activate(idToActivate: number): Asset;
+    activate(idToActivate: Long): Asset;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {Asset} toCreate - Das zu persistierende DTO
-     * @return {Asset} Das persistierte DTO
+     * @param {Asset} toCreate - The DTO to persist
+     * @return {Asset} The persisted DTO
      */
     create(toCreate: Asset): Asset;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {Asset} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {Asset} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): Asset;
+    deactivate(idToDeactivate: Long): Asset;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {Asset} Die neue DTO-Instanz
+     * @return {Asset} The new DTO instance
      */
     getNewDto(): Asset;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<Asset>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<Asset>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<Asset>;
+    readAllById(ids: Array<Long>): Array<Asset>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {Asset} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {Asset} The DTO read
      */
-    readById(id: number): Asset;
+    readById(id: Long): Asset;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {Asset} toStore - Das zu persistierende DTO
-     * @return {Asset} Das persistierte DTO
+     * @param {Asset} toStore - The DTO to persist
+     * @return {Asset} The persisted DTO
      */
     store(toStore: Asset): Asset;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {Asset} toUpdate - Die zu aktualisierende Entity
-     * @return {Asset} Das aktualisierte DTO
+     * @param {Asset} toUpdate - The DTO to update
+     * @return {Asset} The updated DTO
      */
     update(toUpdate: Asset): Asset;
 }
 
 /**
- * Service zur Verarbeitung von AssetsTypen in Skripten
+ * Service for processing asset types in scripts
  */
 export interface AssetTypeScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {AssetType} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {AssetType} The activated DTO
      */
-    activate(idToActivate: number): AssetType;
+    activate(idToActivate: Long): AssetType;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {AssetType} toCreate - Das zu persistierende DTO
-     * @return {AssetType} Das persistierte DTO
+     * @param {AssetType} toCreate - The DTO to persist
+     * @return {AssetType} The persisted DTO
      */
     create(toCreate: AssetType): AssetType;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {AssetType} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {AssetType} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): AssetType;
+    deactivate(idToDeactivate: Long): AssetType;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {AssetType} Die neue DTO-Instanz
+     * @return {AssetType} The new DTO instance
      */
     getNewDto(): AssetType;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<AssetType>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<AssetType>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<AssetType>;
+    readAllById(ids: Array<Long>): Array<AssetType>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {AssetType} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {AssetType} The DTO read
      */
-    readById(id: number): AssetType;
+    readById(id: Long): AssetType;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {AssetType} toStore - Das zu persistierende DTO
-     * @return {AssetType} Das persistierte DTO
+     * @param {AssetType} toStore - The DTO to persist
+     * @return {AssetType} The persisted DTO
      */
     store(toStore: AssetType): AssetType;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {AssetType} toUpdate - Die zu aktualisierende Entity
-     * @return {AssetType} Das aktualisierte DTO
+     * @param {AssetType} toUpdate - The DTO to update
+     * @return {AssetType} The updated DTO
      */
     update(toUpdate: AssetType): AssetType;
 }
 
 /**
- * Service zur Verarbeitung von Artikeln-Gebinde-Relationen in Skripten
+ * Service for processing article-bundle relations in scripts
  */
 export interface BundleSchemaScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {BundleSchema} toCreate - Das zu persistierende DTO
-     * @return {BundleSchema} Das persistierte DTO
+     * @param {BundleSchema} toCreate - The DTO to persist
+     * @return {BundleSchema} The persisted DTO
      */
     create(toCreate: BundleSchema): BundleSchema;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Liefert die Informationen zur Auflösung und Zusammenführung eines Artikels in seine direkten Nachbargebinde
+     * Returns the information for splitting and merging an article into its directly adjacent bundles
      * 
-     * @param {number} articleId - Eine Artikel-ID
-     * @return {ArticleBundleConversionInfo} Die Informationen zur Auflösung und Zusammenführung
+     * @param {Long} articleId - An article ID
+     * @return {ArticleBundleConversionInfo} The information for splitting and merging
      */
-    getArticleBundleConversionInfo(articleId: number): ArticleBundleConversionInfo;
+    getArticleBundleConversionInfo(articleId: Long): ArticleBundleConversionInfo;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {BundleSchema} Die neue DTO-Instanz
+     * @return {BundleSchema} The new DTO instance
      */
     getNewDto(): BundleSchema;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<BundleSchema>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<BundleSchema>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<BundleSchema>;
+    readAllById(ids: Array<Long>): Array<BundleSchema>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {BundleSchema} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {BundleSchema} The DTO read
      */
-    readById(id: number): BundleSchema;
+    readById(id: Long): BundleSchema;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {BundleSchema} toStore - Das zu persistierende DTO
-     * @return {BundleSchema} Das persistierte DTO
+     * @param {BundleSchema} toStore - The DTO to persist
+     * @return {BundleSchema} The persisted DTO
      */
     store(toStore: BundleSchema): BundleSchema;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {BundleSchema} toUpdate - Die zu aktualisierende Entity
-     * @return {BundleSchema} Das aktualisierte DTO
+     * @param {BundleSchema} toUpdate - The DTO to update
+     * @return {BundleSchema} The updated DTO
      */
     update(toUpdate: BundleSchema): BundleSchema;
 }
@@ -1160,769 +1163,769 @@ export interface BundleSchemaScriptingService {
 export interface CommissionAssignmentScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {CommissionAssignment} toCreate - Das zu persistierende DTO
-     * @return {CommissionAssignment} Das persistierte DTO
+     * @param {CommissionAssignment} toCreate - The DTO to persist
+     * @return {CommissionAssignment} The persisted DTO
      */
     create(toCreate: CommissionAssignment): CommissionAssignment;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
      * Returns the commission assignments of an account
      * 
-     * @param {number} accountId - ID of an account
+     * @param {Long} accountId - ID of an account
      * @return {Array<CommissionAssignment>} List of commission assignments
      */
-    findAllByAccountId(accountId: number): Array<CommissionAssignment>;
+    findAllByAccountId(accountId: Long): Array<CommissionAssignment>;
 
     /**
      * Returns the commission assignments of a sales agent
      * 
-     * @param {number} salesAgentId - ID of a sales agent account
+     * @param {Long} salesAgentId - ID of a sales agent account
      * @return {Array<CommissionAssignment>} List of commission assignments
      */
-    findAllBySalesAgentId(salesAgentId: number): Array<CommissionAssignment>;
+    findAllBySalesAgentId(salesAgentId: Long): Array<CommissionAssignment>;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {CommissionAssignment} Die neue DTO-Instanz
+     * @return {CommissionAssignment} The new DTO instance
      */
     getNewDto(): CommissionAssignment;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<CommissionAssignment>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<CommissionAssignment>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<CommissionAssignment>;
+    readAllById(ids: Array<Long>): Array<CommissionAssignment>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {CommissionAssignment} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {CommissionAssignment} The DTO read
      */
-    readById(id: number): CommissionAssignment;
+    readById(id: Long): CommissionAssignment;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {CommissionAssignment} toStore - Das zu persistierende DTO
-     * @return {CommissionAssignment} Das persistierte DTO
+     * @param {CommissionAssignment} toStore - The DTO to persist
+     * @return {CommissionAssignment} The persisted DTO
      */
     store(toStore: CommissionAssignment): CommissionAssignment;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {CommissionAssignment} toUpdate - Die zu aktualisierende Entity
-     * @return {CommissionAssignment} Das aktualisierte DTO
+     * @param {CommissionAssignment} toUpdate - The DTO to update
+     * @return {CommissionAssignment} The updated DTO
      */
     update(toUpdate: CommissionAssignment): CommissionAssignment;
 }
 
 /**
- * Service zur Verarbeitung von CRM-Aktivitäten
+ * Service for processing CRM activities
  */
 export interface CrmActivityScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {CrmActivity} toCreate - Das zu persistierende DTO
-     * @return {CrmActivity} Das persistierte DTO
+     * @param {CrmActivity} toCreate - The DTO to persist
+     * @return {CrmActivity} The persisted DTO
      */
     create(toCreate: CrmActivity): CrmActivity;
 
     /**
-     * Erstellte eine neue Instanz von CrmObjectRef
+     * Creates a new instance of CrmObjectRef
      * 
-     * @return {CrmObjectRef} Die erstellte Instanz
+     * @return {CrmObjectRef} The created instance
      */
     createCrmObjectRef(): CrmObjectRef;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Findet eine Aktivitätsart über ihre ID
+     * Finds an activity type by its ID
      * 
-     * @param {number} typeId - ID einer Aktivitätsart
-     * @return {CrmActivityType} Die gefundene Aktivitätsart
+     * @param {Long} typeId - ID of an activity type
+     * @return {CrmActivityType} The activity type found
      */
-    findTypeById(typeId: number): CrmActivityType;
+    findTypeById(typeId: Long): CrmActivityType;
 
     /**
-     * Findet eine Aktivitätsart über ihr Label
+     * Finds an activity type by its label
      * 
-     * @param {string} typeLabel - Label einer Aktivitätsart
-     * @return {CrmActivityType} Die gefundene Aktivitätsart
+     * @param {string} typeLabel - Label of an activity type
+     * @return {CrmActivityType} The activity type found
      */
     findTypeByLabel(typeLabel: string): CrmActivityType;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {CrmActivity} Die neue DTO-Instanz
+     * @return {CrmActivity} The new DTO instance
      */
     getNewDto(): CrmActivity;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<CrmActivity>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<CrmActivity>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<CrmActivity>;
+    readAllById(ids: Array<Long>): Array<CrmActivity>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {CrmActivity} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {CrmActivity} The DTO read
      */
-    readById(id: number): CrmActivity;
+    readById(id: Long): CrmActivity;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {CrmActivity} toStore - Das zu persistierende DTO
-     * @return {CrmActivity} Das persistierte DTO
+     * @param {CrmActivity} toStore - The DTO to persist
+     * @return {CrmActivity} The persisted DTO
      */
     store(toStore: CrmActivity): CrmActivity;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {CrmActivity} toUpdate - Die zu aktualisierende Entity
-     * @return {CrmActivity} Das aktualisierte DTO
+     * @param {CrmActivity} toUpdate - The DTO to update
+     * @return {CrmActivity} The updated DTO
      */
     update(toUpdate: CrmActivity): CrmActivity;
 }
 
 /**
- * Service zur Verarbeitung von Deals
+ * Service for processing deals
  */
 export interface CrmDealScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {CrmDeal} toCreate - Das zu persistierende DTO
-     * @return {CrmDeal} Das persistierte DTO
+     * @param {CrmDeal} toCreate - The DTO to persist
+     * @return {CrmDeal} The persisted DTO
      */
     create(toCreate: CrmDeal): CrmDeal;
 
     /**
-     * Erstellte eine neue Instanz von CrmObjectRef
+     * Creates a new instance of CrmObjectRef
      * 
-     * @return {CrmObjectRef} Die erstellte Instanz
+     * @return {CrmObjectRef} The created instance
      */
     createCrmObjectRef(): CrmObjectRef;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {string} templateName - Name einer Vorlage
-     * @return {CrmDeal} Das erstellte DTO
+     * @param {string} templateName - Name of a template
+     * @return {CrmDeal} The created DTO
      */
-    createNewDtoByTemplate(templateName: string): CrmDeal;
+    createNewDtoByTemplate(templateName: string): CrmDeal | null;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {number} templateId - ID einer Vorlage
-     * @return {CrmDeal} Das erstellte DTO, falls die Vorlage existiert. Sonst NULL
+     * @param {Long} templateId - ID of a template
+     * @return {CrmDeal} The created DTO if the template exists, otherwise null
      */
-    createNewDtoByTemplateId(templateId: number): CrmDeal;
+    createNewDtoByTemplateId(templateId: Long): CrmDeal | null;
 
     /**
-     * Gewinnt einen Deal ab. Der Deal wird positiv abgeschlossen
+     * Marks a deal as won. The deal is closed with a positive outcome.
      * 
-     * @param {number} dealId - ID eines Deals
-     * @param {number} positiveClosingReasonId - ID eines positiven Deal-Abschlussgrunds
-     * @return {CrmDeal} Der gewonnene Deal
+     * @param {Long} dealId - ID of a deal
+     * @param {Long} positiveClosingReasonId - ID of a positive deal closing reason
+     * @return {CrmDeal} The won deal
      */
-    dealWon(dealId: number, positiveClosingReasonId: number): CrmDeal;
+    dealWon(dealId: Long, positiveClosingReasonId: Long): CrmDeal;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Findet den End-Status
+     * Finds the final state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der End-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The final state
      */
-    findFinalState(typeId: number): CrmState;
+    findFinalState(typeId: Long): CrmState;
 
     /**
-     * Findet eine CRM-Priorität über die ID
+     * Finds a CRM priority by its ID
      * 
-     * @param {number} priorityId - ID der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {Long} priorityId - ID of the requested priority
+     * @return {CrmPriority} The priority found
      */
-    findPriorityById(priorityId: number): CrmPriority;
+    findPriorityById(priorityId: Long): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über ihr Label
+     * Finds a CRM priority by its label
      * 
-     * @param {string} priorityLabel - Label der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {string} priorityLabel - Label of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByLabel(priorityLabel: string): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über den Priorität-Typ
+     * Finds a CRM priority by its priority type
      * 
-     * @param {ECrmPriorityType} priorityType - Typ der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {ECrmPriorityType} priorityType - Type of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByType(priorityType: ECrmPriorityType): CrmPriority;
 
     /**
-     * Findet den Start-Status
+     * Finds the start state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der Start-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The start state
      */
-    findStartState(typeId: number): CrmState;
+    findStartState(typeId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über die ID
+     * Finds a CRM state by its ID
      * 
-     * @param {number} stateId - ID vom gesuchten Status
-     * @return {CrmState} Der gefundene Status
+     * @param {Long} stateId - ID of the requested state
+     * @return {CrmState} The state found
      */
-    findStateById(stateId: number): CrmState;
+    findStateById(stateId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über sein Label
+     * Finds a CRM state by its label
      * 
-     * @param {string} stateLabel - Label vom gesuchten Status
-     * @param {number} typeId - ID des CRM-Sub-Typs
-     * @return {CrmState} Der gefundene Status
+     * @param {string} stateLabel - Label of the requested state
+     * @param {Long} typeId - ID of the CRM subtype
+     * @return {CrmState} The state found
      */
-    findStateByLabel(stateLabel: string, typeId: number): CrmState;
+    findStateByLabel(stateLabel: string, typeId: Long): CrmState;
 
     /**
-     * Findet ein Deal-Thema über seine ID
+     * Finds a deal topic by its ID
      * 
-     * @param {number} topicId - ID des gesuchten Deal-Themas
-     * @return {CrmDealTopic} Das gefundene Deal-Thema
+     * @param {Long} topicId - ID of the requested deal topic
+     * @return {CrmDealTopic} The deal topic found
      */
-    findTopicById(topicId: number): CrmDealTopic;
+    findTopicById(topicId: Long): CrmDealTopic;
 
     /**
-     * Findet ein Deal-Thema über sein Label
+     * Finds a deal topic by its label
      * 
-     * @param {string} label - Label des gesuchten Deal-Themas
-     * @return {CrmDealTopic} Das gefundene Deal-Thema
+     * @param {string} label - Label of the requested deal topic
+     * @return {CrmDealTopic} The deal topic found
      */
     findTopicByLabel(label: string): CrmDealTopic;
 
     /**
-     * Findet einen CRM-Typ über die ID
+     * Finds a CRM type by its ID
      * 
-     * @param {number} typeId - ID vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {Long} typeId - ID of the requested type
+     * @return {CrmSubType} The type found
      */
-    findTypeById(typeId: number): CrmSubType;
+    findTypeById(typeId: Long): CrmSubType;
 
     /**
-     * Findet einen CRM-Typ über sein Label
+     * Finds a CRM type by its label
      * 
-     * @param {string} typeLabel - Label vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {string} typeLabel - Label of the requested type
+     * @return {CrmSubType} The type found
      */
     findTypeByLabel(typeLabel: string): CrmSubType;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {CrmDeal} Die neue DTO-Instanz
+     * @return {CrmDeal} The new DTO instance
      */
     getNewDto(): CrmDeal;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<CrmDeal>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<CrmDeal>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<CrmDeal>;
+    readAllById(ids: Array<Long>): Array<CrmDeal>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {CrmDeal} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {CrmDeal} The DTO read
      */
-    readById(id: number): CrmDeal;
+    readById(id: Long): CrmDeal;
 
     /**
-     * erzeugt eine Ausgabe mit dem Benachrichtgungs-Modul für Deals
+     * Creates an output using the notification module for deals
      * 
-     * @param {number} dealId - ID eines Deals
-     * @param {ScriptOutputRequest} outputRequest - der Output Request
-     * @param {DealNotificationEventConfig} eventConfig - Reason für die Notification
+     * @param {Long} dealId - ID of a deal
+     * @param {ScriptOutputRequest} outputRequest - The output request
+     * @param {DealNotificationEventConfig} eventConfig - Reason for the notification
      */
-    sendNotification(dealId: number, outputRequest: ScriptOutputRequest, eventConfig: DealNotificationEventConfig): void;
+    sendNotification(dealId: Long, outputRequest: ScriptOutputRequest, eventConfig: DealNotificationEventConfig): void | null;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {CrmDeal} toStore - Das zu persistierende DTO
-     * @return {CrmDeal} Das persistierte DTO
+     * @param {CrmDeal} toStore - The DTO to persist
+     * @return {CrmDeal} The persisted DTO
      */
     store(toStore: CrmDeal): CrmDeal;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {CrmDeal} toUpdate - Die zu aktualisierende Entity
-     * @return {CrmDeal} Das aktualisierte DTO
+     * @param {CrmDeal} toUpdate - The DTO to update
+     * @return {CrmDeal} The updated DTO
      */
     update(toUpdate: CrmDeal): CrmDeal;
 }
 
 /**
- * Verwaltung von CRM-Belegreferenzen
+ * Management of CRM document references
  */
 export interface CrmDocumentRefScriptingService {
 
     /**
-     * Erstellt eine CRM-Belegreferenz mit Referenztyp gleich NONE
+     * Creates a CRM document reference with reference type NONE
      * 
-     * @param {number} crmId - ID eines CRM-Objekts
-     * @param {ECrmType} crmType - Typ eines CRM-Objekts
-     * @param {number} documentId - ID eines Belegs
+     * @param {Long} crmId - ID of a CRM object
+     * @param {ECrmType} crmType - Type of a CRM object
+     * @param {Long} documentId - ID of a document
      */
-    addDocumentRef(crmId: number, crmType: ECrmType, documentId: number): void;
+    addDocumentRef(crmId: Long, crmType: ECrmType, documentId: Long): void | null;
 
     /**
-     * Erstellt eine CRM-Belegreferenz
+     * Creates a CRM document reference
      * 
-     * @param {number} crmId - ID eines CRM-Objekts
-     * @param {ECrmType} crmType - Typ eines CRM-Objekts
-     * @param {number} documentId - ID eines Belegs
-     * @param {ECrmSpecialDocumentRefType} specialRefType - Referenztyp
+     * @param {Long} crmId - ID of a CRM object
+     * @param {ECrmType} crmType - Type of a CRM object
+     * @param {Long} documentId - ID of a document
+     * @param {ECrmSpecialDocumentRefType} specialRefType - Reference type
      */
-    addDocumentRef(crmId: number, crmType: ECrmType, documentId: number, specialRefType: ECrmSpecialDocumentRefType): void;
+    addDocumentRef(crmId: Long, crmType: ECrmType, documentId: Long, specialRefType: ECrmSpecialDocumentRefType): void | null;
 
     /**
-     * Liefert CRM-Belegreferenzen zu einem Beleg
+     * Returns the CRM document references of a document
      * 
-     * @param {number} documentId - ID eines Belegs
-     * @return {CrmTypedDocumentRefList} Liste von CRM-Belegreferenzen
+     * @param {Long} documentId - ID of a document
+     * @return {CrmTypedDocumentRefList} List of CRM document references
      */
-    readAllByDocumentId(documentId: number): CrmTypedDocumentRefList;
+    readAllByDocumentId(documentId: Long): CrmTypedDocumentRefList;
 }
 
 /**
- * Service zur Verarbeitung von Projekten
+ * Service for processing projects
  */
 export interface CrmProjectScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {CrmProject} toCreate - Das zu persistierende DTO
-     * @return {CrmProject} Das persistierte DTO
+     * @param {CrmProject} toCreate - The DTO to persist
+     * @return {CrmProject} The persisted DTO
      */
     create(toCreate: CrmProject): CrmProject;
 
     /**
-     * Erstellte eine neue Instanz von CrmObjectRef
+     * Creates a new instance of CrmObjectRef
      * 
-     * @return {CrmObjectRef} Die erstellte Instanz
+     * @return {CrmObjectRef} The created instance
      */
     createCrmObjectRef(): CrmObjectRef;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {string} templateName - Name einer Vorlage
-     * @return {CrmProject} Das erstellte DTO
+     * @param {string} templateName - Name of a template
+     * @return {CrmProject} The created DTO
      */
-    createNewDtoByTemplate(templateName: string): CrmProject;
+    createNewDtoByTemplate(templateName: string): CrmProject | null;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {number} templateId - ID einer Vorlage
-     * @return {CrmProject} Das erstellte DTO, falls die Vorlage existiert. Sonst NULL
+     * @param {Long} templateId - ID of a template
+     * @return {CrmProject} The created DTO if the template exists, otherwise null
      */
-    createNewDtoByTemplateId(templateId: number): CrmProject;
+    createNewDtoByTemplateId(templateId: Long): CrmProject | null;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Findet den End-Status
+     * Finds the final state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der End-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The final state
      */
-    findFinalState(typeId: number): CrmState;
+    findFinalState(typeId: Long): CrmState;
 
     /**
-     * Findet eine CRM-Priorität über die ID
+     * Finds a CRM priority by its ID
      * 
-     * @param {number} priorityId - ID der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {Long} priorityId - ID of the requested priority
+     * @return {CrmPriority} The priority found
      */
-    findPriorityById(priorityId: number): CrmPriority;
+    findPriorityById(priorityId: Long): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über ihr Label
+     * Finds a CRM priority by its label
      * 
-     * @param {string} priorityLabel - Label der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {string} priorityLabel - Label of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByLabel(priorityLabel: string): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über den Priorität-Typ
+     * Finds a CRM priority by its priority type
      * 
-     * @param {ECrmPriorityType} priorityType - Typ der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {ECrmPriorityType} priorityType - Type of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByType(priorityType: ECrmPriorityType): CrmPriority;
 
     /**
-     * Findet den Start-Status
+     * Finds the start state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der Start-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The start state
      */
-    findStartState(typeId: number): CrmState;
+    findStartState(typeId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über die ID
+     * Finds a CRM state by its ID
      * 
-     * @param {number} stateId - ID vom gesuchten Status
-     * @return {CrmState} Der gefundene Status
+     * @param {Long} stateId - ID of the requested state
+     * @return {CrmState} The state found
      */
-    findStateById(stateId: number): CrmState;
+    findStateById(stateId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über sein Label
+     * Finds a CRM state by its label
      * 
-     * @param {string} stateLabel - Label vom gesuchten Status
-     * @param {number} typeId - ID des CRM-Sub-Typs
-     * @return {CrmState} Der gefundene Status
+     * @param {string} stateLabel - Label of the requested state
+     * @param {Long} typeId - ID of the CRM subtype
+     * @return {CrmState} The state found
      */
-    findStateByLabel(stateLabel: string, typeId: number): CrmState;
+    findStateByLabel(stateLabel: string, typeId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Typ über die ID
+     * Finds a CRM type by its ID
      * 
-     * @param {number} typeId - ID vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {Long} typeId - ID of the requested type
+     * @return {CrmSubType} The type found
      */
-    findTypeById(typeId: number): CrmSubType;
+    findTypeById(typeId: Long): CrmSubType;
 
     /**
-     * Findet einen CRM-Typ über sein Label
+     * Finds a CRM type by its label
      * 
-     * @param {string} typeLabel - Label vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {string} typeLabel - Label of the requested type
+     * @return {CrmSubType} The type found
      */
     findTypeByLabel(typeLabel: string): CrmSubType;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {CrmProject} Die neue DTO-Instanz
+     * @return {CrmProject} The new DTO instance
      */
     getNewDto(): CrmProject;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<CrmProject>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<CrmProject>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<CrmProject>;
+    readAllById(ids: Array<Long>): Array<CrmProject>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {CrmProject} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {CrmProject} The DTO read
      */
-    readById(id: number): CrmProject;
+    readById(id: Long): CrmProject;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {CrmProject} toStore - Das zu persistierende DTO
-     * @return {CrmProject} Das persistierte DTO
+     * @param {CrmProject} toStore - The DTO to persist
+     * @return {CrmProject} The persisted DTO
      */
     store(toStore: CrmProject): CrmProject;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {CrmProject} toUpdate - Die zu aktualisierende Entity
-     * @return {CrmProject} Das aktualisierte DTO
+     * @param {CrmProject} toUpdate - The DTO to update
+     * @return {CrmProject} The updated DTO
      */
     update(toUpdate: CrmProject): CrmProject;
 }
 
 /**
- * Service zur Verarbeitung von CRM-Aufgaben
+ * Service for processing CRM tasks
  */
 export interface CrmTaskScriptingService {
 
     /**
-     * Berechnet die gesamte Dienstleistungsdauer in Sekunden in den gegebenen Belegen
+     * Calculates the total service time in seconds in the given documents
      * 
-     * @param {Array<CrmTypedDocumentRef>} documentRefs - Zu beachtende Referenzen
-     * @param {ECrmSpecialDocumentRefType} documentRefType - Der zu beachtende Referenztyp
-     * @return {number} Die ermittelte Dienstleistungsdauer in Sekunden
+     * @param {Array<CrmTypedDocumentRef>} documentRefs - References to consider
+     * @param {ECrmSpecialDocumentRefType} documentRefType - The reference type to consider
+     * @return {number} The calculated service time in seconds
      */
     calculateServiceTime(documentRefs: Array<CrmTypedDocumentRef>, documentRefType: ECrmSpecialDocumentRefType): number;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {CrmTask} toCreate - Das zu persistierende DTO
-     * @return {CrmTask} Das persistierte DTO
+     * @param {CrmTask} toCreate - The DTO to persist
+     * @return {CrmTask} The persisted DTO
      */
     create(toCreate: CrmTask): CrmTask;
 
     /**
-     * Erstellte eine neue Instanz von CrmObjectRef
+     * Creates a new instance of CrmObjectRef
      * 
-     * @return {CrmObjectRef} Die erstellte Instanz
+     * @return {CrmObjectRef} The created instance
      */
     createCrmObjectRef(): CrmObjectRef;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {string} templateName - Name einer Vorlage
-     * @return {CrmTask} Das erstellte DTO
+     * @param {string} templateName - Name of a template
+     * @return {CrmTask} The created DTO
      */
-    createNewDtoByTemplate(templateName: string): CrmTask;
+    createNewDtoByTemplate(templateName: string): CrmTask | null;
 
     /**
-     * Erstellt ein DTO über eine Vorlage
+     * Creates a DTO from a template
      * 
-     * @param {number} templateId - ID einer Vorlage
-     * @return {CrmTask} Das erstellte DTO, falls die Vorlage existiert. Sonst NULL
+     * @param {Long} templateId - ID of a template
+     * @return {CrmTask} The created DTO if the template exists, otherwise null
      */
-    createNewDtoByTemplateId(templateId: number): CrmTask;
+    createNewDtoByTemplateId(templateId: Long): CrmTask | null;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Findet den End-Status
+     * Finds the final state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der End-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The final state
      */
-    findFinalState(typeId: number): CrmState;
+    findFinalState(typeId: Long): CrmState;
 
     /**
-     * Findet eine CRM-Priorität über die ID
+     * Finds a CRM priority by its ID
      * 
-     * @param {number} priorityId - ID der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {Long} priorityId - ID of the requested priority
+     * @return {CrmPriority} The priority found
      */
-    findPriorityById(priorityId: number): CrmPriority;
+    findPriorityById(priorityId: Long): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über ihr Label
+     * Finds a CRM priority by its label
      * 
-     * @param {string} priorityLabel - Label der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {string} priorityLabel - Label of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByLabel(priorityLabel: string): CrmPriority;
 
     /**
-     * Findet eine CRM-Priorität über den Priorität-Typ
+     * Finds a CRM priority by its priority type
      * 
-     * @param {ECrmPriorityType} priorityType - Typ der gesuchten Priorität
-     * @return {CrmPriority} Die gefundene Priorität
+     * @param {ECrmPriorityType} priorityType - Type of the requested priority
+     * @return {CrmPriority} The priority found
      */
     findPriorityByType(priorityType: ECrmPriorityType): CrmPriority;
 
     /**
-     * Sucht den "Bereit zur Abrechnung"-Status
+     * Finds the "ready to bill" state
      * 
-     * @param {number} typeId - ID eines CRM-Task-Typs
-     * @return {CrmState} "Bereit zur Abrechnung"-Status
+     * @param {Long} typeId - ID of a CRM task type
+     * @return {CrmState} The "ready to bill" state
      */
-    findReadyToBillState(typeId: number): CrmState;
+    findReadyToBillState(typeId: Long): CrmState;
 
     /**
-     * Findet den Start-Status
+     * Finds the start state
      * 
-     * @param {number} typeId - ID eines CRM-Typs
-     * @return {CrmState} Der Start-Status
+     * @param {Long} typeId - ID of a CRM type
+     * @return {CrmState} The start state
      */
-    findStartState(typeId: number): CrmState;
+    findStartState(typeId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über die ID
+     * Finds a CRM state by its ID
      * 
-     * @param {number} stateId - ID vom gesuchten Status
-     * @return {CrmState} Der gefundene Status
+     * @param {Long} stateId - ID of the requested state
+     * @return {CrmState} The state found
      */
-    findStateById(stateId: number): CrmState;
+    findStateById(stateId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Status über sein Label
+     * Finds a CRM state by its label
      * 
-     * @param {string} stateLabel - Label vom gesuchten Status
-     * @param {number} typeId - ID des CRM-Sub-Typs
-     * @return {CrmState} Der gefundene Status
+     * @param {string} stateLabel - Label of the requested state
+     * @param {Long} typeId - ID of the CRM subtype
+     * @return {CrmState} The state found
      */
-    findStateByLabel(stateLabel: string, typeId: number): CrmState;
+    findStateByLabel(stateLabel: string, typeId: Long): CrmState;
 
     /**
-     * Findet einen CRM-Typ über die ID
+     * Finds a CRM type by its ID
      * 
-     * @param {number} typeId - ID vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {Long} typeId - ID of the requested type
+     * @return {CrmSubType} The type found
      */
-    findTypeById(typeId: number): CrmSubType;
+    findTypeById(typeId: Long): CrmSubType;
 
     /**
-     * Findet einen CRM-Typ über sein Label
+     * Finds a CRM type by its label
      * 
-     * @param {string} typeLabel - Label vom gesuchten Typ
-     * @return {CrmSubType} Der gefundene Typ
+     * @param {string} typeLabel - Label of the requested type
+     * @return {CrmSubType} The type found
      */
     findTypeByLabel(typeLabel: string): CrmSubType;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {CrmTask} Die neue DTO-Instanz
+     * @return {CrmTask} The new DTO instance
      */
     getNewDto(): CrmTask;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<CrmTask>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<CrmTask>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<CrmTask>;
+    readAllById(ids: Array<Long>): Array<CrmTask>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {CrmTask} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {CrmTask} The DTO read
      */
-    readById(id: number): CrmTask;
+    readById(id: Long): CrmTask;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {CrmTask} toStore - Das zu persistierende DTO
-     * @return {CrmTask} Das persistierte DTO
+     * @param {CrmTask} toStore - The DTO to persist
+     * @return {CrmTask} The persisted DTO
      */
     store(toStore: CrmTask): CrmTask;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {CrmTask} toUpdate - Die zu aktualisierende Entity
-     * @return {CrmTask} Das aktualisierte DTO
+     * @param {CrmTask} toUpdate - The DTO to update
+     * @return {CrmTask} The updated DTO
      */
     update(toUpdate: CrmTask): CrmTask;
 }
 
 /**
- * Verwaltung von Versandarten
+ * Management of delivery methods
  */
 export interface DeliveryMethodScriptingService {
 
     /**
-     * Findet eine Versandart über ein Label
+     * Finds a delivery method by a label
      * 
-     * @param {string} label - Label einer Versandart
-     * @return {DeliveryMethod} Die gefundene Versandart
+     * @param {string} label - Label of a delivery method
+     * @return {DeliveryMethod} The delivery method found
      */
     findByLabel(label: string): DeliveryMethod;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<DeliveryMethod>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<DeliveryMethod>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<DeliveryMethod>;
+    readAllById(ids: Array<Long>): Array<DeliveryMethod>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {DeliveryMethod} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {DeliveryMethod} The DTO read
      */
-    readById(id: number): DeliveryMethod;
+    readById(id: Long): DeliveryMethod;
 }
 
 /**
- * Verwaltung von Lieferbedingungen
+ * Management of delivery terms
  */
 export interface DeliveryTermScriptingService {
 
     /**
-     * Findet eine Lieferbedingung über ein Label
+     * Finds a delivery term by a label
      * 
-     * @param {string} label - Label einer Lieferbedingung
-     * @return {DeliveryTerm} Die gefundene Lieferbedingung
+     * @param {string} label - Label of a delivery term
+     * @return {DeliveryTerm} The delivery term found
      */
     findByLabel(label: string): DeliveryTerm;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<DeliveryTerm>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<DeliveryTerm>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<DeliveryTerm>;
+    readAllById(ids: Array<Long>): Array<DeliveryTerm>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {DeliveryTerm} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {DeliveryTerm} The DTO read
      */
-    readById(id: number): DeliveryTerm;
+    readById(id: Long): DeliveryTerm;
 }
 
 /**
@@ -1931,78 +1934,78 @@ export interface DeliveryTermScriptingService {
 export interface DocumentScriptingService {
 
     /**
-     * Creates a manual entry in the document protocol
+     * Creates a manual entry in the document log
      * 
-     * @param {number} documentId - ID of the document the entry is created for
+     * @param {Long} documentId - ID of the document for which the entry is to be created
      * @param {string} protocolMessage - Text of the entry
      */
-    addDocumentProtocol(documentId: number, protocolMessage: string): void;
+    addDocumentProtocol(documentId: Long, protocolMessage: string): void | null;
 
     /**
      * Cancels editing a document (transition EDIT -> SAVED)
      * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of the document
+     * @return {Document} The cancelled document. If the document was just created and has not been saved yet, it is deleted and {@code null} is returned.
+     */
+    cancel(documentId: Long): Document | null;
+
+    /**
+     * Cancels editing a document (transition EDIT -> SAVED)
+     * 
+     * @param {Long} documentId - ID of the document
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @return {Document} The cancelled document. If the document was just created and has not been saved yet, it is deleted and {@code null} is returned.
+     */
+    cancel(documentId: Long, additionalParameters: Array<AdditionalParameter>): Document | null;
+
+    /**
+     * Cancels editing a document (transition EDIT -> SAVED)
+     * 
+     * @param {Long} documentId - ID of the document
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
      */
-    cancel(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
-
-    /**
-     * Cancels editing a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document
-     * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
-     */
-    cancel(documentId: number): Document;
-
-    /**
-     * Cancels editing a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @return {Document} The cancelled document. If the document was created but never saved, it is deleted and {@code null} is returned
-     */
-    cancel(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
+    cancel(documentId: Long, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document | null;
 
     /**
      * Changes the delivery approval of an order
      * 
-     * @param {number} documentId - ID of the document
-     * @param {boolean} approved - Shall the document be approved for delivery?
+     * @param {Long} documentId - The identifier of the document
+     * @param {boolean} approved - Whether the document should be approved for delivery
      * @return {Document} The changed document
      */
-    changeDeliveryStatus(documentId: number, approved: boolean): Document;
+    changeDeliveryStatus(documentId: Long, approved: boolean): Document;
 
     /**
      * Copies a document into the given target document type
      * 
-     * @param {number} documentId - ID of the document to copy
+     * @param {Long} documentId - ID of the document to copy
+     * @param {string} targetDocumentTypeLabel - Target document type of the copy
+     * @return {Document} The copied document
+     */
+    copy(documentId: Long, targetDocumentTypeLabel: string): Document;
+
+    /**
+     * Copies a document into the given target document type
+     * 
+     * @param {Long} documentId - ID of the document to copy
      * @param {string} targetDocumentType - Target document type of the copy
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @return {Document} The copied document
      */
-    copy(documentId: number, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>): Document;
+    copy(documentId: Long, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>): Document;
 
     /**
      * Copies a document into the given target document type
      * 
-     * @param {number} documentId - ID of the document to copy
+     * @param {Long} documentId - ID of the document to copy
      * @param {string} targetDocumentType - Target document type of the copy
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the copy; the target document type is set in it
      * @return {Document} The copied document
      */
-    copy(documentId: number, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
-
-    /**
-     * Copies a document into the given target document type
-     * 
-     * @param {number} documentId - ID of the document to copy
-     * @param {string} targetDocumentTypeLabel - Target document type of the copy
-     * @return {Document} The copied document
-     */
-    copy(documentId: number, targetDocumentTypeLabel: string): Document;
+    copy(documentId: Long, targetDocumentType: string, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document | null;
 
     /**
      * Creates a new document
@@ -2023,56 +2026,56 @@ export interface DocumentScriptingService {
     /**
      * Dissolves a document
      * 
-     * @param {number} documentId - ID of the document to dissolve
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {Long} documentId - ID of the document to dissolve
      * @return {Document} The dissolved document
      */
-    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
+    dissolve(documentId: Long): Document;
 
     /**
      * Dissolves a document
      * 
-     * @param {number} documentId - ID of the document to dissolve
+     * @param {Long} documentId - ID of the document to dissolve
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The dissolved document
      */
-    dissolve(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+    dissolve(documentId: Long, additionalParameters: Array<AdditionalParameter>): Document;
 
     /**
      * Dissolves a document
      * 
-     * @param {number} documentId - ID of the document to dissolve
+     * @param {Long} documentId - ID of the document to dissolve
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The dissolved document
      */
-    dissolve(documentId: number): Document;
+    dissolve(documentId: Long, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document | null;
 
     /**
      * Starts editing a document (transition SAVED -> EDIT)
      * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of the document
+     * @return {Document} The document in EDIT mode
+     */
+    edit(documentId: Long): Document;
+
+    /**
+     * Starts editing a document (transition SAVED -> EDIT)
+     * 
+     * @param {Long} documentId - ID of the document
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @return {Document} The document in EDIT mode
      */
-    edit(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
+    edit(documentId: Long, additionalParameters: Array<AdditionalParameter>): Document;
 
     /**
      * Starts editing a document (transition SAVED -> EDIT)
      * 
-     * @param {number} documentId - ID of the document
-     * @return {Document} The document in EDIT mode
-     */
-    edit(documentId: number): Document;
-
-    /**
-     * Starts editing a document (transition SAVED -> EDIT)
-     * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of the document
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the document for the transition
      * @return {Document} The document in EDIT mode
      */
-    edit(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
+    edit(documentId: Long, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document | null;
 
     /**
      * Creates an AdditionalParameter object
@@ -2081,10 +2084,10 @@ export interface DocumentScriptingService {
      * @param {object} value - Value of the parameter
      * @return {AdditionalParameter} The created object
      */
-    getAdditionalParameter(key: string, value: object): AdditionalParameter;
+    getAdditionalParameter(key: string, value: object | null): AdditionalParameter;
 
     /**
-     * Creates a list to collect AdditionalParameter objects
+     * Creates a list for collecting AdditionalParameter objects
      * 
      * @return {Array<AdditionalParameter>} The created list
      */
@@ -2095,59 +2098,59 @@ export interface DocumentScriptingService {
      * 
      * @return {DocumentLinePatchRequest} The request object
      */
-    getDocumentLinePatchRequest(): DocumentLinePatchRequest;
+    getDocumentLinePatchRequest(): DocumentLinePatchRequest | null;
 
     /**
      * Creates a request object to patch a document
      * 
      * @return {DocumentPatchRequest} The request object
      */
-    getDocumentPatchRequest(): DocumentPatchRequest;
+    getDocumentPatchRequest(): DocumentPatchRequest | null;
 
     /**
-     * Creates a request object to transfer a document into another state
+     * Creates a request object for moving a document to another state
      * 
      * @return {DocumentTransferToStateRequest} The request object
      */
     getDocumentTransferToStateRequest(): DocumentTransferToStateRequest;
 
     /**
-     * Creates a request object to transfer (or copy) a document into another document
+     * Creates a request object for transferring (or copying) a document into another document
      * 
      * @return {DocumentTransferToTypeRequest} The request object
      */
     getDocumentTransferToTypeRequest(): DocumentTransferToTypeRequest;
 
     /**
-     * Creates a new document line object to insert it into a document
+     * Creates a new document line object to be inserted into a document
      * 
      * @return {DocumentLine} A new document line object
      */
     getNewDocumentLine(): DocumentLine;
 
     /**
-     * Creates a new document line booking object to insert it into a document
+     * Creates a new document line booking object to be inserted into a document
      * 
      * @return {DocumentLineBooking} A new document line booking object
      */
     getNewDocumentLineBooking(): DocumentLineBooking;
 
     /**
-     * Creates a new discount/surcharge object to insert it into a document or a line
+     * Creates a new document discount/surcharge object to be inserted into a document or a document line
      * 
-     * @return {DocumentPriceModifier} A new discount/surcharge object
+     * @return {DocumentPriceModifier} A new document discount/surcharge object
      */
     getNewDocumentPriceModifier(): DocumentPriceModifier;
 
     /**
-     * Creates a request object to create a new document
+     * Creates a request object for creating a new document
      * 
      * @return {CreateNewDocumentRequest} The request object
      */
     getNewDocumentRequest(): CreateNewDocumentRequest;
 
     /**
-     * Creates a request object to update a document
+     * Creates a request object for updating a document
      * 
      * @return {UpdateDocumentRequest} The request object
      */
@@ -2156,108 +2159,108 @@ export interface DocumentScriptingService {
     /**
      * Partially updates the custom fields of a document. Affects only the given groups and fields, all other custom fields stay unchanged. Custom fields may also be changed for documents not in EDIT mode.
      * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of the document
      * @param {JsonNode} custom - Custom fields to change as JSON object
      * @return {Document} The updated document
      */
-    patchCustomFields(documentId: number, custom: JsonNode): Document;
+    patchCustomFields(documentId: Long, custom: JsonNode): Document;
 
     /**
      * Partially updates a document. Only the fields given in the patch are changed, all other fields stay unchanged. Documents in EDIT mode accept all writable fields, other documents only the fields that may be changed after saving.
      * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of the document
      * @param {DocumentPatchRequest} patchRequest - Fields of the document to change as JSON object and additional parameters
      * @return {Document} The updated document
      */
-    patchDocument(documentId: number, patchRequest: DocumentPatchRequest): Document;
+    patchDocument(documentId: Long, patchRequest: DocumentPatchRequest): Document | null;
 
     /**
      * Partially updates a line of a document. Only the line fields given in the patch are changed, all other fields stay unchanged. Documents in EDIT mode accept all writable line fields, other documents only the line fields that may be changed after saving.
      * 
-     * @param {number} documentId - ID of the document
-     * @param {number} documentLineId - ID of the line of the document to change
+     * @param {Long} documentId - ID of the document
+     * @param {Long} documentLineId - ID of the line of the document to change
      * @param {DocumentLinePatchRequest} patchRequest - Fields of the line to change as JSON object and additional parameters
      * @return {Document} The updated document
      */
-    patchDocumentLine(documentId: number, documentLineId: number, patchRequest: DocumentLinePatchRequest): Document;
+    patchDocumentLine(documentId: Long, documentLineId: Long, patchRequest: DocumentLinePatchRequest): Document | null;
 
     /**
      * Prints a document
      * 
-     * @param {number} documentId - ID of the document to print
+     * @param {Long} documentId - ID of the document to print
      */
-    print(documentId: number): void;
+    print(documentId: Long): void | null;
 
     /**
      * Reads a document by its ID
      * 
-     * @param {number} documentId - ID of the document
+     * @param {Long} documentId - ID of a document
      * @return {Document} The document read
      */
-    readById(documentId: number): Document;
+    readById(documentId: Long): Document;
 
     /**
      * Saves a document (transition EDIT -> SAVED)
      * 
-     * @param {number} documentId - ID of the document to save
+     * @param {Long} documentId - ID of the document to save
+     * @return {Document} The saved document
+     */
+    save(documentId: Long): Document;
+
+    /**
+     * Saves a document (transition EDIT -> SAVED)
+     * 
+     * @param {Long} documentId - ID of the document to save
+     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
+     * @return {Document} The saved document
+     */
+    save(documentId: Long, additionalParameters: Array<AdditionalParameter>): Document;
+
+    /**
+     * Saves a document (transition EDIT -> SAVED)
+     * 
+     * @param {Long} documentId - ID of the document to save
      * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
      * @param {RequestDocument} requestDocument - Additional details of the document for the transition, e.g. the delivery approval
      * @return {Document} The saved document
      */
-    save(documentId: number, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document;
-
-    /**
-     * Saves a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document to save
-     * @param {Array<AdditionalParameter>} additionalParameters - Additional parameters
-     * @return {Document} The saved document
-     */
-    save(documentId: number, additionalParameters: Array<AdditionalParameter>): Document;
-
-    /**
-     * Saves a document (transition EDIT -> SAVED)
-     * 
-     * @param {number} documentId - ID of the document to save
-     * @return {Document} The saved document
-     */
-    save(documentId: number): Document;
+    save(documentId: Long, additionalParameters: Array<AdditionalParameter>, requestDocument: RequestDocument): Document | null;
 
     /**
      * Completes an externally created document and freezes it. A document that is no longer in EDIT mode is only frozen.
      * 
-     * @param {number} documentId - ID of the externally created document
+     * @param {Long} documentId - ID of the externally created document
      * @return {Document} The frozen document
      */
-    saveAndFreeze(documentId: number): Document;
+    saveAndFreeze(documentId: Long): Document;
 
     /**
-     * Sends a document via mail
+     * Sends a document via email
      * 
-     * @param {number} documentId - ID of the document to send
+     * @param {Long} documentId - ID of the document to send
      */
-    sendViaMail(documentId: number): void;
+    sendViaMail(documentId: Long): void | null;
 
     /**
-     * Sends a document via mail
+     * Sends a document via email
      * 
-     * @param {number} documentId - ID of the document to send
+     * @param {Long} documentId - ID of the document to send
      * @param {string} reportGroupIdentifier - 
      */
-    sendViaMail(documentId: number, reportGroupIdentifier: string): void;
+    sendViaMail(documentId: Long, reportGroupIdentifier: string | null): void | null;
 
     /**
-     * Transfers a document into another state
+     * Transfers a document to another state
      * 
-     * @param {DocumentTransferToStateRequest} request - Request for the transition to the target state
-     * @return {Document} The changed document
+     * @param {DocumentTransferToStateRequest} request - Request for the transition to the desired target state
+     * @return {Document} The changed document - can be null, if the document was cancelled and deleted automatically
      */
-    transferToState(request: DocumentTransferToStateRequest): Document;
+    transferToState(request: DocumentTransferToStateRequest): Document | null;
 
     /**
      * Transfers (or copies) a document into another document
      * 
-     * @param {DocumentTransferToTypeRequest} request - Request to transfer a document
+     * @param {DocumentTransferToTypeRequest} request - Request for transferring a document
      * @return {Document} The new document
      */
     transferToType(request: DocumentTransferToTypeRequest): Document;
@@ -2273,31 +2276,31 @@ export interface DocumentScriptingService {
     /**
      * Sets the tags of a document. The given tags completely replace the current assignment: tags not given are removed, an empty list removes all tags. The document does not need to be in EDIT mode, its content and state stay unchanged. The change is logged in the document protocol.
      * 
-     * @param {number} documentId - ID of the document
-     * @param {Array<number>} tagIds - IDs of all tags the document shall have afterwards; an empty list removes all tags
+     * @param {Long} documentId - ID of the document
+     * @param {Array<Long>} tagIds - IDs of all tags the document shall have afterwards; an empty list removes all tags
      * @return {Document} The updated document
      */
-    updateTags(documentId: number, tagIds: Array<number>): Document;
+    updateTags(documentId: Long, tagIds: Array<Long>): Document | null;
 }
 
 /**
- * Service zur Verarbeitung von Mahnungen
+ * Service for processing dunning letters
  */
 export interface DunningScriptingService {
 
     /**
-     * Druckt eine Mahnung
+     * Prints a dunning letter
      * 
-     * @param {number} dunningId - ID der zu druckenden Mahnung
+     * @param {Long} dunningId - ID of the dunning letter to be printed
      */
-    print(dunningId: number): void;
+    print(dunningId: Long): void | null;
 
     /**
-     * Versendet eine Mahnung per Mail
+     * Sends a dunning letter via email
      * 
-     * @param {number} dunningId - ID der zu versendenden Mahnung
+     * @param {Long} dunningId - ID of the dunning letter to be sent
      */
-    sendViaMail(dunningId: number): void;
+    sendViaMail(dunningId: Long): void | null;
 }
 
 /**
@@ -2309,863 +2312,863 @@ export interface FreePrintingScriptingService {
      * Triggers free printing for a supported output module
      * 
      * @param {string} moduleKey - Key of the output module to print
-     * @param {number} masterId - Id of the master object to print
+     * @param {Long} masterId - Id of the master object to print
      * @param {ScriptOutputRequest} request - The output request
      * @return {string} DMS reference of the produced output or null
      */
-    printFreeReport(moduleKey: string, masterId: number, request: ScriptOutputRequest): string;
+    printFreeReport(moduleKey: string, masterId: Long, request: ScriptOutputRequest): string | null;
 }
 
 /**
- * Anfragen von neuen Zählerkreis-Nummern
+ * Requests new numbers from number ranges
  */
 export interface FreeSequencerScriptingService {
 
     /**
-     * Fordert die nächste Nummer des Zählerkreises an und Zählt hoch
+     * Requests the next number of the number range and increments it
      * 
-     * @param {string} freeSequencerKey - ID eines Freien Zählerkreises
-     * @return {string} Nummer des Zählerkreises die vergeben wurde.
+     * @param {string} freeSequencerKey - ID of a free number range
+     * @return {string} The assigned number of the number range
      */
     getNextNumber(freeSequencerKey: string): string;
 }
 
 /**
- * HTTP-Client im Scripting
+ * HTTP client in scripting
  */
 export interface HttpClientScriptingService {
 
     /**
-     * Erstellt eine neue Instanz vom HTTP-Client ohne Authentifizierung
+     * Creates a new HTTP client instance without authentication
      * 
-     * @return {SecureHttpClient} HTTP-Client ohne Authentifizierung
+     * @return {SecureHttpClient} HTTP client without authentication
      */
     createHttpClient(): SecureHttpClient;
 
     /**
-     * Erstellt eine neue Instanz vom HTTP-Client mit Basic Auth
+     * Creates a new HTTP client instance with basic auth
      * 
-     * @param {string} username - Benutzername
-     * @param {string} password - Passwort
-     * @return {SecureHttpClient} HTTP-Client mit Basic Auth
+     * @param {string} username - User name
+     * @param {string} password - Password
+     * @return {SecureHttpClient} HTTP client with Basic Auth
      */
     createHttpClientWithBasicAuth(username: string, password: string): SecureHttpClient;
 
     /**
-     * Erstellt eine neue Instanz vom HTTP-Client mit einem Bearer Token
+     * Creates a new HTTP client instance with a bearer token
      * 
      * @param {string} bearerToken - Bearer Token
-     * @return {SecureHttpClient} HTTP-Client mit Bearer Authentifizierung
+     * @return {SecureHttpClient} HTTP client with bearer authentication
      */
     createHttpClientWithBearerAuth(bearerToken: string): SecureHttpClient;
 }
 
 /**
- * Logging im Scripting
+ * Logging in scripting
  */
 export interface LoggingScriptingService {
 
     /**
-     * Protokolliert im Level DEBUG
+     * Logs at level DEBUG
      * 
-     * @param {object} toLog - Zu protokollierende Nachricht
+     * @param {object} toLog - Message to log
      */
-    debug(toLog: object): void;
+    debug(toLog: object | null): void | null;
 
     /**
-     * Protokolliert im Level ERROR
+     * Logs at level ERROR
      * 
-     * @param {object} toLog - Zu protokollierende Nachricht
+     * @param {object} toLog - Message to log
      */
-    error(toLog: object): void;
+    error(toLog: object | null): void | null;
 
     /**
-     * Protokolliert im Level INFO
+     * Logs at level INFO
      * 
-     * @param {object} toLog - Zu protokollierende Nachricht/Daten
+     * @param {object} toLog - Message/data to log
      */
-    info(toLog: object): void;
+    info(toLog: object): void | null;
 
     /**
-     * Protokolliert im Level TRACE
+     * Logs at level TRACE
      * 
-     * @param {object} toLog - Zu protokollierende Nachricht/Daten
+     * @param {object} toLog - Message/data to log
      */
-    trace(toLog: object): void;
+    trace(toLog: object): void | null;
 
     /**
-     * Protokolliert im Level WARN
+     * Logs at level WARN
      * 
-     * @param {object} toLog - Zu protokollierende Nachricht
+     * @param {object} toLog - Message to log
      */
-    warn(toLog: object): void;
+    warn(toLog: object | null): void | null;
 }
 
 /**
- * Service zur Verarbeitung von Offenen Posten
+ * Service for processing open items
  */
 export interface OpenItemScriptingService {
 
     /**
-     * Übernimmt Zahlungsbedingung und Zahlart aus dem Kunden- bzw. Lieferantenstamm des Accounts in den Offenen Posten und berechnet die Fälligkeiten neu
+     * Applies the payment term and payment method from the customer or supplier master data of the account to the open item and recalculates the due dates
      * 
-     * @param {number} openItemId - ID eines Offenen Postens
-     * @return {OpenItem} Der aktualisierte Offene Posten
+     * @param {Long} openItemId - ID of an open item
+     * @return {OpenItem} The updated open item
      */
-    applyPaymentDataFromAccount(openItemId: number): OpenItem;
+    applyPaymentDataFromAccount(openItemId: Long): OpenItem;
 }
 
 /**
- * Verwaltung von Zahlungsarten
+ * Management of payment methods
  */
 export interface PaymentMethodScriptingService {
 
     /**
-     * Findet eine Zahlungsart über ein Label
+     * Finds a payment method by its label
      * 
-     * @param {string} label - Label einer Zahlungsart
-     * @return {PaymentMethod} Die gefundene Zahlungsart
+     * @param {string} label - Label of a payment method
+     * @return {PaymentMethod} The payment method found
      */
     findByLabel(label: string): PaymentMethod;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<PaymentMethod>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<PaymentMethod>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<PaymentMethod>;
+    readAllById(ids: Array<Long>): Array<PaymentMethod>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {PaymentMethod} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {PaymentMethod} The DTO read
      */
-    readById(id: number): PaymentMethod;
+    readById(id: Long): PaymentMethod;
 }
 
 /**
- * Verwaltung von Zahlungsbedingungen
+ * Management of payment terms
  */
 export interface PaymentTermScriptingService {
 
     /**
-     * Lädt ein PaymentTerm über seine ID und liefer ein PaymentTermRef zurück
+     * Returns a PaymentTermRef for a PaymentTerm
      * 
-     * @param {number} id - ID eines PaymentTerm
-     * @return {PaymentTermRef} Ein PaymentTermRef
-     */
-    createPaymentTermRef(id: number): PaymentTermRef;
-
-    /**
-     * Liefert ein PaymentTermRef zu einem PaymentTerm
-     * 
-     * @param {PaymentTerm} paymentTerm - Ein PaymentTerm
-     * @return {PaymentTermRef} Ein PaymentTermRef
+     * @param {PaymentTerm} paymentTerm - A PaymentTerm
+     * @return {PaymentTermRef} A PaymentTermRef
      */
     createPaymentTermRef(paymentTerm: PaymentTerm): PaymentTermRef;
 
     /**
-     * Findet eine Zahlungsbedingung über ein Label
+     * Loads a PaymentTerm by its ID and returns a PaymentTermRef
      * 
-     * @param {string} label - Label einer Zahlungsbedingung
-     * @return {PaymentTerm} Die gefundene Zahlungsbedingung
+     * @param {Long} id - ID of a PaymentTerm
+     * @return {PaymentTermRef} A PaymentTermRef
+     */
+    createPaymentTermRef(id: Long): PaymentTermRef;
+
+    /**
+     * Finds a payment term by its label
+     * 
+     * @param {string} label - Label of a payment term
+     * @return {PaymentTerm} The payment term found
      */
     findByLabel(label: string): PaymentTerm;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<PaymentTerm>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<PaymentTerm>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<PaymentTerm>;
+    readAllById(ids: Array<Long>): Array<PaymentTerm>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {PaymentTerm} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {PaymentTerm} The DTO read
      */
-    readById(id: number): PaymentTerm;
+    readById(id: Long): PaymentTerm;
 }
 
 /**
- * Service zur Verarbeitung von Warengruppen im Skripten
+ * Service for processing product groups in scripts
  */
 export interface ProductGroupScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {ProductGroup} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {ProductGroup} The activated DTO
      */
-    activate(idToActivate: number): ProductGroup;
+    activate(idToActivate: Long): ProductGroup;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {ProductGroup} toCreate - Das zu persistierende DTO
-     * @return {ProductGroup} Das persistierte DTO
+     * @param {ProductGroup} toCreate - The DTO to persist
+     * @return {ProductGroup} The persisted DTO
      */
     create(toCreate: ProductGroup): ProductGroup;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {ProductGroup} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {ProductGroup} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): ProductGroup;
+    deactivate(idToDeactivate: Long): ProductGroup;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ProductGroup} Die neue DTO-Instanz
+     * @return {ProductGroup} The new DTO instance
      */
     getNewDto(): ProductGroup;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ProductGroup>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ProductGroup>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ProductGroup>;
+    readAllById(ids: Array<Long>): Array<ProductGroup>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ProductGroup} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ProductGroup} The DTO read
      */
-    readById(id: number): ProductGroup;
+    readById(id: Long): ProductGroup;
 
     /**
-     * Liest eine Warengruppe über ihr Label
+     * Reads a product group by its label
      * 
-     * @param {string} label - Label einer Warengruppe
-     * @return {ProductGroup} Die gelesene Warengruppe
+     * @param {string} label - Label of a product group
+     * @return {ProductGroup} The product group read
      */
     readByLabel(label: string): ProductGroup;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {ProductGroup} toStore - Das zu persistierende DTO
-     * @return {ProductGroup} Das persistierte DTO
+     * @param {ProductGroup} toStore - The DTO to persist
+     * @return {ProductGroup} The persisted DTO
      */
     store(toStore: ProductGroup): ProductGroup;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ProductGroup} toUpdate - Die zu aktualisierende Entity
-     * @return {ProductGroup} Das aktualisierte DTO
+     * @param {ProductGroup} toUpdate - The DTO to update
+     * @return {ProductGroup} The updated DTO
      */
     update(toUpdate: ProductGroup): ProductGroup;
 }
 
 /**
- * Service zur Verarbeitung von Hauptwarengruppen im Skripten
+ * Service for processing main product groups in scripts
  */
 export interface ProductMainGroupScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {ProductMainGroup} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {ProductMainGroup} The activated DTO
      */
-    activate(idToActivate: number): ProductMainGroup;
+    activate(idToActivate: Long): ProductMainGroup;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {ProductMainGroup} toCreate - Das zu persistierende DTO
-     * @return {ProductMainGroup} Das persistierte DTO
+     * @param {ProductMainGroup} toCreate - The DTO to persist
+     * @return {ProductMainGroup} The persisted DTO
      */
     create(toCreate: ProductMainGroup): ProductMainGroup;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {ProductMainGroup} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {ProductMainGroup} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): ProductMainGroup;
+    deactivate(idToDeactivate: Long): ProductMainGroup;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ProductMainGroup} Die neue DTO-Instanz
+     * @return {ProductMainGroup} The new DTO instance
      */
     getNewDto(): ProductMainGroup;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ProductMainGroup>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ProductMainGroup>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ProductMainGroup>;
+    readAllById(ids: Array<Long>): Array<ProductMainGroup>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ProductMainGroup} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ProductMainGroup} The DTO read
      */
-    readById(id: number): ProductMainGroup;
+    readById(id: Long): ProductMainGroup;
 
     /**
-     * Liest eine Hauptwarengruppe über ihr Label
+     * Reads a main product group by its label
      * 
-     * @param {string} label - Label einer Hauptwarengruppe
-     * @return {ProductMainGroup} Die gelesene Hauptwarengruppe
+     * @param {string} label - Label of a main product group
+     * @return {ProductMainGroup} The main product group read
      */
     readByLabel(label: string): ProductMainGroup;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {ProductMainGroup} toStore - Das zu persistierende DTO
-     * @return {ProductMainGroup} Das persistierte DTO
+     * @param {ProductMainGroup} toStore - The DTO to persist
+     * @return {ProductMainGroup} The persisted DTO
      */
     store(toStore: ProductMainGroup): ProductMainGroup;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ProductMainGroup} toUpdate - Die zu aktualisierende Entity
-     * @return {ProductMainGroup} Das aktualisierte DTO
+     * @param {ProductMainGroup} toUpdate - The DTO to update
+     * @return {ProductMainGroup} The updated DTO
      */
     update(toUpdate: ProductMainGroup): ProductMainGroup;
 }
 
 /**
- * Service zur Verarbeitung von Produktpreisen in Skripten
+ * Service for processing product prices in scripts
  */
 export interface ProductPriceScriptingService {
 
     /**
-     * Legt eine neue Einkaufspreisregel an
+     * Creates a new purchase price rule
      * 
-     * @param {ProductDiscount} productDiscount - Die anzulegende Einkaufspreisregel
-     * @return {ProductDiscount} Die angelegte Preisregel
+     * @param {ProductDiscount} productDiscount - The purchase price rule to be created
+     * @return {ProductDiscount} The created price rule
      */
     createPurchaseDiscount(productDiscount: ProductDiscount): ProductDiscount;
 
     /**
-     * Legt einen neuen Einkaufspreis an
+     * Creates a new purchase price
      * 
-     * @param {ProductPrice} productPrice - Der anzulegende Einkaufspreis
-     * @return {ProductPrice} Der angelegte Einkaufspreis
+     * @param {ProductPrice} productPrice - The purchase price to be created
+     * @return {ProductPrice} The created purchase price
      */
     createPurchasePrice(productPrice: ProductPrice): ProductPrice;
 
     /**
-     * Legt eine neue Verkaufspreisregel
+     * Creates a new sales price rule
      * 
-     * @param {ProductDiscount} productDiscount - Die anzulegende Verkaufspreisregel
-     * @return {ProductDiscount} Die angelegte Preisregel
+     * @param {ProductDiscount} productDiscount - The sales price rule to be created
+     * @return {ProductDiscount} The created price rule
      */
     createSalesDiscount(productDiscount: ProductDiscount): ProductDiscount;
 
     /**
-     * Legt einen neuen Verkaufspreis an
+     * Creates a new sales price
      * 
-     * @param {ProductPrice} productPrice - Der anzulegende Verkaufspreis
-     * @return {ProductPrice} Der angelegte Verkaufspreis
+     * @param {ProductPrice} productPrice - The sales price to be created
+     * @return {ProductPrice} The created sales price
      */
     createSalesPrice(productPrice: ProductPrice): ProductPrice;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to be deleted
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Löscht einen Preis oder eine Preisregel
+     * Deletes a price or a price rule
      * 
-     * @param {number} priceOrDiscountId - ID eines Preises oder einer Preisregel
+     * @param {Long} priceOrDiscountId - ID of a price or a price rule
      */
-    deletePriceOrDiscountById(priceOrDiscountId: number): void;
+    deletePriceOrDiscountById(priceOrDiscountId: Long): void | null;
 
     /**
-     * Erstellt eine neue Preisregel-DTO-Instanz
+     * Creates a new price rule DTO instance
      * 
-     * @return {ProductDiscount} Die neue Preisregel-DTO-Instanz
+     * @return {ProductDiscount} The new price rule DTO instance
      */
     getNewDiscountDto(): ProductDiscount;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {ProductPrice} Die neue DTO-Instanz
+     * @return {ProductPrice} The new DTO instance
      */
     getNewDto(): ProductPrice;
 
     /**
-     * Erstellt eine neue Preis-DTO-Instanz
+     * Creates a new price DTO instance
      * 
-     * @return {ProductPrice} Die neue Preis-DTO-Instanz
+     * @return {ProductPrice} The new price DTO instance
      */
     getNewPriceDto(): ProductPrice;
 
     /**
-     * Liefert alle Einkaufspreisregeln zu einem Artikel und Account
+     * Returns all purchase price rules of an article and account
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductDiscount>} Liste der Einkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductDiscount>} List of purchase price rules
      */
-    getPurchaseDiscounts(articleId: number, accountId: number): Array<ProductDiscount>;
+    getPurchaseDiscounts(articleId: Long, accountId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Einkaufspreisregeln zu einem Artikel und Account und Währung
+     * Returns all purchase price rules of an article, account and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductDiscount>} Liste der Einkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductDiscount>} List of purchase price rules
      */
-    getPurchaseDiscountsForCurrency(articleId: number, accountId: number, currencyId: number): Array<ProductDiscount>;
+    getPurchaseDiscountsForCurrency(articleId: Long, accountId: Long, currencyId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Einkaufspreisregeln zu einem Account
+     * Returns all purchase price rules of an account
      * 
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductDiscount>} Liste der Einkaufspreisregeln
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductDiscount>} List of purchase price rules
      */
-    getPurchaseDiscountsToAccount(accountId: number): Array<ProductDiscount>;
+    getPurchaseDiscountsToAccount(accountId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Einkaufspreisregeln zu einem Artikel
+     * Returns all purchase price rules of an article
      * 
-     * @param {number} articleId - ID des Artikels
-     * @return {Array<ProductDiscount>} Liste der Einkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @return {Array<ProductDiscount>} List of purchase price rules
      */
-    getPurchaseDiscountsToArticle(articleId: number): Array<ProductDiscount>;
+    getPurchaseDiscountsToArticle(articleId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Einkaufspreise zu einem Artikel und Account
+     * Returns all purchase prices of an article and account
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductPrice>} Liste der Einkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductPrice>} List of purchase prices
      */
-    getPurchasePrices(articleId: number, accountId: number): Array<ProductPrice>;
+    getPurchasePrices(articleId: Long, accountId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Einkaufspreise zu einem Artikel und Account und Währung
+     * Returns all purchase prices of an article, account and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductPrice>} Liste der Einkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductPrice>} List of purchase prices
      */
-    getPurchasePricesForCurrency(articleId: number, accountId: number, currencyId: number): Array<ProductPrice>;
+    getPurchasePricesForCurrency(articleId: Long, accountId: Long, currencyId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Einkaufspreise zu einem Account
+     * Returns all purchase prices of an account
      * 
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductPrice>} Liste der Einkaufspreise
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductPrice>} List of purchase prices
      */
-    getPurchasePricesToAccount(accountId: number): Array<ProductPrice>;
+    getPurchasePricesToAccount(accountId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Einkaufspreise zu einem Artikel
+     * Returns all purchase prices of an article
      * 
-     * @param {number} articleId - ID des Artikels
-     * @return {Array<ProductPrice>} Liste der Einkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @return {Array<ProductPrice>} List of purchase prices
      */
-    getPurchasePricesToArticle(articleId: number): Array<ProductPrice>;
+    getPurchasePricesToArticle(articleId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Verkaufspreisregeln zu einem Artikel und Account
+     * Returns all sales price rules of an article and account
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscounts(articleId: number, accountId: number): Array<ProductDiscount>;
+    getSalesDiscounts(articleId: Long | null, accountId: Long | null): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Verkaufspreisregeln zu einem Artikel und Account und Währung
+     * Returns all sales price rules of an article, account and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscountsForCurrency(articleId: number, accountId: number, currencyId: number): Array<ProductDiscount>;
+    getSalesDiscountsForCurrency(articleId: Long, accountId: Long, currencyId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Verkaufspreisregeln zu einem Account
+     * Returns all sales price rules of an account
      * 
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscountsToAccount(accountId: number): Array<ProductDiscount>;
+    getSalesDiscountsToAccount(accountId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Verkaufspreisregeln zu einem Account und Währung
+     * Returns all sales price rules of an account and currency
      * 
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscountsToAccountForCurrency(accountId: number, currencyId: number): Array<ProductDiscount>;
+    getSalesDiscountsToAccountForCurrency(accountId: Long, currencyId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Account-unabhängigen Verkaufspreisregeln zu einem Artikel
+     * Returns all account-independent sales price rules of an article
      * 
-     * @param {number} articleId - ID des Artikels
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscountsToArticle(articleId: number): Array<ProductDiscount>;
+    getSalesDiscountsToArticle(articleId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Account-unabhängigen Verkaufspreisregeln zu einem Artikel und Währung
+     * Returns all account-independent sales price rules of an article and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductDiscount>} Liste der Verkaufspreisregeln
+     * @param {Long} articleId - ID of the article
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductDiscount>} List of sales price rules
      */
-    getSalesDiscountsToArticleForCurrency(articleId: number, currencyId: number): Array<ProductDiscount>;
+    getSalesDiscountsToArticleForCurrency(articleId: Long, currencyId: Long): Array<ProductDiscount>;
 
     /**
-     * Liefert alle Verkaufspreise zu einem Artikel und Account
+     * Returns all sales prices of an article and account
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPrices(articleId: number, accountId: number): Array<ProductPrice>;
+    getSalesPrices(articleId: Long | null, accountId: Long | null): Array<ProductPrice>;
 
     /**
-     * Liefert alle Verkaufspreise zu einem Artikel und Account und Währung
+     * Returns all sales prices of an article, account and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPricesForCurrency(articleId: number, accountId: number, currencyId: number): Array<ProductPrice>;
+    getSalesPricesForCurrency(articleId: Long, accountId: Long, currencyId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Verkaufspreise zu einem Account
+     * Returns all sales prices of an account
      * 
-     * @param {number} accountId - ID des Accounts
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} accountId - ID of the account
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPricesToAccount(accountId: number): Array<ProductPrice>;
+    getSalesPricesToAccount(accountId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Verkaufspreise zu einem Account und Währung
+     * Returns all sales prices of an account and currency
      * 
-     * @param {number} accountId - ID des Accounts
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} accountId - ID of the account
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPricesToAccountForCurrency(accountId: number, currencyId: number): Array<ProductPrice>;
+    getSalesPricesToAccountForCurrency(accountId: Long, currencyId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Account-unabhängigen Verkaufspreise zu einem Artikel
+     * Returns all account-independent sales prices of an article
      * 
-     * @param {number} articleId - ID des Artikels
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPricesToArticle(articleId: number): Array<ProductPrice>;
+    getSalesPricesToArticle(articleId: Long): Array<ProductPrice>;
 
     /**
-     * Liefert alle Account-unabhängigen Verkaufspreise zu einem Artikel und Währung
+     * Returns all account-independent sales prices of an article and currency
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} currencyId - ID der Währung
-     * @return {Array<ProductPrice>} Liste der Verkaufspreise
+     * @param {Long} articleId - ID of the article
+     * @param {Long} currencyId - ID of the currency
+     * @return {Array<ProductPrice>} List of sales prices
      */
-    getSalesPricesToArticleForCurrency(articleId: number, currencyId: number): Array<ProductPrice>;
+    getSalesPricesToArticleForCurrency(articleId: Long, currencyId: Long): Array<ProductPrice>;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ProductPrice>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - The list of price ids to read
+     * @return {Array<ProductPrice>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ProductPrice>;
+    readAllById(ids: Array<Long>): Array<ProductPrice>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden Preis
-     * @return {ProductPrice} Das gelesene DTO
+     * @param {Long} id - ID of the price to be read
+     * @return {ProductPrice} The DTO read
      */
-    readById(id: number): ProductPrice;
+    readById(id: Long): ProductPrice | null;
 
     /**
-     * Liest eine Preisregel
+     * Reads a price rule
      * 
-     * @param {number} priceId - ID einer Preisregel
-     * @return {ProductDiscount} Die gelesene Preisregel
+     * @param {Long} priceId - ID of a price rule
+     * @return {ProductDiscount} The price rule read
      */
-    readDiscountById(priceId: number): ProductDiscount;
+    readDiscountById(priceId: Long): ProductDiscount;
 
     /**
-     * Liest einen Preis
+     * Reads a price
      * 
-     * @param {number} priceId - ID eines Preises
-     * @return {ProductPrice} Der gelesene Preis
+     * @param {Long} priceId - ID of a price
+     * @return {ProductPrice} The price read
      */
-    readPriceById(priceId: number): ProductPrice;
+    readPriceById(priceId: Long): ProductPrice;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ProductPrice} toUpdate - Die zu aktualisierende Entity
-     * @return {ProductPrice} Das aktualisierte DTO
+     * @param {ProductPrice} toUpdate - The entity to be updated
+     * @return {ProductPrice} The updated DTO
      */
     update(toUpdate: ProductPrice): ProductPrice;
 
     /**
-     * Aktualisiert eine Einkaufspreisregel
+     * Updates a purchase price rule
      * 
-     * @param {ProductDiscount} productDiscount - Die zu aktualisierende Einkaufspreisregel
-     * @return {ProductDiscount} Die aktualisierte Einkaufspreisregel
+     * @param {ProductDiscount} productDiscount - The purchase price rule to be updated
+     * @return {ProductDiscount} The updated purchase price rule
      */
     updatePurchaseDiscount(productDiscount: ProductDiscount): ProductDiscount;
 
     /**
-     * Aktualisiert einen Einkaufspreis
+     * Updates a purchase price
      * 
-     * @param {ProductPrice} productPrice - Der zu aktualisierende Einkaufspreis
-     * @return {ProductPrice} Der aktualisierte Einkaufspreis
+     * @param {ProductPrice} productPrice - The purchase price to be updated
+     * @return {ProductPrice} The updated purchase price
      */
     updatePurchasePrice(productPrice: ProductPrice): ProductPrice;
 
     /**
-     * Aktualisiert eine Verkaufspreisregel
+     * Updates a sales price rule
      * 
-     * @param {ProductDiscount} productDiscount - Die zu aktualisierende Verkaufspreisregel
-     * @return {ProductDiscount} Die aktualisierte Verkaufspreisregel
+     * @param {ProductDiscount} productDiscount - The sales price rule to be updated
+     * @return {ProductDiscount} The updated sales price rule
      */
     updateSalesDiscount(productDiscount: ProductDiscount): ProductDiscount;
 
     /**
-     * Aktualisiert einen Verkaufspreis
+     * Updates a sales price
      * 
-     * @param {ProductPrice} productPrice - Der zu aktualisierende Verkaufspreis
-     * @return {ProductPrice} Der aktualisierte Verkaufspreis
+     * @param {ProductPrice} productPrice - The sales price to be updated
+     * @return {ProductPrice} The updated sales price
      */
     updateSalesPrice(productPrice: ProductPrice): ProductPrice;
 }
 
 /**
- * Service zur Verarbeitung von Produkten in Skripten
+ * Service for processing products in scripts
  */
 export interface ProductScriptingService {
 
     /**
-     * Liest ein Produkt anhand einer Artikel-ID
+     * Reads a product by an article ID
      * 
-     * @param {number} articleId - ID eines zum Produkt gehörenden Artikels
-     * @return {Product} Das gelesene Produkt
+     * @param {Long} articleId - ID of an article belonging to the product
+     * @return {Product} The product read
      */
-    readByArticleId(articleId: number): Product;
+    readByArticleId(articleId: Long): Product;
 
     /**
-     * Liest ein Produkt anhand seiner ID
+     * Reads a product by its ID
      * 
-     * @param {number} id - ID des zu lesenden Produkts
-     * @return {Product} Das gelesene Produkt
+     * @param {Long} id - ID of the product to be read
+     * @return {Product} The product read
      */
-    readById(id: number): Product;
+    readById(id: Long): Product;
 
     /**
-     * Aktualisiert ein Produkt
+     * Updates a product
      * 
-     * @param {Product} toUpdate - Das zu aktualisierende Produkt
-     * @return {Product} Das aktualisierte Produkt
+     * @param {Product} toUpdate - The product to be updated
+     * @return {Product} The updated product
      */
     update(toUpdate: Product): Product;
 }
 
 /**
- * Service zur Verarbeitung von ScenarioActualValue
+ * Service for processing ScenarioActualValue
  */
 export interface ScenarioScriptingService {
 
     /**
-     * Erstellt ein ScenarioActualValue
+     * Creates a ScenarioActualValue
      * 
-     * @param {ScenarioActualValue} toCreate - Das zu erstellende Actual-Value
-     * @return {ScenarioActualValue} Das erstellte Actual-Value
+     * @param {ScenarioActualValue} toCreate - The actual value to be created
+     * @return {ScenarioActualValue} The created actual value
      */
     createScenarioActualValue(toCreate: ScenarioActualValue): ScenarioActualValue;
 
     /**
-     * Findet ein ScenarioActualValue über die ID
+     * Finds a ScenarioActualValue by its ID
      * 
-     * @param {number} actualValueId - ID von einem Actual-Value
-     * @return {ScenarioActualValue} Das gefundene ScenarioActualValue oder null
+     * @param {Long} actualValueId - ID of an actual value
+     * @return {ScenarioActualValue} The ScenarioActualValue found or null
      */
-    findScenarioActualValueById(actualValueId: number): ScenarioActualValue;
+    findScenarioActualValueById(actualValueId: Long): ScenarioActualValue | null;
 
     /**
-     * Liest eine Liste von ScenarioActualValue gemäß der Selektion
+     * Reads a list of ScenarioActualValue according to the selection
      * 
-     * @param {number} referenceId - Eine Referenz-ID
-     * @param {string} scenarioDimKey - Optional: Schlüssel einer Scenario-Dimension
-     * @param {string} scenarioIdentifier - Optional: Identifier eines Scenarios
-     * @return {Array<ScenarioActualValue>} Die gelesenen ScenarioActualValue
+     * @param {Long} referenceId - A reference ID
+     * @param {string} scenarioDimKey - Key of a scenario dimension (optional)
+     * @param {string} scenarioIdentifier - Identifier of a scenario (optional)
+     * @return {Array<ScenarioActualValue>} The ScenarioActualValues read
      */
-    findScenarioActualValuesBySelection(referenceId: number, scenarioDimKey: string, scenarioIdentifier: string): Array<ScenarioActualValue>;
+    findScenarioActualValuesBySelection(referenceId: Long, scenarioDimKey: string | null, scenarioIdentifier: string | null): Array<ScenarioActualValue>;
 
     /**
-     * Findet ein Scenario über die ID
+     * Finds a scenario by its ID
      * 
-     * @param {number} scenarioId - ID eines Scenarios
-     * @return {Scenario} Das gefundene Scenario oder null
+     * @param {Long} scenarioId - ID of a scenario
+     * @return {Scenario} The scenario found or null
      */
-    findScenarioById(scenarioId: number): Scenario;
+    findScenarioById(scenarioId: Long): Scenario | null;
 
     /**
-     * Findet ein Scenario über den Identifier
+     * Finds a scenario by its identifier
      * 
-     * @param {string} scenarioIdentifier - Identifier eines Scenarios
-     * @return {Scenario} Das gefundene Scenario oder null
+     * @param {string} scenarioIdentifier - Identifier of a scenario
+     * @return {Scenario} The scenario found or null
      */
-    findScenarioByIdentifer(scenarioIdentifier: string): Scenario;
+    findScenarioByIdentifer(scenarioIdentifier: string): Scenario | null;
 
     /**
-     * Findet ein Scenario über das Label
+     * Finds a scenario by its label
      * 
-     * @param {string} scenarioLabel - Label eines Scenarios
-     * @return {Scenario} Das gefundene Scenario oder null
+     * @param {string} scenarioLabel - Label of a scenario
+     * @return {Scenario} The scenario found or null
      */
-    findScenarioByLabel(scenarioLabel: string): Scenario;
+    findScenarioByLabel(scenarioLabel: string): Scenario | null;
 
     /**
-     * Findet eine Scenario-Dimension über die ID
+     * Finds a scenario dimension by its ID
      * 
-     * @param {Scenario} scenario - Ein Scenario, in dem gesucht werden soll
-     * @param {number} scenarioDimensionId - ID einer Scenario-Dimension
-     * @return {ScenarioDimension} Die gefundene Scenario-Dimension oder null
+     * @param {Scenario} scenario - A scenario to search in
+     * @param {Long} scenarioDimensionId - ID of a scenario dimension
+     * @return {ScenarioDimension} The scenario dimension found or null
      */
-    findScenarioDimensionById(scenario: Scenario, scenarioDimensionId: number): ScenarioDimension;
+    findScenarioDimensionById(scenario: Scenario, scenarioDimensionId: Long): ScenarioDimension | null;
 
     /**
-     * Findet eine Scenario-Dimension über den Key
+     * Finds a scenario dimension by its key
      * 
-     * @param {Scenario} scenario - Ein Scenario, in dem gesucht werden soll
-     * @param {string} scenarioDimensionKey - Key einer Scenario-Dimension
-     * @return {ScenarioDimension} Die gefundene Scenario-Dimension oder null
+     * @param {Scenario} scenario - A scenario to search in
+     * @param {string} scenarioDimensionKey - Key of a scenario dimension
+     * @return {ScenarioDimension} The scenario dimension found or null
      */
-    findScenarioDimensionByKey(scenario: Scenario, scenarioDimensionKey: string): ScenarioDimension;
+    findScenarioDimensionByKey(scenario: Scenario, scenarioDimensionKey: string): ScenarioDimension | null;
 
     /**
-     * Findet einen Scenario-Dimension-Wert über die ID
+     * Finds a scenario dimension value by its ID
      * 
-     * @param {ScenarioDimension} scenarioDimension - Eine Scenario-Dimension, in der gesucht werden soll
-     * @param {number} scenarioDimensionValueId - ID eines Scenario-Dimension-Werts
-     * @return {ScenarioDimensionValue} Der gefundene Scenario-Dimension-Wert oder null
+     * @param {ScenarioDimension} scenarioDimension - A scenario dimension to search in
+     * @param {Long} scenarioDimensionValueId - ID of a scenario dimension value
+     * @return {ScenarioDimensionValue} The scenario dimension value found or null
      */
-    findScenarioDimensionValueById(scenarioDimension: ScenarioDimension, scenarioDimensionValueId: number): ScenarioDimensionValue;
+    findScenarioDimensionValueById(scenarioDimension: ScenarioDimension, scenarioDimensionValueId: Long): ScenarioDimensionValue | null;
 
     /**
-     * Findet einen Scenario-Dimension-Wert über das Label
+     * Finds a scenario dimension value by its label
      * 
-     * @param {ScenarioDimension} scenarioDimension - Eine Scenario-Dimension, in der gesucht werden soll
-     * @param {string} scenarioDimensionValueLabel - Label eines Scenario-Dimension-Werts
-     * @return {ScenarioDimensionValue} Der gefundene Scenario-Dimension-Wert oder null
+     * @param {ScenarioDimension} scenarioDimension - A scenario dimension to search in
+     * @param {string} scenarioDimensionValueLabel - Label of a scenario dimension value
+     * @return {ScenarioDimensionValue} The scenario dimension value found or null
      */
-    findScenarioDimensionValueByLabel(scenarioDimension: ScenarioDimension, scenarioDimensionValueLabel: string): ScenarioDimensionValue;
+    findScenarioDimensionValueByLabel(scenarioDimension: ScenarioDimension, scenarioDimensionValueLabel: string): ScenarioDimensionValue | null;
 
     /**
-     * Erstellt ein neues ScenarioActualValue-DTO
+     * Creates a new ScenarioActualValue DTO
      * 
-     * @return {ScenarioActualValue} Ein ScenarioActualValue-DTO
+     * @return {ScenarioActualValue} A ScenarioActualValue DTO
      */
     getNewActualValueDTO(): ScenarioActualValue;
 
     /**
-     * Aktualisiert ein ScenarioActualValue
+     * Updates a ScenarioActualValue
      * 
-     * @param {ScenarioActualValue} toUpdate - Das zu aktualisierende Actual-Value
-     * @return {ScenarioActualValue} Das aktualisierte Actual-Value
+     * @param {ScenarioActualValue} toUpdate - The actual value to be updated
+     * @return {ScenarioActualValue} The updated actual value
      */
     updateScenarioActualValue(toUpdate: ScenarioActualValue): ScenarioActualValue;
 }
 
 /**
- * Ausgabe-Support Methoden
+ * Output support methods
  */
 export interface ScriptOutputHelperService {
 
     /**
-     * Erzeugt einen neuen Output-Request
+     * Creates a new output request
      * 
-     * @return {ScriptOutputRequest} den Request
+     * @return {ScriptOutputRequest} The request
      */
     createOutputRequest(): ScriptOutputRequest;
 }
 
 /**
- * Factory zum Erzeugen von Writern und OutputStreams
+ * Factory for creating writers and output streams
  */
 export interface ScriptingIOFactory {
 
     /**
-     * Erzeugt einen Writer für einfache Texte ohne besondere Formatierungs- oder Syntax-Unterstützung mit Standard-Zeilenumbruch (Windows).
+     * Creates a writer for plain text without special formatting or syntax support, using the default line break (Windows)
      * 
-     * @param {ScriptingOutputStream} destination - Ziel-Stream, in den geschrieben wird
-     * @return {PlainScriptingWriter} Der erzeugte Writer
+     * @param {ScriptingOutputStream} destination - Target stream to write to
+     * @return {PlainScriptingWriter} The created writer
      */
     createPlainWriter(destination: ScriptingOutputStream): PlainScriptingWriter;
 
     /**
-     * Wie createPlainWriter(ScriptingOutputStream), aber mit einstellbarer Zeichenfolge für Zeilenumbrüche
+     * Like createPlainWriter(ScriptingOutputStream), but with a configurable character sequence for line breaks
      * 
-     * @param {ScriptingOutputStream} destination - Ziel-Stream, in den geschrieben wird
-     * @param {ELinebreakType} linebreakType - Zeichenfolge für einen Zeilenumbruch
-     * @return {PlainScriptingWriter} Der erzeugte Writer
+     * @param {ScriptingOutputStream} destination - Target stream to write to
+     * @param {ELinebreakType} linebreakType - Character sequence for a line break
+     * @return {PlainScriptingWriter} The created writer
      */
     createPlainWriter(destination: ScriptingOutputStream, linebreakType: ELinebreakType): PlainScriptingWriter;
 
     /**
-     * Erzeugt einen StringCollector, der geschriebene Daten als String sammelt.
+     * Creates a StringCollector that collects written data as a string
      * 
-     * @return {StringCollectorOutputStream} Der erzeugte StringCollector
+     * @return {StringCollectorOutputStream} The created StringCollector
      */
     createStringCollector(): StringCollectorOutputStream;
 
     /**
-     * Erzeugt einen XmlWriter, der in den übergebenen Stream schreibt.
+     * Creates an XmlWriter that writes to the given stream
      * 
-     * @param {ScriptingOutputStream} destination - Ziel-Stream, in den geschrieben wird
-     * @param {string} encoding - Encoding (z.B. UTF-8)
-     * @param {boolean} prettyPrint - besser leserlich formatieren?
-     * @return {ScriptingXmlWriter} Der erzeugte XmlWriter
+     * @param {ScriptingOutputStream} destination - Target stream to write to
+     * @param {string} encoding - Encoding (e.g. UTF-8)
+     * @param {boolean} prettyPrint - Whether to format the output for better readability
+     * @return {ScriptingXmlWriter} The created XmlWriter
      */
     createXmlWriter(destination: ScriptingOutputStream, encoding: string, prettyPrint: boolean): ScriptingXmlWriter;
 }
@@ -3176,2150 +3179,2164 @@ export interface ScriptingIOFactory {
 export interface ScriptingServiceList {
 
     /**
-     * Service zur Verarbeitung von Text-Enumerationen
+     * Service for processing account listings in scripts
      */
-    textEnumerationService: TextEnumerationScriptingService;
+    readonly "accountListingService": AccountListingScriptingService;
 
     /**
-     * Service zur Verarbeitung von Artikeln-Gebinde-Relationen in Skripten
+     * Service for processing accounts
      */
-    bundleSchemaService: BundleSchemaScriptingService;
+    readonly "accountService": AccountScriptingService;
 
     /**
-     * Service zur Verarbeitung von Variantenattributen in Skripten
+     * Service for processing article-customer relations in scripts
      */
-    variantAttributeService: VariantAttributeScriptingService;
+    readonly "articleCustomerService": ArticleCustomerScriptingService;
 
     /**
-     * Service zur Verarbeitung von CRM-Aufgaben
+     * Service for processing article listings in scripts
      */
-    crmTaskService: CrmTaskScriptingService;
+    readonly "articleListingService": ArticleListingScriptingService;
 
     /**
-     * Service zur Verarbeitung von Shelf-Documents
+     * Service for processing articles in scripts
      */
-    shelfDocumentService: ShelfDocumentScriptingService;
+    readonly "articleService": ArticleScriptingService;
 
     /**
-     * Service zur Verarbeitung von Accounts
+     * Service for processing article-storage relations in scripts
      */
-    accountService: AccountScriptingService;
+    readonly "articleStorageService": ArticleStorageScriptingService;
 
     /**
-     * Logging im Scripting
+     * Service for processing article-supplier relations in scripts
      */
-    logger: LoggingScriptingService;
+    readonly "articleSupplierService": ArticleSupplierScriptingService;
 
     /**
-     * Verwaltung von Versandarten
+     * Service for processing assets in scripts
      */
-    deliveryMethodService: DeliveryMethodScriptingService;
+    readonly "assetService": AssetScriptingService;
 
     /**
-     * Service zur Verarbeitung von Deals
+     * Service for processing asset types in scripts
      */
-    crmDealService: CrmDealScriptingService;
+    readonly "assetTypeService": AssetTypeScriptingService;
 
     /**
-     * Service zur Verarbeitung von Produkten in Skripten
+     * Service for processing article-bundle relations in scripts
      */
-    productService: ProductScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Warengruppen im Skripten
-     */
-    productGroupService: ProductGroupScriptingService;
-
-    /**
-     * Service zur Verarbeitung von TextTemplates in Skripten
-     */
-    textTemplateService: TextTemplateScriptingService;
-
-    /**
-     * Ausgabe-Support Methoden
-     */
-    outputHelper: ScriptOutputHelperService;
-
-    /**
-     * Service zur Verarbeitung von Hauptwarengruppen im Skripten
-     */
-    productMainGroupService: ProductMainGroupScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Account-Listings in Skripten
-     */
-    accountListingService: AccountListingScriptingService;
-
-    /**
-     * Erstellt DTOs zur Verwendung im Skript
-     */
-    dtoFactory: dtoFactory;
-
-    /**
-     * Factory zum Erzeugen von Writern und OutputStreams
-     */
-    ioFactory: ScriptingIOFactory;
-
-    /**
-     * Service zur Verarbeitung von Produktpreisen in Skripten
-     */
-    priceService: ProductPriceScriptingService;
-
-    /**
-     * Hilfsmethoden zur Verwendung im Scripting
-     */
-    utils: ScriptingUtilities;
-
-    /**
-     * Service zur Verarbeitung von Variantenschemas in Skripten
-     */
-    variantSchemaService: VariantSchemaScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Artikel-Kundenbeziehungen im Skripten
-     */
-    articleCustomerService: ArticleCustomerScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Artikeln im Skripten
-     */
-    articleService: ArticleScriptingService;
-
-    /**
-     * Service to process documents
-     */
-    documentService: DocumentScriptingService;
-
-    /**
-     * Triggers free printing for supported output modules
-     */
-    freePrintingService: FreePrintingScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Artikel-Listings im Skripten
-     */
-    articleListingService: ArticleListingScriptingService;
-
-    /**
-     * Service zur Verarbeitung von Variantenattributwert-Listings in Skripten
-     */
-    variantValueListingService: VariantValueListingScriptingService;
+    readonly "bundleSchemaService": BundleSchemaScriptingService;
 
     /**
      * Service for processing commission assignments
      */
-    commissionAssignmentService: CommissionAssignmentScriptingService;
+    readonly "commissionAssignmentService": CommissionAssignmentScriptingService;
 
     /**
-     * Service zur Verarbeitung von Artikel-Lager-Beziehungen im Skripten
+     * Service for processing CRM activities
      */
-    articleStorageService: ArticleStorageScriptingService;
+    readonly "crmActivityService": CrmActivityScriptingService;
 
     /**
-     * Anfragen von neuen Zählerkreis-Nummern
+     * Service for processing deals
      */
-    freeSequencerService: FreeSequencerScriptingService;
+    readonly "crmDealService": CrmDealScriptingService;
 
     /**
-     * Verwaltung von Zahlungsarten
+     * Management of CRM document references
      */
-    paymentMethodService: PaymentMethodScriptingService;
+    readonly "crmDocumentRefService": CrmDocumentRefScriptingService;
 
     /**
-     * Service zur Verarbeitung von AssetsTypen in Skripten
+     * Service for processing projects
      */
-    assetTypeService: AssetTypeScriptingService;
+    readonly "crmProjectService": CrmProjectScriptingService;
 
     /**
-     * Service zur Bestandsabfrage und Lagerbuchung in Skripten
+     * Service for processing CRM tasks
      */
-    stockService: StockScriptingService;
+    readonly "crmTaskService": CrmTaskScriptingService;
 
     /**
-     * Service zur Verarbeitung von Variantenwerten in Skripten
+     * Management of delivery methods
      */
-    variantValueService: VariantValueScriptingService;
+    readonly "deliveryMethodService": DeliveryMethodScriptingService;
 
     /**
-     * Service zur Verarbeitung von Assets in Skripten
+     * Management of delivery terms
      */
-    assetService: AssetScriptingService;
+    readonly "deliveryTermService": DeliveryTermScriptingService;
 
     /**
-     * Service zur Verarbeitung von ScenarioActualValue
+     * Service to process documents
      */
-    scenarioService: ScenarioScriptingService;
+    readonly "documentService": DocumentScriptingService;
 
     /**
-     * Service zur Verarbeitung von Accounts
+     * Creates DTOs for use in the script
      */
-    vqlService: VqlScriptingService;
+    readonly "dtoFactory": dtoFactory;
 
     /**
-     * Lesen von Benutzern und Benutzergruppen
+     * Service for processing dunning letters
      */
-    userAndGroupService: UserAndGroupScriptingService;
+    readonly "dunningService": DunningScriptingService;
 
     /**
-     * Service zur Verarbeitung von CRM-Aktivitäten
+     * Triggers free printing for supported output modules
      */
-    crmActivityService: CrmActivityScriptingService;
+    readonly "freePrintingService": FreePrintingScriptingService;
 
     /**
-     * Service zur Verarbeitung von Variantenattribut-Listings in Skripten
+     * Requests new numbers from number ranges
      */
-    variantAttributeListingService: VariantAttributeListingScriptingService;
+    readonly "freeSequencerService": FreeSequencerScriptingService;
 
     /**
-     * Service zur Verwendung von Tags
+     * HTTP client in scripting
      */
-    tagService: TagScriptingService;
+    readonly "httpClientService": HttpClientScriptingService;
 
     /**
-     * Verwaltung von Lieferbedingungen
+     * Factory for creating writers and output streams
      */
-    deliveryTermService: DeliveryTermScriptingService;
+    readonly "ioFactory": ScriptingIOFactory;
 
     /**
-     * Service zur Verarbeitung von Offenen Posten
+     * Logging in scripting
      */
-    openItemService: OpenItemScriptingService;
+    readonly "logger": LoggingScriptingService;
 
     /**
-     * Verwaltung von CRM-Belegreferenzen
+     * Service for processing open items
      */
-    crmDocumentRefService: CrmDocumentRefScriptingService;
+    readonly "openItemService": OpenItemScriptingService;
 
     /**
-     * Verwaltung von Zahlungsbedingungen
+     * Output support methods
      */
-    paymentTermService: PaymentTermScriptingService;
+    readonly "outputHelper": ScriptOutputHelperService;
 
     /**
-     * Service zur Verarbeitung von Artikel-Lieferantenbeziehungen im Skripten
+     * Management of payment methods
      */
-    articleSupplierService: ArticleSupplierScriptingService;
+    readonly "paymentMethodService": PaymentMethodScriptingService;
 
     /**
-     * HTTP-Client im Scripting
+     * Management of payment terms
      */
-    httpClientService: HttpClientScriptingService;
+    readonly "paymentTermService": PaymentTermScriptingService;
 
     /**
-     * Service zur Verarbeitung von Projekten
+     * Service for processing product prices in scripts
      */
-    crmProjectService: CrmProjectScriptingService;
+    readonly "priceService": ProductPriceScriptingService;
 
     /**
-     * Service zur Verarbeitung von Mahnungen
+     * Service for processing product groups in scripts
      */
-    dunningService: DunningScriptingService;
+    readonly "productGroupService": ProductGroupScriptingService;
+
+    /**
+     * Service for processing main product groups in scripts
+     */
+    readonly "productMainGroupService": ProductMainGroupScriptingService;
+
+    /**
+     * Service for processing products in scripts
+     */
+    readonly "productService": ProductScriptingService;
+
+    /**
+     * Service for processing ScenarioActualValue
+     */
+    readonly "scenarioService": ScenarioScriptingService;
+
+    /**
+     * Service for processing shelf documents
+     */
+    readonly "shelfDocumentService": ShelfDocumentScriptingService;
+
+    /**
+     * Service for stock queries and storage bookings in scripts
+     */
+    readonly "stockService": StockScriptingService;
+
+    /**
+     * Service for using tags
+     */
+    readonly "tagService": TagScriptingService;
+
+    /**
+     * Service for processing text enumerations
+     */
+    readonly "textEnumerationService": TextEnumerationScriptingService;
+
+    /**
+     * Service for processing TextTemplates in scripts
+     */
+    readonly "textTemplateService": TextTemplateScriptingService;
+
+    /**
+     * Reading users and user groups
+     */
+    readonly "userAndGroupService": UserAndGroupScriptingService;
+
+    /**
+     * Helper methods for use in scripting
+     */
+    readonly "utils": ScriptingUtilities;
+
+    /**
+     * Service for processing variant attribute listings in scripts
+     */
+    readonly "variantAttributeListingService": VariantAttributeListingScriptingService;
+
+    /**
+     * Service for processing variant attributes in scripts
+     */
+    readonly "variantAttributeService": VariantAttributeScriptingService;
+
+    /**
+     * Service for processing variant schemas in scripts
+     */
+    readonly "variantSchemaService": VariantSchemaScriptingService;
+
+    /**
+     * Service for processing variant attribute value listings in scripts
+     */
+    readonly "variantValueListingService": VariantValueListingScriptingService;
+
+    /**
+     * Service for processing variant values in scripts
+     */
+    readonly "variantValueService": VariantValueScriptingService;
+
+    /**
+     * Service to execute vql queries
+     */
+    readonly "vqlService": VqlScriptingService;
 }
 
 /**
- * Hilfsmethoden zur Verwendung im Scripting
+ * Helper methods for use in scripting
  */
 export interface ScriptingUtilities {
 
     /**
-     * Verkettet zwei Listen
+     * Concatenates two lists
      * 
-     * @param {Array<object>} firstList - Erste Liste
-     * @param {Array<object>} secondList - Zweite Liste
-     * @return {Array<object>} Die verketteten Listen als eine neue Liste
+     * @param {Array<object>} firstList - First list
+     * @param {Array<object>} secondList - Second list
+     * @return {Array<object>} The concatenated lists as a new list
      */
-    concatLists(firstList: Array<object>, secondList: Array<object>): Array<object>;
+    concatLists(firstList: Array<object> | null, secondList: Array<object> | null): Array<object>;
 
     /**
-     * Aktuelles Datum
+     * Current date
      * 
      * @return {ScriptingDate} 
      */
     dateNow(): ScriptingDate;
 
     /**
-     * Aktueller Datum-Zeit-Wert
+     * Current date-time value
      * 
      * @return {ScriptingDateTime} 
      */
     dateTimeNow(): ScriptingDateTime;
 
     /**
-     * Erstellt eine neue BigDecimal-Instanz
+     * Creates a new BigDecimal instance
      * 
-     * @param {object} value - Der Quell-Wert
-     * @param {number} scale - Anzahl Nachkommastellen
-     * @return {number} Ein BigDecimal-Wert
-     */
-    newBigDecimal(value: object, scale: number): number;
-
-    /**
-     * Erstellt eine neue BigDecimal-Instanz
-     * 
-     * @param {object} value - Der Quell-Wert
-     * @return {number} Ein BigDecimal-Wert
+     * @param {object} value - The source value
+     * @return {number} A BigDecimal value
      */
     newBigDecimal(value: object): number;
 
     /**
-     * Erstellt eine API-Referenz
+     * Creates a new BigDecimal instance
      * 
-     * @param {object} source - Das Quell-Objekt
-     * @return {ApiObjectReference} Die erstellte API-Referenz
+     * @param {object} value - The source value
+     * @param {number} scale - Number of decimal places
+     * @return {number} A BigDecimal value
      */
-    toApiReference(source: object): ApiObjectReference;
+    newBigDecimal(value: object, scale: number): number;
+
+    /**
+     * Creates an API reference
+     * 
+     * @param {object} source - The source object
+     * @return {ApiObjectReference} The created API reference
+     */
+    toApiReference(source: object | null): ApiObjectReference | null;
 }
 
 /**
- * Service zur Verarbeitung von Shelf-Documents
+ * Service for processing shelf documents
  */
 export interface ShelfDocumentScriptingService {
 
     /**
-     * Legt ein Dokument an. Der Inhalt muss noch separat hochgeladen werden.
+     * Creates a document. The content must be uploaded separately.
      * 
-     * @param {string} fileName - Dateiname
-     * @param {string} documentTypeKey - Schlüssel des Dokumenttypen
-     * @return {ShelfDocument} Das angelegte Dokument
+     * @param {string} fileName - File name
+     * @param {string} documentTypeKey - Key of the document type
+     * @return {ShelfDocument} The created document
      */
     create(fileName: string, documentTypeKey: string): ShelfDocument;
 
     /**
-     * Erstellt eine neue Verknüpfung zwischen einem DMS-Dokument und einem Geschäftsobjekt
+     * Creates a new attribution between a DMS document and a business object
      * 
-     * @param {ShelfDocumentAttribution} attribution - Die zu erstellende Verknüpfung
-     * @return {ShelfDocumentAttribution} Die erstellte Verknüpfung
+     * @param {ShelfDocumentAttribution} attribution - The attribution to create
+     * @return {ShelfDocumentAttribution} The created attribution
      */
     createAttribution(attribution: ShelfDocumentAttribution): ShelfDocumentAttribution;
 
     /**
-     * Erzeugt einen OutputStream, der geschriebene Daten als Datei ins DMS lädt.
+     * Creates an OutputStream that uploads the written data as a file to the DMS
      * 
-     * @param {number} shelfDocumentId - ID des Dokuments
-     * @param {string} fileName - Dateiname
-     * @return {DmsOutputStream} Der erzeugte OutputStream
+     * @param {Long} shelfDocumentId - ID of the document
+     * @param {string} fileName - File name
+     * @return {DmsOutputStream} The created OutputStream
      */
-    createDmsOutputStream(shelfDocumentId: number, fileName: string): DmsOutputStream;
+    createDmsOutputStream(shelfDocumentId: Long, fileName: string): DmsOutputStream;
 
     /**
-     * Löscht eine DMS-Verknüpfung
+     * Deletes a DMS attribution
      * 
-     * @param {number} attributionId - ID der Verknüpfung
+     * @param {Long} attributionId - ID of the attribution
      */
-    deleteAttribution(attributionId: number): void;
+    deleteAttribution(attributionId: Long): void | null;
 
     /**
-     * Lädt eine Datei von einer URL mit Authentifizierung herunter und erstellt ein neues DMS-Dokument
+     * Downloads a file from a URL and creates a new DMS document
      * 
-     * @param {string} url - Download-URL
-     * @param {EScriptingAuthenticationType} authenticationType - Art der Authentifizierung (BASIC_AUTH, BEARER_TOKEN)
-     * @param {string} authValue - Authentifizierungswert — Platzhalter (z.B. {{secret:myApi:token}}) oder Klartext. Bei BASIC_AUTH im Format 'username:password'
-     * @param {string} documentTypeKey - Schlüssel der Dokumentenart
-     * @return {ShelfDocument} Das neu erstellte DMS-Dokument
-     */
-    downloadIntoDMS(url: string, authenticationType: EScriptingAuthenticationType, authValue: string, documentTypeKey: string): ShelfDocument;
-
-    /**
-     * Lädt eine Datei von einer URL herunter und erstellt ein neues DMS-Dokument
-     * 
-     * @param {string} url - Download-URL
-     * @param {string} documentTypeKey - Schlüssel der Dokumentenart
-     * @return {ShelfDocument} Das neu erstellte DMS-Dokument
+     * @param {string} url - Download URL
+     * @param {string} documentTypeKey - Key of the document type
+     * @return {ShelfDocument} The newly created DMS document
      */
     downloadIntoDMS(url: string, documentTypeKey: string): ShelfDocument;
 
     /**
-     * Findet ein Dokumentenart über ihren Schlüssel
+     * Downloads a file from a URL with authentication and creates a new DMS document
      * 
-     * @param {string} key - Der Schlüssel einer Dokumentenart
-     * @return {ShelfDocumentType} Die gefundene Dokumentenart
+     * @param {string} url - Download URL
+     * @param {EScriptingAuthenticationType} authenticationType - Authentication type (BASIC_AUTH, BEARER_TOKEN)
+     * @param {string} authValue - Authentication value — placeholder (e.g. {{secret:myApi:token}}) or plain text. For BASIC_AUTH in the format 'username:password'.
+     * @param {string} documentTypeKey - Key of the document type
+     * @return {ShelfDocument} The newly created DMS document
+     */
+    downloadIntoDMS(url: string, authenticationType: EScriptingAuthenticationType, authValue: string, documentTypeKey: string): ShelfDocument;
+
+    /**
+     * Finds a document type by its key
+     * 
+     * @param {string} key - The key of a document type
+     * @return {ShelfDocumentType} The document type found
      */
     findShelfDocumentTypeByKey(key: string): ShelfDocumentType;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<ShelfDocument>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<ShelfDocument>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<ShelfDocument>;
+    readAllById(ids: Array<Long>): Array<ShelfDocument>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {ShelfDocument} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {ShelfDocument} The DTO read
      */
-    readById(id: number): ShelfDocument;
+    readById(id: Long): ShelfDocument;
 
     /**
-     * Setzt den Lösch-Status eines Dokuments
+     * Sets the deletion state of a document
      * 
-     * @param {number} shelfDocumentId - ID des Dokuments
-     * @param {EShelfDocumentDeletionState} newState - neuer Löschstatus
+     * @param {Long} shelfDocumentId - ID of the document
+     * @param {EShelfDocumentDeletionState} newState - New deletion state
      */
-    setDeletionState(shelfDocumentId: number, newState: EShelfDocumentDeletionState): void;
+    setDeletionState(shelfDocumentId: Long, newState: EShelfDocumentDeletionState): void | null;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {ShelfDocument} toUpdate - Die zu aktualisierende Entity
-     * @return {ShelfDocument} Das aktualisierte DTO
+     * @param {ShelfDocument} toUpdate - The DTO to update
+     * @return {ShelfDocument} The updated DTO
      */
     update(toUpdate: ShelfDocument): ShelfDocument;
 
     /**
-     * Aktualisiert eine bestehende DMS-Verknüpfung
+     * Updates an existing DMS attribution
      * 
-     * @param {ShelfDocumentAttribution} attribution - Die zu aktualisierende Verknüpfung
-     * @return {ShelfDocumentAttribution} Die aktualisierte Verknüpfung
+     * @param {ShelfDocumentAttribution} attribution - The attribution to update
+     * @return {ShelfDocumentAttribution} The updated attribution
      */
     updateAttribution(attribution: ShelfDocumentAttribution): ShelfDocumentAttribution;
 }
 
 /**
- * Service zur Bestandsabfrage und Lagerbuchung in Skripten
+ * Service for stock queries and storage bookings in scripts
  */
 export interface StockScriptingService {
 
     /**
-     * Führt eine Stapel-Lagerumbuchung durch
+     * Executes a bulk stock transfer
      * 
-     * @param {BulkTransferRequestApi} bulkStockTransfer - Anweisungen für die Lagerumbuchungen
-     * @return {BulkTransferResult} Ergebnis der Stapel-Lagerumbuchung
+     * @param {BulkTransferRequestApi} bulkStockTransfer - Instructions for the stock transfers
+     * @return {BulkTransferResult} Result of the bulk stock transfer
      */
     bookBulkStockTransfer(bulkStockTransfer: BulkTransferRequestApi): BulkTransferResult;
 
     /**
-     * Bucht eine manuelle Lagerbewegung
+     * Books a manual stock movement
      * 
-     * @param {StockMovementManualApi} stockMovementManual - Infos zur Durchführung der manuellen Lagerbuchung
-     * @return {Stock} Neuer Bestand auf dem Lagerplatz zu dem Artikel
+     * @param {StockMovementManualApi} stockMovementManual - Information for executing the manual storage booking
+     * @return {Stock} New stock of the article in the storage bin
      */
-    bookManualStockMovement(stockMovementManual: StockMovementManualApi): Stock;
+    bookManualStockMovement(stockMovementManual: StockMovementManualApi): Stock | null;
 
     /**
-     * Bucht eine Umlagerung
+     * Books a stock transfer
      * 
-     * @param {StockTransferApi} stockTransfer - Details zur Umlagerung
-     * @return {StockTransferResult} Neuer Bestand von Quell- und Ziel-Lagerplatz zu dem Artikel
+     * @param {StockTransferApi} stockTransfer - Details of the stock transfer
+     * @return {StockTransferResult} New stock of the article in the source and target storage bin
      */
     bookStockTransfer(stockTransfer: StockTransferApi): StockTransferResult;
 
     /**
-     * Liefert alle Bestände zu einem Artikel auf einem Lagerplatz
+     * Returns all stocks of an article in a storage bin
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} storageBinId - ID des Lagerplatzes
-     * @return {Array<Stock>} Liste der Bestände
+     * @param {Long} articleId - ID of the article
+     * @param {Long} storageBinId - ID of the storage bin
+     * @return {Array<Stock>} List of stocks
      */
-    findAllByArticleAndStorageBin(articleId: number, storageBinId: number): Array<Stock>;
+    findAllByArticleAndStorageBin(articleId: Long, storageBinId: Long): Array<Stock>;
 
     /**
-     * Liefert alle Bestände zu einem Artikel in einem Lager
+     * Returns all stocks of an article in a storage
      * 
-     * @param {number} articleId - ID des Artikels
-     * @param {number} storageId - ID des Lagers
-     * @return {Array<Stock>} Liste der Bestände
+     * @param {Long} articleId - ID of the article
+     * @param {Long} storageId - ID of the storage
+     * @return {Array<Stock>} List of stocks
      */
-    findByArticleAndStorage(articleId: number, storageId: number): Array<Stock>;
+    findByArticleAndStorage(articleId: Long, storageId: Long): Array<Stock>;
 
     /**
-     * Liefert alle Bestände zu einer Artikel-Seriennummer in einem Lager
+     * Returns all stocks of an article serial number in a storage
      * 
-     * @param {number} articleSerialNumberId - ID der Artikel-Seriennummer
-     * @param {number} storageId - ID des Lagers
-     * @return {Array<Stock>} Liste der Bestände
+     * @param {Long} articleSerialNumberId - ID of the article serial number
+     * @param {Long} storageId - ID of the storage
+     * @return {Array<Stock>} List of stocks
      */
-    findByArticleSerialNumberAndStorage(articleSerialNumberId: number, storageId: number): Array<Stock>;
+    findByArticleSerialNumberAndStorage(articleSerialNumberId: Long, storageId: Long): Array<Stock>;
 
     /**
-     * Liefert den Bestand zu einer Artikel-Seriennummer auf einem Lagerplatz
+     * Returns the stock of an article serial number in a storage bin
      * 
-     * @param {number} articleSerialNumberId - ID der Artikel-Seriennummer
-     * @param {number} storageBinId - ID des Lagerplatzes
-     * @return {Stock} Ggf. der gefundene Bestand
+     * @param {Long} articleSerialNumberId - ID of the article serial number
+     * @param {Long} storageBinId - ID of the storage bin
+     * @return {Stock} The stock found, if any
      */
-    findByArticleSerialNumberAndStorageBin(articleSerialNumberId: number, storageBinId: number): Stock;
+    findByArticleSerialNumberAndStorageBin(articleSerialNumberId: Long, storageBinId: Long): Stock | null;
 }
 
 /**
- * Service zur Verwendung von Tags
+ * Service for using tags
  */
 export interface TagScriptingService {
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<TagDto>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<TagDto>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<TagDto>;
+    readAllById(ids: Array<Long>): Array<TagDto>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {TagDto} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {TagDto} The DTO read
      */
-    readById(id: number): TagDto;
+    readById(id: Long): TagDto;
 }
 
 /**
- * Service zur Verarbeitung von Text-Enumerationen
+ * Service for processing text enumerations
  */
 export interface TextEnumerationScriptingService {
 
     /**
-     * Aktiviert eine Text-Enumeration
+     * Activates a text enumeration
      * 
-     * @param {number} id - ID der zu aktivierenden Text-Enumeration
-     * @return {TextEnumGet} Die aktivierte Text-Enumeration
+     * @param {Long} id - ID of the text enumeration to activate
+     * @return {TextEnumGet} The activated text enumeration
      */
-    activate(id: number): TextEnumGet;
+    activate(id: Long): TextEnumGet;
 
     /**
-     * Erstellt eine Text-Enumeration
+     * Creates a text enumeration
      * 
-     * @param {TextEnumCreate} toCreate - Die zu erstellende Text-Enumeration
-     * @return {TextEnumGet} Die erstellte Text-Enumeration
+     * @param {TextEnumCreate} toCreate - The text enumeration to create
+     * @return {TextEnumGet} The created text enumeration
      */
     create(toCreate: TextEnumCreate): TextEnumGet;
 
     /**
-     * Deaktiviert eine Text-Enumeration
+     * Deactivates a text enumeration
      * 
-     * @param {number} id - ID der zu deaktivierenden Text-Enumeration
-     * @return {TextEnumGet} Die deaktivierte Text-Enumeration
+     * @param {Long} id - ID of the text enumeration to deactivate
+     * @return {TextEnumGet} The deactivated text enumeration
      */
-    deactivate(id: number): TextEnumGet;
+    deactivate(id: Long): TextEnumGet;
 
     /**
-     * Löscht eine Text-Enumeration
+     * Deletes a text enumeration
      * 
-     * @param {number} id - ID der zu löschenden Text-Enumeration
+     * @param {Long} id - ID of the text enumeration to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz zum Anlegen einer Text-Enumeration
+     * Creates a new DTO instance for creating a text enumeration
      * 
-     * @return {TextEnumCreate} Die neue DTO-Instanz
+     * @return {TextEnumCreate} The new DTO instance
      */
     getNewCreateDto(): TextEnumCreate;
 
     /**
-     * Liest eine Liste von Text-Enumerationen über ihre IDs
+     * Reads a list of text enumerations by their IDs
      * 
-     * @param {Array<number>} ids - IDs der Text-Enumerationen
-     * @return {Array<TextEnumGet>} Die Liste der gelesenen Text-Enumerationen
+     * @param {Array<Long>} ids - IDs of the text enumerations
+     * @return {Array<TextEnumGet>} The list of text enumerations read
      */
-    readAllById(ids: Array<number>): Array<TextEnumGet>;
+    readAllById(ids: Array<Long>): Array<TextEnumGet>;
 
     /**
-     * Liest eine Text-Enumeration über ihre ID
+     * Reads a text enumeration by its ID
      * 
-     * @param {number} id - ID der Text-Enumeration
-     * @return {TextEnumGet} Die gelesene Text-Enumeration
+     * @param {Long} id - ID of the text enumeration
+     * @return {TextEnumGet} The text enumeration read
      */
-    readById(id: number): TextEnumGet;
+    readById(id: Long): TextEnumGet;
 
     /**
-     * Aktualisiert eine Text-Enumeration
+     * Updates a text enumeration
      * 
-     * @param {TextEnumGet} toUpdate - Die zu aktualisierende Text-Enumeration
-     * @return {TextEnumGet} Die aktualisierte Text-Enumeration
+     * @param {TextEnumGet} toUpdate - The text enumeration to update
+     * @return {TextEnumGet} The updated text enumeration
      */
     update(toUpdate: TextEnumGet): TextEnumGet;
 }
 
 /**
- * Service zur Verarbeitung von TextTemplates in Skripten
+ * Service for processing TextTemplates in scripts
  */
 export interface TextTemplateScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {TextTemplate} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {TextTemplate} The activated DTO
      */
-    activate(idToActivate: number): TextTemplate;
+    activate(idToActivate: Long): TextTemplate;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {TextTemplate} toCreate - Das zu persistierende DTO
-     * @return {TextTemplate} Das persistierte DTO
+     * @param {TextTemplate} toCreate - The DTO to persist
+     * @return {TextTemplate} The persisted DTO
      */
     create(toCreate: TextTemplate): TextTemplate;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {TextTemplate} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {TextTemplate} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): TextTemplate;
+    deactivate(idToDeactivate: Long): TextTemplate;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {TextTemplate} Die neue DTO-Instanz
+     * @return {TextTemplate} The new DTO instance
      */
     getNewDto(): TextTemplate;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<TextTemplate>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<TextTemplate>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<TextTemplate>;
+    readAllById(ids: Array<Long>): Array<TextTemplate>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {TextTemplate} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {TextTemplate} The DTO read
      */
-    readById(id: number): TextTemplate;
+    readById(id: Long): TextTemplate;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {TextTemplate} toStore - Das zu persistierende DTO
-     * @return {TextTemplate} Das persistierte DTO
+     * @param {TextTemplate} toStore - The DTO to persist
+     * @return {TextTemplate} The persisted DTO
      */
     store(toStore: TextTemplate): TextTemplate;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {TextTemplate} toUpdate - Die zu aktualisierende Entity
-     * @return {TextTemplate} Das aktualisierte DTO
+     * @param {TextTemplate} toUpdate - The DTO to update
+     * @return {TextTemplate} The updated DTO
      */
     update(toUpdate: TextTemplate): TextTemplate;
 }
 
 /**
- * Lesen von Benutzern und Benutzergruppen
+ * Reading users and user groups
  */
 export interface UserAndGroupScriptingService {
 
     /**
-     * Findet eine Benutzergruppe über ihre ID
+     * Finds a user group by its ID
      * 
-     * @param {number} groupId - ID einer Benutzergruppe
-     * @return {Group} Die gefundene Benutzergruppe
+     * @param {Long} groupId - ID of a user group
+     * @return {Group} The user group found
      */
-    findGroupById(groupId: number): Group;
+    findGroupById(groupId: Long): Group;
 
     /**
-     * Findet eine Benutzergruppe über ihr Label
+     * Finds a user group by its label
      * 
-     * @param {string} groupLabel - Label einer Benutzergruppe
-     * @return {Group} Die gefundene Benutzergruppe
+     * @param {string} groupLabel - Label of a user group
+     * @return {Group} The user group found
      */
     findGroupByLabel(groupLabel: string): Group;
 
     /**
-     * Findet einen Benutzer über seine ID
+     * Finds a user by its ID
      * 
-     * @param {number} userId - ID eines Benutzers
-     * @return {User} Der gefundene Benutzer
+     * @param {Long} userId - ID of a user
+     * @return {User} The user found
      */
-    findUserById(userId: number): User;
+    findUserById(userId: Long): User;
 
     /**
-     * Findet einen Benutzer über seinen Benutzernamen
+     * Finds a user by its user name
      * 
-     * @param {string} userName - Benutzername
-     * @return {User} Der gefundene Benutzer
+     * @param {string} userName - User name
+     * @return {User} The user found
      */
     findUserByName(userName: string): User;
 
     /**
-     * Liefert den aktuellen Benutzer
+     * Returns the current user
      * 
-     * @return {User} Der aktuelle Benutzer
+     * @return {User} The current user
      */
     getCurrentUser(): User;
 }
 
 /**
- * Service zur Verarbeitung von Variantenattribut-Listings in Skripten
+ * Service for processing variant attribute listings in scripts
  */
 export interface VariantAttributeListingScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {VariantAttributeListing} toCreate - Das zu persistierende DTO
-     * @return {VariantAttributeListing} Das persistierte DTO
+     * @param {VariantAttributeListing} toCreate - The DTO to persist
+     * @return {VariantAttributeListing} The persisted DTO
      */
     create(toCreate: VariantAttributeListing): VariantAttributeListing;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {VariantAttributeListing} Die neue DTO-Instanz
+     * @return {VariantAttributeListing} The new DTO instance
      */
     getNewDto(): VariantAttributeListing;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<VariantAttributeListing>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<VariantAttributeListing>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<VariantAttributeListing>;
+    readAllById(ids: Array<Long>): Array<VariantAttributeListing>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {VariantAttributeListing} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {VariantAttributeListing} The DTO read
      */
-    readById(id: number): VariantAttributeListing;
+    readById(id: Long): VariantAttributeListing;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {VariantAttributeListing} toStore - Das zu persistierende DTO
-     * @return {VariantAttributeListing} Das persistierte DTO
+     * @param {VariantAttributeListing} toStore - The DTO to persist
+     * @return {VariantAttributeListing} The persisted DTO
      */
     store(toStore: VariantAttributeListing): VariantAttributeListing;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {VariantAttributeListing} toUpdate - Die zu aktualisierende Entity
-     * @return {VariantAttributeListing} Das aktualisierte DTO
+     * @param {VariantAttributeListing} toUpdate - The DTO to update
+     * @return {VariantAttributeListing} The updated DTO
      */
     update(toUpdate: VariantAttributeListing): VariantAttributeListing;
 }
 
 /**
- * Service zur Verarbeitung von Variantenattributen in Skripten
+ * Service for processing variant attributes in scripts
  */
 export interface VariantAttributeScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {VariantAttribute} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {VariantAttribute} The activated DTO
      */
-    activate(idToActivate: number): VariantAttribute;
+    activate(idToActivate: Long): VariantAttribute;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {VariantAttribute} toCreate - Das zu persistierende DTO
-     * @return {VariantAttribute} Das persistierte DTO
+     * @param {VariantAttribute} toCreate - The DTO to persist
+     * @return {VariantAttribute} The persisted DTO
      */
     create(toCreate: VariantAttribute): VariantAttribute;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {VariantAttribute} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {VariantAttribute} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): VariantAttribute;
+    deactivate(idToDeactivate: Long): VariantAttribute;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {VariantAttribute} Die neue DTO-Instanz
+     * @return {VariantAttribute} The new DTO instance
      */
     getNewDto(): VariantAttribute;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<VariantAttribute>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<VariantAttribute>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<VariantAttribute>;
+    readAllById(ids: Array<Long>): Array<VariantAttribute>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {VariantAttribute} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {VariantAttribute} The DTO read
      */
-    readById(id: number): VariantAttribute;
+    readById(id: Long): VariantAttribute;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {VariantAttribute} toStore - Das zu persistierende DTO
-     * @return {VariantAttribute} Das persistierte DTO
+     * @param {VariantAttribute} toStore - The DTO to persist
+     * @return {VariantAttribute} The persisted DTO
      */
     store(toStore: VariantAttribute): VariantAttribute;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {VariantAttribute} toUpdate - Die zu aktualisierende Entity
-     * @return {VariantAttribute} Das aktualisierte DTO
+     * @param {VariantAttribute} toUpdate - The DTO to update
+     * @return {VariantAttribute} The updated DTO
      */
     update(toUpdate: VariantAttribute): VariantAttribute;
 }
 
 /**
- * Service zur Verarbeitung von Variantenschemas in Skripten
+ * Service for processing variant schemas in scripts
  */
 export interface VariantSchemaScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {VariantSchema} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {VariantSchema} The activated DTO
      */
-    activate(idToActivate: number): VariantSchema;
+    activate(idToActivate: Long): VariantSchema;
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {VariantSchema} toCreate - Das zu persistierende DTO
-     * @return {VariantSchema} Das persistierte DTO
+     * @param {VariantSchema} toCreate - The DTO to persist
+     * @return {VariantSchema} The persisted DTO
      */
     create(toCreate: VariantSchema): VariantSchema;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {VariantSchema} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {VariantSchema} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): VariantSchema;
+    deactivate(idToDeactivate: Long): VariantSchema;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {VariantSchema} Die neue DTO-Instanz
+     * @return {VariantSchema} The new DTO instance
      */
     getNewDto(): VariantSchema;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<VariantSchema>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<VariantSchema>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<VariantSchema>;
+    readAllById(ids: Array<Long>): Array<VariantSchema>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {VariantSchema} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {VariantSchema} The DTO read
      */
-    readById(id: number): VariantSchema;
+    readById(id: Long): VariantSchema;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {VariantSchema} toStore - Das zu persistierende DTO
-     * @return {VariantSchema} Das persistierte DTO
+     * @param {VariantSchema} toStore - The DTO to persist
+     * @return {VariantSchema} The persisted DTO
      */
     store(toStore: VariantSchema): VariantSchema;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {VariantSchema} toUpdate - Die zu aktualisierende Entity
-     * @return {VariantSchema} Das aktualisierte DTO
+     * @param {VariantSchema} toUpdate - The DTO to update
+     * @return {VariantSchema} The updated DTO
      */
     update(toUpdate: VariantSchema): VariantSchema;
 }
 
 /**
- * Service zur Verarbeitung von Variantenattributwert-Listings in Skripten
+ * Service for processing variant attribute value listings in scripts
  */
 export interface VariantValueListingScriptingService {
 
     /**
-     * Persistiert ein DTO
+     * Persists a DTO
      * 
-     * @param {VariantValueListing} toCreate - Das zu persistierende DTO
-     * @return {VariantValueListing} Das persistierte DTO
+     * @param {VariantValueListing} toCreate - The DTO to persist
+     * @return {VariantValueListing} The persisted DTO
      */
     create(toCreate: VariantValueListing): VariantValueListing;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Erstellt eine neue DTO-Instanz
+     * Creates a new DTO instance
      * 
-     * @return {VariantValueListing} Die neue DTO-Instanz
+     * @return {VariantValueListing} The new DTO instance
      */
     getNewDto(): VariantValueListing;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<VariantValueListing>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<VariantValueListing>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<VariantValueListing>;
+    readAllById(ids: Array<Long>): Array<VariantValueListing>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {VariantValueListing} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {VariantValueListing} The DTO read
      */
-    readById(id: number): VariantValueListing;
+    readById(id: Long): VariantValueListing;
 
     /**
-     * Persistiert eine DTO
+     * Persists a DTO
      * 
-     * @param {VariantValueListing} toStore - Das zu persistierende DTO
-     * @return {VariantValueListing} Das persistierte DTO
+     * @param {VariantValueListing} toStore - The DTO to persist
+     * @return {VariantValueListing} The persisted DTO
      */
     store(toStore: VariantValueListing): VariantValueListing;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {VariantValueListing} toUpdate - Die zu aktualisierende Entity
-     * @return {VariantValueListing} Das aktualisierte DTO
+     * @param {VariantValueListing} toUpdate - The DTO to update
+     * @return {VariantValueListing} The updated DTO
      */
     update(toUpdate: VariantValueListing): VariantValueListing;
 }
 
 /**
- * Service zur Verarbeitung von Variantenwerten in Skripten
+ * Service for processing variant values in scripts
  */
 export interface VariantValueScriptingService {
 
     /**
-     * Aktiviert ein DTO
+     * Activates a DTO
      * 
-     * @param {number} idToActivate - ID vom zu aktivierenden DTO
-     * @return {VariantValue} Das aktivierte DTO
+     * @param {Long} idToActivate - ID of the DTO to activate
+     * @return {VariantValue} The activated DTO
      */
-    activate(idToActivate: number): VariantValue;
+    activate(idToActivate: Long): VariantValue;
 
     /**
-     * Erstellt einen Variantenwert für ein Attribut
+     * Creates a variant value for an attribute
      * 
-     * @param {number} attributeId - ID des Attributs
-     * @param {VariantValue} value - Der zu erstellende Variantenwert
-     * @return {VariantValue} Der erstellte Variantenwert
+     * @param {Long} attributeId - ID of the attribute
+     * @param {VariantValue} value - The variant value to create
+     * @return {VariantValue} The created variant value
      */
-    createValue(attributeId: number, value: VariantValue): VariantValue;
+    createValue(attributeId: Long, value: VariantValue): VariantValue;
 
     /**
-     * Erstellt mehrere Variantenwerte für ein Attribut
+     * Creates multiple variant values for an attribute
      * 
-     * @param {number} attributeId - ID des Attributs
-     * @param {Array<VariantValue>} values - Die zu erstellenden Variantenwerte
-     * @return {Array<VariantValue>} Die erstellten Variantenwerte
+     * @param {Long} attributeId - ID of the attribute
+     * @param {Array<VariantValue>} values - The variant values to create
+     * @return {Array<VariantValue>} The created variant values
      */
-    createValues(attributeId: number, values: Array<VariantValue>): Array<VariantValue>;
+    createValues(attributeId: Long, values: Array<VariantValue>): Array<VariantValue>;
 
     /**
-     * Deaktiviert ein DTO
+     * Deactivates a DTO
      * 
-     * @param {number} idToDeactivate - ID vom zu deaktivierenden DTO
-     * @return {VariantValue} Das deaktivierte DTO
+     * @param {Long} idToDeactivate - ID of the DTO to deactivate
+     * @return {VariantValue} The deactivated DTO
      */
-    deactivate(idToDeactivate: number): VariantValue;
+    deactivate(idToDeactivate: Long): VariantValue;
 
     /**
-     * Löscht eine Entity
+     * Deletes an entity
      * 
-     * @param {number} id - ID der zu löschenden Entity
+     * @param {Long} id - ID of the entity to delete
      */
-    deleteById(id: number): void;
+    deleteById(id: Long): void | null;
 
     /**
-     * Liefert alle Variantenwerte eines Attributs
+     * Returns all variant values of an attribute
      * 
-     * @param {number} attributeId - ID des Attributs
-     * @return {Array<VariantValue>} Liste der Variantenwerte
+     * @param {Long} attributeId - ID of the attribute
+     * @return {Array<VariantValue>} List of variant values
      */
-    findAllByAttributeId(attributeId: number): Array<VariantValue>;
+    findAllByAttributeId(attributeId: Long): Array<VariantValue>;
 
     /**
-     * Liest eine Liste von DTOs
+     * Reads a list of DTOs
      * 
-     * @param {Array<number>} ids - Die Liste der gelesenen DTOs
-     * @return {Array<VariantValue>} Die Liste der gelesenen DTOs
+     * @param {Array<Long>} ids - IDs of the DTOs to read
+     * @return {Array<VariantValue>} The list of DTOs read
      */
-    readAllById(ids: Array<number>): Array<VariantValue>;
+    readAllById(ids: Array<Long>): Array<VariantValue>;
 
     /**
-     * Liest ein DTO
+     * Reads a DTO
      * 
-     * @param {number} id - ID vom zu lesenden DTO
-     * @return {VariantValue} Das gelesene DTO
+     * @param {Long} id - ID of the DTO to read
+     * @return {VariantValue} The DTO read
      */
-    readById(id: number): VariantValue;
+    readById(id: Long): VariantValue;
 
     /**
-     * Aktualisiert ein persistiertes DTO
+     * Updates a persisted DTO
      * 
-     * @param {VariantValue} toUpdate - Die zu aktualisierende Entity
-     * @return {VariantValue} Das aktualisierte DTO
+     * @param {VariantValue} toUpdate - The DTO to update
+     * @return {VariantValue} The updated DTO
      */
     update(toUpdate: VariantValue): VariantValue;
 }
 
 /**
- * Service zur Verarbeitung von Accounts
+ * Service to execute vql queries
  */
 export interface VqlScriptingService {
 
     /**
-     * Führt eine VQL mit Parametern aus
+     * Executes a VQL query with parameters
      * 
-     * @param {string} vql - Die auszuführende VQL
-     * @param {number} limit - Maximale Anzahl der Ergebnisdatensätze
-     * @param {Map<string,Array<object>>} variablesWithValues - Variablen mit Werten für die Ausführung der VQL
-     * @return {Array<Map<string,object>>} Das Ergebnis der VQL
-     */
-    query(vql: string, limit: number, variablesWithValues: Map<string,Array<object>>): Array<Map<string,object>>;
-
-    /**
-     * Führt eine VQL mit Parametern aus
-     * 
-     * @param {string} vql - Die auszuführende VQL
-     * @param {number} limit - Maximale Anzahl der Ergebnisdatensätze
-     * @return {Array<Map<string,object>>} Das Ergebnis der VQL
+     * @param {string} vql - The VQL query to execute
+     * @param {number} limit - Maximum number of result records
+     * @return {Array<Map<string,object>>} The result of the VQL query
      */
     query(vql: string, limit: number): Array<Map<string,object>>;
 
     /**
-     * Führt eine VQL mit Parametern aus
+     * Executes a VQL query with parameters
      * 
-     * @param {string} vql - Die auszuführende VQL
-     * @param {Map<string,Array<object>>} variablesWithValues - Variablen mit Werten für die Ausführung der VQL
-     * @return {Array<Map<string,object>>} Das Ergebnis der VQL
+     * @param {string} vql - The VQL query to execute
+     * @param {number} limit - Maximum number of result records
+     * @param {Map<string, Array<object>>} variablesWithValues - Variables with values for executing the VQL query
+     * @return {Array<Map<string,object>>} The result of the VQL query
      */
-    queryAll(vql: string, variablesWithValues: Map<string,Array<object>>): Array<Map<string,object>>;
+    query(vql: string, limit: number, variablesWithValues: Map<string, Array<object>>): Array<Map<string,object>>;
 
     /**
-     * Führt eine VQL mit Parametern aus
+     * Executes a VQL query with parameters
      * 
-     * @param {string} vql - Die auszuführende VQL
-     * @return {Array<Map<string,object>>} Das Ergebnis der VQL
+     * @param {string} vql - The VQL query to execute
+     * @return {Array<Map<string,object>>} The result of the VQL query
      */
     queryAll(vql: string): Array<Map<string,object>>;
+
+    /**
+     * Executes a VQL query with parameters
+     * 
+     * @param {string} vql - The VQL query to execute
+     * @param {Map<string, Array<object>>} variablesWithValues - Variables with values for executing the VQL query
+     * @return {Array<Map<string,object>>} The result of the VQL query
+     */
+    queryAll(vql: string, variablesWithValues: Map<string, Array<object>>): Array<Map<string,object>>;
 }
 
 /**
- * Erstellt DTOs zur Verwendung im Skript
+ * Creates DTOs for use in the script
  */
 export interface dtoFactory {
 
     /**
-     * Erstellt einen neue Instanz von Account
+     * Creates a new instance of Account
      * 
-     * @return {Account} Neue Instanz von Account
+     * @return {Account} New instance of Account
      */
     createAccount(): Account;
 
     /**
-     * Erstellt einen neue Instanz von AccountAddress
+     * Creates a new instance of AccountAddress
      * 
-     * @return {AccountAddress} Neue Instanz von AccountAddress
+     * @return {AccountAddress} New instance of AccountAddress
      */
     createAccountAddress(): AccountAddress;
 
     /**
-     * Erstellt einen neue Instanz von AccountBankdetail
+     * Creates a new instance of AccountBankdetail
      * 
-     * @return {AccountBankdetail} Neue Instanz von AccountBankdetail
+     * @return {AccountBankdetail} New instance of AccountBankdetail
      */
     createAccountBankdetail(): AccountBankdetail;
 
     /**
-     * Erstellt einen neue Instanz von AccountLoanValue
+     * Creates a new instance of AccountLoanValue
      * 
-     * @return {AccountLoanValue} Neue Instanz von AccountLoanValue
+     * @return {AccountLoanValue} New instance of AccountLoanValue
      */
     createAccountLoanValue(): AccountLoanValue;
 
     /**
-     * Erstellt einen neue Instanz von AccountManufacturer
+     * Creates a new instance of AccountManufacturer
      * 
-     * @return {AccountManufacturer} Neue Instanz von AccountManufacturer
+     * @return {AccountManufacturer} New instance of AccountManufacturer
      */
     createAccountManufacturer(): AccountManufacturer;
 
     /**
-     * Erstellt einen neue Instanz von AccountManufacturerDescription
+     * Creates a new instance of AccountManufacturerDescription
      * 
-     * @return {AccountManufacturerDescription} Neue Instanz von AccountManufacturerDescription
+     * @return {AccountManufacturerDescription} New instance of AccountManufacturerDescription
      */
     createAccountManufacturerDescription(): AccountManufacturerDescription;
 
     /**
-     * Erstellt einen neue Instanz von AccountPerson
+     * Creates a new instance of AccountPerson
      * 
-     * @return {AccountPerson} Neue Instanz von AccountPerson
+     * @return {AccountPerson} New instance of AccountPerson
      */
     createAccountPerson(): AccountPerson;
 
     /**
-     * Erstellt einen neue Instanz von AccountRelation
+     * Creates a new instance of AccountRelation
      * 
-     * @return {AccountRelation} Neue Instanz von AccountRelation
+     * @return {AccountRelation} New instance of AccountRelation
      */
     createAccountRelation(): AccountRelation;
 
     /**
-     * Erstellt einen neue Instanz von AdditionalParameter
+     * Creates a new instance of AdditionalParameter
      * 
-     * @return {AdditionalParameter} Neue Instanz von AdditionalParameter
+     * @return {AdditionalParameter} New instance of AdditionalParameter
      */
     createAdditionalParameter(): AdditionalParameter;
 
     /**
-     * Erstellt einen neue Instanz von ApiCreatableReference
+     * Creates a new instance of ApiCreatableReference
      * 
-     * @return {ApiCreatableReference} Neue Instanz von ApiCreatableReference
+     * @return {ApiCreatableReference} New instance of ApiCreatableReference
      */
     createApiCreatableReference(): ApiCreatableReference;
 
     /**
-     * Erstellt einen neue Instanz von ApiObjectReference
+     * Creates a new instance of ApiObjectReference
      * 
-     * @return {ApiObjectReference} Neue Instanz von ApiObjectReference
+     * @return {ApiObjectReference} New instance of ApiObjectReference
      */
     createApiObjectReference(): ApiObjectReference;
 
     /**
-     * Erstellt einen neue Instanz von Article
+     * Creates a new instance of Article
      * 
-     * @return {Article} Neue Instanz von Article
+     * @return {Article} New instance of Article
      */
     createArticle(): Article;
 
     /**
-     * Erstellt einen neue Instanz von ArticleAssetInformation
+     * Creates a new instance of ArticleAssetInformation
      * 
-     * @return {ArticleAssetInformation} Neue Instanz von ArticleAssetInformation
+     * @return {ArticleAssetInformation} New instance of ArticleAssetInformation
      */
     createArticleAssetInformation(): ArticleAssetInformation;
 
     /**
-     * Erstellt einen neue Instanz von ArticleAvailabilityDetermination
+     * Creates a new instance of ArticleAvailabilityDetermination
      * 
-     * @return {ArticleAvailabilityDetermination} Neue Instanz von ArticleAvailabilityDetermination
+     * @return {ArticleAvailabilityDetermination} New instance of ArticleAvailabilityDetermination
      */
     createArticleAvailabilityDetermination(): ArticleAvailabilityDetermination;
 
     /**
-     * Erstellt einen neue Instanz von ArticleIdentifier
+     * Creates a new instance of ArticleIdentifier
      * 
-     * @return {ArticleIdentifier} Neue Instanz von ArticleIdentifier
+     * @return {ArticleIdentifier} New instance of ArticleIdentifier
      */
     createArticleIdentifier(): ArticleIdentifier;
 
     /**
-     * Erstellt einen neue Instanz von ArticleListing
+     * Creates a new instance of ArticleListing
      * 
-     * @return {ArticleListing} Neue Instanz von ArticleListing
+     * @return {ArticleListing} New instance of ArticleListing
      */
     createArticleListing(): ArticleListing;
 
     /**
-     * Erstellt einen neue Instanz von ArticleListing$WithDefaults_List_ArticleIdentifier
+     * Creates a new instance of ArticleListing$WithDefaults_List_ArticleIdentifier
      * 
-     * @return {ArticleListing$WithDefaults_List_ArticleIdentifier} Neue Instanz von ArticleListing$WithDefaults_List_ArticleIdentifier
+     * @return {ArticleListing$WithDefaults_List_ArticleIdentifier} New instance of ArticleListing$WithDefaults_List_ArticleIdentifier
      */
     createArticleListing$WithDefaults_List_ArticleIdentifier(): ArticleListing$WithDefaults_List_ArticleIdentifier;
 
     /**
-     * Erstellt einen neue Instanz von ArticleListing$WithDefaults_String
+     * Creates a new instance of ArticleListing$WithDefaults_String
      * 
-     * @return {ArticleListing$WithDefaults_String} Neue Instanz von ArticleListing$WithDefaults_String
+     * @return {ArticleListing$WithDefaults_String} New instance of ArticleListing$WithDefaults_String
      */
     createArticleListing$WithDefaults_String(): ArticleListing$WithDefaults_String;
 
     /**
-     * Erstellt einen neue Instanz von ArticlePrintLabelSettings
+     * Creates a new instance of ArticlePrintLabelSettings
      * 
-     * @return {ArticlePrintLabelSettings} Neue Instanz von ArticlePrintLabelSettings
+     * @return {ArticlePrintLabelSettings} New instance of ArticlePrintLabelSettings
      */
     createArticlePrintLabelSettings(): ArticlePrintLabelSettings;
 
     /**
-     * Erstellt einen neue Instanz von ArticleSerialNumber
+     * Creates a new instance of ArticleSerialNumber
      * 
-     * @return {ArticleSerialNumber} Neue Instanz von ArticleSerialNumber
+     * @return {ArticleSerialNumber} New instance of ArticleSerialNumber
      */
     createArticleSerialNumber(): ArticleSerialNumber;
 
     /**
-     * Erstellt einen neue Instanz von AssemblyComponentReturnLine
+     * Creates a new instance of AssemblyComponentReturnLine
      * 
-     * @return {AssemblyComponentReturnLine} Neue Instanz von AssemblyComponentReturnLine
+     * @return {AssemblyComponentReturnLine} New instance of AssemblyComponentReturnLine
      */
     createAssemblyComponentReturnLine(): AssemblyComponentReturnLine;
 
     /**
-     * Erstellt einen neue Instanz von AssetType
+     * Creates a new instance of AssetType
      * 
-     * @return {AssetType} Neue Instanz von AssetType
+     * @return {AssetType} New instance of AssetType
      */
     createAssetType(): AssetType;
 
     /**
-     * Erstellt einen neue Instanz von BulkTransferRequestApi
+     * Creates a new instance of BulkTransferRequestApi
      * 
-     * @return {BulkTransferRequestApi} Neue Instanz von BulkTransferRequestApi
+     * @return {BulkTransferRequestApi} New instance of BulkTransferRequestApi
      */
     createBulkTransferRequestApi(): BulkTransferRequestApi;
 
     /**
-     * Erstellt einen neue Instanz von BulkTransferResult
+     * Creates a new instance of BulkTransferResult
      * 
-     * @return {BulkTransferResult} Neue Instanz von BulkTransferResult
+     * @return {BulkTransferResult} New instance of BulkTransferResult
      */
     createBulkTransferResult(): BulkTransferResult;
 
     /**
-     * Erstellt einen neue Instanz von BundleUnitTypeRatio
+     * Creates a new instance of BundleUnitTypeRatio
      * 
-     * @return {BundleUnitTypeRatio} Neue Instanz von BundleUnitTypeRatio
+     * @return {BundleUnitTypeRatio} New instance of BundleUnitTypeRatio
      */
     createBundleUnitTypeRatio(): BundleUnitTypeRatio;
 
     /**
-     * Erstellt einen neue Instanz von Contact
+     * Creates a new instance of Contact
      * 
-     * @return {Contact} Neue Instanz von Contact
+     * @return {Contact} New instance of Contact
      */
     createContact(): Contact;
 
     /**
-     * Erstellt einen neue Instanz von CountryReference
+     * Creates a new instance of CountryReference
      * 
-     * @return {CountryReference} Neue Instanz von CountryReference
+     * @return {CountryReference} New instance of CountryReference
      */
     createCountryReference(): CountryReference;
 
     /**
-     * Erstellt einen neue Instanz von CreateNewDocumentRequest
+     * Creates a new instance of CreateNewDocumentRequest
      * 
-     * @return {CreateNewDocumentRequest} Neue Instanz von CreateNewDocumentRequest
+     * @return {CreateNewDocumentRequest} New instance of CreateNewDocumentRequest
      */
     createCreateNewDocumentRequest(): CreateNewDocumentRequest;
 
     /**
-     * Erstellt einen neue Instanz von CrmActivity
+     * Creates a new instance of CrmActivity
      * 
-     * @return {CrmActivity} Neue Instanz von CrmActivity
+     * @return {CrmActivity} New instance of CrmActivity
      */
     createCrmActivity(): CrmActivity;
 
     /**
-     * Erstellt einen neue Instanz von CrmActivityOffHours
+     * Creates a new instance of CrmActivityOffHours
      * 
-     * @return {CrmActivityOffHours} Neue Instanz von CrmActivityOffHours
+     * @return {CrmActivityOffHours} New instance of CrmActivityOffHours
      */
     createCrmActivityOffHours(): CrmActivityOffHours;
 
     /**
-     * Erstellt einen neue Instanz von CrmActivityType
+     * Creates a new instance of CrmActivityType
      * 
-     * @return {CrmActivityType} Neue Instanz von CrmActivityType
+     * @return {CrmActivityType} New instance of CrmActivityType
      */
     createCrmActivityType(): CrmActivityType;
 
     /**
-     * Erstellt einen neue Instanz von CrmChecklistItem
+     * Creates a new instance of CrmChecklistItem
      * 
-     * @return {CrmChecklistItem} Neue Instanz von CrmChecklistItem
+     * @return {CrmChecklistItem} New instance of CrmChecklistItem
      */
     createCrmChecklistItem(): CrmChecklistItem;
 
     /**
-     * Erstellt einen neue Instanz von CrmDeal
+     * Creates a new instance of CrmDeal
      * 
-     * @return {CrmDeal} Neue Instanz von CrmDeal
+     * @return {CrmDeal} New instance of CrmDeal
      */
     createCrmDeal(): CrmDeal;
 
     /**
-     * Erstellt einen neue Instanz von CrmObjectRef
+     * Creates a new instance of CrmObjectRef
      * 
-     * @return {CrmObjectRef} Neue Instanz von CrmObjectRef
+     * @return {CrmObjectRef} New instance of CrmObjectRef
      */
     createCrmObjectRef(): CrmObjectRef;
 
     /**
-     * Erstellt einen neue Instanz von CrmParticipant
+     * Creates a new instance of CrmParticipant
      * 
-     * @return {CrmParticipant} Neue Instanz von CrmParticipant
+     * @return {CrmParticipant} New instance of CrmParticipant
      */
     createCrmParticipant(): CrmParticipant;
 
     /**
-     * Erstellt einen neue Instanz von CrmProject
+     * Creates a new instance of CrmProject
      * 
-     * @return {CrmProject} Neue Instanz von CrmProject
+     * @return {CrmProject} New instance of CrmProject
      */
     createCrmProject(): CrmProject;
 
     /**
-     * Erstellt einen neue Instanz von CrmReference
+     * Creates a new instance of CrmReference
      * 
-     * @return {CrmReference} Neue Instanz von CrmReference
+     * @return {CrmReference} New instance of CrmReference
      */
     createCrmReference(): CrmReference;
 
     /**
-     * Erstellt einen neue Instanz von CrmReminder
+     * Creates a new instance of CrmReminder
      * 
-     * @return {CrmReminder} Neue Instanz von CrmReminder
+     * @return {CrmReminder} New instance of CrmReminder
      */
     createCrmReminder(): CrmReminder;
 
     /**
-     * Erstellt einen neue Instanz von CrmState
+     * Creates a new instance of CrmState
      * 
-     * @return {CrmState} Neue Instanz von CrmState
+     * @return {CrmState} New instance of CrmState
      */
     createCrmState(): CrmState;
 
     /**
-     * Erstellt einen neue Instanz von CrmSubType
+     * Creates a new instance of CrmSubType
      * 
-     * @return {CrmSubType} Neue Instanz von CrmSubType
+     * @return {CrmSubType} New instance of CrmSubType
      */
     createCrmSubType(): CrmSubType;
 
     /**
-     * Erstellt einen neue Instanz von CrmTask
+     * Creates a new instance of CrmTask
      * 
-     * @return {CrmTask} Neue Instanz von CrmTask
+     * @return {CrmTask} New instance of CrmTask
      */
     createCrmTask(): CrmTask;
 
     /**
-     * Erstellt einen neue Instanz von CrmTaskForm
+     * Creates a new instance of CrmTaskForm
      * 
-     * @return {CrmTaskForm} Neue Instanz von CrmTaskForm
+     * @return {CrmTaskForm} New instance of CrmTaskForm
      */
     createCrmTaskForm(): CrmTaskForm;
 
     /**
-     * Erstellt einen neue Instanz von CrmTaskLine
+     * Creates a new instance of CrmTaskLine
      * 
-     * @return {CrmTaskLine} Neue Instanz von CrmTaskLine
+     * @return {CrmTaskLine} New instance of CrmTaskLine
      */
     createCrmTaskLine(): CrmTaskLine;
 
     /**
-     * Erstellt einen neue Instanz von CrmTaskParticipant
+     * Creates a new instance of CrmTaskParticipant
      * 
-     * @return {CrmTaskParticipant} Neue Instanz von CrmTaskParticipant
+     * @return {CrmTaskParticipant} New instance of CrmTaskParticipant
      */
     createCrmTaskParticipant(): CrmTaskParticipant;
 
     /**
-     * Erstellt einen neue Instanz von CrmTaskPriceModifier
+     * Creates a new instance of CrmTaskPriceModifier
      * 
-     * @return {CrmTaskPriceModifier} Neue Instanz von CrmTaskPriceModifier
+     * @return {CrmTaskPriceModifier} New instance of CrmTaskPriceModifier
      */
     createCrmTaskPriceModifier(): CrmTaskPriceModifier;
 
     /**
-     * Erstellt einen neue Instanz von CurrencyReference
+     * Creates a new instance of CurrencyReference
      * 
-     * @return {CurrencyReference} Neue Instanz von CurrencyReference
+     * @return {CurrencyReference} New instance of CurrencyReference
      */
     createCurrencyReference(): CurrencyReference;
 
     /**
-     * Erstellt einen neue Instanz von ArticleListing$CustomFieldWithDefaults
+     * Creates a new instance of ArticleListing$CustomFieldWithDefaults
      * 
-     * @return {ArticleListing$CustomFieldWithDefaults} Neue Instanz von ArticleListing$CustomFieldWithDefaults
+     * @return {ArticleListing$CustomFieldWithDefaults} New instance of ArticleListing$CustomFieldWithDefaults
      */
     createCustomFieldWithDefaults(): ArticleListing$CustomFieldWithDefaults;
 
     /**
-     * Erstellt einen neue Instanz von Customer
+     * Creates a new instance of Customer
      * 
-     * @return {Customer} Neue Instanz von Customer
+     * @return {Customer} New instance of Customer
      */
     createCustomer(): Customer;
 
     /**
-     * Erstellt einen neue Instanz von DangerousGoodInformation
+     * Creates a new instance of DangerousGoodInformation
      * 
-     * @return {DangerousGoodInformation} Neue Instanz von DangerousGoodInformation
+     * @return {DangerousGoodInformation} New instance of DangerousGoodInformation
      */
     createDangerousGoodInformation(): DangerousGoodInformation;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate$DateRange
+     * Creates a new instance of PicklistTemplate$DateRange
      * 
-     * @return {PicklistTemplate$DateRange} Neue Instanz von PicklistTemplate$DateRange
+     * @return {PicklistTemplate$DateRange} New instance of PicklistTemplate$DateRange
      */
     createDateRange(): PicklistTemplate$DateRange;
 
     /**
-     * Erstellt einen neue Instanz von Document
+     * Creates a new instance of Document
      * 
-     * @return {Document} Neue Instanz von Document
+     * @return {Document} New instance of Document
      */
     createDocument(): Document;
 
     /**
-     * Erstellt einen neue Instanz von DocumentAdditionalInfo
+     * Creates a new instance of DocumentAdditionalInfo
      * 
-     * @return {DocumentAdditionalInfo} Neue Instanz von DocumentAdditionalInfo
+     * @return {DocumentAdditionalInfo} New instance of DocumentAdditionalInfo
      */
     createDocumentAdditionalInfo(): DocumentAdditionalInfo;
 
     /**
-     * Erstellt einen neue Instanz von DocumentAddress
+     * Creates a new instance of DocumentAddress
      * 
-     * @return {DocumentAddress} Neue Instanz von DocumentAddress
+     * @return {DocumentAddress} New instance of DocumentAddress
      */
     createDocumentAddress(): DocumentAddress;
 
     /**
-     * Erstellt einen neue Instanz von DocumentContractDetail
+     * Creates a new instance of DocumentContractDetail
      * 
-     * @return {DocumentContractDetail} Neue Instanz von DocumentContractDetail
+     * @return {DocumentContractDetail} New instance of DocumentContractDetail
      */
     createDocumentContractDetail(): DocumentContractDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentFabricationDetail
+     * Creates a new instance of DocumentFabricationDetail
      * 
-     * @return {DocumentFabricationDetail} Neue Instanz von DocumentFabricationDetail
+     * @return {DocumentFabricationDetail} New instance of DocumentFabricationDetail
      */
     createDocumentFabricationDetail(): DocumentFabricationDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentFinanceBooking
+     * Creates a new instance of DocumentFinanceBooking
      * 
-     * @return {DocumentFinanceBooking} Neue Instanz von DocumentFinanceBooking
+     * @return {DocumentFinanceBooking} New instance of DocumentFinanceBooking
      */
     createDocumentFinanceBooking(): DocumentFinanceBooking;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLine
+     * Creates a new instance of DocumentLine
      * 
-     * @return {DocumentLine} Neue Instanz von DocumentLine
+     * @return {DocumentLine} New instance of DocumentLine
      */
     createDocumentLine(): DocumentLine;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineBooking
+     * Creates a new instance of DocumentLineBooking
      * 
-     * @return {DocumentLineBooking} Neue Instanz von DocumentLineBooking
+     * @return {DocumentLineBooking} New instance of DocumentLineBooking
      */
     createDocumentLineBooking(): DocumentLineBooking;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineCommission
+     * Creates a new instance of DocumentLineCommission
      * 
-     * @return {DocumentLineCommission} Neue Instanz von DocumentLineCommission
+     * @return {DocumentLineCommission} New instance of DocumentLineCommission
      */
     createDocumentLineCommission(): DocumentLineCommission;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineComponent
+     * Creates a new instance of DocumentLineComponent
      * 
-     * @return {DocumentLineComponent} Neue Instanz von DocumentLineComponent
+     * @return {DocumentLineComponent} New instance of DocumentLineComponent
      */
     createDocumentLineComponent(): DocumentLineComponent;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineComponentFabricationDetail
+     * Creates a new instance of DocumentLineComponentFabricationDetail
      * 
-     * @return {DocumentLineComponentFabricationDetail} Neue Instanz von DocumentLineComponentFabricationDetail
+     * @return {DocumentLineComponentFabricationDetail} New instance of DocumentLineComponentFabricationDetail
      */
     createDocumentLineComponentFabricationDetail(): DocumentLineComponentFabricationDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineCostDistribution
+     * Creates a new instance of DocumentLineCostDistribution
      * 
-     * @return {DocumentLineCostDistribution} Neue Instanz von DocumentLineCostDistribution
+     * @return {DocumentLineCostDistribution} New instance of DocumentLineCostDistribution
      */
     createDocumentLineCostDistribution(): DocumentLineCostDistribution;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineFabricationBookedComponent
+     * Creates a new instance of DocumentLineFabricationBookedComponent
      * 
-     * @return {DocumentLineFabricationBookedComponent} Neue Instanz von DocumentLineFabricationBookedComponent
+     * @return {DocumentLineFabricationBookedComponent} New instance of DocumentLineFabricationBookedComponent
      */
     createDocumentLineFabricationBookedComponent(): DocumentLineFabricationBookedComponent;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineFabricationComponent
+     * Creates a new instance of DocumentLineFabricationComponent
      * 
-     * @return {DocumentLineFabricationComponent} Neue Instanz von DocumentLineFabricationComponent
+     * @return {DocumentLineFabricationComponent} New instance of DocumentLineFabricationComponent
      */
     createDocumentLineFabricationComponent(): DocumentLineFabricationComponent;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineFabricationDetail
+     * Creates a new instance of DocumentLineFabricationDetail
      * 
-     * @return {DocumentLineFabricationDetail} Neue Instanz von DocumentLineFabricationDetail
+     * @return {DocumentLineFabricationDetail} New instance of DocumentLineFabricationDetail
      */
     createDocumentLineFabricationDetail(): DocumentLineFabricationDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineFabricationDetailSerialNumber
+     * Creates a new instance of DocumentLineFabricationDetailSerialNumber
      * 
-     * @return {DocumentLineFabricationDetailSerialNumber} Neue Instanz von DocumentLineFabricationDetailSerialNumber
+     * @return {DocumentLineFabricationDetailSerialNumber} New instance of DocumentLineFabricationDetailSerialNumber
      */
     createDocumentLineFabricationDetailSerialNumber(): DocumentLineFabricationDetailSerialNumber;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLinePatchRequest
+     * Creates a new instance of DocumentLinePatchRequest
      * 
-     * @return {DocumentLinePatchRequest} Neue Instanz von DocumentLinePatchRequest
+     * @return {DocumentLinePatchRequest} New instance of DocumentLinePatchRequest
      */
     createDocumentLinePatchRequest(): DocumentLinePatchRequest;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLinePosDetail
+     * Creates a new instance of DocumentLinePosDetail
      * 
-     * @return {DocumentLinePosDetail} Neue Instanz von DocumentLinePosDetail
+     * @return {DocumentLinePosDetail} New instance of DocumentLinePosDetail
      */
     createDocumentLinePosDetail(): DocumentLinePosDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineRef
+     * Creates a new instance of DocumentLineRef
      * 
-     * @return {DocumentLineRef} Neue Instanz von DocumentLineRef
+     * @return {DocumentLineRef} New instance of DocumentLineRef
      */
     createDocumentLineRef(): DocumentLineRef;
 
     /**
-     * Erstellt einen neue Instanz von DocumentLineReturnDetail
+     * Creates a new instance of DocumentLineReturnDetail
      * 
-     * @return {DocumentLineReturnDetail} Neue Instanz von DocumentLineReturnDetail
+     * @return {DocumentLineReturnDetail} New instance of DocumentLineReturnDetail
      */
     createDocumentLineReturnDetail(): DocumentLineReturnDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentPatchRequest
+     * Creates a new instance of DocumentPatchRequest
      * 
-     * @return {DocumentPatchRequest} Neue Instanz von DocumentPatchRequest
+     * @return {DocumentPatchRequest} New instance of DocumentPatchRequest
      */
     createDocumentPatchRequest(): DocumentPatchRequest;
 
     /**
-     * Erstellt einen neue Instanz von DocumentPosDetail
+     * Creates a new instance of DocumentPosDetail
      * 
-     * @return {DocumentPosDetail} Neue Instanz von DocumentPosDetail
+     * @return {DocumentPosDetail} New instance of DocumentPosDetail
      */
     createDocumentPosDetail(): DocumentPosDetail;
 
     /**
-     * Erstellt einen neue Instanz von DocumentPosPayment
+     * Creates a new instance of DocumentPosPayment
      * 
-     * @return {DocumentPosPayment} Neue Instanz von DocumentPosPayment
+     * @return {DocumentPosPayment} New instance of DocumentPosPayment
      */
     createDocumentPosPayment(): DocumentPosPayment;
 
     /**
-     * Erstellt einen neue Instanz von DocumentPriceModifier
+     * Creates a new instance of DocumentPriceModifier
      * 
-     * @return {DocumentPriceModifier} Neue Instanz von DocumentPriceModifier
+     * @return {DocumentPriceModifier} New instance of DocumentPriceModifier
      */
     createDocumentPriceModifier(): DocumentPriceModifier;
 
     /**
-     * Erstellt einen neue Instanz von DocumentRef
+     * Creates a new instance of DocumentRef
      * 
-     * @return {DocumentRef} Neue Instanz von DocumentRef
+     * @return {DocumentRef} New instance of DocumentRef
      */
     createDocumentRef(): DocumentRef;
 
     /**
-     * Erstellt einen neue Instanz von DocumentShippingCost
+     * Creates a new instance of DocumentShippingCost
      * 
-     * @return {DocumentShippingCost} Neue Instanz von DocumentShippingCost
+     * @return {DocumentShippingCost} New instance of DocumentShippingCost
      */
     createDocumentShippingCost(): DocumentShippingCost;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTax
+     * Creates a new instance of DocumentTax
      * 
-     * @return {DocumentTax} Neue Instanz von DocumentTax
+     * @return {DocumentTax} New instance of DocumentTax
      */
     createDocumentTax(): DocumentTax;
 
     /**
-     * Erstellt einen neue Instanz von DocumentText
+     * Creates a new instance of DocumentText
      * 
-     * @return {DocumentText} Neue Instanz von DocumentText
+     * @return {DocumentText} New instance of DocumentText
      */
     createDocumentText(): DocumentText;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTransferToStateRequest
+     * Creates a new instance of DocumentTransferToStateRequest
      * 
-     * @return {DocumentTransferToStateRequest} Neue Instanz von DocumentTransferToStateRequest
+     * @return {DocumentTransferToStateRequest} New instance of DocumentTransferToStateRequest
      */
     createDocumentTransferToStateRequest(): DocumentTransferToStateRequest;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTransferToTypeRequest
+     * Creates a new instance of DocumentTransferToTypeRequest
      * 
-     * @return {DocumentTransferToTypeRequest} Neue Instanz von DocumentTransferToTypeRequest
+     * @return {DocumentTransferToTypeRequest} New instance of DocumentTransferToTypeRequest
      */
     createDocumentTransferToTypeRequest(): DocumentTransferToTypeRequest;
 
     /**
-     * Erstellt einen neue Instanz von DocumentType
+     * Creates a new instance of DocumentType
      * 
-     * @return {DocumentType} Neue Instanz von DocumentType
+     * @return {DocumentType} New instance of DocumentType
      */
     createDocumentType(): DocumentType;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTypeFollowUp
+     * Creates a new instance of DocumentTypeFollowUp
      * 
-     * @return {DocumentTypeFollowUp} Neue Instanz von DocumentTypeFollowUp
+     * @return {DocumentTypeFollowUp} New instance of DocumentTypeFollowUp
      */
     createDocumentTypeFollowUp(): DocumentTypeFollowUp;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTypeLabel
+     * Creates a new instance of DocumentTypeLabel
      * 
-     * @return {DocumentTypeLabel} Neue Instanz von DocumentTypeLabel
+     * @return {DocumentTypeLabel} New instance of DocumentTypeLabel
      */
     createDocumentTypeLabel(): DocumentTypeLabel;
 
     /**
-     * Erstellt einen neue Instanz von DocumentTypeState
+     * Creates a new instance of DocumentTypeState
      * 
-     * @return {DocumentTypeState} Neue Instanz von DocumentTypeState
+     * @return {DocumentTypeState} New instance of DocumentTypeState
      */
     createDocumentTypeState(): DocumentTypeState;
 
     /**
-     * Erstellt einen neue Instanz von DummySerialNumberStockTransferApi
+     * Creates a new instance of DummySerialNumberStockTransferApi
      * 
-     * @return {DummySerialNumberStockTransferApi} Neue Instanz von DummySerialNumberStockTransferApi
+     * @return {DummySerialNumberStockTransferApi} New instance of DummySerialNumberStockTransferApi
      */
     createDummySerialNumberStockTransferApi(): DummySerialNumberStockTransferApi;
 
     /**
-     * Erstellt einen neue Instanz von ExternalDocumentShippingCost
+     * Creates a new instance of ExternalDocumentShippingCost
      * 
-     * @return {ExternalDocumentShippingCost} Neue Instanz von ExternalDocumentShippingCost
+     * @return {ExternalDocumentShippingCost} New instance of ExternalDocumentShippingCost
      */
     createExternalDocumentShippingCost(): ExternalDocumentShippingCost;
 
     /**
-     * Erstellt einen neue Instanz von ExternalDocumentWithTaxesLine
+     * Creates a new instance of ExternalDocumentWithTaxesLine
      * 
-     * @return {ExternalDocumentWithTaxesLine} Neue Instanz von ExternalDocumentWithTaxesLine
+     * @return {ExternalDocumentWithTaxesLine} New instance of ExternalDocumentWithTaxesLine
      */
     createExternalDocumentWithTaxesLine(): ExternalDocumentWithTaxesLine;
 
     /**
-     * Erstellt einen neue Instanz von ExternalDocumentWithTaxesRequest
+     * Creates a new instance of ExternalDocumentWithTaxesRequest
      * 
-     * @return {ExternalDocumentWithTaxesRequest} Neue Instanz von ExternalDocumentWithTaxesRequest
+     * @return {ExternalDocumentWithTaxesRequest} New instance of ExternalDocumentWithTaxesRequest
      */
     createExternalDocumentWithTaxesRequest(): ExternalDocumentWithTaxesRequest;
 
     /**
-     * Erstellt einen neue Instanz von FabricationComponentForProduction
+     * Creates a new instance of FabricationComponentForProduction
      * 
-     * @return {FabricationComponentForProduction} Neue Instanz von FabricationComponentForProduction
+     * @return {FabricationComponentForProduction} New instance of FabricationComponentForProduction
      */
     createFabricationComponentForProduction(): FabricationComponentForProduction;
 
     /**
-     * Erstellt einen neue Instanz von FabricationDefectiveRequest
+     * Creates a new instance of FabricationDefectiveRequest
      * 
-     * @return {FabricationDefectiveRequest} Neue Instanz von FabricationDefectiveRequest
+     * @return {FabricationDefectiveRequest} New instance of FabricationDefectiveRequest
      */
     createFabricationDefectiveRequest(): FabricationDefectiveRequest;
 
     /**
-     * Erstellt einen neue Instanz von FabricationProduceRequest
+     * Creates a new instance of FabricationProduceRequest
      * 
-     * @return {FabricationProduceRequest} Neue Instanz von FabricationProduceRequest
+     * @return {FabricationProduceRequest} New instance of FabricationProduceRequest
      */
     createFabricationProduceRequest(): FabricationProduceRequest;
 
     /**
-     * Erstellt einen neue Instanz von FabricationRemainingComponent
+     * Creates a new instance of FabricationRemainingComponent
      * 
-     * @return {FabricationRemainingComponent} Neue Instanz von FabricationRemainingComponent
+     * @return {FabricationRemainingComponent} New instance of FabricationRemainingComponent
      */
     createFabricationRemainingComponent(): FabricationRemainingComponent;
 
     /**
-     * Erstellt einen neue Instanz von FabricationRevertRequest
+     * Creates a new instance of FabricationRevertRequest
      * 
-     * @return {FabricationRevertRequest} Neue Instanz von FabricationRevertRequest
+     * @return {FabricationRevertRequest} New instance of FabricationRevertRequest
      */
     createFabricationRevertRequest(): FabricationRevertRequest;
 
     /**
-     * Erstellt einen neue Instanz von FabricationSerialNumber
+     * Creates a new instance of FabricationSerialNumber
      * 
-     * @return {FabricationSerialNumber} Neue Instanz von FabricationSerialNumber
+     * @return {FabricationSerialNumber} New instance of FabricationSerialNumber
      */
     createFabricationSerialNumber(): FabricationSerialNumber;
 
     /**
-     * Erstellt einen neue Instanz von Group
+     * Creates a new instance of Group
      * 
-     * @return {Group} Neue Instanz von Group
+     * @return {Group} New instance of Group
      */
     createGroup(): Group;
 
     /**
-     * Erstellt einen neue Instanz von DocumentAdditionalInfo$IncomingGoodsTarget
+     * Creates a new instance of DocumentAdditionalInfo$IncomingGoodsTarget
      * 
-     * @return {DocumentAdditionalInfo$IncomingGoodsTarget} Neue Instanz von DocumentAdditionalInfo$IncomingGoodsTarget
+     * @return {DocumentAdditionalInfo$IncomingGoodsTarget} New instance of DocumentAdditionalInfo$IncomingGoodsTarget
      */
     createIncomingGoodsTarget(): DocumentAdditionalInfo$IncomingGoodsTarget;
 
     /**
-     * Erstellt einen neue Instanz von DocumentAdditionalInfo$IncomingGoodsTargetOfLine
+     * Creates a new instance of DocumentAdditionalInfo$IncomingGoodsTargetOfLine
      * 
-     * @return {DocumentAdditionalInfo$IncomingGoodsTargetOfLine} Neue Instanz von DocumentAdditionalInfo$IncomingGoodsTargetOfLine
+     * @return {DocumentAdditionalInfo$IncomingGoodsTargetOfLine} New instance of DocumentAdditionalInfo$IncomingGoodsTargetOfLine
      */
     createIncomingGoodsTargetOfLine(): DocumentAdditionalInfo$IncomingGoodsTargetOfLine;
 
     /**
-     * Erstellt einen neue Instanz von LocalizedTextTemplateContent
+     * Creates a new instance of LocalizedTextTemplateContent
      * 
-     * @return {LocalizedTextTemplateContent} Neue Instanz von LocalizedTextTemplateContent
+     * @return {LocalizedTextTemplateContent} New instance of LocalizedTextTemplateContent
      */
     createLocalizedTextTemplateContent(): LocalizedTextTemplateContent;
 
     /**
-     * Erstellt einen neue Instanz von Article$Metric
+     * Creates a new instance of Article$Metric
      * 
-     * @return {Article$Metric} Neue Instanz von Article$Metric
+     * @return {Article$Metric} New instance of Article$Metric
      */
     createMetric(): Article$Metric;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate$OrderSelectionOptions
+     * Creates a new instance of PicklistTemplate$OrderSelectionOptions
      * 
-     * @return {PicklistTemplate$OrderSelectionOptions} Neue Instanz von PicklistTemplate$OrderSelectionOptions
+     * @return {PicklistTemplate$OrderSelectionOptions} New instance of PicklistTemplate$OrderSelectionOptions
      */
     createOrderSelectionOptions(): PicklistTemplate$OrderSelectionOptions;
 
     /**
-     * Erstellt einen neue Instanz von PaymentTermRef
+     * Creates a new instance of PaymentTermRef
      * 
-     * @return {PaymentTermRef} Neue Instanz von PaymentTermRef
+     * @return {PaymentTermRef} New instance of PaymentTermRef
      */
     createPaymentTermRef(): PaymentTermRef;
 
     /**
-     * Erstellt einen neue Instanz von PickTrolley
+     * Creates a new instance of PickTrolley
      * 
-     * @return {PickTrolley} Neue Instanz von PickTrolley
+     * @return {PickTrolley} New instance of PickTrolley
      */
     createPickTrolley(): PickTrolley;
 
     /**
-     * Erstellt einen neue Instanz von PickTrolleyBox
+     * Creates a new instance of PickTrolleyBox
      * 
-     * @return {PickTrolleyBox} Neue Instanz von PickTrolleyBox
+     * @return {PickTrolleyBox} New instance of PickTrolleyBox
      */
     createPickTrolleyBox(): PickTrolleyBox;
 
     /**
-     * Erstellt einen neue Instanz von Picklist
+     * Creates a new instance of Picklist
      * 
-     * @return {Picklist} Neue Instanz von Picklist
+     * @return {Picklist} New instance of Picklist
      */
     createPicklist(): Picklist;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate$PicklistCreationOptions
+     * Creates a new instance of PicklistTemplate$PicklistCreationOptions
      * 
-     * @return {PicklistTemplate$PicklistCreationOptions} Neue Instanz von PicklistTemplate$PicklistCreationOptions
+     * @return {PicklistTemplate$PicklistCreationOptions} New instance of PicklistTemplate$PicklistCreationOptions
      */
     createPicklistCreationOptions(): PicklistTemplate$PicklistCreationOptions;
 
     /**
-     * Erstellt einen neue Instanz von PicklistLine
+     * Creates a new instance of PicklistLine
      * 
-     * @return {PicklistLine} Neue Instanz von PicklistLine
+     * @return {PicklistLine} New instance of PicklistLine
      */
     createPicklistLine(): PicklistLine;
 
     /**
-     * Erstellt einen neue Instanz von PicklistLineBooking
+     * Creates a new instance of PicklistLineBooking
      * 
-     * @return {PicklistLineBooking} Neue Instanz von PicklistLineBooking
+     * @return {PicklistLineBooking} New instance of PicklistLineBooking
      */
     createPicklistLineBooking(): PicklistLineBooking;
 
     /**
-     * Erstellt einen neue Instanz von PicklistLineComponent
+     * Creates a new instance of PicklistLineComponent
      * 
-     * @return {PicklistLineComponent} Neue Instanz von PicklistLineComponent
+     * @return {PicklistLineComponent} New instance of PicklistLineComponent
      */
     createPicklistLineComponent(): PicklistLineComponent;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate$PicklistProcessingOptions
+     * Creates a new instance of PicklistTemplate$PicklistProcessingOptions
      * 
-     * @return {PicklistTemplate$PicklistProcessingOptions} Neue Instanz von PicklistTemplate$PicklistProcessingOptions
+     * @return {PicklistTemplate$PicklistProcessingOptions} New instance of PicklistTemplate$PicklistProcessingOptions
      */
     createPicklistProcessingOptions(): PicklistTemplate$PicklistProcessingOptions;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate$PicklistScript
+     * Creates a new instance of PicklistTemplate$PicklistScript
      * 
-     * @return {PicklistTemplate$PicklistScript} Neue Instanz von PicklistTemplate$PicklistScript
+     * @return {PicklistTemplate$PicklistScript} New instance of PicklistTemplate$PicklistScript
      */
     createPicklistScript(): PicklistTemplate$PicklistScript;
 
     /**
-     * Erstellt einen neue Instanz von PicklistTemplate
+     * Creates a new instance of PicklistTemplate
      * 
-     * @return {PicklistTemplate} Neue Instanz von PicklistTemplate
+     * @return {PicklistTemplate} New instance of PicklistTemplate
      */
     createPicklistTemplate(): PicklistTemplate;
 
     /**
-     * Erstellt einen neue Instanz von PriceSelectionCriteria
+     * Creates a new instance of PriceSelectionCriteria
      * 
-     * @return {PriceSelectionCriteria} Neue Instanz von PriceSelectionCriteria
+     * @return {PriceSelectionCriteria} New instance of PriceSelectionCriteria
      */
     createPriceSelectionCriteria(): PriceSelectionCriteria;
 
     /**
-     * Erstellt einen neue Instanz von DocumentAdditionalInfo$PrintedTranslatedField
+     * Creates a new instance of DocumentAdditionalInfo$PrintedTranslatedField
      * 
-     * @return {DocumentAdditionalInfo$PrintedTranslatedField} Neue Instanz von DocumentAdditionalInfo$PrintedTranslatedField
+     * @return {DocumentAdditionalInfo$PrintedTranslatedField} New instance of DocumentAdditionalInfo$PrintedTranslatedField
      */
     createPrintedTranslatedField(): DocumentAdditionalInfo$PrintedTranslatedField;
 
     /**
-     * Erstellt einen neue Instanz von ProductArticleRef
+     * Creates a new instance of ProductArticleRef
      * 
-     * @return {ProductArticleRef} Neue Instanz von ProductArticleRef
+     * @return {ProductArticleRef} New instance of ProductArticleRef
      */
     createProductArticleRef(): ProductArticleRef;
 
     /**
-     * Erstellt einen neue Instanz von RecommendedRetailPrice
+     * Creates a new instance of RecommendedRetailPrice
      * 
-     * @return {RecommendedRetailPrice} Neue Instanz von RecommendedRetailPrice
+     * @return {RecommendedRetailPrice} New instance of RecommendedRetailPrice
      */
     createRecommendedRetailPrice(): RecommendedRetailPrice;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocument
+     * Creates a new instance of RequestDocument
      * 
-     * @return {RequestDocument} Neue Instanz von RequestDocument
+     * @return {RequestDocument} New instance of RequestDocument
      */
     createRequestDocument(): RequestDocument;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentLine
+     * Creates a new instance of RequestDocumentLine
      * 
-     * @return {RequestDocumentLine} Neue Instanz von RequestDocumentLine
+     * @return {RequestDocumentLine} New instance of RequestDocumentLine
      */
     createRequestDocumentLine(): RequestDocumentLine;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentLineBooking
+     * Creates a new instance of RequestDocumentLineBooking
      * 
-     * @return {RequestDocumentLineBooking} Neue Instanz von RequestDocumentLineBooking
+     * @return {RequestDocumentLineBooking} New instance of RequestDocumentLineBooking
      */
     createRequestDocumentLineBooking(): RequestDocumentLineBooking;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentLineCommission
+     * Creates a new instance of RequestDocumentLineCommission
      * 
-     * @return {RequestDocumentLineCommission} Neue Instanz von RequestDocumentLineCommission
+     * @return {RequestDocumentLineCommission} New instance of RequestDocumentLineCommission
      */
     createRequestDocumentLineCommission(): RequestDocumentLineCommission;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentLineFabricationDetail
+     * Creates a new instance of RequestDocumentLineFabricationDetail
      * 
-     * @return {RequestDocumentLineFabricationDetail} Neue Instanz von RequestDocumentLineFabricationDetail
+     * @return {RequestDocumentLineFabricationDetail} New instance of RequestDocumentLineFabricationDetail
      */
     createRequestDocumentLineFabricationDetail(): RequestDocumentLineFabricationDetail;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentLineShippingCostDetail
+     * Creates a new instance of RequestDocumentLineShippingCostDetail
      * 
-     * @return {RequestDocumentLineShippingCostDetail} Neue Instanz von RequestDocumentLineShippingCostDetail
+     * @return {RequestDocumentLineShippingCostDetail} New instance of RequestDocumentLineShippingCostDetail
      */
     createRequestDocumentLineShippingCostDetail(): RequestDocumentLineShippingCostDetail;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentPriceModifier
+     * Creates a new instance of RequestDocumentPriceModifier
      * 
-     * @return {RequestDocumentPriceModifier} Neue Instanz von RequestDocumentPriceModifier
+     * @return {RequestDocumentPriceModifier} New instance of RequestDocumentPriceModifier
      */
     createRequestDocumentPriceModifier(): RequestDocumentPriceModifier;
 
     /**
-     * Erstellt einen neue Instanz von RequestDocumentText
+     * Creates a new instance of RequestDocumentText
      * 
-     * @return {RequestDocumentText} Neue Instanz von RequestDocumentText
+     * @return {RequestDocumentText} New instance of RequestDocumentText
      */
     createRequestDocumentText(): RequestDocumentText;
 
     /**
-     * Erstellt einen neue Instanz von RevenueCalculation
+     * Creates a new instance of RevenueCalculation
      * 
-     * @return {RevenueCalculation} Neue Instanz von RevenueCalculation
+     * @return {RevenueCalculation} New instance of RevenueCalculation
      */
     createRevenueCalculation(): RevenueCalculation;
 
     /**
-     * Erstellt einen neue Instanz von SalesAgent
+     * Creates a new instance of SalesAgent
      * 
-     * @return {SalesAgent} Neue Instanz von SalesAgent
+     * @return {SalesAgent} New instance of SalesAgent
      */
     createSalesAgent(): SalesAgent;
 
     /**
-     * Erstellt einen neue Instanz von ScenarioActualValue
+     * Creates a new instance of ScenarioActualValue
      * 
-     * @return {ScenarioActualValue} Neue Instanz von ScenarioActualValue
+     * @return {ScenarioActualValue} New instance of ScenarioActualValue
      */
     createScenarioActualValue(): ScenarioActualValue;
 
     /**
-     * Erstellt einen neue Instanz von ScenarioDimension
+     * Creates a new instance of ScenarioDimension
      * 
-     * @return {ScenarioDimension} Neue Instanz von ScenarioDimension
+     * @return {ScenarioDimension} New instance of ScenarioDimension
      */
     createScenarioDimension(): ScenarioDimension;
 
     /**
-     * Erstellt einen neue Instanz von ScenarioDimensionValue
+     * Creates a new instance of ScenarioDimensionValue
      * 
-     * @return {ScenarioDimensionValue} Neue Instanz von ScenarioDimensionValue
+     * @return {ScenarioDimensionValue} New instance of ScenarioDimensionValue
      */
     createScenarioDimensionValue(): ScenarioDimensionValue;
 
     /**
-     * Erstellt einen neue Instanz von SequencerConfiguration
+     * Creates a new instance of ScriptingReferenceable
      * 
-     * @return {SequencerConfiguration} Neue Instanz von SequencerConfiguration
+     * @return {ScriptingReferenceable} New instance of ScriptingReferenceable
+     */
+    createScriptingReferenceable(): ScriptingReferenceable;
+
+    /**
+     * Creates a new instance of SequencerConfiguration
+     * 
+     * @return {SequencerConfiguration} New instance of SequencerConfiguration
      */
     createSequencerConfiguration(): SequencerConfiguration;
 
     /**
-     * Erstellt einen neue Instanz von SequencerConfigurationDetail
+     * Creates a new instance of SequencerConfigurationDetail
      * 
-     * @return {SequencerConfigurationDetail} Neue Instanz von SequencerConfigurationDetail
+     * @return {SequencerConfigurationDetail} New instance of SequencerConfigurationDetail
      */
     createSequencerConfigurationDetail(): SequencerConfigurationDetail;
 
     /**
-     * Erstellt einen neue Instanz von SerialNumberWithQuantityApi
+     * Creates a new instance of SerialNumberWithQuantityApi
      * 
-     * @return {SerialNumberWithQuantityApi} Neue Instanz von SerialNumberWithQuantityApi
+     * @return {SerialNumberWithQuantityApi} New instance of SerialNumberWithQuantityApi
      */
     createSerialNumberWithQuantityApi(): SerialNumberWithQuantityApi;
 
     /**
-     * Erstellt einen neue Instanz von ShelfDocument
+     * Creates a new instance of ShelfDocument
      * 
-     * @return {ShelfDocument} Neue Instanz von ShelfDocument
+     * @return {ShelfDocument} New instance of ShelfDocument
      */
     createShelfDocument(): ShelfDocument;
 
     /**
-     * Erstellt einen neue Instanz von ShelfDocumentAttribution
+     * Creates a new instance of ShelfDocumentAttribution
      * 
-     * @return {ShelfDocumentAttribution} Neue Instanz von ShelfDocumentAttribution
+     * @return {ShelfDocumentAttribution} New instance of ShelfDocumentAttribution
      */
     createShelfDocumentAttribution(): ShelfDocumentAttribution;
 
     /**
-     * Erstellt einen neue Instanz von ShelfDocumentType
+     * Creates a new instance of ShelfDocumentType
      * 
-     * @return {ShelfDocumentType} Neue Instanz von ShelfDocumentType
+     * @return {ShelfDocumentType} New instance of ShelfDocumentType
      */
     createShelfDocumentType(): ShelfDocumentType;
 
     /**
-     * Erstellt einen neue Instanz von ShelfFile
+     * Creates a new instance of ShelfFile
      * 
-     * @return {ShelfFile} Neue Instanz von ShelfFile
+     * @return {ShelfFile} New instance of ShelfFile
      */
     createShelfFile(): ShelfFile;
 
     /**
-     * Erstellt einen neue Instanz von ShelfFileMetaData
+     * Creates a new instance of ShelfFileMetaData
      * 
-     * @return {ShelfFileMetaData} Neue Instanz von ShelfFileMetaData
+     * @return {ShelfFileMetaData} New instance of ShelfFileMetaData
      */
     createShelfFileMetaData(): ShelfFileMetaData;
 
     /**
-     * Erstellt einen neue Instanz von ShelfShare
+     * Creates a new instance of ShelfShare
      * 
-     * @return {ShelfShare} Neue Instanz von ShelfShare
+     * @return {ShelfShare} New instance of ShelfShare
      */
     createShelfShare(): ShelfShare;
 
     /**
-     * Erstellt einen neue Instanz von ShelfTranslatableText
+     * Creates a new instance of ShelfTranslatableText
      * 
-     * @return {ShelfTranslatableText} Neue Instanz von ShelfTranslatableText
+     * @return {ShelfTranslatableText} New instance of ShelfTranslatableText
      */
     createShelfTranslatableText(): ShelfTranslatableText;
 
     /**
-     * Erstellt einen neue Instanz von Stock
+     * Creates a new instance of Stock
      * 
-     * @return {Stock} Neue Instanz von Stock
+     * @return {Stock} New instance of Stock
      */
     createStock(): Stock;
 
     /**
-     * Erstellt einen neue Instanz von StockMovementManualApi
+     * Creates a new instance of StockMovementManualApi
      * 
-     * @return {StockMovementManualApi} Neue Instanz von StockMovementManualApi
+     * @return {StockMovementManualApi} New instance of StockMovementManualApi
      */
     createStockMovementManualApi(): StockMovementManualApi;
 
     /**
-     * Erstellt einen neue Instanz von StockTransferApi
+     * Creates a new instance of StockTransferApi
      * 
-     * @return {StockTransferApi} Neue Instanz von StockTransferApi
+     * @return {StockTransferApi} New instance of StockTransferApi
      */
     createStockTransferApi(): StockTransferApi;
 
     /**
-     * Erstellt einen neue Instanz von StockTransferResult
+     * Creates a new instance of StockTransferResult
      * 
-     * @return {StockTransferResult} Neue Instanz von StockTransferResult
+     * @return {StockTransferResult} New instance of StockTransferResult
      */
     createStockTransferResult(): StockTransferResult;
 
     /**
-     * Erstellt einen neue Instanz von StorageBinRef
+     * Creates a new instance of StorageBinRef
      * 
-     * @return {StorageBinRef} Neue Instanz von StorageBinRef
+     * @return {StorageBinRef} New instance of StorageBinRef
      */
     createStorageBinRef(): StorageBinRef;
 
     /**
-     * Erstellt einen neue Instanz von SubFileInfo
+     * Creates a new instance of SubFileInfo
      * 
-     * @return {SubFileInfo} Neue Instanz von SubFileInfo
+     * @return {SubFileInfo} New instance of SubFileInfo
      */
     createSubFileInfo(): SubFileInfo;
 
     /**
-     * Erstellt einen neue Instanz von Supplier
+     * Creates a new instance of Supplier
      * 
-     * @return {Supplier} Neue Instanz von Supplier
+     * @return {Supplier} New instance of Supplier
      */
     createSupplier(): Supplier;
 
     /**
-     * Erstellt einen neue Instanz von TagDto
+     * Creates a new instance of TagDto
      * 
-     * @return {TagDto} Neue Instanz von TagDto
+     * @return {TagDto} New instance of TagDto
      */
     createTagDto(): TagDto;
 
     /**
-     * Erstellt einen neue Instanz von TaxIdForeignCountry
+     * Creates a new instance of TaskOutputFilterData
      * 
-     * @return {TaxIdForeignCountry} Neue Instanz von TaxIdForeignCountry
+     * @return {TaskOutputFilterData} New instance of TaskOutputFilterData
+     */
+    createTaskOutputFilterData(): TaskOutputFilterData;
+
+    /**
+     * Creates a new instance of TaxIdForeignCountry
+     * 
+     * @return {TaxIdForeignCountry} New instance of TaxIdForeignCountry
      */
     createTaxIdForeignCountry(): TaxIdForeignCountry;
 
     /**
-     * Erstellt einen neue Instanz von TssSignature
+     * Creates a new instance of TssSignature
      * 
-     * @return {TssSignature} Neue Instanz von TssSignature
+     * @return {TssSignature} New instance of TssSignature
      */
     createTssSignature(): TssSignature;
 
     /**
-     * Erstellt einen neue Instanz von UnitTypeReference
+     * Creates a new instance of UnitTypeReference
      * 
-     * @return {UnitTypeReference} Neue Instanz von UnitTypeReference
+     * @return {UnitTypeReference} New instance of UnitTypeReference
      */
     createUnitTypeReference(): UnitTypeReference;
 
     /**
-     * Erstellt einen neue Instanz von UpdateDocumentRequest
+     * Creates a new instance of UpdateDocumentRequest
      * 
-     * @return {UpdateDocumentRequest} Neue Instanz von UpdateDocumentRequest
+     * @return {UpdateDocumentRequest} New instance of UpdateDocumentRequest
      */
     createUpdateDocumentRequest(): UpdateDocumentRequest;
 
     /**
-     * Erstellt einen neue Instanz von User
+     * Creates a new instance of User
      * 
-     * @return {User} Neue Instanz von User
+     * @return {User} New instance of User
      */
     createUser(): User;
 
     /**
-     * Erstellt einen neue Instanz von VariantDescription
+     * Creates a new instance of VariantDescription
      * 
-     * @return {VariantDescription} Neue Instanz von VariantDescription
+     * @return {VariantDescription} New instance of VariantDescription
      */
     createVariantDescription(): VariantDescription;
 
     /**
-     * Erstellt einen neue Instanz von VariantValueReference
+     * Creates a new instance of VariantValueReference
      * 
-     * @return {VariantValueReference} Neue Instanz von VariantValueReference
+     * @return {VariantValueReference} New instance of VariantValueReference
      */
     createVariantValueReference(): VariantValueReference;
 }

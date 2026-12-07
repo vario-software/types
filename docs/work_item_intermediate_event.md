@@ -5,16 +5,16 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details zur aktuellen Workflow-Instanz|Yes|
-|_Map<string,object>_|availableInput|Verfügbare Eingabedaten|No|
+|_Map<string,object>_|availableInput|Available input data|No|
+|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details of the current workflow instance|Yes|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## WorkItemIntermediateEventGuard
 
-Definiert, ob die Skript-Methode "trigger" ausgeführt werden soll
+Defines whether the script method "trigger" should be executed
 
 _Return type:_ _boolean_
 
@@ -22,39 +22,39 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 
 ## WorkItemIntermediateEventPrepare
 
-Variablen für die C-Unit-Queries füllen. Wird vor "guard" ausgeführt
+Fills the variables for the C-Unit queries. Executed before "guard"
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 
 ## WorkItemIntermediateEventTrigger
 
-Wird nach Empfang des konfigurierten Events ausgelöst
+Triggered after the configured event has been received
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 ## Instance: workItem
 ### Description
-Ausführung von Aktionen nach einem Event oder abgelaufener Wartezeit
+Execution of actions after an event or an expired waiting time
 
 ### Methods
 
 _**setPrepare**_
 
-Setter für Callback "prepare"
+Setter for callback "prepare"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -63,7 +63,7 @@ Setter für Callback "prepare"
 
 _**setGuard**_
 
-Setter für Callback "guard"
+Setter for callback "guard"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -72,7 +72,7 @@ Setter für Callback "guard"
 
 _**setTrigger**_
 
-Setter für Callback "trigger"
+Setter for callback "trigger"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

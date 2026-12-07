@@ -9,29 +9,29 @@ import {
 export interface OutputModuleScriptingContext {
 
     /**
-     * Response used by the script to override the resolved output behaviour
+     * Dataprovider values keyed by name
      */
-    response: OutputModuleScriptingResponse;
+    readonly "dataprovider": Map<string, string> | null;
 
     /**
      * Requested output type for this session
      */
-    outputType: EOutputType;
+    readonly "outputType": EOutputType | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
+
+    /**
+     * Response used by the script to override the resolved output behaviour
+     */
+    "response": OutputModuleScriptingResponse | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
-
-    /**
-     * Dataprovider values keyed by name
-     */
-    dataprovider: Map<string,string>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 /**
@@ -45,29 +45,29 @@ type OutputModuleScriptBeforeprint = (ctx: OutputModuleScriptingContext) => bool
 export interface OutputModuleScriptingContext {
 
     /**
-     * Response used by the script to override the resolved output behaviour
+     * Dataprovider values keyed by name
      */
-    response: OutputModuleScriptingResponse;
+    readonly "dataprovider": Map<string, string> | null;
 
     /**
      * Requested output type for this session
      */
-    outputType: EOutputType;
+    readonly "outputType": EOutputType | null;
+
+    /**
+     * Parameters for use in the script
+     */
+    "parameters": Map<string, object> | null;
+
+    /**
+     * Response used by the script to override the resolved output behaviour
+     */
+    "response": OutputModuleScriptingResponse | null;
 
     /**
      * Services
      */
-    services: ScriptingServiceList;
-
-    /**
-     * Parameter zur Verwendung im Skript
-     */
-    parameters: Map<string,object>;
-
-    /**
-     * Dataprovider values keyed by name
-     */
-    dataprovider: Map<string,string>;
+    readonly "services": ScriptingServiceList | null;
 }
 
 
@@ -94,5 +94,5 @@ export interface outputModuleScript {
      * 
      * @param {OutputModuleScriptBeforeprint} callback - Callback "beforePrint"
      */
-    setBeforePrint(callback: OutputModuleScriptBeforeprint): void;
+    setBeforePrint(callback: OutputModuleScriptBeforeprint): void | null;
 }

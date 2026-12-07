@@ -5,11 +5,11 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[OutputModuleScriptingResponse](types.md#outputmodulescriptingresponse)|response|Response used by the script to override the resolved output behaviour|No|
-|[EOutputType](types.md#eoutputtype)|outputType|Requested output type for this session|Yes|
-|[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 |_Map<string,string>_|dataprovider|Dataprovider values keyed by name|Yes|
+|[EOutputType](types.md#eoutputtype)|outputType|Requested output type for this session|Yes|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
+|[OutputModuleScriptingResponse](types.md#outputmodulescriptingresponse)|response|Response used by the script to override the resolved output behaviour|No|
+|[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
 
 
 

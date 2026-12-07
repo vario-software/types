@@ -5,15 +5,15 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[NotificationDataprovider](types.md#notificationdataprovider)|data||No|
+|[TaskOutputFilterData](types.md#taskoutputfilterdata)|data|Filter data.|No|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## OutputFilterScriptShouldprocess
 
-Verarbeitet die Json-Daten
+Processes the JSON data
 
 _Return type:_ _object_
 
@@ -21,17 +21,17 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[TaskOutputFilterContext](#taskoutputfiltercontext)|ctx|Skript-Kontext|Yes|
+|[TaskOutputFilterContext](#taskoutputfiltercontext)|ctx|Script context|Yes|
 
 ## Instance: outputFilter
 ### Description
-Entscheidung, ob eine Ausgabe ausgeführt werden soll
+Decides whether an output should be executed
 
 ### Methods
 
 _**setShouldProcess**_
 
-Setter für Callback "shouldProcess"
+Setter for callback "shouldProcess"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

@@ -5,15 +5,15 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|_string_|jsonData|Die zu verarbeitenden Json-Daten|Yes|
+|_string_|jsonData|The JSON data to process|Yes|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## AppScriptForExecutionProcess
 
-Verarbeitet die Json-Daten
+Processes the JSON data
 
 _Return type:_ _object_
 
@@ -21,18 +21,18 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[AppScriptingProxyScriptingContext](#appscriptingproxyscriptingcontext)|ctx|Skript-Kontext|Yes|
-|_object_|jsonObj|JSON-Objekt|Yes|
+|[AppScriptingProxyScriptingContext](#appscriptingproxyscriptingcontext)|ctx|Script context|Yes|
+|_object_|jsonObj|JSON object|Yes|
 
 ## Instance: appScript
 ### Description
-Manipulation eines JSONs oder Ausführung von Aktionen durch eine App
+Manipulation of a JSON object or execution of actions by an app
 
 ### Methods
 
 _**setProcess**_
 
-Setter für Callback "process"
+Setter for callback "process"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

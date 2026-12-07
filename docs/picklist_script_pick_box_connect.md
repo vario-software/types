@@ -5,33 +5,33 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[PickTrolley](types.md#picktrolley)|pickTrolley|Der verarbeitete Pickwagen/Konsolidierungsplatz|Yes|
-|[Picklist](types.md#picklist)|picklist|Die verarbeitete Pickliste|Yes|
-|_Map<number,number>_|lineIdsWithBoxIds|Zuordnung von Boxen (ID) zu Positionen (ID)|No|
+|Map<[Long](types.md#long),[Long](types.md#long)>|lineIdsWithBoxIds|Assignment of boxes (ID) to lines (ID)|No|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
+|[PickTrolley](types.md#picktrolley)|pickTrolley|The processed pick trolley/consolidation location|Yes|
+|[Picklist](types.md#picklist)|picklist|The processed picklist|Yes|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## PicklistScriptForExecutionProcess
 
-Verarbeitet die Json-Daten
+Processes the JSON data
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[PicklistScriptingContext](#picklistscriptingcontext)|ctx|Skript-Kontext|Yes|
+|[PicklistScriptingContext](#picklistscriptingcontext)|ctx|Script context|Yes|
 
 ## Instance: pickBoxConnector
 ### Description
-Verteilung von Positionen einer Pickliste auf Pickboxen
+Distribution of picklist lines to pick boxes
 
 ### Methods
 
 _**setProcess**_
 
-Setter für Callback "process"
+Setter for callback "process"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |

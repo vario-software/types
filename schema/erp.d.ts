@@ -41,7 +41,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_145"];
+        post: operations["create_148"];
         delete?: never;
         options?: never;
         head?: never;
@@ -56,12 +56,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_153"];
+        get: operations["getById_156"];
         /** Update existing Resource */
-        put: operations["update_157"];
+        put: operations["update_160"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_141"];
+        delete: operations["delete_144"];
         options?: never;
         head?: never;
         patch?: never;
@@ -158,7 +158,7 @@ export interface paths {
         put?: never;
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_145"];
+        delete: operations["delete_148"];
         options?: never;
         head?: never;
         patch?: never;
@@ -255,9 +255,9 @@ export interface paths {
         get: operations["get"];
         put?: never;
         /** create/update settings */
-        post: operations["update_158"];
+        post: operations["update_161"];
         /** deletes a settings entry */
-        delete: operations["delete_143"];
+        delete: operations["delete_146"];
         options?: never;
         head?: never;
         patch?: never;
@@ -385,7 +385,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_144"];
+        post: operations["create_147"];
         delete?: never;
         options?: never;
         head?: never;
@@ -400,12 +400,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_152"];
+        get: operations["getById_155"];
         /** Update existing Resource */
-        put: operations["update_156"];
+        put: operations["update_159"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_140"];
+        delete: operations["delete_143"];
         options?: never;
         head?: never;
         patch?: never;
@@ -420,7 +420,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_76"];
+        put: operations["activate_78"];
         post?: never;
         delete?: never;
         options?: never;
@@ -437,7 +437,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_76"];
+        put: operations["deactivate_78"];
         post?: never;
         delete?: never;
         options?: never;
@@ -470,12 +470,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_151"];
+        get: operations["getById_154"];
         /** Update existing Resource */
-        put: operations["update_155"];
+        put: operations["update_158"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_139"];
+        delete: operations["delete_142"];
         options?: never;
         head?: never;
         patch?: never;
@@ -490,7 +490,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_75"];
+        put: operations["activate_77"];
         post?: never;
         delete?: never;
         options?: never;
@@ -507,7 +507,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_75"];
+        put: operations["deactivate_77"];
         post?: never;
         delete?: never;
         options?: never;
@@ -559,7 +559,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_143"];
+        post: operations["create_146"];
         delete?: never;
         options?: never;
         head?: never;
@@ -574,12 +574,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_150"];
+        get: operations["getById_153"];
         /** Update existing Resource */
-        put: operations["update_154"];
+        put: operations["update_157"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_138"];
+        delete: operations["delete_141"];
         options?: never;
         head?: never;
         patch?: never;
@@ -594,7 +594,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_74"];
+        put: operations["activate_76"];
         post?: never;
         delete?: never;
         options?: never;
@@ -611,7 +611,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_74"];
+        put: operations["deactivate_76"];
         post?: never;
         delete?: never;
         options?: never;
@@ -922,7 +922,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_142"];
+        post: operations["create_145"];
         delete?: never;
         options?: never;
         head?: never;
@@ -937,12 +937,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_149"];
+        get: operations["getById_152"];
         /** Update existing Resource */
-        put: operations["update_153"];
+        put: operations["update_156"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_137"];
+        delete: operations["delete_140"];
         options?: never;
         head?: never;
         patch?: never;
@@ -957,7 +957,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_73"];
+        put: operations["activate_75"];
         post?: never;
         delete?: never;
         options?: never;
@@ -974,7 +974,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_73"];
+        put: operations["deactivate_75"];
         post?: never;
         delete?: never;
         options?: never;
@@ -992,7 +992,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_141"];
+        post: operations["create_144"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1007,9 +1007,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_148"];
+        get: operations["getById_151"];
         /** Update existing Resource */
-        put: operations["update_152"];
+        put: operations["update_155"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1026,7 +1026,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_72"];
+        put: operations["activate_74"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1043,7 +1043,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_72"];
+        put: operations["deactivate_74"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1061,7 +1061,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_140"];
+        post: operations["create_143"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1076,12 +1076,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_147"];
+        get: operations["getById_150"];
         /** Update existing Resource */
-        put: operations["update_151"];
+        put: operations["update_154"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_136"];
+        delete: operations["delete_139"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1096,7 +1096,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_71"];
+        put: operations["activate_73"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1113,7 +1113,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_71"];
+        put: operations["deactivate_73"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1131,7 +1131,7 @@ export interface paths {
         get: operations["getAll_9"];
         put?: never;
         /** Create new Resource */
-        post: operations["create_138"];
+        post: operations["create_141"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1146,12 +1146,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_145"];
+        get: operations["getById_148"];
         /** Update existing Resource */
-        put: operations["update_149"];
+        put: operations["update_152"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_134"];
+        delete: operations["delete_137"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1167,7 +1167,7 @@ export interface paths {
         get: operations["getAll_10"];
         put?: never;
         /** Create new Resource */
-        post: operations["create_139"];
+        post: operations["create_142"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1175,6 +1175,42 @@ export interface paths {
         trace?: never;
     };
     "/cmn/create-templates/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find an existing Resource by identifier */
+        get: operations["getById_149"];
+        /** Update existing Resource */
+        put: operations["update_153"];
+        post?: never;
+        /** Delete an existing Resource */
+        delete: operations["delete_138"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cmn/currency-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create new Resource */
+        post: operations["create_139"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cmn/currency-codes/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1193,42 +1229,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/cmn/currency-codes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create new Resource */
-        post: operations["create_136"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/cmn/currency-codes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Find an existing Resource by identifier */
-        get: operations["getById_143"];
-        /** Update existing Resource */
-        put: operations["update_147"];
-        post?: never;
-        /** Delete an existing Resource */
-        delete: operations["delete_132"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/cmn/currency-codes/{id}/activate": {
         parameters: {
             query?: never;
@@ -1238,7 +1238,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_70"];
+        put: operations["activate_72"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1255,7 +1255,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_70"];
+        put: operations["deactivate_72"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1273,7 +1273,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_137"];
+        post: operations["create_140"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1288,12 +1288,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_144"];
+        get: operations["getById_147"];
         /** Update existing Resource */
-        put: operations["update_148"];
+        put: operations["update_151"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_133"];
+        delete: operations["delete_136"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1309,7 +1309,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_135"];
+        post: operations["create_138"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1324,12 +1324,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_142"];
+        get: operations["getById_145"];
         /** Update existing Resource */
-        put: operations["update_146"];
+        put: operations["update_149"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_131"];
+        delete: operations["delete_134"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1344,7 +1344,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_69"];
+        put: operations["activate_71"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1361,7 +1361,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_69"];
+        put: operations["deactivate_71"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1379,7 +1379,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_134"];
+        post: operations["create_137"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1394,12 +1394,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_141"];
+        get: operations["getById_144"];
         /** Update existing Resource */
-        put: operations["update_145"];
+        put: operations["update_148"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_130"];
+        delete: operations["delete_133"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1509,11 +1509,11 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_140"];
+        get: operations["getById_143"];
         put: operations["updateFromRequest"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_129"];
+        delete: operations["delete_132"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1625,7 +1625,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_133"];
+        post: operations["create_136"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1640,9 +1640,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_139"];
+        get: operations["getById_142"];
         /** Update existing Resource */
-        put: operations["update_144"];
+        put: operations["update_147"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1820,7 +1820,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_132"];
+        post: operations["create_135"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1835,12 +1835,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_138"];
+        get: operations["getById_141"];
         /** Update existing Resource */
-        put: operations["update_143"];
+        put: operations["update_146"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_128"];
+        delete: operations["delete_131"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1856,7 +1856,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_114"];
+        post: operations["create_117"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1871,12 +1871,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_118"];
+        get: operations["getById_121"];
         /** Update existing Resource */
-        put: operations["update_121"];
+        put: operations["update_124"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_109"];
+        delete: operations["delete_112"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2078,7 +2078,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_131"];
+        post: operations["create_134"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2093,9 +2093,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_137"];
+        get: operations["getById_140"];
         /** Update existing Resource */
-        put: operations["update_142"];
+        put: operations["update_145"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2112,7 +2112,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_68"];
+        put: operations["activate_70"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2129,7 +2129,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_68"];
+        put: operations["deactivate_70"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2198,7 +2198,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_130"];
+        post: operations["create_133"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2213,12 +2213,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_136"];
+        get: operations["getById_139"];
         /** Update existing Resource */
-        put: operations["update_141"];
+        put: operations["update_144"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_127"];
+        delete: operations["delete_130"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2234,7 +2234,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create a Instance */
-        post: operations["create_113"];
+        post: operations["create_116"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2249,9 +2249,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Instance by identifier */
-        get: operations["getById_117"];
+        get: operations["getById_120"];
         /** Update a Instance */
-        put: operations["update_120"];
+        put: operations["update_123"];
         post?: never;
         /** delete an existing Instance by identifier */
         delete: operations["deleteById_5"];
@@ -2270,7 +2270,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create a Instance */
-        post: operations["create_112"];
+        post: operations["create_115"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2285,9 +2285,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Instance by identifier */
-        get: operations["getById_116"];
+        get: operations["getById_119"];
         /** Update a Instance */
-        put: operations["update_119"];
+        put: operations["update_122"];
         post?: never;
         /** delete an existing Instance by identifier */
         delete: operations["deleteById_4"];
@@ -2305,7 +2305,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_59"];
+        put: operations["activate_61"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2322,7 +2322,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_59"];
+        put: operations["deactivate_61"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2340,7 +2340,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_111"];
+        post: operations["create_114"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2357,7 +2357,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_110"];
+        post: operations["create_113"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2372,12 +2372,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_115"];
+        get: operations["getById_118"];
         /** Update existing Resource */
-        put: operations["update_118"];
+        put: operations["update_121"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_108"];
+        delete: operations["delete_111"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2391,12 +2391,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_114"];
+        get: operations["getById_117"];
         /** Update existing Resource */
-        put: operations["update_117"];
+        put: operations["update_120"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_107"];
+        delete: operations["delete_110"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2411,7 +2411,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_58"];
+        put: operations["activate_60"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2428,7 +2428,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_58"];
+        put: operations["deactivate_60"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2720,7 +2720,7 @@ export interface paths {
         };
         get?: never;
         /** Update Localisation */
-        put: operations["update_140"];
+        put: operations["update_143"];
         post?: never;
         /** Deletes translation by id */
         delete: operations["deleteTranslation"];
@@ -2737,7 +2737,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_166"];
+        get: operations["getById_169"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2770,7 +2770,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_168"];
+        get: operations["getById_171"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2789,7 +2789,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_129"];
+        post: operations["create_132"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2820,12 +2820,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_135"];
+        get: operations["getById_138"];
         /** Update existing Resource */
-        put: operations["update_139"];
+        put: operations["update_142"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_126"];
+        delete: operations["delete_129"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2840,7 +2840,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_67"];
+        put: operations["activate_69"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2857,7 +2857,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_67"];
+        put: operations["deactivate_69"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2985,9 +2985,9 @@ export interface paths {
             cookie?: never;
         };
         get: operations["read"];
-        put: operations["update_138"];
+        put: operations["update_141"];
         post?: never;
-        delete: operations["delete_125"];
+        delete: operations["delete_128"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3067,7 +3067,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_128"];
+        post: operations["create_131"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3082,12 +3082,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_134"];
+        get: operations["getById_137"];
         /** Update existing Resource */
-        put: operations["update_137"];
+        put: operations["update_140"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_124"];
+        delete: operations["delete_127"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3103,7 +3103,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_127"];
+        post: operations["create_130"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3118,12 +3118,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_133"];
+        get: operations["getById_136"];
         /** Update existing Resource */
-        put: operations["update_136"];
+        put: operations["update_139"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_123"];
+        delete: operations["delete_126"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3251,7 +3251,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_109"];
+        post: operations["create_112"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3266,12 +3266,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_113"];
+        get: operations["getById_116"];
         /** Update existing Resource */
-        put: operations["update_116"];
+        put: operations["update_119"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_106"];
+        delete: operations["delete_109"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3303,12 +3303,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_131"];
+        get: operations["getById_134"];
         /** Update existing Resource */
-        put: operations["update_134"];
+        put: operations["update_137"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_121"];
+        delete: operations["delete_124"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3388,7 +3388,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_126"];
+        post: operations["create_129"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3403,12 +3403,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_132"];
+        get: operations["getById_135"];
         /** Update existing Resource */
-        put: operations["update_135"];
+        put: operations["update_138"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_122"];
+        delete: operations["delete_125"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3423,7 +3423,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_66"];
+        put: operations["activate_68"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3440,7 +3440,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_66"];
+        put: operations["deactivate_68"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3522,7 +3522,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create a Instance */
-        post: operations["create_108"];
+        post: operations["create_111"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3604,9 +3604,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Instance by identifier */
-        get: operations["getById_112"];
+        get: operations["getById_115"];
         /** Update a Instance */
-        put: operations["update_115"];
+        put: operations["update_118"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3640,7 +3640,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_107"];
+        post: operations["create_110"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3671,12 +3671,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_111"];
+        get: operations["getById_114"];
         /** Update existing Resource */
-        put: operations["update_114"];
+        put: operations["update_117"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_105"];
+        delete: operations["delete_108"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3692,9 +3692,9 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create a Instance */
-        post: operations["create_106"];
+        post: operations["create_109"];
         /** deletes log entries, optionally only those before a point in time and/or of the given levels */
-        delete: operations["delete_142"];
+        delete: operations["delete_145"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3708,9 +3708,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Instance by identifier */
-        get: operations["getById_110"];
+        get: operations["getById_113"];
         /** Update a Instance */
-        put: operations["update_113"];
+        put: operations["update_116"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3777,7 +3777,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_125"];
+        post: operations["create_128"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3792,12 +3792,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_130"];
+        get: operations["getById_133"];
         /** Update existing Resource */
-        put: operations["update_133"];
+        put: operations["update_136"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_120"];
+        delete: operations["delete_123"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3813,7 +3813,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_124"];
+        post: operations["create_127"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3828,12 +3828,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_129"];
+        get: operations["getById_132"];
         /** Update existing Resource */
-        put: operations["update_132"];
+        put: operations["update_135"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_119"];
+        delete: operations["delete_122"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3974,9 +3974,9 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_128"];
+        get: operations["getById_131"];
         /** Update existing Resource */
-        put: operations["update_131"];
+        put: operations["update_134"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4026,7 +4026,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_123"];
+        post: operations["create_126"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4041,12 +4041,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_127"];
+        get: operations["getById_130"];
         /** Update existing Resource */
-        put: operations["update_130"];
+        put: operations["update_133"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_118"];
+        delete: operations["delete_121"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4094,7 +4094,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_122"];
+        post: operations["create_125"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4125,12 +4125,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_126"];
+        get: operations["getById_129"];
         /** Update existing Resource */
-        put: operations["update_129"];
+        put: operations["update_132"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_117"];
+        delete: operations["delete_120"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4146,7 +4146,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_121"];
+        post: operations["create_124"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4161,12 +4161,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_125"];
+        get: operations["getById_128"];
         /** Update existing Resource */
-        put: operations["update_128"];
+        put: operations["update_131"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_116"];
+        delete: operations["delete_119"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4214,7 +4214,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_120"];
+        post: operations["create_123"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4229,12 +4229,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_124"];
+        get: operations["getById_127"];
         /** Update existing Resource */
-        put: operations["update_127"];
+        put: operations["update_130"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_115"];
+        delete: operations["delete_118"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4266,7 +4266,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_63"];
+        put: operations["activate_65"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4318,7 +4318,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_63"];
+        put: operations["deactivate_65"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4500,7 +4500,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_119"];
+        post: operations["create_122"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4515,12 +4515,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_123"];
+        get: operations["getById_126"];
         /** Update existing Resource */
-        put: operations["update_126"];
+        put: operations["update_129"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_114"];
+        delete: operations["delete_117"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4535,7 +4535,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_65"];
+        put: operations["activate_67"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4552,7 +4552,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_65"];
+        put: operations["deactivate_67"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4820,7 +4820,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_118"];
+        post: operations["create_121"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4835,12 +4835,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_122"];
+        get: operations["getById_125"];
         /** Update existing Resource */
-        put: operations["update_125"];
+        put: operations["update_128"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_113"];
+        delete: operations["delete_116"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4855,7 +4855,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_64"];
+        put: operations["activate_66"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4872,7 +4872,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_64"];
+        put: operations["deactivate_66"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4907,7 +4907,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_117"];
+        post: operations["create_120"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5003,12 +5003,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_121"];
+        get: operations["getById_124"];
         /** Update existing Resource */
-        put: operations["update_124"];
+        put: operations["update_127"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_112"];
+        delete: operations["delete_115"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5023,7 +5023,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_62"];
+        put: operations["activate_64"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5040,7 +5040,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_62"];
+        put: operations["deactivate_64"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5058,7 +5058,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_116"];
+        post: operations["create_119"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5073,12 +5073,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_120"];
+        get: operations["getById_123"];
         /** Update existing Resource */
-        put: operations["update_123"];
+        put: operations["update_126"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_111"];
+        delete: operations["delete_114"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5093,7 +5093,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_61"];
+        put: operations["activate_63"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5126,7 +5126,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_61"];
+        put: operations["deactivate_63"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5205,7 +5205,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getById_167"];
+        get: operations["getById_170"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5307,7 +5307,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_115"];
+        post: operations["create_118"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5322,12 +5322,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_119"];
+        get: operations["getById_122"];
         /** Update existing Resource */
-        put: operations["update_122"];
+        put: operations["update_125"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_110"];
+        delete: operations["delete_113"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5341,7 +5341,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["activate_60"];
+        put: operations["activate_62"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5373,7 +5373,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["deactivate_60"];
+        put: operations["deactivate_62"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6301,7 +6301,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_105"];
+        post: operations["create_108"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6316,12 +6316,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_109"];
+        get: operations["getById_112"];
         /** Update existing Resource */
-        put: operations["update_112"];
+        put: operations["update_115"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_104"];
+        delete: operations["delete_107"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6336,7 +6336,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_57"];
+        put: operations["activate_59"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6353,7 +6353,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_57"];
+        put: operations["deactivate_59"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6541,12 +6541,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_108"];
+        get: operations["getById_111"];
         /** Update existing Resource */
-        put: operations["update_111"];
+        put: operations["update_114"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_103"];
+        delete: operations["delete_106"];
         options?: never;
         head?: never;
         /** Partial-Data-Update an Account */
@@ -6562,7 +6562,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_56"];
+        put: operations["activate_58"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6724,7 +6724,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_56"];
+        put: operations["deactivate_58"];
         post?: never;
         delete?: never;
         options?: never;
@@ -7105,7 +7105,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_164"];
+        get: operations["getById_167"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8677,8 +8677,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Liefert den Verbindungszustand der Bank aus der Bankschnittstelle
-         * @description Ist die gespeicherte Bankverbindung der Schnittstelle unbekannt, wird sie auf eine noch vorhandene Verbindung desselben Instituts umgestellt. Gibt es keine, wird die veraltete Zuordnung entfernt und der Zustand gemeldet — die Bank muss dann neu autorisiert werden.
+         * Returns the connection state of the bank from the banking interface
+         * @description If the stored bank connection is unknown to the interface, it is switched to a remaining connection of the same institution. If there is none, the outdated assignment is removed and the state is reported; the bank then has to be authorized again.
          */
         get: operations["getExternalState"];
         put?: never;
@@ -8714,7 +8714,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_163"];
+        get: operations["getById_166"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9230,7 +9230,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getById_162"];
+        get: operations["getById_165"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9761,7 +9761,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_161"];
+        get: operations["getById_164"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9795,12 +9795,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_107"];
+        get: operations["getById_110"];
         /** Update existing Resource */
-        put: operations["update_110"];
+        put: operations["update_113"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_102"];
+        delete: operations["delete_105"];
         options?: never;
         head?: never;
         /** Patch existing Resource */
@@ -10634,12 +10634,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_106"];
+        get: operations["getById_109"];
         /** Update existing Resource */
-        put: operations["update_109"];
+        put: operations["update_112"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_101"];
+        delete: operations["delete_104"];
         options?: never;
         head?: never;
         /** Patch existing Resource */
@@ -11269,12 +11269,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_105"];
+        get: operations["getById_108"];
         /** Update existing Resource */
-        put: operations["update_108"];
+        put: operations["update_111"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_100"];
+        delete: operations["delete_103"];
         options?: never;
         head?: never;
         /** Patch existing Resource */
@@ -11872,6 +11872,163 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/erp/delivery/carrier-initializer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a list of possible keys for initializer objects */
+        get: operations["getKeys_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carrier-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create new Resource */
+        post: operations["create_107"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carrier-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find an existing Resource by identifier */
+        get: operations["getById_107"];
+        /** Update existing Resource */
+        put: operations["update_110"];
+        post?: never;
+        /** Delete an existing Resource */
+        delete: operations["delete_102"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carrier-types/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Activate an existing resource */
+        put: operations["activate_57"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carrier-types/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Deactivate an existing resource */
+        put: operations["deactivate_57"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carriers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create new Resource */
+        post: operations["create_106"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carriers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find an existing Resource by identifier */
+        get: operations["getById_106"];
+        /** Update existing Resource */
+        put: operations["update_109"];
+        post?: never;
+        /** Delete an existing Resource */
+        delete: operations["delete_101"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carriers/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Activate an existing resource */
+        put: operations["activate_56"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/delivery/carriers/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Deactivate an existing resource */
+        put: operations["deactivate_56"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/erp/delivery/methods": {
         parameters: {
             query?: never;
@@ -11882,7 +12039,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create new Resource */
-        post: operations["create_104"];
+        post: operations["create_105"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11897,12 +12054,12 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_104"];
+        get: operations["getById_105"];
         /** Update existing Resource */
-        put: operations["update_107"];
+        put: operations["update_108"];
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_99"];
+        delete: operations["delete_100"];
         options?: never;
         head?: never;
         patch?: never;
@@ -12041,6 +12198,127 @@ export interface paths {
         get?: never;
         /** Deactivate an existing resource */
         put: operations["deactivate_21"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create new Resource */
+        post: operations["create_104"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find an existing Resource by identifier */
+        get: operations["getById_104"];
+        /** Update existing Resource */
+        put: operations["update_107"];
+        post?: never;
+        /** Delete an existing Resource */
+        delete: operations["delete_99"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}/parcels/{parcelId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update existing Resource */
+        put: operations["updateParcel_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}/parcels/{parcelId}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Print parcel label */
+        put: operations["printParcel_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}/request-label": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** requests a label from carrier */
+        put: operations["requestLabel_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}/updateWithRequestLabel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Updates the shipment and requests the labels from the carrier */
+        put: operations["updateWithRequestLabel_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/document-shipments/{id}/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Validates and stores the shipment */
+        put: operations["validate_1"];
         post?: never;
         delete?: never;
         options?: never;
@@ -12393,7 +12671,7 @@ export interface paths {
         /** Return the document parcels */
         get: operations["getParcels"];
         put?: never;
-        /** Create a parcel for a document */
+        /** Create a parcel for a document in the given shipment, the only shipment of the document or a new one */
         post: operations["createOrUpdateParcel_1"];
         delete?: never;
         options?: never;
@@ -12459,7 +12737,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_154"];
+        get: operations["getById_157"];
         put?: never;
         post?: never;
         delete?: never;
@@ -12748,7 +13026,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Creates a shipment within the vds from a given document id */
+        /** Creates an additional shipment with all parcels of a given document that are not yet assigned to a shipment */
         post: operations["createShipment"];
         delete?: never;
         options?: never;
@@ -13039,6 +13317,26 @@ export interface paths {
         };
         /** Query the possible valid document states */
         get: operations["getPossibleCorrectDocumentState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/documents/additional-functions/{documentId}/price-request-responses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the supplier responses to the price requests of a customer offer
+         * @description Returns one entry per requested price request line, ordered by offer line and price request.
+         */
+        get: operations["getPriceRequestResponses"];
         put?: never;
         post?: never;
         delete?: never;
@@ -13647,7 +13945,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getById_165"];
+        get: operations["getById_168"];
         put?: never;
         post?: never;
         delete?: never;
@@ -13948,11 +14246,11 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_160"];
+        get: operations["getById_163"];
         put?: never;
         post?: never;
         /** Delete an existing Resource */
-        delete: operations["delete_144"];
+        delete: operations["delete_147"];
         options?: never;
         head?: never;
         patch?: never;
@@ -14199,7 +14497,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_159"];
+        get: operations["getById_162"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14250,7 +14548,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_157"];
+        get: operations["getById_160"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14590,7 +14888,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_158"];
+        get: operations["getById_161"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14868,7 +15166,7 @@ export interface paths {
             cookie?: never;
         };
         /** Find an existing Resource by identifier */
-        get: operations["getById_156"];
+        get: operations["getById_159"];
         put?: never;
         post?: never;
         delete?: never;
@@ -17074,7 +17372,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Liefert die in der Retourenannahme erfassbaren Positionen zu einem Beleg */
+        /** Returns the lines of a document that can be captured in return receiving */
         get: operations["getReceivableLinesDuringReturnReceiving"];
         put?: never;
         post?: never;
@@ -18848,7 +19146,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Legt einen Gutschein an, vergibt Nummer, Gültigkeit und Code und stellt ein mitgegebenes Guthaben aus */
+        /** Creates a voucher, assigns number, validity and code and issues the supplied balance */
         post: operations["create_92"];
         delete?: never;
         options?: never;
@@ -18863,7 +19161,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Liest einen Gutschein */
+        /** Reads a voucher */
         get: operations["readById"];
         put?: never;
         post?: never;
@@ -18882,8 +19180,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Gibt einen Gutschein zur Nutzung frei */
-        post: operations["activate_77"];
+        /** Activates a voucher for use */
+        post: operations["activate_79"];
         delete?: never;
         options?: never;
         head?: never;
@@ -18899,7 +19197,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Versieht einen Gutschein mit einem gescannten Code */
+        /** Assigns a scanned code to a voucher */
         post: operations["assignCode"];
         delete?: never;
         options?: never;
@@ -18916,8 +19214,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Nimmt einem Gutschein die Freigabe */
-        post: operations["deactivate_77"];
+        /** Deactivates a voucher */
+        post: operations["deactivate_79"];
         delete?: never;
         options?: never;
         head?: never;
@@ -18933,7 +19231,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Berechnet das Guthaben neu und gleicht es bei Bedarf per Saldenanpassung an */
+        /** Recalculates the balance and adjusts it with a balance correction if necessary */
         post: operations["recalculate_1"];
         delete?: never;
         options?: never;
@@ -18950,7 +19248,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Bucht auf einen Gutschein */
+        /** Books on a voucher */
         post: operations["book"];
         delete?: never;
         options?: never;
@@ -18967,7 +19265,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Storniert eine Gutscheinbuchung durch eine Gegenbuchung */
+        /** Cancels a voucher booking with an offsetting booking */
         post: operations["cancelRecord"];
         delete?: never;
         options?: never;
@@ -18985,7 +19283,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Gibt eine Vormerkung über die Kennung des vormerkenden Systems frei */
+        /** Releases a reservation by the reference of the reserving system */
         delete: operations["releaseReservation"];
         options?: never;
         head?: never;
@@ -18999,7 +19297,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Prüft, ob ein Gutschein über den angegebenen Betrag eingelöst werden kann */
+        /** Checks whether a voucher can be redeemed for the given amount */
         get: operations["checkByCode"];
         put?: never;
         post?: never;
@@ -19148,7 +19446,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get a list of possible keys for initializer objects */
+        /**
+         * Get a list of possible keys for initializer objects
+         * @deprecated
+         */
         get: operations["getKeys"];
         put?: never;
         post?: never;
@@ -19221,23 +19522,6 @@ export interface paths {
         get?: never;
         /** Deactivate an existing resource */
         put: operations["deactivate_47"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/vds/carrier/{carrierId}/parameter/{key}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Sets the meta 'parameter' data (authentification fields and options) for a given Carrier. */
-        put: operations["updateParameter"];
         post?: never;
         delete?: never;
         options?: never;
@@ -19342,7 +19626,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update existing Resource */
+        /**
+         * Update existing Resource
+         * @deprecated
+         */
         put: operations["updateParcel"];
         post?: never;
         delete?: never;
@@ -19359,7 +19646,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Print parcel label */
+        /**
+         * Print parcel label
+         * @deprecated
+         */
         put: operations["printParcel"];
         post?: never;
         delete?: never;
@@ -19376,7 +19666,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** requests a label from carrier */
+        /**
+         * requests a label from carrier
+         * @deprecated
+         */
         put: operations["requestLabel"];
         post?: never;
         delete?: never;
@@ -19393,6 +19686,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /**
+         * Updates the shipment and requests the labels from the carrier
+         * @deprecated
+         */
         put: operations["updateWithRequestLabel"];
         post?: never;
         delete?: never;
@@ -19409,6 +19706,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /**
+         * Validates and stores the shipment
+         * @deprecated
+         */
         put: operations["validate"];
         post?: never;
         delete?: never;
@@ -19705,7 +20006,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getById_155"];
+        get: operations["getById_158"];
         put?: never;
         post?: never;
         delete?: never;
@@ -24865,6 +25166,23 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "document.customer_offer.price_request_to_offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document customer_offer price_request_to_offer */
+        post: operations["webhook_document_customer_offer_price_request_to_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "document.customer_offer.publish": {
         parameters: {
             query?: never;
@@ -29285,6 +29603,23 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "document.supplier_credit_note_with_stock.create_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_with_stock create_draft */
+        post: operations["webhook_document_supplier_credit_note_with_stock_create_draft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "document.supplier_credit_note_with_stock.delete": {
         parameters: {
             query?: never;
@@ -29296,6 +29631,23 @@ export interface webhooks {
         put?: never;
         /** Triggered on document supplier_credit_note_with_stock delete */
         post: operations["webhook_document_supplier_credit_note_with_stock_delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "document.supplier_credit_note_with_stock.delete_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_with_stock delete_draft */
+        post: operations["webhook_document_supplier_credit_note_with_stock_delete_draft"];
         delete?: never;
         options?: never;
         head?: never;
@@ -29364,6 +29716,23 @@ export interface webhooks {
         put?: never;
         /** Triggered on document supplier_credit_note_with_stock editing_accepted */
         post: operations["webhook_document_supplier_credit_note_with_stock_editing_accepted"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "document.supplier_credit_note_with_stock.editing_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_with_stock editing_draft */
+        post: operations["webhook_document_supplier_credit_note_with_stock_editing_draft"];
         delete?: never;
         options?: never;
         head?: never;
@@ -29676,6 +30045,23 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "document.supplier_credit_note_without_stock.create_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_without_stock create_draft */
+        post: operations["webhook_document_supplier_credit_note_without_stock_create_draft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "document.supplier_credit_note_without_stock.delete": {
         parameters: {
             query?: never;
@@ -29687,6 +30073,23 @@ export interface webhooks {
         put?: never;
         /** Triggered on document supplier_credit_note_without_stock delete */
         post: operations["webhook_document_supplier_credit_note_without_stock_delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "document.supplier_credit_note_without_stock.delete_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_without_stock delete_draft */
+        post: operations["webhook_document_supplier_credit_note_without_stock_delete_draft"];
         delete?: never;
         options?: never;
         head?: never;
@@ -29755,6 +30158,23 @@ export interface webhooks {
         put?: never;
         /** Triggered on document supplier_credit_note_without_stock editing_accepted */
         post: operations["webhook_document_supplier_credit_note_without_stock_editing_accepted"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "document.supplier_credit_note_without_stock.editing_draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_credit_note_without_stock editing_draft */
+        post: operations["webhook_document_supplier_credit_note_without_stock_editing_draft"];
         delete?: never;
         options?: never;
         head?: never;
@@ -33161,6 +33581,23 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "document.supplier_price_request.offer_to_price_request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered on document supplier_price_request offer_to_price_request */
+        post: operations["webhook_document_supplier_price_request_offer_to_price_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "document.supplier_price_request.publish": {
         parameters: {
             query?: never;
@@ -33790,6 +34227,57 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "recommended-retail-price.create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered when a recommended retail price is created */
+        post: operations["webhook_recommended_retail_price_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "recommended-retail-price.delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered when a recommended retail price is deleted */
+        post: operations["webhook_recommended_retail_price_delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "recommended-retail-price.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Triggered when a recommended retail price is updated */
+        post: operations["webhook_recommended_retail_price_update"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "sales_channel.create": {
         parameters: {
             query?: never;
@@ -33901,7 +34389,7 @@ export interface webhooks {
         };
         get?: never;
         put?: never;
-        /** Triggered when a shipment parcel is completed */
+        /** Triggered when a shipment parcel is completed or marked as shipped externally */
         post: operations["webhook_shipment_parcel_completed"];
         delete?: never;
         options?: never;
@@ -34118,60 +34606,60 @@ export interface components {
         "banking-api-ExternalTaskInfo": {
             /**
              * Format: date-time
-             * @description Erzeugungsdatum des Task
+             * @description Creation date of the task
              */
             createdAt?: string;
-            /** @description Id des Task in der finAPI */
+            /** @description Task ID in finAPI */
             id?: string;
             payload?: components["schemas"]["banking-api-Payload"];
             /**
-             * @description Status des Task
+             * @description Task status
              * @enum {string}
              */
             status?: "NOT_YET_STARTED" | "IN_PROGRESS" | "WEB_FORM_REQUIRED" | "COMPLETED" | "COMPLETED_WITH_ERROR";
             webform?: components["schemas"]["banking-api-Webform"];
         };
-        /** @description Daten der Webform */
+        /** @description Web form data */
         "banking-api-Payload": {
-            /** @description die BankConnectionId in der finAPI */
+            /** @description Bank connection ID in finAPI */
             connectionId?: string;
             /**
-             * @description der Fehlercode
+             * @description Error code
              * @enum {string}
              */
             errorCode?: "ENTITY_EXISTS" | "BANK_SERVER_REJECTION" | "INTERNAL_ERROR" | "INTERRUPTED" | "INVALID_TOKEN" | "MANDATOR_MISCONFIGURATION" | "NO_ACCOUNTS_FOR_TYPE_LIST" | "UNDETERMINED_BANK" | "UNEXPECTED_ACCESS_RESPONSE" | "UNSUPPORTED_FEATURE" | "UNSUPPORTED_ORDER";
-            /** @description die Fehlermeldung */
+            /** @description Error message */
             errorMessage?: string;
-            /** @description die Id der Zahlung in der finAPI */
+            /** @description Payment ID in finAPI */
             paymentId?: string;
-            /** @description die Id des Dauerauftrags in der finAPI */
+            /** @description Standing order ID in finAPI */
             standingOrderId?: string;
         };
         "banking-api-Webform": {
             /**
              * Format: date-time
-             * @description Erzeugungsdatum der Webform
+             * @description Creation date of the web form
              */
             createdAt?: string;
             /**
              * Format: date-time
-             * @description Verfallsdatum der Webform
+             * @description Expiry date of the web form
              */
             expiresAt?: string;
             payload?: components["schemas"]["banking-api-Payload"];
             /**
-             * @description Status der Webform
+             * @description Web form status
              * @enum {string}
              */
             status?: "NOT_YET_OPENED" | "IN_PROGRESS" | "COMPLETED" | "COMPLETED_WITH_ERROR" | "EXPIRED" | "ABORTED" | "CANCELLED";
             /**
-             * @description Typ der Webform
+             * @description Web form type
              * @enum {string}
              */
             type?: "BANK_CONNECTION_IMPORT" | "BANK_CONNECTION_UPDATE" | "BANK_CONNECTION_CONNECT" | "PAYMENT_WITH_ACCOUNT_ID" | "STANDALONE_PAYMENT" | "DIRECT_DEBIT_WITH_ACCOUNT_ID" | "STANDING_ORDER" | "STANDING_ORDER_WITH_ACCOUNT_ID" | "SIGNING_BASKET";
-            /** @description URL der Webform */
+            /** @description Web form URL */
             url?: string;
-            /** @description Id der Webform */
+            /** @description Web form ID */
             webformId?: string;
         };
         /** @description Additional parameters. */
@@ -34861,7 +35349,39 @@ export interface components {
             visible: boolean;
         };
         /** @description CUnit template for creating the import. */
-        "common-cunit-QueryPresetRequest": unknown;
+        "common-cunit-QueryPresetRequest": {
+            additionalPredicate?: components["schemas"]["common-cunit-QueryPresetPredicate"];
+            adhocPreset?: components["schemas"]["common-cunit-QueryPreset"];
+            /** @description Arithmetic terms - this is where the actual calculation goes. */
+            arithmeticQueryTerms?: components["schemas"]["common-cunit-ArithmeticQueryTerm"][];
+            /**
+             * @description What this preset can represent, QUERY or STATEMENT.
+             * @default QUERY
+             * @enum {string}
+             */
+            mode: "QUERY" | "STATEMENT";
+            /** @description Results (override QueryPreset#results). */
+            overrideResults?: components["schemas"]["common-cunit-QueryPresetResult"][];
+            pageable?: components["schemas"]["common-cunit-QueryPresetRequestPageable"];
+            /** @description Preset identifier. */
+            presetId?: string;
+            /** @description When mode == STATEMENT, the VQL query. */
+            queryStatement?: string;
+            selectionContext?: components["schemas"]["common-cunit-QueryPresetSelectionContext"];
+            variableSubstitutionList?: components["schemas"]["common-cunit-QueryPresetVariableSubstitutionList"];
+        };
+        /** @description Paging and sorting information. */
+        "common-cunit-QueryPresetRequestPageable": {
+            /**
+             * Format: int32
+             * @description Result limit.
+             */
+            limit?: number;
+            /** @description Sort and order instructions. */
+            sortOrders?: components["schemas"]["common-cunit-QueryPresetSortOrder"][];
+            /** @description Start-Offset */
+            start?: string;
+        };
         /** @description Results. */
         "common-cunit-QueryPresetResult": {
             /** @description Column title. */
@@ -34882,6 +35402,8 @@ export interface components {
             property: string;
             visible?: boolean;
         };
+        /** @description Selection context */
+        "common-cunit-QueryPresetSelectionContext": unknown;
         /** @description Sort and order instructions. */
         "common-cunit-QueryPresetSortOrder": {
             /**
@@ -37290,6 +37812,7 @@ export interface components {
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
+            isDefaultValue?: boolean;
             /** @description Choice label. */
             label?: string;
             /** @description Selection option value (text). */
@@ -37304,6 +37827,7 @@ export interface components {
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
+            isMultipleChoiceAllowed?: boolean;
             multipleChoiceAllowed?: boolean;
             /** @description Text description of the selection list or the prompt. */
             prompt: string;
@@ -37564,7 +38088,7 @@ export interface components {
             /** @description a label */
             readonly label?: string;
         };
-        /** @description localizeable message */
+        /** @description message */
         "core-api-LocalizeableMessage": {
             /** @description formatted message (default language) */
             formattedMessage?: string;
@@ -37949,6 +38473,20 @@ export interface components {
             availableTypes?: components["schemas"]["core-scripting-ScriptingTypeDescription"][];
             mainInstance?: components["schemas"]["core-scripting-ScriptingInstanceDescription"];
         };
+        /** @description Data type to use in scripting descriptions. */
+        "core-scripting-ScriptingDataType": {
+            /** @description Data type. */
+            dataType?: string;
+            /** @description For data type "object": the object description. */
+            dataTypeName?: string;
+            /** @description Member data types, if dataType is array or map */
+            memberDataTypes?: string[];
+            /**
+             * @description Variable count of arguments.
+             * @default false
+             */
+            varArgs: boolean;
+        };
         /** @description Description of an instance used in scripting. */
         "core-scripting-ScriptingInstanceDescription": {
             /** @description Type attributes. */
@@ -37965,20 +38503,22 @@ export interface components {
              * @description Type of the scripting type.
              * @enum {string}
              */
-            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD";
+            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD" | "ALIAS";
             /** @description Usage example. */
             usageExample?: string;
         };
         /** @description Description of an attribute of an object used in scripting. */
         "core-scripting-ScriptingTypeAttributeDescription": {
-            /** @description Attribute data type. */
-            dataType?: string;
-            /** @description For data type "object": the object description. */
-            dataTypeName?: string;
+            dataType?: components["schemas"]["core-scripting-ScriptingDataType"];
             /** @description Attribute description. */
             description?: string;
             /** @description Attribute name. */
             name?: string;
+            /**
+             * @description Is the attribute non-null?
+             * @default false
+             */
+            nonNull: boolean;
             /**
              * @description Is the attribute read-only?
              * @default false
@@ -37995,12 +38535,11 @@ export interface components {
              * @description Type of the scripting type.
              * @enum {string}
              */
-            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD";
+            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD" | "ALIAS";
         };
         /** @description Description of a method of an object used in scripting. */
         "core-scripting-ScriptingTypeMethodDescription": {
-            dataType?: string;
-            dataTypeName?: string;
+            dataType?: components["schemas"]["core-scripting-ScriptingDataType"];
             /** @description Method description. */
             description?: string;
             /** @description Method name. */
@@ -38009,22 +38548,21 @@ export interface components {
             parameters?: components["schemas"]["core-scripting-ScriptingTypeMethodParameterDescription"][];
             /** @description Return value description. */
             returnDescription?: string;
-            /** @description Method return type. */
-            returnType?: string;
-            /** @description For data type "object": the return type name. */
-            returnTypeName?: string;
+            returnType?: components["schemas"]["core-scripting-ScriptingDataType"];
+            /**
+             * @description Return value non-null?
+             * @default false
+             */
+            returnValueNonNull: boolean;
             /**
              * @description Type of the scripting type.
              * @enum {string}
              */
-            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD";
+            type?: "INSTANCE" | "SERVICE" | "DTO" | "EAV" | "ENUM" | "ARRAY" | "MAP" | "CALLBACK" | "METHOD" | "ALIAS";
         };
         /** @description Description of a parameter of a method of an object used in scripting. */
         "core-scripting-ScriptingTypeMethodParameterDescription": {
-            /** @description Parameter data type. */
-            dataType?: string;
-            /** @description For data type "object": the parameter type name. */
-            dataTypeName?: string;
+            dataType?: components["schemas"]["core-scripting-ScriptingDataType"];
             /** @description Parameter description. */
             description?: string;
             /** @description Parameter name. */
@@ -38037,10 +38575,7 @@ export interface components {
         };
         /** @description Input parameter description. */
         "core-scripting-ScriptInputDescription": {
-            /** @description Parameter data type. */
-            dataType?: string;
-            /** @description For data type "object": the parameter type. */
-            dataTypeName?: string;
+            dataType?: components["schemas"]["core-scripting-ScriptingDataType"];
             /** @description Parameter description. */
             description?: string;
             /** @description Parameter name. */
@@ -38358,7 +38893,6 @@ export interface components {
              */
             availability: "UNLIMITED" | "ONE_TIME_USE";
             readonly custom?: Record<string, never>;
-            etag?: string;
             /** @description Revision hash. */
             readonly eTag?: string;
             /** @description Unique identifier of the Object */
@@ -40098,6 +40632,69 @@ export interface components {
             /** @description Transactions for a synchronous update. */
             transactions?: components["schemas"]["erp-bank-BankTransaction"][];
         };
+        /** @description Carrier; without a carrier the shipment only groups the parcels and no labels can be requested. */
+        "erp-carrier-Carrier": {
+            /**
+             * @description Is this active?
+             * @default true
+             */
+            active: boolean;
+            carrierTypeRef: components["schemas"]["core-api-ApiObjectReference"];
+            readonly custom?: Record<string, never>;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description label/shipment service/api name */
+            label: string;
+            parameter?: Record<string, never>;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+        };
+        "erp-carrier-CarrierInitializerKey": {
+            /** @description carrier description */
+            description?: string;
+            /** @description specific carrier key */
+            key: string;
+            /** @description specific carrier name */
+            name: string;
+        };
+        "erp-carrier-CarrierType": {
+            /**
+             * @description Is this active?
+             * @default true
+             */
+            active: boolean;
+            /**
+             * Format: uuid
+             * @description external App-Id
+             */
+            appId?: string;
+            /**
+             * @description carriertype for backend
+             * @enum {string}
+             */
+            backendType?: "APP" | "NONE";
+            /**
+             * @description Label printing possible.
+             * @default false
+             */
+            canPrintLabel: boolean;
+            /** @description App: URL for the shipping label. */
+            createLabelSyncUrl?: string;
+            /** @description App: URL for the shipment order. */
+            createShipmentSyncUrl?: string;
+            /** @description description */
+            description?: string;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description label/shipment service name */
+            label: string;
+            /** @description Tracking URL template. */
+            trackingUrlTemplate?: string;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+        };
         "erp-commission-CommissionAssignment": {
             accountRef?: components["schemas"]["core-api-ApiObjectReference"];
             articleRef?: components["schemas"]["core-api-ApiObjectReference"];
@@ -41569,18 +42166,28 @@ export interface components {
             readonly active?: boolean;
             /** @description Description. */
             description?: string;
+            /**
+             * @description Distribute by value if a target line lacks weight or volume. Otherwise the cost document cannot be completed.
+             * @default true
+             */
+            fallbackToValue: boolean;
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
             /** @description Label. */
             label: string;
             /**
-             * @description Distribution method, VALUE or WEIGHT. WEIGHT falls back to VALUE if not all lines have a convertible weight, both fall back to QUANTITY if the basis sums up to zero.
+             * @description Distribution method, VALUE, WEIGHT or VOLUME. WEIGHT and VOLUME fall back to VALUE if not all lines have a convertible weight or a volume and fallbackToValue is set, all fall back to QUANTITY if the basis sums up to zero.
              * @enum {string}
              */
-            method: "VALUE" | "WEIGHT" | "QUANTITY";
+            method: "VALUE" | "WEIGHT" | "VOLUME" | "QUANTITY";
             /** @description Version Identifier for this Object (for PUT) */
             version?: string;
+        };
+        /** @description Response to create shipment. */
+        "erp-document-CreateDocumentShipmentResponse": {
+            /** @description ID of shipment. */
+            shipmentId?: string;
         };
         /** @description Request for creating a manual entry in the document protocol. */
         "erp-document-CreateOrUpdateManualDocumentProtocolRequest": {
@@ -42470,6 +43077,8 @@ export interface components {
             mainArticleLineRef?: components["schemas"]["core-api-ApiObjectReference"];
             /** @description Article name. */
             name?: string;
+            /** @description Net calculation purchase price */
+            netCalculationPurchasePrice?: number;
             /** @description Net weight. */
             netWeight?: number;
             netWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
@@ -42739,8 +43348,8 @@ export interface components {
              * @description Distribution method applied on booking.
              * @enum {string}
              */
-            readonly appliedMethod?: "VALUE" | "WEIGHT" | "QUANTITY";
-            /** @description Basis of the target line: its value in base currency, its gross weight or its quantity. */
+            readonly appliedMethod?: "VALUE" | "WEIGHT" | "VOLUME" | "QUANTITY";
+            /** @description Basis of the target line: its value in base currency, its gross weight, its gross volume in cubic meters or its quantity. */
             readonly basis?: number;
             /** @description Unique identifier of the Object */
             id?: string;
@@ -42936,10 +43545,17 @@ export interface components {
             /** @description Parcel content. */
             lines?: components["schemas"]["erp-document-DocumentParcelLine"][];
             /**
+             * @description Parcel state.
+             * @enum {string}
+             */
+            parcelState?: "OPEN" | "REQUESTED" | "COMPLETED" | "ERROR" | "MANUAL" | "CANCELLED";
+            /**
              * Format: int32
              * @description Parcel position.
              */
             position?: number;
+            /** @description Shipment the parcel belongs to. When creating a parcel without a shipment, the only shipment of the document is used or a new one is created. */
+            shipmentId?: string;
             sizeUnitTypeRef?: components["schemas"]["common-masterdata-UnitTypeReference"];
             /** @description Tracking number. */
             readonly trackingNumber?: string;
@@ -42956,7 +43572,7 @@ export interface components {
             articleRef?: components["schemas"]["core-api-ApiObjectReference"];
             /** @description Reference to the document line booking. */
             documentLineBookingId?: string;
-            /** @description Reference to the document line. */
+            /** @description Reference to the document line component. */
             documentLineComponentId?: string;
             /** @description Unique identifier of the Object */
             id?: string;
@@ -42967,10 +43583,41 @@ export interface components {
             /** @description Version Identifier for this Object (for PUT) */
             version?: string;
         };
+        /** @description Tracking entry of the carrier for a parcel */
+        "erp-document-DocumentParcelTrackingDetail": {
+            /** @description deliverer status code */
+            carrierStatusCode?: string;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description City. */
+            location?: string;
+            /**
+             * @description Tracking status code.
+             * @enum {string}
+             */
+            statusCode: "CREATED" | "PICKUP" | "TRANSIT" | "DELIVERED" | "RETURN" | "EXCEPTION";
+            /** @description Status details. */
+            statusDetails?: string;
+            /** @description Status label. */
+            statusLabel?: string;
+            /**
+             * Format: date-time
+             * @description Time the tracking was created.
+             */
+            trackingCreatedAt?: string;
+            /**
+             * Format: date-time
+             * @description Time the tracking was changed.
+             */
+            trackingUpdatedAt?: string;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+        };
         "erp-document-DocumentPartialUpdateRequest": {
             /** @description Additional parameters and user decisions. */
             additionalParameters?: components["schemas"]["common-api-AdditionalParameter"][];
-            documentLine?: components["schemas"]["erp-document-DocumentLine"];
+            documentLine: components["schemas"]["erp-document-DocumentLine"];
         };
         "erp-document-DocumentPatchRequest": {
             document: Record<string, never>;
@@ -43153,6 +43800,219 @@ export interface components {
             document?: components["schemas"]["erp-document-Document"];
             hints?: components["schemas"]["erp-document-DocumentValidationHints"];
             viewOptions?: components["schemas"]["erp-document-DocumentViewOptions"];
+        };
+        /** @description Shipment of a document */
+        "erp-document-DocumentShipment": {
+            carrier?: components["schemas"]["erp-carrier-Carrier"];
+            /** @description carrier response / warning or error messages */
+            carrierResponse?: string;
+            currencyCodeRef?: components["schemas"]["common-masterdata-CurrencyReference"];
+            readonly custom?: Record<string, never>;
+            /** @description Delivery method identifier. */
+            deliveryMethodId?: string;
+            /** @description Document identifier. */
+            documentId: string;
+            /** @description Invoice number. */
+            readonly documentNumber?: string;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description the parcels sent within this shipping order */
+            parcels?: components["schemas"]["erp-document-DocumentShipmentParcel"][];
+            receiverAddress: components["schemas"]["erp-document-DocumentShipmentAddress"];
+            shipmentParameter?: Record<string, never>;
+            /**
+             * @description State of shipment.
+             * @enum {string}
+             */
+            readonly shipmentState?: "OPEN" | "IN_PROCESS" | "COMPLETED";
+            shipperAddress: components["schemas"]["erp-document-DocumentShipmentAddress"];
+            /** @description Shipping costs. */
+            readonly shippingCosts?: number;
+            /**
+             * Format: date
+             * @description shipping date
+             */
+            shippingDate?: string;
+            textInterpolationData?: Record<string, never>;
+            /** @description Tracking number. */
+            trackingNumber?: string;
+            validationErrors?: Record<string, never>;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+        };
+        /** @description Shipper or receiver address of a shipment */
+        "erp-document-DocumentShipmentAddress": {
+            /** @description additional address information 1 */
+            additionalAddressLine1?: string;
+            /** @description additional address information 2 */
+            additionalAddressLine2?: string;
+            /** @description city of this address */
+            city?: string;
+            /** @description country of this address */
+            country?: string;
+            /** @description country-iso-alpha-3 of this address */
+            countryIso3?: string;
+            readonly custom?: Record<string, never>;
+            /** @description email of this address */
+            email?: string;
+            /** @description fax number of this address */
+            fax?: string;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description name1 */
+            name1?: string;
+            /** @description name2 */
+            name2?: string;
+            /** @description name3 */
+            name3?: string;
+            /** @description phone number of this address */
+            phone?: string;
+            /** @description postcode of this address */
+            postcode?: string;
+            region?: components["schemas"]["common-masterdata-CountryRegion"];
+            /** @description salutation for this address */
+            salutation?: string;
+            /** @description streetname of this address */
+            street?: string;
+            /** @description house number or street address number of this address */
+            streetAddressNumber?: string;
+            /** @description tax id of this address */
+            taxId?: string;
+            /**
+             * @description Type of shipment address.
+             * @enum {string}
+             */
+            type?: "CONSIGNEE" | "SHIPPER";
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+        };
+        /** @description Webhook payload for shipment-related events */
+        "erp-document-DocumentShipmentAppMessagePayload": {
+            /**
+             * Format: int64
+             * @description ID of parcel
+             */
+            parcelId?: number;
+            /**
+             * @description Parcel state.
+             * @enum {string}
+             */
+            parcelState?: "OPEN" | "REQUESTED" | "COMPLETED" | "ERROR" | "MANUAL" | "CANCELLED";
+            /**
+             * Format: int64
+             * @description ID of shipment
+             */
+            shipmentId?: number;
+        };
+        /** @description Dangerous goods information of an article as handed over to the carrier */
+        "erp-document-DocumentShipmentHazardousInformation": {
+            /** @description ADR number */
+            adrNumber?: string;
+            /** @description Classification code */
+            classificationCode?: string;
+            /** @description Description of the dangerous goods */
+            description?: string;
+            /** @description Weight of the dangerous goods */
+            hazardousWeight?: number;
+            /** @description Identification class */
+            identificationClass?: string;
+            /** @description Packing code */
+            packingCode?: string;
+            /** @description Packing group */
+            packingGroup?: string;
+            /** @description Regulation code */
+            regulationCode?: string;
+            /** @description Regulation set */
+            regulationSet?: string;
+            /** @description Proper shipping name */
+            shippingName?: string;
+            /** @description Whether a subsidiary risk exists */
+            subsidiaryRisk?: boolean;
+            /** @description Technical name */
+            technicalName?: string;
+            /** @description Transport category */
+            transportCategory?: string;
+            /** @description Tunnel restriction code */
+            tunnelRestrictionCode?: string;
+            /** @description UN number */
+            unNumber?: string;
+        };
+        /** @description Request for the shipping labels at the carrier */
+        "erp-document-DocumentShipmentLabelRequest": {
+            /** @description Additional parameters (e.g. also answers to decisions). */
+            parameters?: components["schemas"]["common-api-AdditionalParameter"][];
+        };
+        /** @description Parcel of a shipment as seen by the carrier */
+        "erp-document-DocumentShipmentParcel": {
+            /** @description carrier response information (e.g. error message) */
+            carrierResponse?: string;
+            readonly custom?: Record<string, never>;
+            dimensionUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
+            /** @description height of the parcel */
+            height?: number;
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description length of the parcel */
+            length?: number;
+            /** @description parcel position lines */
+            readonly lines?: components["schemas"]["erp-document-DocumentShipmentParcelLine"][];
+            packageParameter?: Record<string, never>;
+            /**
+             * @description Parcel state.
+             * @enum {string}
+             */
+            parcelState: "OPEN" | "REQUESTED" | "COMPLETED" | "ERROR" | "MANUAL" | "CANCELLED";
+            /** @description The ID of the linked shipment */
+            readonly shipmentId?: string;
+            /** @description tracking details lines */
+            trackingDetails?: components["schemas"]["erp-document-DocumentParcelTrackingDetail"][];
+            /** @description tracking number of the parcel */
+            trackingNumber?: string;
+            validationErrors?: Record<string, never>;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
+            /** @description weight of the parcel */
+            weight?: number;
+            weightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
+            /** @description width of the parcel */
+            width?: number;
+        };
+        /** @description Content of a parcel as seen by the carrier */
+        "erp-document-DocumentShipmentParcelLine": {
+            /** @description amount of position within the parcel */
+            amount?: number;
+            /** @description Country of origin. */
+            countryOfOrigin?: string;
+            readonly custom?: Record<string, never>;
+            /** @description Customs tariff number. */
+            customsTariffNumber?: string;
+            /** @description position description */
+            description?: string;
+            /** @description Reference to the document line component. */
+            documentLineComponentId?: string;
+            /** @description gross price of single position */
+            grossPrice?: number;
+            /** @description gross weight of single position */
+            grossWeight?: number;
+            grossWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
+            hazardousInformation?: components["schemas"]["erp-document-DocumentShipmentHazardousInformation"];
+            /** @description Unique identifier of the Object */
+            id?: string;
+            info?: components["schemas"]["core-api-MetaInfo"];
+            /** @description net price of single position */
+            netPrice?: number;
+            /** @description nett weight of single position */
+            netWeight?: number;
+            netWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
+            /** @description position within the parcel */
+            number?: string;
+            /** @description ID of the linked parcel */
+            parcelId?: string;
+            /** @description Version Identifier for this Object (for PUT) */
+            version?: string;
         };
         /** @description Shipping costs in the document. */
         "erp-document-DocumentShippingCost": {
@@ -43578,6 +44438,28 @@ export interface components {
             /** @description Version Identifier for this Object (for PUT) */
             version?: string;
         };
+        /** @description Supplier response to a requested customer offer line. */
+        "erp-document-PriceRequestResponse": {
+            /**
+             * Format: date
+             * @description Delivery date confirmed by the supplier.
+             */
+            confirmedDeliveryDate?: string;
+            /**
+             * Format: date
+             * @description Requested delivery date.
+             */
+            deliveryDate?: string;
+            /** @description Net purchase price of the response including all discounts, converted to the price unit and currency of the customer offer line. Empty if the user is not allowed to read purchase prices. */
+            netPurchasePrice?: number;
+            /** @description Identifier of the requested customer offer line. */
+            offerLineId?: string;
+            priceRequestLineRef?: components["schemas"]["erp-document-DocumentLineRef"];
+            /** @description Whether the net purchase price of this response is used as calculation purchase price of the customer offer line. */
+            selected?: boolean;
+            /** @description Identifier of the requested supplier. */
+            supplierAccountId?: string;
+        };
         /** @description Quantity change info. */
         "erp-document-QuantityChangeInfoApi": {
             /**
@@ -43680,6 +44562,11 @@ export interface components {
             externalId?: string;
             fabricationDetail?: components["schemas"]["erp-document-RequestDocumentLineFabricationDetail"];
             financeBooking?: components["schemas"]["erp-document-DocumentFinanceBooking"];
+            /**
+             * @description Shall the storage of the source line be ignored?
+             * @default false
+             */
+            ignoreSourceLineStorage: boolean;
             /** @description Pick trolley identifier for the incoming goods (when `incomingGoodsStorageBinId` is null). */
             incomingGoodsPickTrolleyId?: string;
             /** @description Storage bin identifier for the incoming goods (when `incomingGoodsPickTrolleyId` is null). */
@@ -43724,7 +44611,7 @@ export interface components {
             sourceLineId?: string;
             /** @description Storage identifier (optional). */
             storageId?: string;
-            /** @description Required for converting a customer order into a supplier order. */
+            /** @description Required for converting a customer order / offer into a supplier order / offer. */
             supplierAccountId?: string;
             /** @description Texts for this line (optional). */
             texts?: components["schemas"]["erp-document-RequestDocumentText"][];
@@ -44240,7 +45127,7 @@ export interface components {
              * @description Date to.
              */
             dateTo?: string;
-            /** @description Export-Typen */
+            /** @description Export types */
             exportTypes?: ("SALES_DOCUMENTS" | "PURCHASE_DOCUMENTS" | "FINANCE_BOOKINGS" | "FINANCE_MANAGEMENT" | "POS" | "PREPAYMENT")[];
             salesChannelRef?: components["schemas"]["core-api-ApiObjectReference"];
         };
@@ -46682,21 +47569,21 @@ export interface components {
         "erp-product-ArticleActor": {
             /** @description Referenced Account Address */
             accountAddressId: string;
-            /** @description Name der Zusatzadresse */
+            /** @description Name of the additional address */
             readonly accountAddressName?: string;
-            /** @description Anzeigename des Accounts */
+            /** @description Display name of the account */
             readonly accountDisplayName?: string;
             /** @description Referenced Account */
             readonly accountId?: string;
             /** @description Referenced Article */
             articleId: string;
-            /** @description Artikelnummer */
+            /** @description Article number */
             readonly articleNumber?: string;
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
             /**
-             * @description Typ des Akteurs
+             * @description Type of the actor
              * @enum {string}
              */
             type: "ECONOMIC_OPERATOR" | "IMPORTER" | "FULFILLMENT_SERVICE_PROVIDER";
@@ -46722,6 +47609,11 @@ export interface components {
              * @description ID of the affected price
              */
             priceId?: number;
+            /**
+             * Format: int64
+             * @description ID of the affected recommended retail price
+             */
+            recommendedRetailPriceId?: number;
         };
         /** @description Information about the connection between the asset and the Article. */
         "erp-product-ArticleAssetInformation": {
@@ -47641,6 +48533,7 @@ export interface components {
              * @default false
              */
             specialOfferPrice: boolean;
+            subListingRef?: components["schemas"]["core-api-ApiObjectReference"];
             supplierGroupRef?: components["schemas"]["core-api-ApiObjectReference"];
             /**
              * Format: date
@@ -47745,6 +48638,7 @@ export interface components {
              * @default false
              */
             specialOfferPrice: boolean;
+            subListingRef?: components["schemas"]["core-api-ApiObjectReference"];
             supplierGroupRef?: components["schemas"]["core-api-ApiObjectReference"];
             usedTaxRate?: components["schemas"]["erp-tax-TaxRate"];
             /**
@@ -48353,41 +49247,6 @@ export interface components {
             /** @description Version Identifier for this Object (for PUT) */
             version?: string;
         };
-        "erp-spi-CreateShipmentResponse": {
-            /** @description description/delivery Text of this order (internal vds description) */
-            shipmentId?: string;
-        };
-        "erp-spi-VdsParcel": {
-            carrierResponse?: string;
-            dimensionUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            height?: number;
-            id?: string;
-            length?: number;
-            lines?: components["schemas"]["erp-spi-VdsParcelLine"][];
-            packageParameter?: Record<string, never>;
-            /** @enum {string} */
-            parcelState?: "OPEN" | "REQUESTED" | "COMPLETED" | "ERROR" | "MANUAL" | "CANCELLED";
-            shipmentId?: string;
-            trackingNumber?: string;
-            validationErrors?: Record<string, never>;
-            weight?: number;
-            weightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            width?: number;
-        };
-        "erp-spi-VdsParcelLine": {
-            amount?: number;
-            dangerousGoodsParameter?: Record<string, never>;
-            description?: string;
-            grossPrice?: number;
-            grossWeight?: number;
-            grossWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            internationalParameter?: Record<string, never>;
-            netPrice?: number;
-            netWeight?: number;
-            netWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            number?: string;
-            parcelId?: string;
-        };
         "erp-statistic-DataSeries": {
             /** @description List of series entries */
             series?: components["schemas"]["erp-statistic-DataSeriesEntry"][];
@@ -48667,7 +49526,7 @@ export interface components {
             /** @description Default supplier account identifier. */
             givenSupplierAccountId?: string;
             /**
-             * @description Demand determination type.
+             * @description Method used to determine the demand of an order proposal
              * @enum {string}
              */
             needsAssessmentPreference: "REORDER_POINT" | "SALES";
@@ -48737,7 +49596,7 @@ export interface components {
             /** @description Identifiers of the supplier accounts the order proposal is restricted to. */
             supplierAccountIds?: string[];
             /**
-             * @description Supplier preference.
+             * @description Supplier selection strategy of an order proposal
              * @enum {string}
              */
             supplierPreference: "CHEAPEST" | "FASTEST" | "SPECIFIC_SUPPLIER" | "MAIN_SUPPLIER" | "ALL";
@@ -48758,6 +49617,7 @@ export interface components {
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
+            isToBeOrdered?: boolean;
             /** @description Negotiated unit price. */
             negotiatedUnitPrice?: number;
             orderDocumentLineRef?: components["schemas"]["core-api-ApiObjectReference"];
@@ -48793,6 +49653,7 @@ export interface components {
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
+            isToBeOrdered?: boolean;
             /** @description Should a price request be created instead of a supplier order? */
             priceRequestInsteadOfOrder?: boolean;
             /** @description Supplier identifier. */
@@ -50350,6 +51211,10 @@ export interface components {
             chosenInputResultIdToProcess?: string;
             /** @description Input type to process. */
             chosenInputResultTypeToProcess?: string;
+            /** @description Storage bin chosen manually by the user. */
+            chosenStorageBinId?: string;
+            /** @description Storage bin currently displayed when preset storage bins are used; a manual quantity change refers to this storage bin only. */
+            currentPresetStorageBinId?: string;
             /** @description Changed delivery method identifier. */
             deviatingDeliveryMethodId?: string;
             /** @description Changed delivery term identifier. */
@@ -50385,8 +51250,6 @@ export interface components {
             serialNumberId?: string;
             /** @description Identifiers of article serial numbers to process. */
             serialNumberIdsToProcess?: string[];
-            /** @description Current storage bin identifier. */
-            storageBinId?: string;
             /** @description Parcels whose weight was determined. */
             weighedParcels?: components["schemas"]["erp-wms-PicklistParcel"][];
         };
@@ -50535,7 +51398,7 @@ export interface components {
              * @description Maximum number of articles per order.
              */
             maxArticleCountPerOrder?: number;
-            /** @description Only for single picking and consolidation: maximum number of orders to transfer. */
+            /** @description Only for single picking and consolidation: maximum number of orders to transfer. Applies to each picklist if createMultiplePicklists is set. */
             maxOrderCount?: string;
             /** @description Maximum order value. */
             maxOrderValue?: number;
@@ -50565,6 +51428,11 @@ export interface components {
         };
         /** @description Options for creating picklists. */
         "erp-wms-PicklistTemplate.PicklistCreationOptions": {
+            /**
+             * @description Only for consolidation, collective and fast picking: create as many picklists per run as needed to transfer all matching orders. The maximum number of orders then applies to each picklist.
+             * @default false
+             */
+            createMultiplePicklists: boolean;
             /** @description Cycle for creating picklists (for background jobs, as a Quartz cron expression) (https://www.freeformatter.com/cron-expression-generator-quartz.html). */
             cycleToCreatePicklistsCronExpression?: string;
             fastOrderPickingTemplateToUseRef?: components["schemas"]["core-api-ApiObjectReference"];
@@ -50902,7 +51770,7 @@ export interface components {
              * @description Replenishment proposal status.
              * @enum {string}
              */
-            readonly state?: "OPEN" | "PARTIALLY_IN_TRANSFER" | "IN_TRANSFER" | "FINISHED" | "CANCELLED";
+            readonly state?: "OPEN" | "FINISHING" | "PARTIALLY_IN_TRANSFER" | "IN_TRANSFER" | "FINISHED" | "CANCELLED";
             /** @description Replenishment target documents. */
             readonly targetDocumentRefs?: components["schemas"]["erp-document-DocumentRef"][];
             usedTemplate?: components["schemas"]["erp-wms-ReplenishmentProposalTemplate"];
@@ -51011,6 +51879,8 @@ export interface components {
              * @default true
              */
             sortByRoutePosition: boolean;
+            /** @description Supply storages the replenishment is taken from. Without a selection all supply storages are used. */
+            sourceStorageIds?: string[];
             /**
              * @description Automatic determination of serial numbers or lots sorted by expiry date.
              * @default false
@@ -51349,271 +52219,6 @@ export interface components {
             /** @description List of UI integrations */
             integrations?: components["schemas"]["node-unknownmodule-UiIntegrationDto"][];
         };
-        /** @description Sender. */
-        "vds-carrier-Carrier": {
-            /**
-             * @description Is this active?
-             * @default true
-             */
-            active: boolean;
-            carrierTypeRef: components["schemas"]["core-api-ApiObjectReference"];
-            readonly custom?: Record<string, never>;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description label/shipment service/api name */
-            label: string;
-            parameter?: Record<string, never>;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        "vds-carrier-CarrierType": {
-            /**
-             * @description Is this active?
-             * @default true
-             */
-            active: boolean;
-            /**
-             * Format: uuid
-             * @description external App-Id
-             */
-            appId?: string;
-            /**
-             * @description carriertype for backend
-             * @enum {string}
-             */
-            backendType?: "APP" | "NONE";
-            /**
-             * @description Label printing possible.
-             * @default false
-             */
-            canPrintLabel: boolean;
-            /** @description App: URL for the shipping label. */
-            createLabelSyncUrl?: string;
-            /** @description App: URL for the shipment order. */
-            createShipmentSyncUrl?: string;
-            /** @description description */
-            description?: string;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description label/shipment service name */
-            label: string;
-            /** @description Tracking URL template. */
-            trackingUrlTemplate?: string;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        "vds-carrier-VdiInitializerKey": {
-            /** @description carrier description */
-            description?: string;
-            /** @description specific carrier key */
-            key: string;
-            /** @description specific carrier name */
-            name: string;
-        };
-        /** @description receiver address of this order */
-        "vds-shipment-DeliveryAddress": {
-            /** @description additional address information 1 */
-            additionalAddressLine1?: string;
-            /** @description additional address information 2 */
-            additionalAddressLine2?: string;
-            /** @description city of this address */
-            city?: string;
-            /** @description country of this address */
-            country?: string;
-            /** @description country-iso-alpha-3 of this address */
-            countryIso3?: string;
-            readonly custom?: Record<string, never>;
-            /** @description email of this address */
-            email?: string;
-            /** @description fax number of this address */
-            fax?: string;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description name1 */
-            name1?: string;
-            /** @description name2 */
-            name2?: string;
-            /** @description name3 */
-            name3?: string;
-            /** @description phone number of this address */
-            phone?: string;
-            /** @description postcode of this address */
-            postcode?: string;
-            region?: components["schemas"]["common-masterdata-CountryRegion"];
-            /** @description salutation for this address */
-            salutation?: string;
-            /** @description streetname of this address */
-            street?: string;
-            /** @description house number or street address number of this address */
-            streetAddressNumber?: string;
-            /** @description tax id of this address */
-            taxId?: string;
-            /**
-             * @description kind of address
-             * @enum {string}
-             */
-            type?: "CONSIGNEE" | "SHIPPER";
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        /** @description the parcels sent within this shipping order */
-        "vds-shipment-Parcel": {
-            /** @description carrier response information (e.g. error message) */
-            carrierResponse?: string;
-            readonly custom?: Record<string, never>;
-            dimensionUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            /** @description height of the parcel */
-            height?: number;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description length of the parcel */
-            length?: number;
-            /** @description parcel position lines */
-            lines?: components["schemas"]["vds-shipment-ParcelLine"][];
-            packageParameter?: Record<string, never>;
-            /**
-             * @description Parcel state.
-             * @enum {string}
-             */
-            parcelState: "OPEN" | "REQUESTED" | "COMPLETED" | "ERROR" | "MANUAL" | "CANCELLED";
-            /** @description The ID of the linked shipment */
-            shipmentId?: string;
-            /** @description tracking details lines */
-            trackingDetails?: components["schemas"]["vds-shipment-ParcelTrackingDetail"][];
-            /** @description tracking number of the parcel */
-            trackingNumber?: string;
-            validationErrors?: Record<string, never>;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-            /** @description weight of the parcel */
-            weight?: number;
-            weightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            /** @description width of the parcel */
-            width?: number;
-        };
-        /** @description parcel position lines */
-        "vds-shipment-ParcelLine": {
-            /** @description amount of position within the parcel */
-            amount?: number;
-            /** @description Country of origin. */
-            countryOfOrigin?: string;
-            readonly custom?: Record<string, never>;
-            /** @description Customs tariff number. */
-            customsTariffNumber?: string;
-            dangerousGoodsParameter?: Record<string, never>;
-            /** @description position description */
-            description?: string;
-            /** @description gross price of single position */
-            grossPrice?: number;
-            /** @description gross weight of single position */
-            grossWeight?: number;
-            grossWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            internationalParameter?: Record<string, never>;
-            /** @description net price of single position */
-            netPrice?: number;
-            /** @description nett weight of single position */
-            netWeight?: number;
-            netWeightUnit?: components["schemas"]["common-masterdata-UnitTypeReference"];
-            /** @description position within the parcel */
-            number?: string;
-            /** @description ID of the linked parcel */
-            parcelId?: string;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        /** @description tracking details lines */
-        "vds-shipment-ParcelTrackingDetail": {
-            /** @description deliverer status code */
-            carrierStatusCode?: string;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description City. */
-            location?: string;
-            /**
-             * @description Tracking status code.
-             * @enum {string}
-             */
-            statusCode: "CREATED" | "PICKUP" | "TRANSIT" | "DELIVERED" | "RETURN" | "EXCEPTION";
-            /** @description Status details. */
-            statusDetails?: string;
-            /** @description Status label. */
-            statusLabel?: string;
-            /**
-             * Format: date-time
-             * @description Time the tracking was created.
-             */
-            trackingCreatedAt?: string;
-            /**
-             * Format: date-time
-             * @description Time the tracking was changed.
-             */
-            trackingUpdatedAt?: string;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        "vds-shipment-PrintLabelRequest": {
-            /** @description Additional parameters (e.g. also answers to decisions). */
-            parameters?: components["schemas"]["common-api-AdditionalParameter"][];
-        };
-        "vds-shipment-Shipment": {
-            carrier: components["schemas"]["vds-carrier-Carrier"];
-            /** @description carrier response / warning or error messages */
-            carrierResponse?: string;
-            currencyCodeRef?: components["schemas"]["common-masterdata-CurrencyReference"];
-            readonly custom?: Record<string, never>;
-            /** @description Delivery method identifier. */
-            deliveryMethodId?: string;
-            /** @description Document identifier. */
-            documentId: string;
-            /** @description Invoice number. */
-            documentNumber?: string;
-            /** @description Unique identifier of the Object */
-            id?: string;
-            info?: components["schemas"]["core-api-MetaInfo"];
-            /** @description the parcels sent within this shipping order */
-            parcels?: components["schemas"]["vds-shipment-Parcel"][];
-            receiverAddress: components["schemas"]["vds-shipment-DeliveryAddress"];
-            shipmentParameter?: Record<string, never>;
-            /**
-             * @description state of the shipment
-             * @enum {string}
-             */
-            shipmentState?: "OPEN" | "IN_PROCESS" | "COMPLETED";
-            shipperAddress: components["schemas"]["vds-shipment-DeliveryAddress"];
-            /** @description Shipping costs. */
-            shippingCosts?: number;
-            /**
-             * Format: date
-             * @description shipping date
-             */
-            shippingDate?: string;
-            textInterpolationData?: Record<string, never>;
-            validationErrors?: Record<string, never>;
-            /** @description Version Identifier for this Object (for PUT) */
-            version?: string;
-        };
-        /** @description Webhook payload for shipment-related events */
-        "vds-shipment-ShipmentAppMessagePayload": {
-            /**
-             * Format: int64
-             * @description ID of parcel
-             */
-            parcelId?: number;
-            /**
-             * Format: int64
-             * @description ID of shipment
-             */
-            shipmentId?: number;
-        };
-        "vds-unknownmodule-CarrierParameterType": unknown;
     };
     responses: never;
     parameters: never;
@@ -51665,7 +52270,7 @@ export interface operations {
             };
         };
     };
-    create_145: {
+    create_148: {
         parameters: {
             query?: never;
             header?: never;
@@ -51698,7 +52303,7 @@ export interface operations {
             };
         };
     };
-    getById_153: {
+    getById_156: {
         parameters: {
             query?: never;
             header?: never;
@@ -51730,7 +52335,7 @@ export interface operations {
             };
         };
     };
-    update_157: {
+    update_160: {
         parameters: {
             query?: never;
             header?: never;
@@ -51775,7 +52380,7 @@ export interface operations {
             };
         };
     };
-    delete_141: {
+    delete_144: {
         parameters: {
             query?: never;
             header?: never;
@@ -51924,7 +52529,7 @@ export interface operations {
             };
         };
     };
-    delete_145: {
+    delete_148: {
         parameters: {
             query?: never;
             header?: never;
@@ -51970,9 +52575,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Schnittstelle */
+                /** @description Banking interface */
                 bankIdentifier: "FINAPI" | "FINAPI_SANDBOX" | "APP";
-                /** @description Id der Bank aus dem ERP-System */
+                /** @description Bank ID from the ERP system */
                 erpBankId: number;
             };
             cookie?: never;
@@ -51995,9 +52600,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Schnittstelle */
+                /** @description Banking interface */
                 bankIdentifier: "FINAPI" | "FINAPI_SANDBOX" | "APP";
-                /** @description Id des Task in der finAPI */
+                /** @description Task ID in finAPI */
                 taskId: string;
             };
             cookie?: never;
@@ -52020,9 +52625,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Schnittstelle */
+                /** @description Banking interface */
                 bankIdentifier: "FINAPI" | "FINAPI_SANDBOX" | "APP";
-                /** @description Id der Webform in der finAPI */
+                /** @description Web form ID in finAPI */
                 webformId: string;
             };
             cookie?: never;
@@ -52045,7 +52650,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Schnittstelle */
+                /** @description Banking interface */
                 bankIdentifier: "FINAPI" | "FINAPI_SANDBOX" | "APP";
             };
             cookie?: never;
@@ -52068,9 +52673,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Schnittstelle */
+                /** @description Banking interface */
                 bankIdentifier: "FINAPI" | "FINAPI_SANDBOX" | "APP";
-                /** @description Suchbegriff */
+                /** @description Search term */
                 searchTerm: string;
             };
             cookie?: never;
@@ -52119,7 +52724,7 @@ export interface operations {
             };
         };
     };
-    update_158: {
+    update_161: {
         parameters: {
             query?: never;
             header?: never;
@@ -52154,7 +52759,7 @@ export interface operations {
             };
         };
     };
-    delete_143: {
+    delete_146: {
         parameters: {
             query?: never;
             header?: never;
@@ -52352,7 +52957,7 @@ export interface operations {
             };
         };
     };
-    create_144: {
+    create_147: {
         parameters: {
             query?: never;
             header?: never;
@@ -52385,7 +52990,7 @@ export interface operations {
             };
         };
     };
-    getById_152: {
+    getById_155: {
         parameters: {
             query?: never;
             header?: never;
@@ -52417,7 +53022,7 @@ export interface operations {
             };
         };
     };
-    update_156: {
+    update_159: {
         parameters: {
             query?: never;
             header?: never;
@@ -52462,7 +53067,7 @@ export interface operations {
             };
         };
     };
-    delete_140: {
+    delete_143: {
         parameters: {
             query?: never;
             header?: never;
@@ -52503,7 +53108,7 @@ export interface operations {
             };
         };
     };
-    activate_76: {
+    activate_78: {
         parameters: {
             query?: never;
             header?: never;
@@ -52544,7 +53149,7 @@ export interface operations {
             };
         };
     };
-    deactivate_76: {
+    deactivate_78: {
         parameters: {
             query?: never;
             header?: never;
@@ -52612,7 +53217,7 @@ export interface operations {
             };
         };
     };
-    getById_151: {
+    getById_154: {
         parameters: {
             query?: never;
             header?: never;
@@ -52644,7 +53249,7 @@ export interface operations {
             };
         };
     };
-    update_155: {
+    update_158: {
         parameters: {
             query?: never;
             header?: never;
@@ -52689,7 +53294,7 @@ export interface operations {
             };
         };
     };
-    delete_139: {
+    delete_142: {
         parameters: {
             query?: never;
             header?: never;
@@ -52730,7 +53335,7 @@ export interface operations {
             };
         };
     };
-    activate_75: {
+    activate_77: {
         parameters: {
             query?: never;
             header?: never;
@@ -52771,7 +53376,7 @@ export interface operations {
             };
         };
     };
-    deactivate_75: {
+    deactivate_77: {
         parameters: {
             query?: never;
             header?: never;
@@ -52864,7 +53469,7 @@ export interface operations {
             };
         };
     };
-    create_143: {
+    create_146: {
         parameters: {
             query?: never;
             header?: never;
@@ -52897,7 +53502,7 @@ export interface operations {
             };
         };
     };
-    getById_150: {
+    getById_153: {
         parameters: {
             query?: never;
             header?: never;
@@ -52929,7 +53534,7 @@ export interface operations {
             };
         };
     };
-    update_154: {
+    update_157: {
         parameters: {
             query?: never;
             header?: never;
@@ -52974,7 +53579,7 @@ export interface operations {
             };
         };
     };
-    delete_138: {
+    delete_141: {
         parameters: {
             query?: never;
             header?: never;
@@ -53015,7 +53620,7 @@ export interface operations {
             };
         };
     };
-    activate_74: {
+    activate_76: {
         parameters: {
             query?: never;
             header?: never;
@@ -53056,7 +53661,7 @@ export interface operations {
             };
         };
     };
-    deactivate_74: {
+    deactivate_76: {
         parameters: {
             query?: never;
             header?: never;
@@ -53722,7 +54327,7 @@ export interface operations {
             };
         };
     };
-    create_142: {
+    create_145: {
         parameters: {
             query?: never;
             header?: never;
@@ -53755,7 +54360,7 @@ export interface operations {
             };
         };
     };
-    getById_149: {
+    getById_152: {
         parameters: {
             query?: never;
             header?: never;
@@ -53787,7 +54392,7 @@ export interface operations {
             };
         };
     };
-    update_153: {
+    update_156: {
         parameters: {
             query?: never;
             header?: never;
@@ -53832,7 +54437,7 @@ export interface operations {
             };
         };
     };
-    delete_137: {
+    delete_140: {
         parameters: {
             query?: never;
             header?: never;
@@ -53869,6 +54474,431 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    activate_75: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["common-connector-HttpWhitelist"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_75: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["common-connector-HttpWhitelist"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_144: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CountryCode"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_151: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_155: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CountryCode"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    activate_74: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_74: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_143: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CountryRegion"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_150: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_154: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CountryRegion"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_139: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
                 };
             };
         };
@@ -53891,7 +54921,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["common-connector-HttpWhitelist"];
+                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
                 };
             };
             /** @description Resource was not found */
@@ -53900,7 +54930,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["core-error-ApiError"];
+                    "*/*": components["schemas"]["core-error-ApiError"];
                 };
             };
             /** @description Resource was not valid to process */
@@ -53909,437 +54939,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["core-error-ApiError"];
+                    "*/*": components["schemas"]["core-error-ApiError"];
                 };
             };
         };
     };
     deactivate_73: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["common-connector-HttpWhitelist"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    create_141: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CountryCode"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    getById_148: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
-                };
-            };
-            /** @description Resource with given ID was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    update_152: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CountryCode"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    activate_72: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    deactivate_72: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryCode"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    create_140: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CountryRegion"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    getById_147: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
-                };
-            };
-            /** @description Resource with given ID was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    update_151: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CountryRegion"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    delete_136: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description unable to delete Resource, due to constraints, existing references or internal state */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-        };
-    };
-    activate_71: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CountryRegion"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    deactivate_71: {
         parameters: {
             query?: never;
             header?: never;
@@ -54400,7 +55005,7 @@ export interface operations {
             };
         };
     };
-    create_138: {
+    create_141: {
         parameters: {
             query?: never;
             header?: never;
@@ -54433,7 +55038,7 @@ export interface operations {
             };
         };
     };
-    getById_145: {
+    getById_148: {
         parameters: {
             query?: never;
             header?: never;
@@ -54465,7 +55070,7 @@ export interface operations {
             };
         };
     };
-    update_149: {
+    update_152: {
         parameters: {
             query?: never;
             header?: never;
@@ -54510,7 +55115,7 @@ export interface operations {
             };
         };
     };
-    delete_134: {
+    delete_137: {
         parameters: {
             query?: never;
             header?: never;
@@ -54571,7 +55176,7 @@ export interface operations {
             };
         };
     };
-    create_139: {
+    create_142: {
         parameters: {
             query?: never;
             header?: never;
@@ -54604,7 +55209,7 @@ export interface operations {
             };
         };
     };
-    getById_146: {
+    getById_149: {
         parameters: {
             query?: never;
             header?: never;
@@ -54636,7 +55241,7 @@ export interface operations {
             };
         };
     };
-    update_150: {
+    update_153: {
         parameters: {
             query?: never;
             header?: never;
@@ -54659,6 +55264,157 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["common-create_template-CreateTemplateGroup"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_138: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    create_139: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CurrencyCode"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_146: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_150: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CurrencyCode"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
                 };
             };
             /** @description Resource was not found */
@@ -54722,86 +55478,17 @@ export interface operations {
             };
         };
     };
-    create_136: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CurrencyCode"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    getById_143: {
+    activate_72: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description an identifier */
+                /** @description identifier */
                 id: number;
             };
             cookie?: never;
         };
         requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
-                };
-            };
-            /** @description Resource with given ID was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    update_147: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CurrencyCode"];
-            };
-        };
         responses: {
             /** @description successful operation */
             200: {
@@ -54832,7 +55519,158 @@ export interface operations {
             };
         };
     };
-    delete_132: {
+    deactivate_72: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_140: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_147: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_151: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_136: {
         parameters: {
             query?: never;
             header?: never;
@@ -54873,12 +55711,45 @@ export interface operations {
             };
         };
     };
-    activate_70: {
+    create_138: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CustomsMeasure"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_145: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description identifier */
+                /** @description an identifier */
                 id: number;
             };
             cookie?: never;
@@ -54891,7 +55762,43 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
+                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_149: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-masterdata-CustomsMeasure"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
                 };
             };
             /** @description Resource was not found */
@@ -54914,7 +55821,48 @@ export interface operations {
             };
         };
     };
-    deactivate_70: {
+    delete_134: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    activate_71: {
         parameters: {
             query?: never;
             header?: never;
@@ -54932,7 +55880,48 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyCode"];
+                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_71: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
                 };
             };
             /** @description Resource was not found */
@@ -54964,7 +55953,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                "application/json": components["schemas"]["common-data_import-ImportMappingRuleSet"];
             };
         };
         responses: {
@@ -54974,7 +55963,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
                 };
             };
             /** @description Resource was not valid to process */
@@ -55006,7 +55995,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
                 };
             };
             /** @description Resource with given ID was not found */
@@ -55032,7 +56021,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                "application/json": components["schemas"]["common-data_import-ImportMappingRuleSet"];
             };
         };
         responses: {
@@ -55042,7 +56031,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["common-masterdata-CurrencyExchangeRate"];
+                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
                 };
             };
             /** @description Resource was not found */
@@ -55066,390 +56055,6 @@ export interface operations {
         };
     };
     delete_133: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description unable to delete Resource, due to constraints, existing references or internal state */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-        };
-    };
-    create_135: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CustomsMeasure"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    getById_142: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
-                };
-            };
-            /** @description Resource with given ID was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    update_146: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-masterdata-CustomsMeasure"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    delete_131: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description unable to delete Resource, due to constraints, existing references or internal state */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-api-OperationMessage"];
-                };
-            };
-        };
-    };
-    activate_69: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    deactivate_69: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-masterdata-CustomsMeasure"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    create_134: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-data_import-ImportMappingRuleSet"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    getById_141: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
-                };
-            };
-            /** @description Resource with given ID was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    update_145: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description an identifier */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["common-data_import-ImportMappingRuleSet"];
-            };
-        };
-        responses: {
-            /** @description successful operation */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["common-data_import-ImportMappingRuleSet"];
-                };
-            };
-            /** @description Resource was not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-            /** @description Resource was not valid to process */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["core-error-ApiError"];
-                };
-            };
-        };
-    };
-    delete_130: {
         parameters: {
             query?: never;
             header?: never;
@@ -55622,7 +56227,7 @@ export interface operations {
             };
         };
     };
-    getById_140: {
+    getById_143: {
         parameters: {
             query?: never;
             header?: never;
@@ -55680,7 +56285,7 @@ export interface operations {
             };
         };
     };
-    delete_129: {
+    delete_132: {
         parameters: {
             query?: never;
             header?: never;
@@ -55859,7 +56464,7 @@ export interface operations {
             };
         };
     };
-    create_133: {
+    create_136: {
         parameters: {
             query?: never;
             header?: never;
@@ -55892,7 +56497,7 @@ export interface operations {
             };
         };
     };
-    getById_139: {
+    getById_142: {
         parameters: {
             query?: never;
             header?: never;
@@ -55924,7 +56529,7 @@ export interface operations {
             };
         };
     };
-    update_144: {
+    update_147: {
         parameters: {
             query?: never;
             header?: never;
@@ -56201,7 +56806,7 @@ export interface operations {
             };
         };
     };
-    create_132: {
+    create_135: {
         parameters: {
             query?: never;
             header?: never;
@@ -56234,7 +56839,7 @@ export interface operations {
             };
         };
     };
-    getById_138: {
+    getById_141: {
         parameters: {
             query?: never;
             header?: never;
@@ -56266,7 +56871,7 @@ export interface operations {
             };
         };
     };
-    update_143: {
+    update_146: {
         parameters: {
             query?: never;
             header?: never;
@@ -56278,7 +56883,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": unknown;
+                "application/json": components["schemas"]["common-data_import-ScheduledImport"];
             };
         };
         responses: {
@@ -56311,7 +56916,7 @@ export interface operations {
             };
         };
     };
-    delete_128: {
+    delete_131: {
         parameters: {
             query?: never;
             header?: never;
@@ -56352,7 +56957,7 @@ export interface operations {
             };
         };
     };
-    create_114: {
+    create_117: {
         parameters: {
             query?: never;
             header?: never;
@@ -56385,7 +56990,7 @@ export interface operations {
             };
         };
     };
-    getById_118: {
+    getById_121: {
         parameters: {
             query?: never;
             header?: never;
@@ -56417,7 +57022,7 @@ export interface operations {
             };
         };
     };
-    update_121: {
+    update_124: {
         parameters: {
             query?: never;
             header?: never;
@@ -56462,7 +57067,7 @@ export interface operations {
             };
         };
     };
-    delete_109: {
+    delete_112: {
         parameters: {
             query?: never;
             header?: never;
@@ -56800,7 +57405,7 @@ export interface operations {
             };
         };
     };
-    create_131: {
+    create_134: {
         parameters: {
             query?: never;
             header?: never;
@@ -56833,7 +57438,7 @@ export interface operations {
             };
         };
     };
-    getById_137: {
+    getById_140: {
         parameters: {
             query?: never;
             header?: never;
@@ -56865,7 +57470,7 @@ export interface operations {
             };
         };
     };
-    update_142: {
+    update_145: {
         parameters: {
             query?: never;
             header?: never;
@@ -56910,7 +57515,7 @@ export interface operations {
             };
         };
     };
-    activate_68: {
+    activate_70: {
         parameters: {
             query?: never;
             header?: never;
@@ -56951,7 +57556,7 @@ export interface operations {
             };
         };
     };
-    deactivate_68: {
+    deactivate_70: {
         parameters: {
             query?: never;
             header?: never;
@@ -57084,7 +57689,7 @@ export interface operations {
             };
         };
     };
-    create_130: {
+    create_133: {
         parameters: {
             query?: never;
             header?: never;
@@ -57117,7 +57722,7 @@ export interface operations {
             };
         };
     };
-    getById_136: {
+    getById_139: {
         parameters: {
             query?: never;
             header?: never;
@@ -57149,7 +57754,7 @@ export interface operations {
             };
         };
     };
-    update_141: {
+    update_144: {
         parameters: {
             query?: never;
             header?: never;
@@ -57194,7 +57799,7 @@ export interface operations {
             };
         };
     };
-    delete_127: {
+    delete_130: {
         parameters: {
             query?: never;
             header?: never;
@@ -57235,7 +57840,7 @@ export interface operations {
             };
         };
     };
-    create_113: {
+    create_116: {
         parameters: {
             query?: never;
             header?: never;
@@ -57268,7 +57873,7 @@ export interface operations {
             };
         };
     };
-    getById_117: {
+    getById_120: {
         parameters: {
             query?: never;
             header?: never;
@@ -57299,7 +57904,7 @@ export interface operations {
             };
         };
     };
-    update_120: {
+    update_123: {
         parameters: {
             query?: never;
             header?: never;
@@ -57372,7 +57977,7 @@ export interface operations {
             };
         };
     };
-    create_112: {
+    create_115: {
         parameters: {
             query?: never;
             header?: never;
@@ -57405,7 +58010,7 @@ export interface operations {
             };
         };
     };
-    getById_116: {
+    getById_119: {
         parameters: {
             query?: never;
             header?: never;
@@ -57436,7 +58041,7 @@ export interface operations {
             };
         };
     };
-    update_119: {
+    update_122: {
         parameters: {
             query?: never;
             header?: never;
@@ -57509,7 +58114,7 @@ export interface operations {
             };
         };
     };
-    activate_59: {
+    activate_61: {
         parameters: {
             query?: never;
             header?: never;
@@ -57550,7 +58155,7 @@ export interface operations {
             };
         };
     };
-    deactivate_59: {
+    deactivate_61: {
         parameters: {
             query?: never;
             header?: never;
@@ -57591,7 +58196,7 @@ export interface operations {
             };
         };
     };
-    create_111: {
+    create_114: {
         parameters: {
             query?: never;
             header?: never;
@@ -57624,7 +58229,7 @@ export interface operations {
             };
         };
     };
-    create_110: {
+    create_113: {
         parameters: {
             query?: never;
             header?: never;
@@ -57657,7 +58262,7 @@ export interface operations {
             };
         };
     };
-    getById_115: {
+    getById_118: {
         parameters: {
             query?: never;
             header?: never;
@@ -57689,7 +58294,7 @@ export interface operations {
             };
         };
     };
-    update_118: {
+    update_121: {
         parameters: {
             query?: never;
             header?: never;
@@ -57734,7 +58339,7 @@ export interface operations {
             };
         };
     };
-    delete_108: {
+    delete_111: {
         parameters: {
             query?: never;
             header?: never;
@@ -57775,7 +58380,7 @@ export interface operations {
             };
         };
     };
-    getById_114: {
+    getById_117: {
         parameters: {
             query?: never;
             header?: never;
@@ -57807,7 +58412,7 @@ export interface operations {
             };
         };
     };
-    update_117: {
+    update_120: {
         parameters: {
             query?: never;
             header?: never;
@@ -57852,7 +58457,7 @@ export interface operations {
             };
         };
     };
-    delete_107: {
+    delete_110: {
         parameters: {
             query?: never;
             header?: never;
@@ -57893,7 +58498,7 @@ export interface operations {
             };
         };
     };
-    activate_58: {
+    activate_60: {
         parameters: {
             query?: never;
             header?: never;
@@ -57934,7 +58539,7 @@ export interface operations {
             };
         };
     };
-    deactivate_58: {
+    deactivate_60: {
         parameters: {
             query?: never;
             header?: never;
@@ -58464,7 +59069,7 @@ export interface operations {
             };
         };
     };
-    update_140: {
+    update_143: {
         parameters: {
             query?: never;
             header?: never;
@@ -58512,7 +59117,7 @@ export interface operations {
             };
         };
     };
-    getById_166: {
+    getById_169: {
         parameters: {
             query?: never;
             header?: never;
@@ -58573,7 +59178,7 @@ export interface operations {
             };
         };
     };
-    getById_168: {
+    getById_171: {
         parameters: {
             query?: never;
             header?: never;
@@ -58605,7 +59210,7 @@ export interface operations {
             };
         };
     };
-    create_129: {
+    create_132: {
         parameters: {
             query?: never;
             header?: never;
@@ -58661,7 +59266,7 @@ export interface operations {
             };
         };
     };
-    getById_135: {
+    getById_138: {
         parameters: {
             query?: never;
             header?: never;
@@ -58693,7 +59298,7 @@ export interface operations {
             };
         };
     };
-    update_139: {
+    update_142: {
         parameters: {
             query?: never;
             header?: never;
@@ -58738,7 +59343,7 @@ export interface operations {
             };
         };
     };
-    delete_126: {
+    delete_129: {
         parameters: {
             query?: never;
             header?: never;
@@ -58779,7 +59384,7 @@ export interface operations {
             };
         };
     };
-    activate_67: {
+    activate_69: {
         parameters: {
             query?: never;
             header?: never;
@@ -58820,7 +59425,7 @@ export interface operations {
             };
         };
     };
-    deactivate_67: {
+    deactivate_69: {
         parameters: {
             query?: never;
             header?: never;
@@ -59040,7 +59645,7 @@ export interface operations {
             };
         };
     };
-    update_138: {
+    update_141: {
         parameters: {
             query?: never;
             header?: never;
@@ -59066,7 +59671,7 @@ export interface operations {
             };
         };
     };
-    delete_125: {
+    delete_128: {
         parameters: {
             query?: never;
             header?: never;
@@ -59168,7 +59773,7 @@ export interface operations {
             };
         };
     };
-    create_128: {
+    create_131: {
         parameters: {
             query?: never;
             header?: never;
@@ -59201,7 +59806,7 @@ export interface operations {
             };
         };
     };
-    getById_134: {
+    getById_137: {
         parameters: {
             query?: never;
             header?: never;
@@ -59233,7 +59838,7 @@ export interface operations {
             };
         };
     };
-    update_137: {
+    update_140: {
         parameters: {
             query?: never;
             header?: never;
@@ -59278,7 +59883,7 @@ export interface operations {
             };
         };
     };
-    delete_124: {
+    delete_127: {
         parameters: {
             query?: never;
             header?: never;
@@ -59319,7 +59924,7 @@ export interface operations {
             };
         };
     };
-    create_127: {
+    create_130: {
         parameters: {
             query?: never;
             header?: never;
@@ -59352,7 +59957,7 @@ export interface operations {
             };
         };
     };
-    getById_133: {
+    getById_136: {
         parameters: {
             query?: never;
             header?: never;
@@ -59384,7 +59989,7 @@ export interface operations {
             };
         };
     };
-    update_136: {
+    update_139: {
         parameters: {
             query?: never;
             header?: never;
@@ -59429,7 +60034,7 @@ export interface operations {
             };
         };
     };
-    delete_123: {
+    delete_126: {
         parameters: {
             query?: never;
             header?: never;
@@ -59654,7 +60259,7 @@ export interface operations {
             };
         };
     };
-    create_109: {
+    create_112: {
         parameters: {
             query?: never;
             header?: never;
@@ -59687,7 +60292,7 @@ export interface operations {
             };
         };
     };
-    getById_113: {
+    getById_116: {
         parameters: {
             query?: never;
             header?: never;
@@ -59719,7 +60324,7 @@ export interface operations {
             };
         };
     };
-    update_116: {
+    update_119: {
         parameters: {
             query?: never;
             header?: never;
@@ -59764,7 +60369,7 @@ export interface operations {
             };
         };
     };
-    delete_106: {
+    delete_109: {
         parameters: {
             query?: never;
             header?: never;
@@ -59847,7 +60452,7 @@ export interface operations {
             };
         };
     };
-    getById_131: {
+    getById_134: {
         parameters: {
             query?: never;
             header?: never;
@@ -59879,7 +60484,7 @@ export interface operations {
             };
         };
     };
-    update_134: {
+    update_137: {
         parameters: {
             query?: never;
             header?: never;
@@ -59924,7 +60529,7 @@ export interface operations {
             };
         };
     };
-    delete_121: {
+    delete_124: {
         parameters: {
             query?: never;
             header?: never;
@@ -60057,7 +60662,7 @@ export interface operations {
             };
         };
     };
-    create_126: {
+    create_129: {
         parameters: {
             query?: never;
             header?: never;
@@ -60090,7 +60695,7 @@ export interface operations {
             };
         };
     };
-    getById_132: {
+    getById_135: {
         parameters: {
             query?: never;
             header?: never;
@@ -60122,7 +60727,7 @@ export interface operations {
             };
         };
     };
-    update_135: {
+    update_138: {
         parameters: {
             query?: never;
             header?: never;
@@ -60167,7 +60772,7 @@ export interface operations {
             };
         };
     };
-    delete_122: {
+    delete_125: {
         parameters: {
             query?: never;
             header?: never;
@@ -60208,7 +60813,7 @@ export interface operations {
             };
         };
     };
-    activate_66: {
+    activate_68: {
         parameters: {
             query?: never;
             header?: never;
@@ -60249,7 +60854,7 @@ export interface operations {
             };
         };
     };
-    deactivate_66: {
+    deactivate_68: {
         parameters: {
             query?: never;
             header?: never;
@@ -60374,7 +60979,7 @@ export interface operations {
             };
         };
     };
-    create_108: {
+    create_111: {
         parameters: {
             query?: never;
             header?: never;
@@ -60514,7 +61119,7 @@ export interface operations {
             };
         };
     };
-    getById_112: {
+    getById_115: {
         parameters: {
             query?: never;
             header?: never;
@@ -60545,7 +61150,7 @@ export interface operations {
             };
         };
     };
-    update_115: {
+    update_118: {
         parameters: {
             query?: never;
             header?: never;
@@ -60601,7 +61206,7 @@ export interface operations {
             };
         };
     };
-    create_107: {
+    create_110: {
         parameters: {
             query?: never;
             header?: never;
@@ -60663,7 +61268,7 @@ export interface operations {
             };
         };
     };
-    getById_111: {
+    getById_114: {
         parameters: {
             query?: never;
             header?: never;
@@ -60695,7 +61300,7 @@ export interface operations {
             };
         };
     };
-    update_114: {
+    update_117: {
         parameters: {
             query?: never;
             header?: never;
@@ -60740,7 +61345,7 @@ export interface operations {
             };
         };
     };
-    delete_105: {
+    delete_108: {
         parameters: {
             query?: never;
             header?: never;
@@ -60781,7 +61386,7 @@ export interface operations {
             };
         };
     };
-    create_106: {
+    create_109: {
         parameters: {
             query?: never;
             header?: never;
@@ -60814,7 +61419,7 @@ export interface operations {
             };
         };
     };
-    delete_142: {
+    delete_145: {
         parameters: {
             query?: {
                 /** @description only entries whose log time is before this point in time */
@@ -60839,7 +61444,7 @@ export interface operations {
             };
         };
     };
-    getById_110: {
+    getById_113: {
         parameters: {
             query?: never;
             header?: never;
@@ -60870,7 +61475,7 @@ export interface operations {
             };
         };
     };
-    update_113: {
+    update_116: {
         parameters: {
             query?: never;
             header?: never;
@@ -60965,7 +61570,7 @@ export interface operations {
             };
         };
     };
-    create_125: {
+    create_128: {
         parameters: {
             query?: never;
             header?: never;
@@ -60998,7 +61603,7 @@ export interface operations {
             };
         };
     };
-    getById_130: {
+    getById_133: {
         parameters: {
             query?: never;
             header?: never;
@@ -61030,7 +61635,7 @@ export interface operations {
             };
         };
     };
-    update_133: {
+    update_136: {
         parameters: {
             query?: never;
             header?: never;
@@ -61075,7 +61680,7 @@ export interface operations {
             };
         };
     };
-    delete_120: {
+    delete_123: {
         parameters: {
             query?: never;
             header?: never;
@@ -61116,7 +61721,7 @@ export interface operations {
             };
         };
     };
-    create_124: {
+    create_127: {
         parameters: {
             query?: never;
             header?: never;
@@ -61149,7 +61754,7 @@ export interface operations {
             };
         };
     };
-    getById_129: {
+    getById_132: {
         parameters: {
             query?: never;
             header?: never;
@@ -61181,7 +61786,7 @@ export interface operations {
             };
         };
     };
-    update_132: {
+    update_135: {
         parameters: {
             query?: never;
             header?: never;
@@ -61226,7 +61831,7 @@ export interface operations {
             };
         };
     };
-    delete_119: {
+    delete_122: {
         parameters: {
             query?: never;
             header?: never;
@@ -61465,7 +62070,7 @@ export interface operations {
             };
         };
     };
-    getById_128: {
+    getById_131: {
         parameters: {
             query?: never;
             header?: never;
@@ -61497,7 +62102,7 @@ export interface operations {
             };
         };
     };
-    update_131: {
+    update_134: {
         parameters: {
             query?: never;
             header?: never;
@@ -61585,7 +62190,7 @@ export interface operations {
             };
         };
     };
-    create_123: {
+    create_126: {
         parameters: {
             query?: never;
             header?: never;
@@ -61618,7 +62223,7 @@ export interface operations {
             };
         };
     };
-    getById_127: {
+    getById_130: {
         parameters: {
             query?: never;
             header?: never;
@@ -61650,7 +62255,7 @@ export interface operations {
             };
         };
     };
-    update_130: {
+    update_133: {
         parameters: {
             query?: never;
             header?: never;
@@ -61695,7 +62300,7 @@ export interface operations {
             };
         };
     };
-    delete_118: {
+    delete_121: {
         parameters: {
             query?: never;
             header?: never;
@@ -61779,7 +62384,7 @@ export interface operations {
             };
         };
     };
-    create_122: {
+    create_125: {
         parameters: {
             query?: never;
             header?: never;
@@ -61835,7 +62440,7 @@ export interface operations {
             };
         };
     };
-    getById_126: {
+    getById_129: {
         parameters: {
             query?: never;
             header?: never;
@@ -61867,7 +62472,7 @@ export interface operations {
             };
         };
     };
-    update_129: {
+    update_132: {
         parameters: {
             query?: never;
             header?: never;
@@ -61912,7 +62517,7 @@ export interface operations {
             };
         };
     };
-    delete_117: {
+    delete_120: {
         parameters: {
             query?: never;
             header?: never;
@@ -61953,7 +62558,7 @@ export interface operations {
             };
         };
     };
-    create_121: {
+    create_124: {
         parameters: {
             query?: never;
             header?: never;
@@ -61986,7 +62591,7 @@ export interface operations {
             };
         };
     };
-    getById_125: {
+    getById_128: {
         parameters: {
             query?: never;
             header?: never;
@@ -62018,7 +62623,7 @@ export interface operations {
             };
         };
     };
-    update_128: {
+    update_131: {
         parameters: {
             query?: never;
             header?: never;
@@ -62063,7 +62668,7 @@ export interface operations {
             };
         };
     };
-    delete_116: {
+    delete_119: {
         parameters: {
             query?: never;
             header?: never;
@@ -62153,7 +62758,7 @@ export interface operations {
             };
         };
     };
-    create_120: {
+    create_123: {
         parameters: {
             query?: never;
             header?: never;
@@ -62186,7 +62791,7 @@ export interface operations {
             };
         };
     };
-    getById_124: {
+    getById_127: {
         parameters: {
             query?: never;
             header?: never;
@@ -62218,7 +62823,7 @@ export interface operations {
             };
         };
     };
-    update_127: {
+    update_130: {
         parameters: {
             query?: never;
             header?: never;
@@ -62263,7 +62868,7 @@ export interface operations {
             };
         };
     };
-    delete_115: {
+    delete_118: {
         parameters: {
             query?: never;
             header?: never;
@@ -62324,7 +62929,7 @@ export interface operations {
             };
         };
     };
-    activate_63: {
+    activate_65: {
         parameters: {
             query?: never;
             header?: never;
@@ -62447,7 +63052,7 @@ export interface operations {
             };
         };
     };
-    deactivate_63: {
+    deactivate_65: {
         parameters: {
             query?: never;
             header?: never;
@@ -62889,7 +63494,7 @@ export interface operations {
             };
         };
     };
-    create_119: {
+    create_122: {
         parameters: {
             query?: never;
             header?: never;
@@ -62922,7 +63527,7 @@ export interface operations {
             };
         };
     };
-    getById_123: {
+    getById_126: {
         parameters: {
             query?: never;
             header?: never;
@@ -62954,7 +63559,7 @@ export interface operations {
             };
         };
     };
-    update_126: {
+    update_129: {
         parameters: {
             query?: never;
             header?: never;
@@ -62999,7 +63604,7 @@ export interface operations {
             };
         };
     };
-    delete_114: {
+    delete_117: {
         parameters: {
             query?: never;
             header?: never;
@@ -63040,7 +63645,7 @@ export interface operations {
             };
         };
     };
-    activate_65: {
+    activate_67: {
         parameters: {
             query?: never;
             header?: never;
@@ -63081,7 +63686,7 @@ export interface operations {
             };
         };
     };
-    deactivate_65: {
+    deactivate_67: {
         parameters: {
             query?: never;
             header?: never;
@@ -63619,7 +64224,7 @@ export interface operations {
             };
         };
     };
-    create_118: {
+    create_121: {
         parameters: {
             query?: never;
             header?: never;
@@ -63652,7 +64257,7 @@ export interface operations {
             };
         };
     };
-    getById_122: {
+    getById_125: {
         parameters: {
             query?: never;
             header?: never;
@@ -63684,7 +64289,7 @@ export interface operations {
             };
         };
     };
-    update_125: {
+    update_128: {
         parameters: {
             query?: never;
             header?: never;
@@ -63729,7 +64334,7 @@ export interface operations {
             };
         };
     };
-    delete_113: {
+    delete_116: {
         parameters: {
             query?: never;
             header?: never;
@@ -63770,7 +64375,7 @@ export interface operations {
             };
         };
     };
-    activate_64: {
+    activate_66: {
         parameters: {
             query?: never;
             header?: never;
@@ -63811,7 +64416,7 @@ export interface operations {
             };
         };
     };
-    deactivate_64: {
+    deactivate_66: {
         parameters: {
             query?: never;
             header?: never;
@@ -63872,7 +64477,7 @@ export interface operations {
             };
         };
     };
-    create_117: {
+    create_120: {
         parameters: {
             query?: never;
             header?: never;
@@ -64075,7 +64680,7 @@ export interface operations {
             };
         };
     };
-    getById_121: {
+    getById_124: {
         parameters: {
             query?: never;
             header?: never;
@@ -64107,7 +64712,7 @@ export interface operations {
             };
         };
     };
-    update_124: {
+    update_127: {
         parameters: {
             query?: never;
             header?: never;
@@ -64152,7 +64757,7 @@ export interface operations {
             };
         };
     };
-    delete_112: {
+    delete_115: {
         parameters: {
             query?: never;
             header?: never;
@@ -64193,7 +64798,7 @@ export interface operations {
             };
         };
     };
-    activate_62: {
+    activate_64: {
         parameters: {
             query?: never;
             header?: never;
@@ -64234,7 +64839,7 @@ export interface operations {
             };
         };
     };
-    deactivate_62: {
+    deactivate_64: {
         parameters: {
             query?: never;
             header?: never;
@@ -64275,7 +64880,7 @@ export interface operations {
             };
         };
     };
-    create_116: {
+    create_119: {
         parameters: {
             query?: never;
             header?: never;
@@ -64308,7 +64913,7 @@ export interface operations {
             };
         };
     };
-    getById_120: {
+    getById_123: {
         parameters: {
             query?: never;
             header?: never;
@@ -64340,7 +64945,7 @@ export interface operations {
             };
         };
     };
-    update_123: {
+    update_126: {
         parameters: {
             query?: never;
             header?: never;
@@ -64385,7 +64990,7 @@ export interface operations {
             };
         };
     };
-    delete_111: {
+    delete_114: {
         parameters: {
             query?: never;
             header?: never;
@@ -64426,7 +65031,7 @@ export interface operations {
             };
         };
     };
-    activate_61: {
+    activate_63: {
         parameters: {
             query?: never;
             header?: never;
@@ -64489,7 +65094,7 @@ export interface operations {
             };
         };
     };
-    deactivate_61: {
+    deactivate_63: {
         parameters: {
             query?: never;
             header?: never;
@@ -64662,7 +65267,7 @@ export interface operations {
             };
         };
     };
-    getById_167: {
+    getById_170: {
         parameters: {
             query?: never;
             header?: never;
@@ -64814,7 +65419,7 @@ export interface operations {
             };
         };
     };
-    create_115: {
+    create_118: {
         parameters: {
             query?: never;
             header?: never;
@@ -64847,7 +65452,7 @@ export interface operations {
             };
         };
     };
-    getById_119: {
+    getById_122: {
         parameters: {
             query?: never;
             header?: never;
@@ -64879,7 +65484,7 @@ export interface operations {
             };
         };
     };
-    update_122: {
+    update_125: {
         parameters: {
             query?: never;
             header?: never;
@@ -64924,7 +65529,7 @@ export interface operations {
             };
         };
     };
-    delete_110: {
+    delete_113: {
         parameters: {
             query?: never;
             header?: never;
@@ -64965,7 +65570,7 @@ export interface operations {
             };
         };
     };
-    activate_60: {
+    activate_62: {
         parameters: {
             query?: never;
             header?: never;
@@ -65022,7 +65627,7 @@ export interface operations {
             };
         };
     };
-    deactivate_60: {
+    deactivate_62: {
         parameters: {
             query?: never;
             header?: never;
@@ -67456,7 +68061,7 @@ export interface operations {
             };
         };
     };
-    create_105: {
+    create_108: {
         parameters: {
             query?: never;
             header?: never;
@@ -67489,7 +68094,7 @@ export interface operations {
             };
         };
     };
-    getById_109: {
+    getById_112: {
         parameters: {
             query?: never;
             header?: never;
@@ -67521,7 +68126,7 @@ export interface operations {
             };
         };
     };
-    update_112: {
+    update_115: {
         parameters: {
             query?: never;
             header?: never;
@@ -67566,7 +68171,7 @@ export interface operations {
             };
         };
     };
-    delete_104: {
+    delete_107: {
         parameters: {
             query?: never;
             header?: never;
@@ -67607,7 +68212,7 @@ export interface operations {
             };
         };
     };
-    activate_57: {
+    activate_59: {
         parameters: {
             query?: never;
             header?: never;
@@ -67648,7 +68253,7 @@ export interface operations {
             };
         };
     };
-    deactivate_57: {
+    deactivate_59: {
         parameters: {
             query?: never;
             header?: never;
@@ -68190,7 +68795,7 @@ export interface operations {
             };
         };
     };
-    getById_108: {
+    getById_111: {
         parameters: {
             query?: never;
             header?: never;
@@ -68222,7 +68827,7 @@ export interface operations {
             };
         };
     };
-    update_111: {
+    update_114: {
         parameters: {
             query?: never;
             header?: never;
@@ -68267,7 +68872,7 @@ export interface operations {
             };
         };
     };
-    delete_103: {
+    delete_106: {
         parameters: {
             query?: never;
             header?: never;
@@ -68343,7 +68948,7 @@ export interface operations {
             };
         };
     };
-    activate_56: {
+    activate_58: {
         parameters: {
             query?: never;
             header?: never;
@@ -68863,7 +69468,7 @@ export interface operations {
             };
         };
     };
-    deactivate_56: {
+    deactivate_58: {
         parameters: {
             query?: never;
             header?: never;
@@ -69719,7 +70324,7 @@ export interface operations {
             };
         };
     };
-    getById_164: {
+    getById_167: {
         parameters: {
             query?: never;
             header?: never;
@@ -74107,7 +74712,7 @@ export interface operations {
                     "application/json": components["schemas"]["erp-bank-BankConnectionDto"];
                 };
             };
-            /** @description Bankverbindung ist der Schnittstelle nicht bekannt oder nicht mit dem angemeldeten Benutzer verknüpft */
+            /** @description Bank connection is unknown to the interface or not linked to the logged-in user */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -74142,7 +74747,7 @@ export interface operations {
             };
         };
     };
-    getById_163: {
+    getById_166: {
         parameters: {
             query?: never;
             header?: never;
@@ -75328,7 +75933,7 @@ export interface operations {
             };
         };
     };
-    getById_162: {
+    getById_165: {
         parameters: {
             query?: never;
             header?: never;
@@ -76798,7 +77403,7 @@ export interface operations {
             };
         };
     };
-    getById_161: {
+    getById_164: {
         parameters: {
             query?: never;
             header?: never;
@@ -76863,7 +77468,7 @@ export interface operations {
             };
         };
     };
-    getById_107: {
+    getById_110: {
         parameters: {
             query?: never;
             header?: never;
@@ -76895,7 +77500,7 @@ export interface operations {
             };
         };
     };
-    update_110: {
+    update_113: {
         parameters: {
             query?: never;
             header?: never;
@@ -76940,7 +77545,7 @@ export interface operations {
             };
         };
     };
-    delete_102: {
+    delete_105: {
         parameters: {
             query?: never;
             header?: never;
@@ -79274,7 +79879,7 @@ export interface operations {
             };
         };
     };
-    getById_106: {
+    getById_109: {
         parameters: {
             query?: never;
             header?: never;
@@ -79306,7 +79911,7 @@ export interface operations {
             };
         };
     };
-    update_109: {
+    update_112: {
         parameters: {
             query?: never;
             header?: never;
@@ -79351,7 +79956,7 @@ export interface operations {
             };
         };
     };
-    delete_101: {
+    delete_104: {
         parameters: {
             query?: never;
             header?: never;
@@ -81120,7 +81725,7 @@ export interface operations {
             };
         };
     };
-    getById_105: {
+    getById_108: {
         parameters: {
             query?: never;
             header?: never;
@@ -81152,7 +81757,7 @@ export interface operations {
             };
         };
     };
-    update_108: {
+    update_111: {
         parameters: {
             query?: never;
             header?: never;
@@ -81197,7 +81802,7 @@ export interface operations {
             };
         };
     };
-    delete_100: {
+    delete_103: {
         parameters: {
             query?: never;
             header?: never;
@@ -82830,7 +83435,493 @@ export interface operations {
             };
         };
     };
-    create_104: {
+    getKeys_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-CarrierInitializerKey"][];
+                };
+            };
+        };
+    };
+    create_107: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-carrier-CarrierType"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_107: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_110: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-carrier-CarrierType"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_102: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    activate_57: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_57: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_106: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-carrier-Carrier"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_106: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_109: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-carrier-Carrier"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_101: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    activate_56: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_56: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_105: {
         parameters: {
             query?: never;
             header?: never;
@@ -82863,7 +83954,7 @@ export interface operations {
             };
         };
     };
-    getById_104: {
+    getById_105: {
         parameters: {
             query?: never;
             header?: never;
@@ -82895,7 +83986,7 @@ export interface operations {
             };
         };
     };
-    update_107: {
+    update_108: {
         parameters: {
             query?: never;
             header?: never;
@@ -82940,7 +84031,7 @@ export interface operations {
             };
         };
     };
-    delete_99: {
+    delete_100: {
         parameters: {
             query?: never;
             header?: never;
@@ -83443,6 +84534,294 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    create_104: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    getById_104: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
+                };
+            };
+            /** @description Resource with given ID was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    update_107: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
+            };
+        };
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    delete_99: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description an identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description unable to delete Resource, due to constraints, existing references or internal state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    updateParcel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Shipment-ID */
+                id: number;
+                /** @description Parcel-ID */
+                parcelId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipmentParcel"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipmentParcel"];
+                };
+            };
+        };
+    };
+    printParcel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description shipment id */
+                id: number;
+                /** @description parcelId */
+                parcelId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-output-OutputRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    requestLabel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipmentLabelRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
+                };
+            };
+        };
+    };
+    updateWithRequestLabel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Shipment-ID */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
+                };
+            };
+        };
+    };
+    validate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
         };
@@ -84374,7 +85753,7 @@ export interface operations {
             };
         };
     };
-    getById_154: {
+    getById_157: {
         parameters: {
             query?: never;
             header?: never;
@@ -84960,7 +86339,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["erp-spi-CreateShipmentResponse"];
+                    "*/*": components["schemas"]["erp-document-CreateDocumentShipmentResponse"];
                 };
             };
         };
@@ -85435,6 +86814,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["erp-document-DocumentTypeState"];
+                };
+            };
+        };
+    };
+    getPriceRequestResponses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                documentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-PriceRequestResponse"][];
                 };
             };
         };
@@ -86821,7 +88222,7 @@ export interface operations {
             };
         };
     };
-    getById_165: {
+    getById_168: {
         parameters: {
             query?: never;
             header?: never;
@@ -87617,7 +89018,7 @@ export interface operations {
             };
         };
     };
-    getById_160: {
+    getById_163: {
         parameters: {
             query?: never;
             header?: never;
@@ -87649,7 +89050,7 @@ export interface operations {
             };
         };
     };
-    delete_144: {
+    delete_147: {
         parameters: {
             query?: never;
             header?: never;
@@ -88327,7 +89728,7 @@ export interface operations {
             };
         };
     };
-    getById_159: {
+    getById_162: {
         parameters: {
             query?: never;
             header?: never;
@@ -88427,7 +89828,7 @@ export interface operations {
             };
         };
     };
-    getById_157: {
+    getById_160: {
         parameters: {
             query?: never;
             header?: never;
@@ -88991,7 +90392,7 @@ export interface operations {
             };
         };
     };
-    getById_158: {
+    getById_161: {
         parameters: {
             query?: never;
             header?: never;
@@ -89395,7 +90796,7 @@ export interface operations {
             };
         };
     };
-    getById_156: {
+    getById_159: {
         parameters: {
             query?: never;
             header?: never;
@@ -94362,6 +95763,7 @@ export interface operations {
                 productGroupId?: null;
                 quantity?: null;
                 salesChannelId?: null;
+                subListingId?: null;
                 supplierGroupId?: null;
             };
             header?: never;
@@ -94638,6 +96040,7 @@ export interface operations {
                 productGroupId?: null;
                 quantity?: null;
                 salesChannelId?: null;
+                subListingId?: null;
                 supplierGroupId?: null;
             };
             header?: never;
@@ -100128,7 +101531,7 @@ export interface operations {
             };
         };
     };
-    activate_77: {
+    activate_79: {
         parameters: {
             query?: never;
             header?: never;
@@ -100174,7 +101577,7 @@ export interface operations {
             };
         };
     };
-    deactivate_77: {
+    deactivate_79: {
         parameters: {
             query?: never;
             header?: never;
@@ -100342,6 +101745,8 @@ export interface operations {
     downloadFile: {
         parameters: {
             query: {
+                /** @description contentType */
+                contentType?: string;
                 /** @description disposition */
                 disposition: string;
                 /** @description storageHandle */
@@ -100562,7 +101967,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-carrier-Carrier"];
+                "application/json": components["schemas"]["erp-carrier-Carrier"];
             };
         };
         responses: {
@@ -100572,7 +101977,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-Carrier"];
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
                 };
             };
             /** @description Resource was not valid to process */
@@ -100601,7 +102006,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-VdiInitializerKey"][];
+                    "application/json": components["schemas"]["erp-carrier-CarrierInitializerKey"][];
                 };
             };
         };
@@ -100615,7 +102020,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-carrier-CarrierType"];
+                "application/json": components["schemas"]["erp-carrier-CarrierType"];
             };
         };
         responses: {
@@ -100625,7 +102030,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-carrier-CarrierType"];
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
                 };
             };
             /** @description Resource was not valid to process */
@@ -100657,7 +102062,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-carrier-CarrierType"];
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
                 };
             };
             /** @description Resource with given ID was not found */
@@ -100683,7 +102088,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-carrier-CarrierType"];
+                "application/json": components["schemas"]["erp-carrier-CarrierType"];
             };
         };
         responses: {
@@ -100693,7 +102098,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-carrier-CarrierType"];
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
                 };
             };
             /** @description Resource was not found */
@@ -100775,7 +102180,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-carrier-CarrierType"];
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
                 };
             };
             /** @description Resource was not found */
@@ -100816,7 +102221,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-carrier-CarrierType"];
+                    "*/*": components["schemas"]["erp-carrier-CarrierType"];
                 };
             };
             /** @description Resource was not found */
@@ -100839,32 +102244,6 @@ export interface operations {
             };
         };
     };
-    updateParameter: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description carrierId */
-                carrierId: number;
-                key: "APP" | "NONE";
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["vds-unknownmodule-CarrierParameterType"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     getById_91: {
         parameters: {
             query?: never;
@@ -100883,7 +102262,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-Carrier"];
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
                 };
             };
             /** @description Resource with given ID was not found */
@@ -100909,7 +102288,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-carrier-Carrier"];
+                "application/json": components["schemas"]["erp-carrier-Carrier"];
             };
         };
         responses: {
@@ -100919,7 +102298,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-Carrier"];
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
                 };
             };
             /** @description Resource was not found */
@@ -101001,7 +102380,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-Carrier"];
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
                 };
             };
             /** @description Resource was not found */
@@ -101042,7 +102421,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["vds-carrier-Carrier"];
+                    "application/json": components["schemas"]["erp-carrier-Carrier"];
                 };
             };
             /** @description Resource was not found */
@@ -101074,7 +102453,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-Shipment"];
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
             };
         };
         responses: {
@@ -101084,7 +102463,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
             /** @description Resource was not valid to process */
@@ -101116,7 +102495,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
             /** @description Resource with given ID was not found */
@@ -101142,7 +102521,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-Shipment"];
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
             };
         };
         responses: {
@@ -101152,7 +102531,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
             /** @description Resource was not found */
@@ -101221,16 +102600,16 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Shipment identifier. */
+                /** @description Shipment-ID */
                 id: number;
-                /** @description Parcel identifier. */
+                /** @description Parcel-ID */
                 parcelId: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-Parcel"];
+                "application/json": components["schemas"]["erp-document-DocumentShipmentParcel"];
             };
         };
         responses: {
@@ -101240,7 +102619,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Parcel"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipmentParcel"];
                 };
             };
         };
@@ -101285,7 +102664,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-PrintLabelRequest"];
+                "application/json": components["schemas"]["erp-document-DocumentShipmentLabelRequest"];
             };
         };
         responses: {
@@ -101295,7 +102674,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
         };
@@ -101305,14 +102684,14 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description Unique identifier. */
+                /** @description Shipment-ID */
                 id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-Shipment"];
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
             };
         };
         responses: {
@@ -101322,7 +102701,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
         };
@@ -101338,7 +102717,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-Shipment"];
+                "application/json": components["schemas"]["erp-document-DocumentShipment"];
             };
         };
         responses: {
@@ -101348,7 +102727,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["vds-shipment-Shipment"];
+                    "*/*": components["schemas"]["erp-document-DocumentShipment"];
                 };
             };
         };
@@ -102069,7 +103448,7 @@ export interface operations {
             };
         };
     };
-    getById_155: {
+    getById_158: {
         parameters: {
             query?: never;
             header?: never;
@@ -102144,7 +103523,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["erp-spi-VdsParcel"];
+                    "application/json": components["schemas"]["erp-document-DocumentShipmentParcel"];
                 };
             };
         };
@@ -109605,6 +110984,29 @@ export interface operations {
             };
         };
     };
+    webhook_document_customer_offer_price_request_to_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     webhook_document_customer_offer_publish: {
         parameters: {
             query?: never;
@@ -115585,7 +116987,53 @@ export interface operations {
             };
         };
     };
+    webhook_document_supplier_credit_note_with_stock_create_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     webhook_document_supplier_credit_note_with_stock_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_document_supplier_credit_note_with_stock_delete_draft: {
         parameters: {
             query?: never;
             header?: never;
@@ -115678,6 +117126,29 @@ export interface operations {
         };
     };
     webhook_document_supplier_credit_note_with_stock_editing_accepted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_document_supplier_credit_note_with_stock_editing_draft: {
         parameters: {
             query?: never;
             header?: never;
@@ -116114,7 +117585,53 @@ export interface operations {
             };
         };
     };
+    webhook_document_supplier_credit_note_without_stock_create_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     webhook_document_supplier_credit_note_without_stock_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_document_supplier_credit_note_without_stock_delete_draft: {
         parameters: {
             query?: never;
             header?: never;
@@ -116207,6 +117724,29 @@ export interface operations {
         };
     };
     webhook_document_supplier_credit_note_without_stock_editing_accepted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_document_supplier_credit_note_without_stock_editing_draft: {
         parameters: {
             query?: never;
             header?: never;
@@ -120829,6 +122369,29 @@ export interface operations {
             };
         };
     };
+    webhook_document_supplier_price_request_offer_to_price_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["common-system-WebhookEntityPayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     webhook_document_supplier_price_request_publish: {
         parameters: {
             query?: never;
@@ -121680,6 +123243,75 @@ export interface operations {
             };
         };
     };
+    webhook_recommended_retail_price_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["erp-product-ArticleAppMessagePayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_recommended_retail_price_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["erp-product-ArticleAppMessagePayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_recommended_retail_price_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Webhook payload */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["erp-product-ArticleAppMessagePayload"];
+            };
+        };
+        responses: {
+            /** @description Webhook received */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     webhook_sales_channel_create: {
         parameters: {
             query?: never;
@@ -121828,7 +123460,7 @@ export interface operations {
         /** @description Webhook payload */
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["vds-shipment-ShipmentAppMessagePayload"];
+                "application/json": components["schemas"]["erp-document-DocumentShipmentAppMessagePayload"];
             };
         };
         responses: {

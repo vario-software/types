@@ -5,27 +5,27 @@
 ### Attributes:
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
-|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details zur aktuellen Workflow-Instanz|Yes|
-|_Map<string,object>_|availableInput|Verfügbare Eingabedaten|No|
+|_Map<string,object>_|availableInput|Available input data|No|
+|[WorkflowInstanceDetails](types.md#workflowinstancedetails)|instanceDetails|Details of the current workflow instance|Yes|
+|_Map<string,object>_|parameters|Parameters for use in the script|No|
 |[ScriptingServiceList](services.md#scriptingservicelist)|services|Services|Yes|
-|_Map<string,object>_|parameters|Parameter zur Verwendung im Skript|No|
 
 
 
 ## WorkItemScriptAction
 
-Führt die gewünschten Aktionen des Workflow-Elements aus
+Executes the desired actions of the workflow element
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 
 ## WorkItemScriptGuard
 
-Definiert, ob die Skript-Methode "action" ausgeführt werden soll
+Defines whether the script method "action" should be executed
 
 _Return type:_ _boolean_
 
@@ -33,28 +33,28 @@ _The callback may be declared `async`; the returned promise is awaited before pr
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 
 ## WorkItemScriptPrepare
 
-Variablen für die C-Unit-Queries füllen. Wird vor "guard" und "action" ausgeführt
+Fills the variables for the C-Unit queries. Executed before "guard" and "action"
 
 _The callback may be declared `async`; the returned promise is awaited before processing continues._
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
-|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow-Skript-Kontext|Yes|
+|[WorkflowScriptingContext](#workflowscriptingcontext)|ctx|Workflow script context|Yes|
 
 ## Instance: workItem
 ### Description
-Ausführung von Aktionen innerhalb eines Workflows
+Execution of actions within a workflow
 
 ### Methods
 
 _**setPrepare**_
 
-Setter für Callback "prepare"
+Setter for callback "prepare"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -63,7 +63,7 @@ Setter für Callback "prepare"
 
 _**setGuard**_
 
-Setter für Callback "guard"
+Setter for callback "guard"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
@@ -72,7 +72,7 @@ Setter für Callback "guard"
 
 _**setAction**_
 
-Setter für Callback "action"
+Setter for callback "action"
 
 | Datatype | Name | Description | Required |
 | :------- | :--: | :---------- | :------- |
