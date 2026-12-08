@@ -44101,6 +44101,11 @@ export interface components {
             /** @description Is the content filled? */
             readonly initialized?: boolean;
             /**
+             * @description The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.
+             * @default false
+             */
+            notTransferableIntoFurtherDocuments: boolean;
+            /**
              * @description position relative to the product line OR Document. For usage within text-line, this position is irrelevant
              * @default HEADER_TEXT
              * @enum {string}
@@ -44702,10 +44707,17 @@ export interface components {
             /** @description text content */
             content?: string;
             /**
+             * @description The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.
+             * @default false
+             */
+            notTransferableIntoFurtherDocuments: boolean;
+            /**
              * @description header or footer text
              * @enum {string}
              */
             textPosition?: "HEADER_TEXT" | "FOOTER_TEXT";
+            /** @description Does this text remain after transfer into a subsequent document? If not set, it does not. */
+            transferableIntoSubsequentDocuments?: boolean;
         };
         /** @description Returnable lines. */
         "erp-document-ReturnableLine": {
@@ -50378,6 +50390,11 @@ export interface components {
             label: string;
             /** @description Texts in the offered languages. */
             languageSpecificContents?: components["schemas"]["erp-texttemplates-LocalizedTextTemplateContent"][];
+            /**
+             * @description The generated DocumentText appears in the document it is inserted or resolved in, but is not transferred into any further successor document.
+             * @default false
+             */
+            notTransferableIntoFurtherDocuments: boolean;
             /**
              * @description Generated DocumentText position.
              * @enum {string}

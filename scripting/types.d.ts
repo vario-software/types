@@ -8206,6 +8206,11 @@ export interface DocumentText {
     readonly "initialized": boolean | null;
 
     /**
+     * The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.
+     */
+    "notTransferableIntoFurtherDocuments": boolean;
+
+    /**
      * position relative to the product line OR Document. For usage within text-line, this position is irrelevant
      */
     "textPosition": TextPosition | null;
@@ -12485,9 +12490,19 @@ export interface RequestDocumentText {
     "content": string | null;
 
     /**
+     * The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.
+     */
+    "notTransferableIntoFurtherDocuments": boolean;
+
+    /**
      * header or footer text
      */
     "textPosition": TextPosition | null;
+
+    /**
+     * Does this text remain after transfer into a subsequent document? If not set, it does not.
+     */
+    "transferableIntoSubsequentDocuments": boolean | null;
 }
 
 export const enum ReturnCategory {
@@ -14881,6 +14896,11 @@ export interface TextTemplate {
      * Texts in the offered languages.
      */
     "languageSpecificContents": Array<LocalizedTextTemplateContent> | null;
+
+    /**
+     * The generated DocumentText appears in the document it is inserted or resolved in, but is not transferred into any further successor document.
+     */
+    "notTransferableIntoFurtherDocuments": boolean;
 
     /**
      * Generated DocumentText position.

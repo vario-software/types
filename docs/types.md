@@ -2842,6 +2842,7 @@ True when the receipt is paid.
 |[Long](#long)|id|Unique identifier of the Object|No|
 |[MetaInfo](#metainfo)|info|MetaInformations for this Object|Yes|
 |_boolean_|initialized|Is the content filled?|Yes|
+|_boolean_|notTransferableIntoFurtherDocuments|The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.|No|
 |[TextPosition](#textposition)|textPosition|position relative to the product line OR Document. For usage within text-line, this position is irrelevant|No|
 |[ApiObjectReference](#apiobjectreference)|textTemplateRef|Text template.|No|
 |_boolean_|transferableIntoSubsequentDocuments|Does this text remain after transfer into a subsequent document|No|
@@ -4913,7 +4914,9 @@ Appends the content to the content written so far, followed by a line break
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
 |_string_|content|text content|No|
+|_boolean_|notTransferableIntoFurtherDocuments|The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document.|No|
 |[TextPosition](#textposition)|textPosition|header or footer text|No|
+|_boolean_|transferableIntoSubsequentDocuments|Does this text remain after transfer into a subsequent document? If not set, it does not.|No|
 
 
 
@@ -6484,6 +6487,7 @@ Filter details for task output.
 |[MetaInfo](#metainfo)|info|MetaInformations for this Object|Yes|
 |_string_|label|Text template label.|No|
 |Array<[LocalizedTextTemplateContent](#localizedtexttemplatecontent)>|languageSpecificContents|Texts in the offered languages.|No|
+|_boolean_|notTransferableIntoFurtherDocuments|The generated DocumentText appears in the document it is inserted or resolved in, but is not transferred into any further successor document.|No|
 |[TextPosition](#textposition)|position|Generated DocumentText position.|No|
 |_boolean_|resolveContentInFollowUpDocument|Should the text template content only be resolved when the document is transferred?|No|
 |[ApiObjectReference](#apiobjectreference)|salesChannelRef|Sales channel.|No|
