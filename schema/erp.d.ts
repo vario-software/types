@@ -35548,6 +35548,8 @@ export interface components {
         "common-data_import-CreateMultiPartOrderedRuleSetRequest": {
             /** @description File used for the import (including file extension). */
             fileName?: string;
+            /** @description If this import run is erroneous, the multi-part import does not start any further step. */
+            haltOnError?: boolean;
             /** @description Import name. */
             label?: string;
             ruleSet?: components["schemas"]["common-data_import-ImportMappingRuleSet"];
@@ -35890,6 +35892,8 @@ export interface components {
         "common-data_import-MultiPartImportOrderedRuleSet": {
             /** @description File used for the import. */
             fileName?: string;
+            /** @description If this import run is erroneous, the multi-part import does not start any further step. */
+            haltOnError?: boolean;
             /** @description Unique identifier of the Object */
             id?: string;
             importMappingRuleSetRef?: components["schemas"]["core-api-ApiObjectReference"];
@@ -35914,6 +35918,8 @@ export interface components {
         "common-data_import-MultiPartImportOrderedRuleSetExtensive": {
             /** @description File used for the import. */
             fileName?: string;
+            /** @description If this import run is erroneous, the multi-part import does not start any further step. */
+            haltOnError?: boolean;
             /** @description Unique identifier of the Object */
             id?: string;
             importRun?: components["schemas"]["common-data_import-DataImportRun"];
@@ -36096,6 +36102,8 @@ export interface components {
         "common-data_import-UpdateMultiPartOrderedRuleSetRequest": {
             /** @description File used for the import (including file extension). */
             fileName?: string;
+            /** @description If this import run is erroneous, the multi-part import does not start any further step. */
+            haltOnError?: boolean;
             /** @description MultiPartImportOrderedRuleSet identifier. */
             id?: string;
             /** @description Import name. */
