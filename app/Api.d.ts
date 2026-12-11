@@ -26,6 +26,10 @@ type SuccessResponse<Op> =
   Op extends { responses: { 201: { content: { '*/*': infer R } } } } ? R :
   Op extends { responses: { 200: { content: { 'application/*': infer R } } } } ? R :
   Op extends { responses: { 201: { content: { 'application/*': infer R } } } } ? R :
+  Op extends { responses: { 200: { content: { 'text/plain;charset=UTF-8': unknown } } } } ? string :
+  // Api.getData() returns null for an empty response body
+  Op extends { responses: { 200: { content?: never } } } ? null :
+  Op extends { responses: { 201: { content?: never } } } ? null :
   never;
 
 type PathParams<Op> =
@@ -46,23 +50,33 @@ type RequestBody<Op> =
   Op extends { requestBody?: { content: { 'application/json': infer B } } } ? B :
   any;
 
-// Operation with a JSON success response – matches the same cases as SuccessResponse,
+// PATCH merges the body into the stored object: nested objects may be partial, null clears a field.
+// List entries are matched by id (an entry without a known id is dropped), lists of values are replaced.
+type PatchBody<T> =
+  T extends readonly (infer E)[]
+    ? (E extends object ? ('id' extends keyof E ? PatchBody<E> & { id: NonNullable<E['id']> } : E) : E)[]
+    : T extends object ? { [K in keyof T]?: PatchBody<T[K]> | null } : T;
+
+// Operation with a typed success response – matches the same cases as SuccessResponse,
 // but as a single structural check without infer to keep the per-path cost low on large schemas
-type JsonSuccessOperation = {
+type SuccessOperation = {
   responses:
     | { 200: { content: { 'application/json': unknown } } }
     | { 201: { content: { 'application/json': unknown } } }
     | { 200: { content: { '*/*': unknown } } }
     | { 201: { content: { '*/*': unknown } } }
     | { 200: { content: { 'application/*': unknown } } }
-    | { 201: { content: { 'application/*': unknown } } };
+    | { 201: { content: { 'application/*': unknown } } }
+    | { 200: { content: { 'text/plain;charset=UTF-8': unknown } } }
+    | { 200: { content?: never } }
+    | { 201: { content?: never } };
 };
 
-type JsonSuccessMethod<M extends string> = { [K in M]: JsonSuccessOperation };
+type SuccessMethod<M extends string> = { [K in M]: SuccessOperation };
 
 type MethodEndpoints<Paths, M extends string> = {
   [P in keyof Paths as
-    Paths[P] extends JsonSuccessMethod<M> ? ConvertPath<P & string> : never
+    Paths[P] extends SuccessMethod<M> ? ConvertPath<P & string> : never
   ]: GetOperation<Paths[P], M>;
 };
 
@@ -71,6 +85,7 @@ type MethodEndpoints<Paths, M extends string> = {
 type GetEndpoints<Paths> = MethodEndpoints<Paths, 'get'>;
 type PostEndpoints<Paths> = MethodEndpoints<Paths, 'post'>;
 type PutEndpoints<Paths> = MethodEndpoints<Paths, 'put'>;
+type PatchEndpoints<Paths> = MethodEndpoints<Paths, 'patch'>;
 type DeleteEndpoints<Paths> = MethodEndpoints<Paths, 'delete'>;
 
 // -- Direct O(1) lookup types (via ReversePath, no mapped type iteration) --
@@ -87,7 +102,9 @@ type DirectPathParams<Paths, P extends string> =
       : PathParams<GetOperation<Def, 'get'>> extends Record<string, never>
         ? PathParams<GetOperation<Def, 'post'>> extends Record<string, never>
           ? PathParams<GetOperation<Def, 'put'>> extends Record<string, never>
-            ? PathParams<GetOperation<Def, 'delete'>>
+            ? PathParams<GetOperation<Def, 'patch'>> extends Record<string, never>
+              ? PathParams<GetOperation<Def, 'delete'>>
+              : PathParams<GetOperation<Def, 'patch'>>
             : PathParams<GetOperation<Def, 'put'>>
           : PathParams<GetOperation<Def, 'post'>>
         : PathParams<GetOperation<Def, 'get'>>
@@ -106,6 +123,12 @@ type DirectRequestBody<Paths, P extends string> =
         : any
     : any;
 
+// Own body type for PATCH, otherwise the partial body would also be accepted for POST and PUT
+type DirectPatchBody<Paths, P extends string> =
+  PatchBody<ExtractBody<DirectOperation<Paths, P, 'patch'>>> extends infer B
+    ? [B] extends [never] ? any : B | string
+    : any;
+
 type DirectMethods<Paths, P extends string> =
   DirectLookup<Paths, P> extends infer Def
     ? [Def] extends [never] ? string
@@ -121,7 +144,9 @@ type DirectQueryParams<Paths, P extends string> =
       : QueryParams<GetOperation<Def, 'get'>> extends Record<string, never>
         ? QueryParams<GetOperation<Def, 'post'>> extends Record<string, never>
           ? QueryParams<GetOperation<Def, 'put'>> extends Record<string, never>
-            ? QueryParams<GetOperation<Def, 'delete'>>
+            ? QueryParams<GetOperation<Def, 'patch'>> extends Record<string, never>
+              ? QueryParams<GetOperation<Def, 'delete'>>
+              : QueryParams<GetOperation<Def, 'patch'>>
             : QueryParams<GetOperation<Def, 'put'>>
           : QueryParams<GetOperation<Def, 'post'>>
         : QueryParams<GetOperation<Def, 'get'>>
@@ -153,6 +178,15 @@ type GenericPutOptions<Paths, P extends string> = ErpBaseOptions & {
   /** @deprecated Not appended to the URL, use `query` instead. */
   params?: QueryParams<DirectOperation<Paths, P, 'put'>>;
   body?: DirectRequestBody<Paths, P>;
+};
+
+type GenericPatchOptions<Paths, P extends string> = ErpBaseOptions & {
+  method: 'PATCH';
+  pathParams?: DirectPathParams<Paths, P>;
+  query?: QueryOption<QueryParams<DirectOperation<Paths, P, 'patch'>>>;
+  /** @deprecated Not appended to the URL, use `query` instead. */
+  params?: QueryParams<DirectOperation<Paths, P, 'patch'>>;
+  body?: DirectPatchBody<Paths, P>;
 };
 
 type GenericDeleteOptions<Paths, P extends string> = ErpBaseOptions & {
@@ -190,6 +224,10 @@ export interface ErpBaseOptions
   followRedirects?: boolean;
   headers?: Record<string, string>;
   executeAsAppUser?: boolean;
+  /** Request body as stream, e.g. a `form-data` instance. A function is called for every attempt. */
+  formData?: import('stream').Readable | (() => import('stream').Readable);
+  /** Request body as stream. A function is called for every attempt. */
+  inputStream?: import('stream').Readable | (() => import('stream').Readable);
 }
 
 export interface TypedErpApiFetch<Paths = Record<string, any>>
@@ -230,6 +268,18 @@ export interface TypedErpApiFetch<Paths = Record<string, any>>
     },
   ): Promise<ErpFetchResponse<SuccessResponse<DirectOperation<Paths, P & string, 'put'>>>>;
 
+  <P extends keyof PatchEndpoints<Paths>>(
+    path: P,
+    options: ErpBaseOptions & {
+      method: 'PATCH';
+      pathParams?: PathParams<DirectOperation<Paths, P & string, 'patch'>>;
+      query?: QueryOption<QueryParams<DirectOperation<Paths, P & string, 'patch'>>>;
+      /** @deprecated Not appended to the URL, use `query` instead. */
+      params?: QueryParams<DirectOperation<Paths, P & string, 'patch'>>;
+      body?: PatchBody<RequestBody<DirectOperation<Paths, P & string, 'patch'>>> | string;
+    },
+  ): Promise<ErpFetchResponse<SuccessResponse<DirectOperation<Paths, P & string, 'patch'>>>>;
+
   <P extends keyof DeleteEndpoints<Paths>>(
     path: P,
     options: ErpBaseOptions & {
@@ -256,6 +306,7 @@ export interface TypedErpApiFetch<Paths = Record<string, any>>
   <P extends string>(path: P, options: GenericGetOptions<Paths, P>): Promise<ErpFetchResponse<any>>;
   <P extends string>(path: P, options: GenericPostOptions<Paths, P>): Promise<ErpFetchResponse<any>>;
   <P extends string>(path: P, options: GenericPutOptions<Paths, P>): Promise<ErpFetchResponse<any>>;
+  <P extends string>(path: P, options: GenericPatchOptions<Paths, P>): Promise<ErpFetchResponse<any>>;
   <P extends string>(path: P, options: GenericDeleteOptions<Paths, P>): Promise<ErpFetchResponse<any>>;
 
   // Fallback (no method specified)
@@ -284,12 +335,14 @@ export interface TypedPathCallable<Paths, R>
   <P extends keyof GetEndpoints<Paths>>(path: P, options?: GenericFallbackOptions<Paths, P & string>): Promise<R>;
   <P extends keyof PostEndpoints<Paths>>(path: P, options?: GenericFallbackOptions<Paths, P & string>): Promise<R>;
   <P extends keyof PutEndpoints<Paths>>(path: P, options?: GenericFallbackOptions<Paths, P & string>): Promise<R>;
+  <P extends keyof PatchEndpoints<Paths>>(path: P, options?: GenericFallbackOptions<Paths, P & string>): Promise<R>;
   <P extends keyof DeleteEndpoints<Paths>>(path: P, options?: GenericFallbackOptions<Paths, P & string>): Promise<R>;
 
   // Generic per-method overloads (typed params/body per method)
   <P extends string>(path: P, options: GenericGetOptions<Paths, P>): Promise<R>;
   <P extends string>(path: P, options: GenericPostOptions<Paths, P>): Promise<R>;
   <P extends string>(path: P, options: GenericPutOptions<Paths, P>): Promise<R>;
+  <P extends string>(path: P, options: GenericPatchOptions<Paths, P>): Promise<R>;
   <P extends string>(path: P, options: GenericDeleteOptions<Paths, P>): Promise<R>;
 
   // Fallback (no method specified)

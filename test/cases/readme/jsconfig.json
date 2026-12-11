@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "types": ["@vario-software/types"]
+  },
+  "exclude": [
+    "**/node_modules"
+  ]
+}

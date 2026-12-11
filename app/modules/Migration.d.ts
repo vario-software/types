@@ -1,7 +1,17 @@
 import type { TypedApiStatic } from '../Api';
 import type { components } from '../../schema/erp';
 
-export type MigrationRecord = components["schemas"]["common-api-AppMigration"];
+// Not part of the public ERP schema, so declared here (same shape as common-api-AppMigration)
+export type MigrationRecord = {
+  appIdentifier: string;
+  readonly custom?: Record<string, never>;
+  executedAt: string;
+  id?: string;
+  identifier: string;
+  info?: components["schemas"]["core-api-MetaInfo"];
+  note?: string;
+  version?: string;
+};
 
 export declare class Migration
 {

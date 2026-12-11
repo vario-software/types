@@ -1,6 +1,6 @@
 {
   "name": "@vario-software/types",
-  "version": "2026.47.3",
+  "version": "2026.47.4",
   "description": "TypeScript type definitions for the VARIO Cloud platform: REST API schemas, app framework contexts and scripting interfaces. Provides type checking, autocompletion and IntelliSense in TypeScript and JavaScript projects.",
   "homepage": "https://developer.vario-software.de/",
   "bugs": "https://developer.vario-software.de/help-support",
@@ -13,6 +13,9 @@
   "types": "./index.d.ts",
   "dependencies": {
     "@types/express": "^5.0.6"
+  },
+  "scripts": {
+    "prepublishOnly": "node test/check.js"
   },
   "files": [
     "**/*.d.ts"

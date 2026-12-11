@@ -17,7 +17,7 @@ export declare class TextEnum
     nextOffset?: string;
   }>;
   setGroup(textEnumGroupTemplate: TextEnumGroupCreate): Promise<TextEnumGroup>;
-  setEnums(textEnumGroupKey: string, textEnums: TextEnumEntryCreate[]): Promise<void>;
+  setEnums(textEnumGroupKey: string, textEnums: Omit<TextEnumEntryCreate, 'groupKey'>[]): Promise<void>;
   createGroup(textEnumGroup: TextEnumGroupCreate): Promise<TextEnumGroup>;
   getAllEnums(options: { offset?: number; limit?: number; groupId?: string }): Promise<{
     data: Array<{ id: string; entry: string }>;
@@ -27,6 +27,6 @@ export declare class TextEnum
   getEnumsByGroup(textEnumGroup: TextEnumGroup): Promise<Array<{ id: string; entry: string }>>;
   removeEnums(textEnumGroup: TextEnumGroup): Promise<boolean>;
   removeEnum(textEnum: { id: string }): Promise<void>;
-  createEnums(customGroupKey: string, textEnums: TextEnumEntryCreate[]): Promise<boolean>;
+  createEnums(customGroupKey: string, textEnums: Omit<TextEnumEntryCreate, 'groupKey'>[]): Promise<boolean>;
   createEnum(textEnum: TextEnumEntryCreate): Promise<void>;
 }

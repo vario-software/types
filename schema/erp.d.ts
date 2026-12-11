@@ -47299,6 +47299,11 @@ export interface components {
              * @default true
              */
             readonly active: boolean;
+            /**
+             * @description Article will be added to content of created parcels.
+             * @default true
+             */
+            addToParcelContent: boolean;
             /** @description alternative name of this product */
             alternativeName?: string;
             articleAssetInformation?: components["schemas"]["erp-product-ArticleAssetInformation"];

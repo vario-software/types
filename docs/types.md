@@ -368,6 +368,7 @@
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
 |_boolean_|active|active|Yes|
+|_boolean_|addToParcelContent|Article will be added to content of created parcels.|No|
 |_string_|alternativeName|alternative name of this product|No|
 |[ArticleAssetInformation](#articleassetinformation)|articleAssetInformation|Information about the connection between the asset and the Article.|No|
 |[ArticleAvailabilityDetermination](#articleavailabilitydetermination)|availabilityDetermination|Options for calculating the availability.|No|

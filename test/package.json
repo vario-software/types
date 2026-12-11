@@ -1,0 +1,10 @@
+{
+  "name": "vario-types-check",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

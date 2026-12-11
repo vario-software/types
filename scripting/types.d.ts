@@ -1032,6 +1032,11 @@ export interface Article {
     readonly "active": boolean | null;
 
     /**
+     * Article will be added to content of created parcels.
+     */
+    "addToParcelContent": boolean | null;
+
+    /**
      * alternative name of this product
      */
     "alternativeName": string | null;

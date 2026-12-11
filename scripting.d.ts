@@ -16,6 +16,12 @@ declare module 'output_filter_script'
   export default outputFilter;
 }
 
+declare module 'output_module_script'
+{
+  const outputModuleScript: import('./scripting/output_module_script').outputModuleScript;
+  export default outputModuleScript;
+}
+
 declare module 'picklist_script_pick_box_connect'
 {
   const pickBoxConnector: import('./scripting/picklist_script_pick_box_connect').pickBoxConnector;
