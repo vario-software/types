@@ -1058,6 +1058,7 @@ Information for use within an import run
 |LIMITED_AGENT||
 |LIMITED_TECHNICIAN||
 |APP_BUILTIN_USER||
+|LEGACY_DATA||
 
 
 ## Contact
@@ -3158,6 +3159,7 @@ Transfer-to-type request for documents
 |FROM_BILLING_ADDRESS||
 |FROM_DEFAULT_ADDRESS||
 |FROM_ACCOUNT_PARAMS||
+|FROM_BUSINESS_RELATION||
 |USER_DEFINED||
 
 
@@ -3168,6 +3170,7 @@ Transfer-to-type request for documents
 |ZUGFERD||
 |XRECHNUNG||
 |NO_EN_PROFILE||
+|NO_EINVOICE||
 
 
 ## EOutputType
@@ -6063,11 +6066,13 @@ _Return type:_ _boolean_
 |_number_|accessLevelRead|Access level for reading.|No|
 |_number_|accessLevelWrite|access level for writing|No|
 |_boolean_|active|Is the document type active?|No|
-|_number_|duration|duration of storage (years)|No|
+|_boolean_|allowManualDeletionBeforeRemovalDate|Can documents of this type be marked for deletion manually before the removal date?|No|
+|_number_|duration|duration of storage in years, corresponds to the year offset of removalDateCalculation|No|
 |[Long](#long)|id|Unique identifier of the Object|No|
 |[MetaInfo](#metainfo)|info|MetaInformations for this Object|Yes|
 |_string_|key|unique key of type|Yes|
 |_string_|label|label of type|No|
+|_string_|removalDateCalculation|relative date expression to calculate the removal date based on the entry date, e.g. rd{1.1.+9} for 9 years from January 1st of the entry year. null if no automatic removals should be done.|No|
 |_number_|revisionStorageRule|storage rule for revisions|No|
 |_boolean_|systemPresetting|system presetting|Yes|
 |[Long](#long)|version|Version Identifier for this Object (for PUT)|No|

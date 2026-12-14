@@ -420,8 +420,28 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_78"];
+        put: operations["activate_79"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cmn/category-tree/{id}/app-ownership": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Assign an existing category tree to the calling app
+         * @description Sets appIdentifier to the app of the calling user and sets appManagedOnly. Categories of the tree are not affected. Requests of users without an app are rejected.
+         */
+        post: operations["assignToCurrentApp"];
         delete?: never;
         options?: never;
         head?: never;
@@ -437,7 +457,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_78"];
+        put: operations["deactivate_79"];
         post?: never;
         delete?: never;
         options?: never;
@@ -490,7 +510,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_77"];
+        put: operations["activate_78"];
         post?: never;
         delete?: never;
         options?: never;
@@ -507,7 +527,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_77"];
+        put: operations["deactivate_78"];
         post?: never;
         delete?: never;
         options?: never;
@@ -594,7 +614,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_76"];
+        put: operations["activate_77"];
         post?: never;
         delete?: never;
         options?: never;
@@ -611,7 +631,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_76"];
+        put: operations["deactivate_77"];
         post?: never;
         delete?: never;
         options?: never;
@@ -825,7 +845,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["print"];
+        post: operations["print_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -957,7 +977,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_75"];
+        put: operations["activate_76"];
         post?: never;
         delete?: never;
         options?: never;
@@ -974,7 +994,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_75"];
+        put: operations["deactivate_76"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1026,7 +1046,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_74"];
+        put: operations["activate_75"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1043,7 +1063,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_74"];
+        put: operations["deactivate_75"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1096,7 +1116,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_73"];
+        put: operations["activate_74"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1113,7 +1133,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_73"];
+        put: operations["deactivate_74"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1238,7 +1258,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_72"];
+        put: operations["activate_73"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1255,7 +1275,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_72"];
+        put: operations["deactivate_73"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1344,7 +1364,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_71"];
+        put: operations["activate_72"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1361,7 +1381,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_71"];
+        put: operations["deactivate_72"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2112,7 +2132,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_70"];
+        put: operations["activate_71"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2129,7 +2149,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_70"];
+        put: operations["deactivate_71"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2840,7 +2860,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_69"];
+        put: operations["activate_70"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2857,7 +2877,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_69"];
+        put: operations["deactivate_70"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3423,7 +3443,7 @@ export interface paths {
         };
         get?: never;
         /** Activate an existing resource */
-        put: operations["activate_68"];
+        put: operations["activate_69"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3440,7 +3460,7 @@ export interface paths {
         };
         get?: never;
         /** Deactivate an existing resource */
-        put: operations["deactivate_68"];
+        put: operations["deactivate_69"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4235,6 +4255,40 @@ export interface paths {
         post?: never;
         /** Delete an existing Resource */
         delete: operations["delete_118"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cmn/unit-types/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Activate an existing resource */
+        put: operations["activate_68"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cmn/unit-types/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Deactivate an existing resource */
+        put: operations["deactivate_68"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -13291,6 +13345,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/erp/documents/additional-functions/{documentId}/lines/{lineId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Close an individual order line
+         * @description Closes the open remainder of a partially transferred line of a partially accepted customer or supplier order.
+         */
+        put: operations["closeOrderLine"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/documents/additional-functions/{documentId}/lines/{lineId}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Reopen an individually closed order line
+         * @description Reopens a closed line of a customer or supplier order whose remainder was neither delivered nor invoiced.
+         */
+        put: operations["reopenOrderLine"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/erp/documents/additional-functions/{documentId}/multiple_sourcelines": {
         parameters: {
             query?: never;
@@ -19181,7 +19275,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Activates a voucher for use */
-        post: operations["activate_79"];
+        post: operations["activate_80"];
         delete?: never;
         options?: never;
         head?: never;
@@ -19215,7 +19309,24 @@ export interface paths {
         get?: never;
         put?: never;
         /** Deactivates a voucher */
-        post: operations["deactivate_79"];
+        post: operations["deactivate_80"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/erp/vouchers/{id}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Prints a voucher with the report of its voucher type */
+        put: operations["print"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -36572,6 +36683,11 @@ export interface components {
         "common-masterdata-UnitType": {
             /** @description Unit abbreviation. */
             abbreviation: string;
+            /**
+             * @description Is this unit active? Can only be changed via the activate and deactivate endpoints.
+             * @default true
+             */
+            readonly active: boolean;
             /** @description Unique identifier of the Object */
             id?: string;
             info?: components["schemas"]["core-api-MetaInfo"];
@@ -37604,7 +37720,7 @@ export interface components {
              * @description User type
              * @enum {string}
              */
-            type?: "REGULAR" | "SUPPORT" | "SYSTEM" | "LIMITED_WMS" | "LIMITED_POS" | "LIMITED_DASHBOARD" | "LIMITED_AGENT" | "LIMITED_TECHNICIAN" | "APP_BUILTIN_USER";
+            type?: "REGULAR" | "SUPPORT" | "SYSTEM" | "LIMITED_WMS" | "LIMITED_POS" | "LIMITED_DASHBOARD" | "LIMITED_AGENT" | "LIMITED_TECHNICIAN" | "APP_BUILTIN_USER" | "LEGACY_DATA";
             /** @description username */
             username?: string;
             /**
@@ -38776,8 +38892,16 @@ export interface components {
              */
             active: boolean;
             /**
+             * @description Can documents of this type be marked for deletion manually before the removal date?
+             * @default true
+             */
+            allowManualDeletionBeforeRemovalDate: boolean;
+            /**
              * Format: int32
-             * @description duration of storage (years)
+             * @deprecated
+             * @description duration of storage in years, corresponds to the year offset of removalDateCalculation
+             *
+             *     Deprecated, supported up to and including API version 2027.04 and will be removed afterwards. Use removalDateCalculation instead.
              */
             duration?: number;
             /** @description Unique identifier of the Object */
@@ -38787,6 +38911,11 @@ export interface components {
             readonly key?: string;
             /** @description label of type */
             label: string;
+            /**
+             * @description relative date expression to calculate the removal date based on the entry date, e.g. rd{1.1.+9} for 9 years from January 1st of the entry year. null if no automatic removals should be done.
+             * @example rd{1.1.+9}
+             */
+            removalDateCalculation?: string;
             /**
              * Format: int32
              * @description storage rule for revisions
@@ -39235,7 +39364,7 @@ export interface components {
              * @description EN16931 profile.
              * @enum {string}
              */
-            en16931Profile?: "ZUGFERD" | "XRECHNUNG" | "NO_EN_PROFILE";
+            en16931Profile?: "ZUGFERD" | "XRECHNUNG" | "NO_EN_PROFILE" | "NO_EINVOICE";
             /** @description EORI number. */
             eoriNumber?: string;
             /** @description GLN/ILN as location identifier for this address */
@@ -42406,7 +42535,7 @@ export interface components {
              * @description EN16931 profile for electronic invoices.
              * @enum {string}
              */
-            en16931Profile?: "ZUGFERD" | "XRECHNUNG" | "NO_EN_PROFILE";
+            en16931Profile?: "ZUGFERD" | "XRECHNUNG" | "NO_EN_PROFILE" | "NO_EINVOICE";
             /** @description Exchange rate. */
             exchangeRate?: number;
             /**
@@ -42658,7 +42787,7 @@ export interface components {
              * @description Electronic invoice profile origin.
              * @enum {string}
              */
-            readonly en16931Origin?: "FROM_BILLING_ADDRESS" | "FROM_DEFAULT_ADDRESS" | "FROM_ACCOUNT_PARAMS" | "USER_DEFINED";
+            readonly en16931Origin?: "FROM_BILLING_ADDRESS" | "FROM_DEFAULT_ADDRESS" | "FROM_ACCOUNT_PARAMS" | "FROM_BUSINESS_RELATION" | "USER_DEFINED";
             incomingGoodsTarget?: components["schemas"]["erp-document-DocumentAdditionalInfo.IncomingGoodsTarget"];
             /** @description Targets for the incoming goods per document line. */
             incomingGoodsTargetsPerLine?: components["schemas"]["erp-document-DocumentAdditionalInfo.IncomingGoodsTargetOfLine"][];
@@ -43533,6 +43662,12 @@ export interface components {
         };
         /** @description Request for adding several source lines to a document. */
         "erp-document-DocumentMultipleSourceLinesRequest": {
+            /**
+             * @description How source lines are linked to lines already existing in the target document.
+             * @default DONT_LINK_EXISTING_LINES
+             * @enum {string}
+             */
+            linkingType: "DONT_LINK_EXISTING_LINES" | "LINK_EXISTING_LINE_BY_ARTICLE" | "LINK_EXISTING_LINE_BY_ARTICLE_AND_QUANTITY";
             queryPredicate?: components["schemas"]["common-cunit-QueryPresetPredicate"];
             /** @description Identifiers of the DocumentLines to add to the document as a source. */
             sourceLineIdsToAdd?: string[];
@@ -43782,7 +43917,7 @@ export interface components {
              * @description Kinds of entries in the DocumentProtocol.
              * @enum {string}
              */
-            type: "MANUAL" | "PROBLEM" | "CREATED" | "SAVED" | "BEGIN_EDITING" | "CANCEL_EDITING" | "PUBLISHED" | "FROZEN" | "INVOICE_VERIFICATION_SUBMITTED" | "INVOICE_APPROVED" | "INVOICE_REJECTED" | "NEW_VERSION_STARTED" | "TRANSFERRED_TO_DELIVERY" | "TRANSFERRED_FROM_OTHER" | "TRANSFERRED_TO_OTHER" | "TRANSFER_CANCELLED" | "DELETED" | "IN_PICKING" | "RESET_FROM_PICKING" | "COPIED" | "ELECTRONIC_INVOICE_VALIDATED" | "FINANCE_BOOKING" | "CANCELLED" | "DISSOLVED" | "DOCUMENT_STATE_MANUALLY_CHANGED" | "DOCUMENT_MANUALLY_TRANSFERRED_FROM_WORKFLOW_STATE" | "DOCUMENT_MAINTAINED" | "COMPLETED_WITH_UNDER_DELIVERY" | "ORDER_REMAINDER_CLOSED" | "ORDER_REOPENED" | "REVERT_AFTER_WORKFLOW_FAILURE" | "ORDER_DELIVERY_APPROVED" | "ORDER_DELIVERY_UNAPPROVED" | "DOCUMENT_PRINTED" | "MANUAL_DUE_DATE_CHANGE" | "MANUAL_NEXT_DUE_DATE_CHANGE" | "DROP_SHIPPING_DELIVERY_APPROVED_FOR_INVOICE_DUE_TO_SUPPLIER_DELIVERY" | "DROP_SHIPPING_DELIVERY_UNAPPROVED_FOR_INVOICE_DUE_TO_DELETION_SUPPLIER_DELIVERY" | "FABRICATION_PLANNED" | "FABRICATION_PLANNED_OUT" | "FABRICATION_STARTED" | "FABRICATION_CANCELLED" | "FABRICATION_PAUSED" | "FABRICATION_RESUMED" | "FABRICATION_COMPLETED" | "FABRICATION_RESTARTED" | "FABRICATION_STARTED_QA" | "FABRICATION_CANCELLED_QA" | "FABRICATION_FINISHED_QA" | "FABRICATION_FINISHED";
+            type: "MANUAL" | "PROBLEM" | "CREATED" | "SAVED" | "BEGIN_EDITING" | "CANCEL_EDITING" | "PUBLISHED" | "FROZEN" | "INVOICE_VERIFICATION_SUBMITTED" | "INVOICE_APPROVED" | "INVOICE_REJECTED" | "NEW_VERSION_STARTED" | "TRANSFERRED_TO_DELIVERY" | "TRANSFERRED_FROM_OTHER" | "TRANSFERRED_TO_OTHER" | "TRANSFER_CANCELLED" | "DELETED" | "IN_PICKING" | "RESET_FROM_PICKING" | "COPIED" | "ELECTRONIC_INVOICE_VALIDATED" | "FINANCE_BOOKING" | "CANCELLED" | "DISSOLVED" | "DOCUMENT_STATE_MANUALLY_CHANGED" | "DOCUMENT_MANUALLY_TRANSFERRED_FROM_WORKFLOW_STATE" | "DOCUMENT_MAINTAINED" | "COMPLETED_WITH_UNDER_DELIVERY" | "ORDER_REMAINDER_CLOSED" | "ORDER_REOPENED" | "ORDER_LINE_CLOSED" | "ORDER_LINE_REOPENED" | "REVERT_AFTER_WORKFLOW_FAILURE" | "ORDER_DELIVERY_APPROVED" | "ORDER_DELIVERY_UNAPPROVED" | "DOCUMENT_PRINTED" | "MANUAL_DUE_DATE_CHANGE" | "MANUAL_NEXT_DUE_DATE_CHANGE" | "DROP_SHIPPING_DELIVERY_APPROVED_FOR_INVOICE_DUE_TO_SUPPLIER_DELIVERY" | "DROP_SHIPPING_DELIVERY_UNAPPROVED_FOR_INVOICE_DUE_TO_DELETION_SUPPLIER_DELIVERY" | "FABRICATION_PLANNED" | "FABRICATION_PLANNED_OUT" | "FABRICATION_STARTED" | "FABRICATION_CANCELLED" | "FABRICATION_PAUSED" | "FABRICATION_RESUMED" | "FABRICATION_COMPLETED" | "FABRICATION_RESTARTED" | "FABRICATION_STARTED_QA" | "FABRICATION_CANCELLED_QA" | "FABRICATION_FINISHED_QA" | "FABRICATION_FINISHED";
             /** @description User who created the entry. */
             readonly userName?: string;
             /** @description Version Identifier for this Object (for PUT) */
@@ -50707,7 +50842,7 @@ export interface components {
              * @default false
              */
             payoutAllowed: boolean;
-            report?: components["schemas"]["core-api-ApiObjectReference"];
+            reportGroup?: components["schemas"]["core-api-ApiObjectReference"];
             /**
              * @description Can vouchers of this type be sold and newly issued? Existing vouchers, e.g. imported ones, remain redeemable either way. Always false for a foreign voucher.
              * @default true
@@ -53138,7 +53273,7 @@ export interface operations {
             };
         };
     };
-    activate_78: {
+    activate_79: {
         parameters: {
             query?: never;
             header?: never;
@@ -53179,7 +53314,33 @@ export interface operations {
             };
         };
     };
-    deactivate_78: {
+    assignToCurrentApp: {
+        parameters: {
+            query: {
+                /** @description May only be modified by the owning app. */
+                appManagedOnly: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description Category tree identifier. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["common-masterdata-CategoryTree"];
+                };
+            };
+        };
+    };
+    deactivate_79: {
         parameters: {
             query?: never;
             header?: never;
@@ -53365,7 +53526,7 @@ export interface operations {
             };
         };
     };
-    activate_77: {
+    activate_78: {
         parameters: {
             query?: never;
             header?: never;
@@ -53406,7 +53567,7 @@ export interface operations {
             };
         };
     };
-    deactivate_77: {
+    deactivate_78: {
         parameters: {
             query?: never;
             header?: never;
@@ -53650,7 +53811,7 @@ export interface operations {
             };
         };
     };
-    activate_76: {
+    activate_77: {
         parameters: {
             query?: never;
             header?: never;
@@ -53691,7 +53852,7 @@ export interface operations {
             };
         };
     };
-    deactivate_76: {
+    deactivate_77: {
         parameters: {
             query?: never;
             header?: never;
@@ -54211,7 +54372,7 @@ export interface operations {
             };
         };
     };
-    print: {
+    print_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -54508,7 +54669,7 @@ export interface operations {
             };
         };
     };
-    activate_75: {
+    activate_76: {
         parameters: {
             query?: never;
             header?: never;
@@ -54549,7 +54710,7 @@ export interface operations {
             };
         };
     };
-    deactivate_75: {
+    deactivate_76: {
         parameters: {
             query?: never;
             header?: never;
@@ -54700,7 +54861,7 @@ export interface operations {
             };
         };
     };
-    activate_74: {
+    activate_75: {
         parameters: {
             query?: never;
             header?: never;
@@ -54741,7 +54902,7 @@ export interface operations {
             };
         };
     };
-    deactivate_74: {
+    deactivate_75: {
         parameters: {
             query?: never;
             header?: never;
@@ -54933,7 +55094,7 @@ export interface operations {
             };
         };
     };
-    activate_73: {
+    activate_74: {
         parameters: {
             query?: never;
             header?: never;
@@ -54974,7 +55135,7 @@ export interface operations {
             };
         };
     };
-    deactivate_73: {
+    deactivate_74: {
         parameters: {
             query?: never;
             header?: never;
@@ -55508,7 +55669,7 @@ export interface operations {
             };
         };
     };
-    activate_72: {
+    activate_73: {
         parameters: {
             query?: never;
             header?: never;
@@ -55549,7 +55710,7 @@ export interface operations {
             };
         };
     };
-    deactivate_72: {
+    deactivate_73: {
         parameters: {
             query?: never;
             header?: never;
@@ -55892,7 +56053,7 @@ export interface operations {
             };
         };
     };
-    activate_71: {
+    activate_72: {
         parameters: {
             query?: never;
             header?: never;
@@ -55933,7 +56094,7 @@ export interface operations {
             };
         };
     };
-    deactivate_71: {
+    deactivate_72: {
         parameters: {
             query?: never;
             header?: never;
@@ -57545,7 +57706,7 @@ export interface operations {
             };
         };
     };
-    activate_70: {
+    activate_71: {
         parameters: {
             query?: never;
             header?: never;
@@ -57586,7 +57747,7 @@ export interface operations {
             };
         };
     };
-    deactivate_70: {
+    deactivate_71: {
         parameters: {
             query?: never;
             header?: never;
@@ -59414,7 +59575,7 @@ export interface operations {
             };
         };
     };
-    activate_69: {
+    activate_70: {
         parameters: {
             query?: never;
             header?: never;
@@ -59455,7 +59616,7 @@ export interface operations {
             };
         };
     };
-    deactivate_69: {
+    deactivate_70: {
         parameters: {
             query?: never;
             header?: never;
@@ -60843,7 +61004,7 @@ export interface operations {
             };
         };
     };
-    activate_68: {
+    activate_69: {
         parameters: {
             query?: never;
             header?: never;
@@ -60884,7 +61045,7 @@ export interface operations {
             };
         };
     };
-    deactivate_68: {
+    deactivate_69: {
         parameters: {
             query?: never;
             header?: never;
@@ -62935,6 +63096,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["core-api-OperationMessage"];
+                };
+            };
+        };
+    };
+    activate_68: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["common-masterdata-UnitType"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+        };
+    };
+    deactivate_68: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description identifier */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description successful operation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["common-masterdata-UnitType"];
+                };
+            };
+            /** @description Resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
+                };
+            };
+            /** @description Resource was not valid to process */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["core-error-ApiError"];
                 };
             };
         };
@@ -86800,6 +87043,52 @@ export interface operations {
             };
         };
     };
+    closeOrderLine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                documentId: number;
+                lineId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentResponse"];
+                };
+            };
+        };
+    };
+    reopenOrderLine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                documentId: number;
+                lineId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["erp-document-DocumentResponse"];
+                };
+            };
+        };
+    };
     addSourceLinesToDocument: {
         parameters: {
             query?: never;
@@ -101561,7 +101850,7 @@ export interface operations {
             };
         };
     };
-    activate_79: {
+    activate_80: {
         parameters: {
             query?: never;
             header?: never;
@@ -101607,7 +101896,7 @@ export interface operations {
             };
         };
     };
-    deactivate_79: {
+    deactivate_80: {
         parameters: {
             query?: never;
             header?: never;
@@ -101625,6 +101914,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["erp-voucher-Voucher"];
+                };
+            };
+        };
+    };
+    print: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["common-output-OutputRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                    "application/octet-stream": Record<string, never>;
                 };
             };
         };

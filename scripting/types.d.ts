@@ -2810,7 +2810,8 @@ export const enum CommonUserType {
     LIMITED_DASHBOARD = 'LIMITED_DASHBOARD',
     LIMITED_AGENT = 'LIMITED_AGENT',
     LIMITED_TECHNICIAN = 'LIMITED_TECHNICIAN',
-    APP_BUILTIN_USER = 'APP_BUILTIN_USER'
+    APP_BUILTIN_USER = 'APP_BUILTIN_USER',
+    LEGACY_DATA = 'LEGACY_DATA'
 }
 
 export interface Contact {
@@ -8746,13 +8747,15 @@ export const enum EN16931Origin {
     FROM_BILLING_ADDRESS = 'FROM_BILLING_ADDRESS',
     FROM_DEFAULT_ADDRESS = 'FROM_DEFAULT_ADDRESS',
     FROM_ACCOUNT_PARAMS = 'FROM_ACCOUNT_PARAMS',
+    FROM_BUSINESS_RELATION = 'FROM_BUSINESS_RELATION',
     USER_DEFINED = 'USER_DEFINED'
 }
 
 export const enum EN16931Profile {
     ZUGFERD = 'ZUGFERD',
     XRECHNUNG = 'XRECHNUNG',
-    NO_EN_PROFILE = 'NO_EN_PROFILE'
+    NO_EN_PROFILE = 'NO_EN_PROFILE',
+    NO_EINVOICE = 'NO_EINVOICE'
 }
 
 export const enum EOutputType {
@@ -13902,7 +13905,12 @@ export interface ShelfDocumentType {
     "active": boolean | null;
 
     /**
-     * duration of storage (years)
+     * Can documents of this type be marked for deletion manually before the removal date?
+     */
+    "allowManualDeletionBeforeRemovalDate": boolean;
+
+    /**
+     * duration of storage in years, corresponds to the year offset of removalDateCalculation
      */
     "duration": number | null;
 
@@ -13925,6 +13933,11 @@ export interface ShelfDocumentType {
      * label of type
      */
     "label": string;
+
+    /**
+     * relative date expression to calculate the removal date based on the entry date, e.g. rd{1.1.+9} for 9 years from January 1st of the entry year. null if no automatic removals should be done.
+     */
+    "removalDateCalculation": string | null;
 
     /**
      * storage rule for revisions
