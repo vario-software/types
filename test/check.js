@@ -29,7 +29,9 @@ function npm(args, cwd)
 
 function createProject(projectDir)
 {
-  const [{ filename }] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', projectDir], PACKAGE_DIR));
+  // npm 12 returns an object keyed by package name, older versions a list
+  const packed = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', projectDir], PACKAGE_DIR));
+  const { filename } = Array.isArray(packed) ? packed[0] : Object.values(packed)[0];
 
   fs.copyFileSync(path.join(__dirname, 'package.json'), path.join(projectDir, 'package.json'));
   fs.copyFileSync(path.join(__dirname, 'package-lock.json'), path.join(projectDir, 'package-lock.json'));
