@@ -51033,8 +51033,6 @@ export interface components {
             lastProcessedCountingId?: string;
             /** @description Manual quantity change. */
             manualQuantityChange?: number;
-            /** @description Identifiers of the currently recorded counting list lines of an inventory. */
-            processedCountingIds?: string[];
             /** @description Identifier of the current serial number or lot. */
             serialNumberId?: string;
             /** @description Current storage bin identifier. */
@@ -51045,7 +51043,7 @@ export interface components {
             areaToCount?: string;
             articleRef?: components["schemas"]["core-api-ApiObjectReference"];
             inventory?: components["schemas"]["erp-wms-Inventory"];
-            /** @description Currently recorded counting list lines of an inventory. */
+            /** @description Last processed line of the counting list. Contains at most one entry. */
             inventoryCountings?: components["schemas"]["erp-wms-InventoryCounting"][];
             /** @description Last processed line identifier of the counting list. */
             lastProcessedCountingId?: string;
