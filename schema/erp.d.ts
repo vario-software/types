@@ -42803,6 +42803,7 @@ export interface components {
              * @enum {string}
              */
             readonly roundingMode?: "NONE" | "SWITZERLAND";
+            sellerIdentifiers?: components["schemas"]["erp-document-DocumentAdditionalInfo.SellerIdentifiers"];
             /**
              * @description Tax situation origin.
              * @enum {string}
@@ -42837,6 +42838,17 @@ export interface components {
             entityName?: string;
             /** @description Field name. */
             fieldName?: string;
+        };
+        /** @description Identifiers of the seller as stated in an imported electronic invoice. */
+        "erp-document-DocumentAdditionalInfo.SellerIdentifiers": {
+            /** @description Global location number (GLN) of the seller. */
+            globalLocationNumber?: string;
+            /** @description Normalized IBANs of the seller taken from the payment instructions. */
+            ibans?: string[];
+            /** @description VAT identification number of the seller. */
+            taxIdentificationNumber?: string;
+            /** @description Tax number of the seller. */
+            taxNumber?: string;
         };
         /** @description Return delivery address. */
         "erp-document-DocumentAddress": {
@@ -43262,7 +43274,7 @@ export interface components {
              * @description Price origin.
              * @enum {string}
              */
-            readonly priceOrigin?: "USER_DEFINED" | "PRODUCT" | "PREDECESSOR_DOCUMENT" | "PICKLIST";
+            readonly priceOrigin?: "USER_DEFINED" | "PRODUCT" | "PREDECESSOR_DOCUMENT" | "PICKLIST" | "E_INVOICE";
             priceSelectionCriteria?: components["schemas"]["erp-product-PriceSelectionCriteria"];
             /** @description Price unit. */
             priceUnit?: number;

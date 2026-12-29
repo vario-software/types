@@ -5754,6 +5754,11 @@ export interface DocumentAdditionalInfo {
     readonly "roundingMode": DocumentRounding | null;
 
     /**
+     * Identifiers of the seller as stated in an imported electronic invoice.
+     */
+    readonly "sellerIdentifiers": DocumentAdditionalInfo$SellerIdentifiers | null;
+
+    /**
      * Tax situation origin.
      */
     "taxSituationOrigin": TaxSituationOrigin | null;
@@ -5816,6 +5821,29 @@ export interface DocumentAdditionalInfo$PrintedTranslatedField {
      * Field name.
      */
     "fieldName": string | null;
+}
+
+export interface DocumentAdditionalInfo$SellerIdentifiers {
+
+    /**
+     * Global location number (GLN) of the seller.
+     */
+    "globalLocationNumber": string | null;
+
+    /**
+     * Normalized IBANs of the seller taken from the payment instructions.
+     */
+    "ibans": Array<string> | null;
+
+    /**
+     * VAT identification number of the seller.
+     */
+    "taxIdentificationNumber": string | null;
+
+    /**
+     * Tax number of the seller.
+     */
+    "taxNumber": string | null;
 }
 
 export interface DocumentAddress {
@@ -11894,7 +11922,8 @@ export const enum ProductPriceOrigin {
     USER_DEFINED = 'USER_DEFINED',
     PRODUCT = 'PRODUCT',
     PREDECESSOR_DOCUMENT = 'PREDECESSOR_DOCUMENT',
-    PICKLIST = 'PICKLIST'
+    PICKLIST = 'PICKLIST',
+    E_INVOICE = 'E_INVOICE'
 }
 
 export const enum ProductPriceQualifier {

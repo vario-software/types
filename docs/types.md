@@ -2019,6 +2019,7 @@ True when the receipt is paid.
 |[LanguageCodeOrigin](#languagecodeorigin)|languageCodeOrigin|Language origin.|No|
 |_string_|previousDecisions|Contains the results of previous user decisions on this Document.|Yes|
 |[DocumentRounding](#documentrounding)|roundingMode|Active rounding mode for this document (frozen from the SalesChannel).|Yes|
+|[DocumentAdditionalInfo$SellerIdentifiers](#documentadditionalinfoselleridentifiers)|sellerIdentifiers|Identifiers of the seller as stated in an imported electronic invoice.|Yes|
 |[TaxSituationOrigin](#taxsituationorigin)|taxSituationOrigin|Tax situation origin.|No|
 |Array<[DocumentAdditionalInfo$PrintedTranslatedField](#documentadditionalinfoprintedtranslatedfield)>|translations|Translations.|No|
 
@@ -2054,6 +2055,18 @@ True when the receipt is paid.
 |_string_|content|Translation.|No|
 |_string_|entityName|For which entity?|No|
 |_string_|fieldName|Field name.|No|
+
+
+
+## DocumentAdditionalInfo$SellerIdentifiers
+
+### Attributes:
+| Datatype | Name | Description | Read-only |
+| :------- | :--- | :---------- | :-------- |
+|_string_|globalLocationNumber|Global location number (GLN) of the seller.|No|
+|_Array<string>_|ibans|Normalized IBANs of the seller taken from the payment instructions.|No|
+|_string_|taxIdentificationNumber|VAT identification number of the seller.|No|
+|_string_|taxNumber|Tax number of the seller.|No|
 
 
 
@@ -4683,6 +4696,7 @@ Appends the content to the content written so far, followed by a line break
 |PRODUCT||
 |PREDECESSOR_DOCUMENT||
 |PICKLIST||
+|E_INVOICE||
 
 
 ## ProductPriceQualifier

@@ -123,6 +123,7 @@
 ##### [DocumentAdditionalInfo$IncomingGoodsTarget](types.md#documentadditionalinfoincominggoodstarget)
 ##### [DocumentAdditionalInfo$IncomingGoodsTargetOfLine](types.md#documentadditionalinfoincominggoodstargetofline)
 ##### [DocumentAdditionalInfo$PrintedTranslatedField](types.md#documentadditionalinfoprintedtranslatedfield)
+##### [DocumentAdditionalInfo$SellerIdentifiers](types.md#documentadditionalinfoselleridentifiers)
 ##### [DocumentAddress](types.md#documentaddress)
 ##### [DocumentCategory](types.md#documentcategory)
 ##### [DocumentCommissionOrigin](types.md#documentcommissionorigin)

@@ -25,7 +25,8 @@ import {
     DeliveryTerm, DmsOutputStream, Document, DocumentAdditionalInfo, 
     DocumentAdditionalInfo$IncomingGoodsTarget, 
     DocumentAdditionalInfo$IncomingGoodsTargetOfLine, 
-    DocumentAdditionalInfo$PrintedTranslatedField, DocumentAddress, 
+    DocumentAdditionalInfo$PrintedTranslatedField, 
+    DocumentAdditionalInfo$SellerIdentifiers, DocumentAddress, 
     DocumentContractDetail, DocumentFabricationDetail, DocumentFinanceBooking, 
     DocumentLine, DocumentLineBooking, DocumentLineCommission, 
     DocumentLineComponent, DocumentLineComponentFabricationDetail, 
@@ -5157,6 +5158,13 @@ export interface dtoFactory {
      * @return {ScriptingReferenceable} New instance of ScriptingReferenceable
      */
     createScriptingReferenceable(): ScriptingReferenceable;
+
+    /**
+     * Creates a new instance of DocumentAdditionalInfo$SellerIdentifiers
+     * 
+     * @return {DocumentAdditionalInfo$SellerIdentifiers} New instance of DocumentAdditionalInfo$SellerIdentifiers
+     */
+    createSellerIdentifiers(): DocumentAdditionalInfo$SellerIdentifiers;
 
     /**
      * Creates a new instance of SequencerConfiguration

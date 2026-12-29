@@ -5931,6 +5931,12 @@ Creates a new instance of ScriptingReferenceable
 
 _Return type:_ [ScriptingReferenceable](types.md#scriptingreferenceable)
 
+_**createSellerIdentifiers**_
+
+Creates a new instance of DocumentAdditionalInfo$SellerIdentifiers
+
+_Return type:_ [DocumentAdditionalInfo$SellerIdentifiers](types.md#documentadditionalinfoselleridentifiers)
+
 _**createSequencerConfiguration**_
 
 Creates a new instance of SequencerConfiguration
