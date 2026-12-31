@@ -19,7 +19,7 @@
 |[ApiObjectReference](#apiobjectreference)|accountingGroupRef|Accounting group, used as criterion of the ledger assignment.|No|
 |_boolean_|active|Is account active?|Yes|
 |[AccountAddress](#accountaddress)|defaultAddress|Default address of account|No|
-|Array<[AccountAddress](#accountaddress)>|addresses|All addresses except the default address.|No|
+|Array<[AccountAddress](#accountaddress)>|addresses|All addresses except the default address. Use the endpoints under /erp/accounts/{id}/addresses to read and maintain the addresses of an account.|No|
 |[ApiObjectReference](#apiobjectreference)|afterPickingTargetDocumentTypeRef|Reference to the target document category after the picking.|No|
 |_boolean_|anonymized|Is the account anonymized?|Yes|
 |[BusinessRelationType](#businessrelationtype)|businessRelationType|Business relation type.|No|
@@ -46,8 +46,9 @@
 |_string_|number|Address number.|No|
 |_number_|payablesSum|Total payables.|Yes|
 |_string_|payablesSumCurrencyCode|Total payables currency (ISO Alpha-3).|Yes|
+|[PaymentAdviceMode](#paymentadvicemode)|paymentAdviceMode|Payment advice handling that overrides the payment template. Without a value the setting of the payment template applies|No|
 |[AccountPerson](#accountperson)|defaultPerson|Default contact person.|No|
-|Array<[AccountPerson](#accountperson)>|persons|Contact person.|No|
+|Array<[AccountPerson](#accountperson)>|persons|Contact persons. Use the endpoints under /erp/accounts/{id}/persons to read and maintain the contact persons of an account.|No|
 |_number_|receivablesSum|Total receivables.|Yes|
 |_string_|receivablesSumCurrencyCode|Total receivables currency (ISO Alpha-3).|Yes|
 |Array<[AccountRelation](#accountrelation)>|relations|Account relations.|No|
@@ -393,6 +394,7 @@
 |[ApiObjectReference](#apiobjectreference)|deliveryMethodRef|reference to DeliveryMethod|No|
 |_string_|description|description of this product|No|
 |_boolean_|determineAvgPurchasePrice|Should the average purchase price be calculated?|No|
+|_boolean_|disassemblyOnGoodsArrivalDefault|Default for fabrication articles whether they get disassembled into their components on goods arrival.|No|
 |[ApiObjectReference](#apiobjectreference)|discountGroupRef|Discount group.|No|
 |_boolean_|discountable|Is this article eligible for discount?|No|
 |[DropShippingPolicy](#dropshippingpolicy)|dropShippingPolicy|Drop shipping policy.|No|
@@ -1005,6 +1007,16 @@ Information for use within an import run
 |USER_DEFINED||
 
 
+## CallOffContractState
+
+| Value | Description |
+| :---- | :---------- |
+|OPEN||
+|FULFILLED||
+|EXPIRED||
+|CLOSED||
+
+
 ## CashJournalWithdrawalMode
 
 | Value | Description |
@@ -1021,8 +1033,10 @@ Information for use within an import run
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
 |[ApiObjectReference](#apiobjectreference)|accountRef|Account.|No|
+|_boolean_|appliesWithoutSalesAgentRelation|Article commission applies to the sales agent even if the customer has no relation to this sales agent|No|
 |[ApiObjectReference](#apiobjectreference)|articleRef|Article.|No|
 |_string_|comment|User comment|No|
+|[CommissionBasis](#commissionbasis)|commissionBasis|Basis of a percentage commission: net line value after or before the document discount|No|
 |_number_|commissionValue|Commission Value|No|
 |[ValueType](#valuetype)|commissionValueType|Commission Value type|No|
 |_string_|description|Description|No|
@@ -1038,11 +1052,27 @@ Information for use within an import run
 
 
 
+## CommissionBasis
+
+| Value | Description |
+| :---- | :---------- |
+|NET_AFTER_DOCUMENT_DISCOUNT||
+|NET_BEFORE_DOCUMENT_DISCOUNT||
+
+
 ## CommissionQualifier
 
 | Value | Description |
 | :---- | :---------- |
 |SALES||
+
+
+## CommissionSettlementVariant
+
+| Value | Description |
+| :---- | :---------- |
+|SETTLEMENT||
+|STATEMENT||
 
 
 ## CommonUserType
@@ -1728,6 +1758,7 @@ Array<[CrmTypedDocumentRef](#crmtypeddocumentref)>
 |_number_|stackProcessingPriority|Priority for the batch processing.|No|
 |[AccountOrderStackProcessingType](#accountorderstackprocessingtype)|stackProcessingType|Option for the batch processing.|No|
 |_boolean_|taxable|Taxable or tax free.|No|
+|_boolean_|taxableInDestinationCountry|Deliveries to a non-EU country are taxed with the tax of the destination country instead of as a tax-free export, because the own company is registered for VAT there.|No|
 |[Long](#long)|version|Version Identifier for this Object (for PUT)|No|
 
 
@@ -1844,6 +1875,18 @@ Array<[CrmTypedDocumentRef](#crmtypeddocumentref)>
 
 
 
+## DisassemblyRequest
+
+### Attributes:
+| Datatype | Name | Description | Read-only |
+| :------- | :--- | :---------- | :-------- |
+|[Long](#long)|articleId|Identifier of the fabrication article to disassemble.|No|
+|_number_|quantity|Quantity of the fabrication article to disassemble.|No|
+|[Long](#long)|serialNumberId|Identifier of the serial number or lot of the fabrication article (mandatory for serial articles).|No|
+|[Long](#long)|storageBinId|Identifier of the storage bin the fabrication article is taken from and the components are booked into.|No|
+
+
+
 ## DmsOutputStream
 ### Description
 Forwards the written data to a document in the DMS
@@ -1886,6 +1929,8 @@ _Return type:_ [ShelfFile](#shelffile)
 |[BillingType](#billingtype)|billingType|Billing type.|No|
 |_string_|buyerReference|Leitweg-ID|No|
 |[CalculationMode](#calculationmode)|calculationMode|Calculation mode.|No|
+|[CallOffContractState](#calloffcontractstate)|callOffContractState|State of the call-off contract, calculated from closing, contract end and called-off quantities (call-off contract only).|Yes|
+|_number_|callOffFulfillment|Fulfillment of the call-off contract in percent. Per line at most the contract quantity counts (call-off contract only).|Yes|
 |[ApiCreatableReference](#apicreatablereference)|cancellationReasonRef|Reason why the document has been cancelled|No|
 |_number_|cashDiscountableTotalGrossPrice|Total gross amount eligible for the payment discount.|Yes|
 |_boolean_|collectiveInvoice|Is this a collective invoice?|No|
@@ -1972,6 +2017,7 @@ True when the receipt is paid.
 |_number_|roundingAmount|Final amount rounding: difference between the rounded gross amount and (net + VAT).|Yes|
 |_string_|salesAgentNumber|Sales agent number.|Yes|
 |[ApiObjectReference](#apiobjectreference)|salesChannelRef|Reference to the assigned sales channel.|No|
+|_string_|sellerTaxIdentificationNumber|Deviating VAT identification number of the own company under which the document is invoiced; empty if the one of the company address applies.|Yes|
 |_number_|shippingCostSum|Total of the shipping costs (net and gross).|Yes|
 |Array<[DocumentShippingCost](#documentshippingcost)>|shippingCosts|Shipping cost lines.|No|
 |[ScriptingDate](#scriptingdate)|shippingDate|Shipping date.|No|
@@ -1985,6 +2031,7 @@ True when the receipt is paid.
 |_boolean_|taxLiabilityReversed|Is the reverse charge procedure under §13b UStG applied?|No|
 |[TaxPerformanceLocationType](#taxperformancelocationtype)|taxPerformanceLocation|Place of the taxable performance.|No|
 |_boolean_|taxable|Taxable or tax free.|No|
+|_boolean_|taxableInDestinationCountry|For a non-EU place of performance the document is taxed with the tax of that country instead of as a tax-free export, because the own company is registered for VAT there.|No|
 |Array<[DocumentTax](#documenttax)>|taxes|Document tax summary.|Yes|
 |Array<[DocumentText](#documenttext)>|texts|Document texts.|No|
 |_number_|totalBeforeModifier|Total price before discount [gross, net].|Yes|
@@ -2021,6 +2068,7 @@ True when the receipt is paid.
 |[DocumentRounding](#documentrounding)|roundingMode|Active rounding mode for this document (frozen from the SalesChannel).|Yes|
 |[DocumentAdditionalInfo$SellerIdentifiers](#documentadditionalinfoselleridentifiers)|sellerIdentifiers|Identifiers of the seller as stated in an imported electronic invoice.|Yes|
 |[TaxSituationOrigin](#taxsituationorigin)|taxSituationOrigin|Tax situation origin.|No|
+|[TaxableOrigin](#taxableorigin)|taxableOrigin|Origin of the taxable settings of the document.|No|
 |Array<[DocumentAdditionalInfo$PrintedTranslatedField](#documentadditionalinfoprintedtranslatedfield)>|translations|Translations.|No|
 
 
@@ -2143,9 +2191,12 @@ True when the receipt is paid.
 |SUPPLIER_FINAL_INVOICE||
 |COMMISSION_SETTLEMENT||
 |COMMISSION_SETTLEMENT_CANCELLATION||
+|COMMISSION_STATEMENT||
 |SUPPLIER_COMMISSION_CREDIT_NOTE||
 |SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION||
 |CUSTOMER_SUBSCRIPTION_CONTRACT||
+|CUSTOMER_CALL_OFF_CONTRACT||
+|SUPPLIER_ORDER_CONTRACT||
 |POS_CASH_JOURNAL_OPENING||
 |POS_CASH_RECEIPT||
 |POS_RETURN_CASH_RECEIPT||
@@ -2178,9 +2229,14 @@ True when the receipt is paid.
 |_boolean_|active|Is the contract active?|No|
 |Array<[ApiObjectReference](#apiobjectreference)>|assetRefs|Assets the contract detail refers to.|No|
 |_boolean_|calculateDirectly|Bill immediately?|No|
+|[ScriptingDateTime](#scriptingdatetime)|closedAt|Time at which the contract was closed manually (header only, call-off contract).|Yes|
+|[ApiObjectReference](#apiobjectreference)|closedByUserRef|User who closed the contract manually (header only, call-off contract).|Yes|
+|_string_|closingReason|Reason for closing the contract before the contract quantity was reached (header only, call-off contract).|Yes|
 |[ScriptingDate](#scriptingdate)|dueDate|Due date.|No|
-|_string_|dueDateCalculation|Cron expression for calculating the due date.|No|
+|_string_|dueDateCalculation|Cron expression for calculating the due date. Required for subscription contracts.|No|
 |[ScriptingDate](#scriptingdate)|endDate|Contract end (header only).|No|
+|[ExcessCallOffRule](#excesscalloffrule)|excessCallOffRule|Rule for call-offs beyond the contract quantity. On the header the default for all lines, on a line a deviating rule (call-off contract).|No|
+|_number_|excessCallOffTolerance|Permitted excess call-off in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract).|No|
 |[Long](#long)|id|Unique identifier of the Object|No|
 |[MetaInfo](#metainfo)|info|MetaInformations for this Object|Yes|
 |[ScriptingDate](#scriptingdate)|lastCustomerCancellationDate|Latest possible termination date for the customer.|No|
@@ -2190,6 +2246,7 @@ True when the receipt is paid.
 |_boolean_|publishInPortal|Show in the portal?|No|
 |[ScriptingDate](#scriptingdate)|runtimeFromDate|Term from.|No|
 |[ScriptingDate](#scriptingdate)|runtimeToDate|Term until.|No|
+|_number_|shortfallTolerance|Permitted shortfall in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract).|No|
 |[ScriptingDate](#scriptingdate)|startDate|Contract start (header only).|No|
 |[ScriptingDate](#scriptingdate)|taskCreatedForDueDate|Due date for which the last task was created. A task is created again as soon as the due date differs from it.|Yes|
 |_string_|taskCreationPeriod|Cron expression for calculating the next task creation. Lines without their own expression use the one of the header.|No|
@@ -2272,6 +2329,8 @@ True when the receipt is paid.
 |_number_|calculatedTaxValue|Calculated tax amount, only set while the tax amount is user defined|Yes|
 |_number_|calculatedTotalLinePrice|Calculated line total [gross, net], only set while the line total is user defined|Yes|
 |_string_|calculationData|Calculation structure.|No|
+|_number_|callOffFulfillment|Called-off quantity in percent of the contract quantity, above 100 on excess call-off (call-off contract only).|Yes|
+|_number_|calledOffQuantity|Quantity called off so far by orders (call-off contract only).|Yes|
 |_number_|capacity|Unit of measure content.|No|
 |[UnitTypeReference](#unittypereference)|capacityUnit|Unit of measure.|No|
 |_boolean_|cashDiscountable|Is this line eligible for the payment discount?|No|
@@ -2297,13 +2356,17 @@ True when the receipt is paid.
 |[ApiObjectReference](#apiobjectreference)|deliveryTermRef|Delivery term.|No|
 |_string_|deliveryText|Delivery text.|No|
 |_string_|description|Article description.|No|
+|_boolean_|disassemblyOnGoodsArrival|Whether the fabrication article is disassembled into its components on goods arrival.|No|
+|_number_|disassemblyQuantity|Quantity of the fabrication article that is disassembled into its components on goods arrival. Empty means the whole line quantity.|No|
 |_boolean_|discountable|Is this line eligible for discount?|No|
 |_boolean_|doPrintLabel|Should labels be printed for this line?|No|
 |[DropShippingPolicy](#dropshippingpolicy)|dropShippingPolicy|Drop shipping policy.|No|
 |_string_|externalArticleDescription|External article description.|Yes|
 |_string_|externalArticleName|External article name.|Yes|
 |_string_|externalArticleNumber|External article number.|Yes|
+|_string_|externalLineNumber|Line number in the business partner's document, e.g. the invoice line identifier (BT-126) of an imported e-invoice.|Yes|
 |_string_|externalReferenceVds|External reference to the VDS parcel.|No|
+|_boolean_|fabricationArticle|Whether the article of this line is a fabrication article.|Yes|
 |Array<[DocumentLineFabricationComponent](#documentlinefabricationcomponent)>|fabricationComponents|Components.|No|
 |[DocumentLineFabricationDetail](#documentlinefabricationdetail)|fabricationDetail|Fabrication details.|No|
 |[DocumentFinanceBooking](#documentfinancebooking)|financeBooking|Finance booking.|No|
@@ -2323,6 +2386,7 @@ True when the receipt is paid.
 |[UnitTypeReference](#unittypereference)|netWeightUnit|Net weight unit.|No|
 |_string_|number|Article number.|No|
 |[ApiObjectReference](#apiobjectreference)|onGoodsArrivalConvertIntoBundleArticleRef|Bundle article the received goods of this line are converted into.|Yes|
+|_number_|openCallOffQuantity|Quantity not yet called off, 0 on excess call-off (call-off contract only).|Yes|
 |_string_|packageOptions|Shipper-specific information.|No|
 |_boolean_|partsTaxApplicable|Whether used-parts tax (Altteilesteuer) applies to this line; null takes the setting of the line's tax schema, true/false overrides it.|No|
 |_number_|partsTaxBaseAmount|Taxable base amount of the used-parts tax for this line.|Yes|
@@ -2412,6 +2476,7 @@ True when the receipt is paid.
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
 |_string_|comment|Comment.|No|
+|[CommissionBasis](#commissionbasis)|commissionBasis|Basis of a percentage commission: net line value after or before the document discount|No|
 |_string_|description|Description.|No|
 |[Long](#long)|id|Unique identifier of the Object|No|
 |[MetaInfo](#metainfo)|info|MetaInformations for this Object|Yes|
@@ -3078,9 +3143,12 @@ Transfer-to-type request for documents
 |SUPPLIER_FINAL_INVOICE||
 |COMMISSION_SETTLEMENT||
 |COMMISSION_SETTLEMENT_CANCELLATION||
+|COMMISSION_STATEMENT||
 |SUPPLIER_COMMISSION_CREDIT_NOTE||
 |SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION||
 |CUSTOMER_SUBSCRIPTION_CONTRACT||
+|CUSTOMER_CALL_OFF_CONTRACT||
+|SUPPLIER_ORDER_CONTRACT||
 |POS_CASH_JOURNAL_OPENING||
 |POS_CASH_RECEIPT||
 |POS_RETURN_CASH_RECEIPT||
@@ -3376,6 +3444,15 @@ Custom fields
 ## EavVariantvaluelisting
 ### Description
 Custom fields
+
+
+## ExcessCallOffRule
+
+| Value | Description |
+| :---- | :---------- |
+|NOT_ALLOWED||
+|WITH_WARNING||
+|WITHOUT_CHECK||
 
 
 ## ExchangeRateOrigin
@@ -3957,6 +4034,15 @@ Response used by the script to override the resolved output behaviour
 |INVOICE||
 
 
+## PaymentAdviceMode
+
+| Value | Description |
+| :---- | :---------- |
+|NONE||
+|ALWAYS||
+|ON_PURPOSE_OVERFLOW||
+
+
 ## PaymentBlockOrigin
 
 | Value | Description |
@@ -4182,6 +4268,7 @@ Response used by the script to override the resolved output behaviour
 | :---- | :---------- |
 |FAST_ORDER_PICKING||
 |SINGLE_ORDER_PICKING||
+|WMS_LITE_SINGLE_ORDER_PICKING||
 |COLLECTIVE_ORDER_PICKING||
 |ROLLING_ORDER_PICKING||
 |CONSOLIDATION||
@@ -4417,6 +4504,7 @@ Response used by the script to override the resolved output behaviour
 |_boolean_|autoPrintDeliveryDocument|Should the delivery documents be printed automatically after the picking is completed?|No|
 |_boolean_|autoPrintShippingLabel|Should the parcel labels be printed automatically after the picking is completed?|No|
 |_boolean_|blockIfMaximumPackageWeightIsExceeded|Block exceeding the maximum parcel weight?|No|
+|_boolean_|confirmProcessingErrorsManually|Must processing errors first be confirmed manually by the user?|No|
 |[PickingDeviatingQuantity](#pickingdeviatingquantity)|deviatingQuantity|Picking of deviating quantities.|No|
 |_boolean_|executeAfterCommitActions|Perform an automatic action (e.g., stock transfer) after picking.|No|
 |_boolean_|hideTargetQuantityInViews|Hide the target quantities in the dialogs?|No|
@@ -4696,6 +4784,7 @@ Appends the content to the content written so far, followed by a line break
 |PRODUCT||
 |PREDECESSOR_DOCUMENT||
 |PICKLIST||
+|PACKING_STATION||
 |E_INVOICE||
 
 
@@ -4802,7 +4891,6 @@ Appends the content to the content written so far, followed by a line break
 |[Long](#long)|paymentTermId|For internal use: the Document payment term.|No|
 |[Long](#long)|performanceCountryId|For internal use: the Document performance country.|No|
 |[ScriptingDate](#scriptingdate)|performanceDate|Performance date.|No|
-|Array<[PicklistLine](#picklistline)>|picklistLinesToAddOnTransfer|For internal use only: new lines to be created when transferring from a picklist.|No|
 |[DocumentPosDetail](#documentposdetail)|posDetail|Receipt details.|No|
 |Array<[DocumentPosPayment](#documentpospayment)>|posPayments|One or more POS payments.|No|
 |[Long](#long)|posRegisterId|POS register identifier (for POS).|No|
@@ -4827,10 +4915,13 @@ Appends the content to the content written so far, followed by a line break
 |[DocumentContractDetail](#documentcontractdetail)|contractDetail|Document line contract details.|No|
 |[EavDocumentline](#eavdocumentline)|custom|For internal use: the custom fields.|No|
 |_string_|description|Article description.|No|
+|_boolean_|disassemblyOnGoodsArrival|Whether the fabrication article is disassembled into its components on goods arrival (optional, overrides the value of the source line).|No|
+|_number_|disassemblyQuantity|Quantity of the fabrication article that is disassembled into its components on goods arrival (optional, overrides the value of the source line; empty means the whole line quantity).|No|
 |_boolean_|doLabelPrint|Trigger the label printing for this line.|No|
 |[DropShippingPolicy](#dropshippingpolicy)|dropShippingPolicy|Is this drop shipping?|No|
 |_string_|externalArticleNumber|For internal use: the external article number.|No|
 |_string_|externalId|Reference to the corresponding line in an external system.|No|
+|_string_|externalLineNumber|For internal use: the line number in the business partner's document.|No|
 |[RequestDocumentLineFabricationDetail](#requestdocumentlinefabricationdetail)|fabricationDetail|Fabrication document details.|No|
 |[DocumentFinanceBooking](#documentfinancebooking)|financeBooking|Finance details.|No|
 |_boolean_|ignoreSourceLineStorage|Shall the storage of the source line be ignored?|No|
@@ -4885,6 +4976,7 @@ Appends the content to the content written so far, followed by a line break
 | Datatype | Name | Description | Read-only |
 | :------- | :--- | :---------- | :-------- |
 |_string_|comment|Comment.|No|
+|[CommissionBasis](#commissionbasis)|commissionBasis|Basis of a percentage commission: net line value after or before the document discount|No|
 |_string_|description|Description.|No|
 |[DocumentCommissionOrigin](#documentcommissionorigin)|origin|Origin.|No|
 |[Account](#account)|salesAgentAccountRef|Sales agent.|No|
@@ -4970,6 +5062,7 @@ Appends the content to the content written so far, followed by a line break
 |_boolean_|active|active true/false|Yes|
 |[AccountBillingType](#accountbillingtype)|billingType|billing type|No|
 |[SalesAgentCommissionType](#salesagentcommissiontype)|commissionType|commission type of sales agent|No|
+|_boolean_|considerValueDate|Only for commission type invoice: the commission of an invoice is settled in the month of its value date, without value date in the month of its document date|No|
 |_string_|currencyCode|currency code  IsoAlpha3|No|
 |[EavSalesagent](#eavsalesagent)|custom|Custom fields.|No|
 |[ApiObjectReference](#apiobjectreference)|deliveryMethodRef|reference to the delivery method|No|
@@ -4981,6 +5074,7 @@ Appends the content to the content written so far, followed by a line break
 |[ApiObjectReference](#apiobjectreference)|paymentMethodRef|reference to the payment method|No|
 |[ApiObjectReference](#apiobjectreference)|paymentTermRef|reference to the payment term|No|
 |_string_|performanceCountryCode|country code performance country IsoAlpha3|No|
+|[CommissionSettlementVariant](#commissionsettlementvariant)|settlementVariant|Document created by the commission run: settlement with open item or statement without open item, the sales agent then issues the invoice|No|
 |[ApiObjectReference](#apiobjectreference)|taxRateRef|reference to the tax rate|No|
 |_boolean_|taxable|is sales agent taxable|No|
 |[ApiObjectReference](#apiobjectreference)|userRef|reference to the assigned user|No|
@@ -6457,6 +6551,14 @@ Filter details for task output.
 | :---- | :---------- |
 |TAX_FREE||
 |TAX_ABLE||
+
+
+## TaxableOrigin
+
+| Value | Description |
+| :---- | :---------- |
+|FROM_ACCOUNT||
+|USER_DEFINED||
 
 
 ## TextEnumCreate

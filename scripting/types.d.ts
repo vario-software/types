@@ -44,7 +44,7 @@ export interface Account {
     "defaultAddress": AccountAddress;
 
     /**
-     * All addresses except the default address.
+     * All addresses except the default address. Use the endpoints under /erp/accounts/{id}/addresses to read and maintain the addresses of an account.
      */
     "addresses": Array<AccountAddress> | null;
 
@@ -182,12 +182,17 @@ export interface Account {
     readonly "payablesSumCurrencyCode": string | null;
 
     /**
+     * Payment advice handling that overrides the payment template. Without a value the setting of the payment template applies
+     */
+    "paymentAdviceMode": PaymentAdviceMode | null;
+
+    /**
      * Default contact person.
      */
     "defaultPerson": AccountPerson | null;
 
     /**
-     * Contact person.
+     * Contact persons. Use the endpoints under /erp/accounts/{id}/persons to read and maintain the contact persons of an account.
      */
     "persons": Array<AccountPerson> | null;
 
@@ -1160,6 +1165,11 @@ export interface Article {
      * Should the average purchase price be calculated?
      */
     "determineAvgPurchasePrice": boolean | null;
+
+    /**
+     * Default for fabrication articles whether they get disassembled into their components on goods arrival.
+     */
+    "disassemblyOnGoodsArrivalDefault": boolean | null;
 
     /**
      * Discount group.
@@ -2708,6 +2718,13 @@ export const enum CalculationModeOrigin {
     USER_DEFINED = 'USER_DEFINED'
 }
 
+export const enum CallOffContractState {
+    OPEN = 'OPEN',
+    FULFILLED = 'FULFILLED',
+    EXPIRED = 'EXPIRED',
+    CLOSED = 'CLOSED'
+}
+
 export const enum CashJournalWithdrawalMode {
     FULL = 'FULL',
     BALANCE = 'BALANCE',
@@ -2724,6 +2741,11 @@ export interface CommissionAssignment {
     set "accountRef"(value: (ApiObjectReference | Long) | null);
 
     /**
+     * Article commission applies to the sales agent even if the customer has no relation to this sales agent
+     */
+    "appliesWithoutSalesAgentRelation": boolean | null;
+
+    /**
      * Article.
      */
     get "articleRef"(): ApiObjectReference | null;
@@ -2733,6 +2755,11 @@ export interface CommissionAssignment {
      * User comment
      */
     "comment": string | null;
+
+    /**
+     * Basis of a percentage commission: net line value after or before the document discount
+     */
+    "commissionBasis": CommissionBasis | null;
 
     /**
      * Commission Value
@@ -2797,8 +2824,18 @@ export interface CommissionAssignment {
     "version": Long | null;
 }
 
+export const enum CommissionBasis {
+    NET_AFTER_DOCUMENT_DISCOUNT = 'NET_AFTER_DOCUMENT_DISCOUNT',
+    NET_BEFORE_DOCUMENT_DISCOUNT = 'NET_BEFORE_DOCUMENT_DISCOUNT'
+}
+
 export const enum CommissionQualifier {
     SALES = 'SALES'
+}
+
+export const enum CommissionSettlementVariant {
+    SETTLEMENT = 'SETTLEMENT',
+    STATEMENT = 'STATEMENT'
 }
 
 export const enum CommonUserType {
@@ -4722,6 +4759,11 @@ export interface Customer {
     "taxable": boolean;
 
     /**
+     * Deliveries to a non-EU country are taxed with the tax of the destination country instead of as a tax-free export, because the own company is registered for VAT there.
+     */
+    "taxableInDestinationCountry": boolean | null;
+
+    /**
      * Version Identifier for this Object (for PUT)
      */
     "version": Long | null;
@@ -5042,6 +5084,29 @@ export interface DeliveryTerm {
     "version": Long | null;
 }
 
+export interface DisassemblyRequest {
+
+    /**
+     * Identifier of the fabrication article to disassemble.
+     */
+    "articleId": Long;
+
+    /**
+     * Quantity of the fabrication article to disassemble.
+     */
+    "quantity": number;
+
+    /**
+     * Identifier of the serial number or lot of the fabrication article (mandatory for serial articles).
+     */
+    "serialNumberId": Long | null;
+
+    /**
+     * Identifier of the storage bin the fabrication article is taken from and the components are booked into.
+     */
+    "storageBinId": Long;
+}
+
 /**
  * Forwards the written data to a document in the DMS
  */
@@ -5144,6 +5209,16 @@ export interface Document {
      * Calculation mode.
      */
     "calculationMode": CalculationMode;
+
+    /**
+     * State of the call-off contract, calculated from closing, contract end and called-off quantities (call-off contract only).
+     */
+    readonly "callOffContractState": CallOffContractState | null;
+
+    /**
+     * Fulfillment of the call-off contract in percent. Per line at most the contract quantity counts (call-off contract only).
+     */
+    readonly "callOffFulfillment": number | null;
 
     /**
      * Reason why the document has been cancelled
@@ -5556,6 +5631,11 @@ export interface Document {
     set "salesChannelRef"(value: (ApiObjectReference | Long) | null);
 
     /**
+     * Deviating VAT identification number of the own company under which the document is invoiced; empty if the one of the company address applies.
+     */
+    readonly "sellerTaxIdentificationNumber": string | null;
+
+    /**
      * Total of the shipping costs (net and gross).
      */
     readonly "shippingCostSum": number | null;
@@ -5619,6 +5699,11 @@ export interface Document {
      * Taxable or tax free.
      */
     "taxable": boolean;
+
+    /**
+     * For a non-EU place of performance the document is taxed with the tax of that country instead of as a tax-free export, because the own company is registered for VAT there.
+     */
+    "taxableInDestinationCountry": boolean;
 
     /**
      * Document tax summary.
@@ -5762,6 +5847,11 @@ export interface DocumentAdditionalInfo {
      * Tax situation origin.
      */
     "taxSituationOrigin": TaxSituationOrigin | null;
+
+    /**
+     * Origin of the taxable settings of the document.
+     */
+    "taxableOrigin": TaxableOrigin | null;
 
     /**
      * Translations.
@@ -6021,9 +6111,12 @@ export const enum DocumentCategory {
     SUPPLIER_FINAL_INVOICE = 'SUPPLIER_FINAL_INVOICE',
     COMMISSION_SETTLEMENT = 'COMMISSION_SETTLEMENT',
     COMMISSION_SETTLEMENT_CANCELLATION = 'COMMISSION_SETTLEMENT_CANCELLATION',
+    COMMISSION_STATEMENT = 'COMMISSION_STATEMENT',
     SUPPLIER_COMMISSION_CREDIT_NOTE = 'SUPPLIER_COMMISSION_CREDIT_NOTE',
     SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION = 'SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION',
     CUSTOMER_SUBSCRIPTION_CONTRACT = 'CUSTOMER_SUBSCRIPTION_CONTRACT',
+    CUSTOMER_CALL_OFF_CONTRACT = 'CUSTOMER_CALL_OFF_CONTRACT',
+    SUPPLIER_ORDER_CONTRACT = 'SUPPLIER_ORDER_CONTRACT',
     POS_CASH_JOURNAL_OPENING = 'POS_CASH_JOURNAL_OPENING',
     POS_CASH_RECEIPT = 'POS_CASH_RECEIPT',
     POS_RETURN_CASH_RECEIPT = 'POS_RETURN_CASH_RECEIPT',
@@ -6063,19 +6156,44 @@ export interface DocumentContractDetail {
     "calculateDirectly": boolean | null;
 
     /**
+     * Time at which the contract was closed manually (header only, call-off contract).
+     */
+    readonly "closedAt": ScriptingDateTime | null;
+
+    /**
+     * User who closed the contract manually (header only, call-off contract).
+     */
+    readonly "closedByUserRef": ApiObjectReference | null;
+
+    /**
+     * Reason for closing the contract before the contract quantity was reached (header only, call-off contract).
+     */
+    readonly "closingReason": string | null;
+
+    /**
      * Due date.
      */
     "dueDate": ScriptingDate | null;
 
     /**
-     * Cron expression for calculating the due date.
+     * Cron expression for calculating the due date. Required for subscription contracts.
      */
-    "dueDateCalculation": string;
+    "dueDateCalculation": string | null;
 
     /**
      * Contract end (header only).
      */
     "endDate": ScriptingDate | null;
+
+    /**
+     * Rule for call-offs beyond the contract quantity. On the header the default for all lines, on a line a deviating rule (call-off contract).
+     */
+    "excessCallOffRule": ExcessCallOffRule | null;
+
+    /**
+     * Permitted excess call-off in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract).
+     */
+    "excessCallOffTolerance": number | null;
 
     /**
      * Unique identifier of the Object
@@ -6121,6 +6239,11 @@ export interface DocumentContractDetail {
      * Term until.
      */
     "runtimeToDate": ScriptingDate | null;
+
+    /**
+     * Permitted shortfall in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract).
+     */
+    "shortfallTolerance": number | null;
 
     /**
      * Contract start (header only).
@@ -6382,6 +6505,16 @@ export interface DocumentLine {
     "calculationData": string | null;
 
     /**
+     * Called-off quantity in percent of the contract quantity, above 100 on excess call-off (call-off contract only).
+     */
+    readonly "callOffFulfillment": number | null;
+
+    /**
+     * Quantity called off so far by orders (call-off contract only).
+     */
+    readonly "calledOffQuantity": number | null;
+
+    /**
      * Unit of measure content.
      */
     "capacity": number | null;
@@ -6512,6 +6645,16 @@ export interface DocumentLine {
     "description": string | null;
 
     /**
+     * Whether the fabrication article is disassembled into its components on goods arrival.
+     */
+    "disassemblyOnGoodsArrival": boolean | null;
+
+    /**
+     * Quantity of the fabrication article that is disassembled into its components on goods arrival. Empty means the whole line quantity.
+     */
+    "disassemblyQuantity": number | null;
+
+    /**
      * Is this line eligible for discount?
      */
     "discountable": boolean | null;
@@ -6542,9 +6685,19 @@ export interface DocumentLine {
     readonly "externalArticleNumber": string | null;
 
     /**
+     * Line number in the business partner's document, e.g. the invoice line identifier (BT-126) of an imported e-invoice.
+     */
+    readonly "externalLineNumber": string | null;
+
+    /**
      * External reference to the VDS parcel.
      */
     "externalReferenceVds": string | null;
+
+    /**
+     * Whether the article of this line is a fabrication article.
+     */
+    readonly "fabricationArticle": boolean;
 
     /**
      * Components.
@@ -6643,6 +6796,11 @@ export interface DocumentLine {
      * Bundle article the received goods of this line are converted into.
      */
     readonly "onGoodsArrivalConvertIntoBundleArticleRef": ApiObjectReference | null;
+
+    /**
+     * Quantity not yet called off, 0 on excess call-off (call-off contract only).
+     */
+    readonly "openCallOffQuantity": number | null;
 
     /**
      * Shipper-specific information.
@@ -7023,6 +7181,11 @@ export interface DocumentLineCommission {
      * Comment.
      */
     "comment": string | null;
+
+    /**
+     * Basis of a percentage commission: net line value after or before the document discount
+     */
+    "commissionBasis": CommissionBasis | null;
 
     /**
      * Description.
@@ -8667,9 +8830,12 @@ export const enum EDocumentCategory {
     SUPPLIER_FINAL_INVOICE = 'SUPPLIER_FINAL_INVOICE',
     COMMISSION_SETTLEMENT = 'COMMISSION_SETTLEMENT',
     COMMISSION_SETTLEMENT_CANCELLATION = 'COMMISSION_SETTLEMENT_CANCELLATION',
+    COMMISSION_STATEMENT = 'COMMISSION_STATEMENT',
     SUPPLIER_COMMISSION_CREDIT_NOTE = 'SUPPLIER_COMMISSION_CREDIT_NOTE',
     SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION = 'SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION',
     CUSTOMER_SUBSCRIPTION_CONTRACT = 'CUSTOMER_SUBSCRIPTION_CONTRACT',
+    CUSTOMER_CALL_OFF_CONTRACT = 'CUSTOMER_CALL_OFF_CONTRACT',
+    SUPPLIER_ORDER_CONTRACT = 'SUPPLIER_ORDER_CONTRACT',
     POS_CASH_JOURNAL_OPENING = 'POS_CASH_JOURNAL_OPENING',
     POS_CASH_RECEIPT = 'POS_CASH_RECEIPT',
     POS_RETURN_CASH_RECEIPT = 'POS_RETURN_CASH_RECEIPT',
@@ -8836,6 +9002,12 @@ export const enum EWorkflowInstanceState {
     WAITING = 'WAITING',
     /**Interrupted **/
     INTERRUPTED = 'INTERRUPTED'
+}
+
+export const enum ExcessCallOffRule {
+    NOT_ALLOWED = 'NOT_ALLOWED',
+    WITH_WARNING = 'WITH_WARNING',
+    WITHOUT_CHECK = 'WITHOUT_CHECK'
 }
 
 export const enum ExchangeRateOrigin {
@@ -10087,6 +10259,12 @@ export const enum OutputTargetFormat {
     INVOICE = 'INVOICE'
 }
 
+export const enum PaymentAdviceMode {
+    NONE = 'NONE',
+    ALWAYS = 'ALWAYS',
+    ON_PURPOSE_OVERFLOW = 'ON_PURPOSE_OVERFLOW'
+}
+
 export const enum PaymentBlockOrigin {
     PARAMETER = 'PARAMETER',
     MANUAL = 'MANUAL',
@@ -10556,6 +10734,7 @@ export const enum PickingDeviatingQuantity {
 export const enum PickingType {
     FAST_ORDER_PICKING = 'FAST_ORDER_PICKING',
     SINGLE_ORDER_PICKING = 'SINGLE_ORDER_PICKING',
+    WMS_LITE_SINGLE_ORDER_PICKING = 'WMS_LITE_SINGLE_ORDER_PICKING',
     COLLECTIVE_ORDER_PICKING = 'COLLECTIVE_ORDER_PICKING',
     ROLLING_ORDER_PICKING = 'ROLLING_ORDER_PICKING',
     CONSOLIDATION = 'CONSOLIDATION',
@@ -11190,6 +11369,11 @@ export interface PicklistTemplate$PicklistProcessingOptions {
      * Block exceeding the maximum parcel weight?
      */
     "blockIfMaximumPackageWeightIsExceeded": boolean;
+
+    /**
+     * Must processing errors first be confirmed manually by the user?
+     */
+    "confirmProcessingErrorsManually": boolean;
 
     /**
      * Picking of deviating quantities.
@@ -11923,6 +12107,7 @@ export const enum ProductPriceOrigin {
     PRODUCT = 'PRODUCT',
     PREDECESSOR_DOCUMENT = 'PREDECESSOR_DOCUMENT',
     PICKLIST = 'PICKLIST',
+    PACKING_STATION = 'PACKING_STATION',
     E_INVOICE = 'E_INVOICE'
 }
 
@@ -12139,11 +12324,6 @@ export interface RequestDocument {
     "performanceDate": ScriptingDate | null;
 
     /**
-     * For internal use only: new lines to be created when transferring from a picklist.
-     */
-    "picklistLinesToAddOnTransfer": Array<PicklistLine> | null;
-
-    /**
      * Receipt details.
      */
     "posDetail": DocumentPosDetail | null;
@@ -12227,6 +12407,16 @@ export interface RequestDocumentLine {
     "description": string | null;
 
     /**
+     * Whether the fabrication article is disassembled into its components on goods arrival (optional, overrides the value of the source line).
+     */
+    "disassemblyOnGoodsArrival": boolean | null;
+
+    /**
+     * Quantity of the fabrication article that is disassembled into its components on goods arrival (optional, overrides the value of the source line; empty means the whole line quantity).
+     */
+    "disassemblyQuantity": number | null;
+
+    /**
      * Trigger the label printing for this line.
      */
     "doLabelPrint": boolean | null;
@@ -12245,6 +12435,11 @@ export interface RequestDocumentLine {
      * Reference to the corresponding line in an external system.
      */
     "externalId": string | null;
+
+    /**
+     * For internal use: the line number in the business partner's document.
+     */
+    "externalLineNumber": string | null;
 
     /**
      * Fabrication document details.
@@ -12440,6 +12635,11 @@ export interface RequestDocumentLineCommission {
     "comment": string | null;
 
     /**
+     * Basis of a percentage commission: net line value after or before the document discount
+     */
+    "commissionBasis": CommissionBasis | null;
+
+    /**
      * Description.
      */
     "description": string | null;
@@ -12596,6 +12796,11 @@ export interface SalesAgent {
     "commissionType": SalesAgentCommissionType;
 
     /**
+     * Only for commission type invoice: the commission of an invoice is settled in the month of its value date, without value date in the month of its document date
+     */
+    "considerValueDate": boolean;
+
+    /**
      * currency code  IsoAlpha3
      */
     "currencyCode": string | null;
@@ -12653,6 +12858,11 @@ export interface SalesAgent {
      * country code performance country IsoAlpha3
      */
     "performanceCountryCode": string | null;
+
+    /**
+     * Document created by the commission run: settlement with open item or statement without open item, the sales agent then issues the invoice
+     */
+    "settlementVariant": CommissionSettlementVariant | null;
 
     /**
      * reference to the tax rate
@@ -14834,6 +15044,11 @@ export const enum TaxSituationOrigin {
 export const enum TaxStateType {
     TAX_FREE = 'TAX_FREE',
     TAX_ABLE = 'TAX_ABLE'
+}
+
+export const enum TaxableOrigin {
+    FROM_ACCOUNT = 'FROM_ACCOUNT',
+    USER_DEFINED = 'USER_DEFINED'
 }
 
 export interface TextEnumCreate {

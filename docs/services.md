@@ -5457,6 +5457,12 @@ Creates a new instance of PicklistTemplate$DateRange
 
 _Return type:_ [PicklistTemplate$DateRange](types.md#picklisttemplatedaterange)
 
+_**createDisassemblyRequest**_
+
+Creates a new instance of DisassemblyRequest
+
+_Return type:_ [DisassemblyRequest](types.md#disassemblyrequest)
+
 _**createDocument**_
 
 Creates a new instance of Document

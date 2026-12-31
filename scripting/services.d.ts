@@ -22,8 +22,8 @@ import {
     CrmTaskForm, CrmTaskLine, CrmTaskParticipant, CrmTaskPriceModifier, 
     CrmTypedDocumentRef, CrmTypedDocumentRefList, CurrencyReference, Customer, 
     DangerousGoodInformation, DealNotificationEventConfig, DeliveryMethod, 
-    DeliveryTerm, DmsOutputStream, Document, DocumentAdditionalInfo, 
-    DocumentAdditionalInfo$IncomingGoodsTarget, 
+    DeliveryTerm, DisassemblyRequest, DmsOutputStream, Document, 
+    DocumentAdditionalInfo, DocumentAdditionalInfo$IncomingGoodsTarget, 
     DocumentAdditionalInfo$IncomingGoodsTargetOfLine, 
     DocumentAdditionalInfo$PrintedTranslatedField, 
     DocumentAdditionalInfo$SellerIdentifiers, DocumentAddress, 
@@ -4605,6 +4605,13 @@ export interface dtoFactory {
      * @return {PicklistTemplate$DateRange} New instance of PicklistTemplate$DateRange
      */
     createDateRange(): PicklistTemplate$DateRange;
+
+    /**
+     * Creates a new instance of DisassemblyRequest
+     * 
+     * @return {DisassemblyRequest} New instance of DisassemblyRequest
+     */
+    createDisassemblyRequest(): DisassemblyRequest;
 
     /**
      * Creates a new instance of Document
